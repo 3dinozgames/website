@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3Dinoz Games – Independent game studio</title>
+<meta name="description" content="3Dinoz Games is an independent studio making competitive 3D games for mobile, web and PC. Makers of Spin Gladiators and Tazzomania.">
+<meta property="og:title" content="3Dinoz Games – Built for the arena">
+<meta property="og:description" content="Competitive 3D games for mobile, web and PC. Play Spin Gladiators and Tazzomania.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero_kids-9c55a2.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" type="image/png" href="assets/logo_hd-d07863.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080D}
+a{color:#FF7A00}a:hover{color:#FFFFFF}
+.hero-img{background:linear-gradient(rgba(7,8,13,.7),rgba(7,8,13,0) 34%),url(assets/hero_kids-9c55a2.webp) center bottom/cover no-repeat #07080D}
+@media (max-width:700px){.hero-img{aspect-ratio:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids-9c55a2.webp) center bottom/100% auto no-repeat #0A1440;padding-bottom:70vw}}
+.marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
+.fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
+.navlink{color:#F2F4FA;text-decoration:none}.navlink:hover{color:#FF7A00}
+.gcard .arm,.gcard .lba{opacity:0}.gcard .arm,.gcard .bas,.gcard .lba,.gcard .lbb{transition:opacity .35s}
+.gcard:hover .arm,.gcard:focus .arm,.gcard:hover .lba,.gcard:focus .lba{opacity:1}.gcard:hover .bas,.gcard:focus .bas,.gcard:hover .lbb,.gcard:focus .lbb{opacity:0}
+.tcoin{position:relative;flex:none;width:clamp(76px,10vw,136px);height:clamp(76px,10vw,136px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tface{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(1px);display:block}.tback{transform:rotateY(180deg) translateZ(1px)}.tshadow{width:70%;height:12px;margin-top:-4px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px)}
+.tflip:hover .tcoin,.tflip:focus .tcoin{transform:rotateY(180deg)}
+@media (max-width:700px){.mnav{display:none !important}.hdr{flex-wrap:nowrap !important;justify-content:space-between}.modes2{grid-template-columns:1fr !important}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (min-width:701px) and (max-width:1100px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+.strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:#2A2F40;border-radius:3px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #F2F4FA; background: #07080D; overflow: hidden">
+
+<!-- PRELOADER -->
+<div id="preloader" style="position: fixed; inset: 0; z-index: 100; background: #07080D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px">
+<img src="assets/logo_hd-d07863.png" alt="3Dinoz Games" style="width: min(64vw, 680px)">
+<div style="width: min(40vw, 320px); height: 2px; background: #1B1F2C"><div id="pbar" style="height: 2px; background: #FF7A00; width: 0%"></div></div>
+<div style="position: absolute; right: 5%; bottom: 6%; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(64px, 12vw, 180px); line-height: 1; color: #1B1F2C" id="pcount">000</div>
+<div style="position: absolute; left: 5%; bottom: 7%; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #9AA3B8">LOADING THE ARENA</div>
+</div>
+
+<!-- NAV -->
+<header class="hdr" style="position: sticky; top: 0; z-index: 30; background: #07080D; border-bottom: 1px solid #1B1F2C; display: flex; flex-wrap: wrap; align-items: stretch">
+<a href="#top" aria-label="3Dinoz Games home" style="padding: 12px 28px; border-right: 1px solid #1B1F2C; display: flex; align-items: center"><img src="assets/logo_hd-d07863.png" alt="3Dinoz Games" style="height: 40px; display: block"></a>
+<nav class="mnav" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 36px; padding: 12px 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em">
+<a class="navlink" href="#games">GAMES</a>
+<a class="navlink" href="#gladiators">GLADIATORS</a>
+<a class="navlink" href="#studio">STUDIO</a>
+<a class="navlink" href="#contact">CONTACT</a>
+</nav>
+<a href="#spin-gladiators" style="background: #FF7A00; color: #07080D; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .14em; padding: 0 32px; min-height: 64px; display: flex; align-items: center">PLAY NOW</a>
+</header>
+
+<!-- HERO -->
+<section id="top" style="border-bottom: 1px solid #1B1F2C">
+<div class="hero-img" style="position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 1040px">
+<div style="position: relative; padding: 56px 5% 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<h1 class="fade" style="margin: 0; text-shadow: 0 2px 30px rgba(0,0,0,.45); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 8.4vw, 136px); line-height: .9; letter-spacing: -.02em">Built for<br>the <span style="color: #FF7A00">arena.</span></h1>
+<div style="max-width: 380px; display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px">
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E1E6F2; text-shadow: 0 1px 12px rgba(0,0,0,.6)">3Dinoz Games is an independent studio making competitive 3D games for mobile, web and PC.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#games" style="background: #F2F4FA; color: #07080D; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .12em; padding: 15px 22px; min-height: 48px; box-sizing: border-box">OUR GAMES</a>
+<a href="#contact" style="color: #F2F4FA; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .12em; padding: 14px 22px; border: 1px solid rgba(242,244,250,.7); background: rgba(7,8,13,.35); min-height: 48px; box-sizing: border-box">WORK WITH US</a>
+</div>
+</div>
+</div>
+</div>
+
+<div aria-hidden="true" style="background: #FF7A00; color: #07080D; padding: 12px 0; overflow: hidden">
+<div class="marq" style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px; letter-spacing: .18em; white-space: nowrap">
+<span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span><span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span>
+</div>
+</div>
+</section>
+
+
+<!-- 01 INTRO + PHONE -->
+<section id="studio" style="border-bottom: 1px solid #1B1F2C; display: flex; flex-wrap: wrap">
+<div style="flex: 999 1 560px; min-width: 0; padding: 88px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 32px; justify-content: center">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">01 / THE STUDIO</div>
+<p style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.16">Hi, we're 3Dinoz Games. We build <span style="background: #FF7A00; color: #07080D; padding: 0 10px; border-radius: 999px">3D</span> games that are <span style="border: 2px solid #F2F4FA; padding: 0 12px; border-radius: 999px">competitive</span>, fair and made to be played <span style="background: #2F5BFF; padding: 0 10px; border-radius: 999px">again</span> and again.</p>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.65; color: #9AA3B8">We are the game studio of <a href="https://ziylanmedya.com">Ziylan Medya</a>, an AI-powered creative agency. Small team, fast production, live player data and a simple rule: no forced ads and no pay-to-win.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 64px 5%; display: flex; align-items: center; justify-content: center; background: #0B0D15">
+<div style="position: relative; width: 300px; max-width: 100%">
+<div style="padding: 11px; border-radius: 56px; background: #3B3D43; box-shadow: inset 0 0 0 2px #5C5F66, 0 30px 80px rgba(0,0,0,.6)">
+<div style="position: relative; border-radius: 46px; overflow: hidden; aspect-ratio: 393 / 852; background: #000000; display: flex; flex-direction: column">
+<div style="position: absolute; inset: 0">
+<img class="fade slide" data-i="0" src="assets/p_splash-3b9219.webp" alt="Spin Gladiators start screen, winter edition" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<img class="fade slide" data-i="1" src="assets/p_ranking-c68776.webp" alt="Spin Gladiators monthly ranking with the Arena Legends podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
+<img class="fade slide" data-i="2" src="assets/p_newyear-8e847c.webp" alt="New Year Box event in the market" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
+<img class="fade slide" data-i="3" src="assets/p_ginger-e1b083.webp" alt="Appearance tab with the Gingerbread Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
+
+</div>
+<div aria-hidden="true" style="position: absolute; top: 1.3%; left: 50%; transform: translateX(-50%); width: 32%; height: 4.2%; border-radius: 999px; background: #000000"></div>
+<div aria-hidden="true" style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 36%; height: 5px; border-radius: 3px; background: #FFFFFF; opacity: .8"></div>
+</div>
+</div>
+<div style="margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #F2F4FA" id="stitle">WINTER EDITION</span>
+<span style="font-size: 14px; color: #9AA3B8" id="sstat">Snow has fallen on the arena</span>
+<div style="display: flex; gap: 4px">
+<button class="sdot" data-i="0" aria-label="WINTER EDITION" style="width: 32px; height: 44px; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; height: 6px; border-radius: 3px; transition: all .3s; width: 24px; background: #FF7A00;"></span></button>
+<button class="sdot" data-i="1" aria-label="RANKINGS" style="width: 32px; height: 44px; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; height: 6px; border-radius: 3px; transition: all .3s; width: 6px; background: #3A4156;"></span></button>
+<button class="sdot" data-i="2" aria-label="NEW YEAR BOX" style="width: 32px; height: 44px; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; height: 6px; border-radius: 3px; transition: all .3s; width: 6px; background: #3A4156;"></span></button>
+<button class="sdot" data-i="3" aria-label="COSMETICS" style="width: 32px; height: 44px; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; height: 6px; border-radius: 3px; transition: all .3s; width: 6px; background: #3A4156;"></span></button>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section aria-label="Studio in numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-bottom: 1px solid #1B1F2C">
+<div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">PLAYERS IN THE ARENA</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">5,000+</span></div>
+<div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">FEATURED GAMES LIVE</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">2</span></div>
+<div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">LANGUAGES SUPPORTED</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">8</span></div>
+<div style="padding: 48px 5%; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">MATCHES EVERY DAY</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1; color: #FF7A00">10,000+</span></div>
+</section>
+
+<!-- 02 SPIN GLADIATORS -->
+<section id="games" style="background: #1E140C; color: #F5E6C8; border-bottom: 1px solid #4A3520">
+<div style="padding: 56px 0 56px 5%; display: flex; flex-direction: column; gap: 24px">
+<div id="spin-gladiators" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-right: 5%">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #F2C14E">02 / SPIN GLADIATORS</div>
+<img src="assets/sg-logo-7fd4c6.png" alt="Spin Gladiators" style="width: 240px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 4vw, 56px); line-height: .95">Inside the game</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://apps.apple.com/app/spin-gladiators/id6829014704" aria-label="Download on the App Store" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box"><svg width="22" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">Download on the</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">App Store</span></span></a>
+<a href="https://play.google.com/store/apps/details?id=com.threedinozgames.spingladiators" aria-label="Get it on Google Play" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box"><svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD500" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"></path><path fill="#00C2FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"></path><path fill="#00E676" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"></path><path fill="#FF3D4A" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">GET IT ON</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">Google Play</span></span></a>
+</div>
+</div>
+<div class="strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 5% 16px 0">
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/p_splash-3b9219.webp" alt="Spin Gladiators start screen, winter edition" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">01 — PRESS START</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/s_char-e7df5c.webp" alt="Character screen: Brutus before any gear" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">02 — CHOOSE YOUR GLADIATOR</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/p_equip-f26c44.webp" alt="Equipment tab with the full Flame Set, Power 686, set bonus +10%" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">03 — EQUIPMENT</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/p_ice-96fdb7.webp" alt="Appearance tab with the Ice Set equipped" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">04 — APPEARANCE · ICE SET</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/s_rage-7eb04a.webp" alt="Arena duel with the Rage skill" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">05 — INTO THE ARENA</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/p_ranking-c68776.webp" alt="Monthly ranking with the Arena Legends podium" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">06 — CLIMB THE RANKINGS</figcaption>
+</figure>
+
+</div>
+</div>
+</section>
+
+<!-- GLADIATORS -->
+<section id="gladiators" style="background: #1E140C; color: #F5E6C8; border-bottom: 1px solid #4A3520">
+<div style="padding: 72px 5% 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #F2C14E">THE ROSTER</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5.4vw, 84px); line-height: .92">Six gladiators.<br>Six styles.</h2>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #C9B08A">HOVER A GLADIATOR TO EQUIP THE SET</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid #4A3520">
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/brutus_b-b08a41.webp" alt="Brutus, base look (Dual Axes)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/brutus_a-eda7fa.webp" alt="Brutus in the Flame Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Brutus</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL AXES</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF7A00; text-align: right">FLAME SET</span>
+</span>
+</figcaption>
+</figure>
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/maximus_b-370a6d.webp" alt="Maximus, base look (Sword &amp; Shield)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/maximus_a-8de674.webp" alt="Maximus in the Imperial Silver" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Maximus</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">SWORD &amp; SHIELD</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #D5D9E2; text-align: right">IMPERIAL SILVER</span>
+</span>
+</figcaption>
+</figure>
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/lycus_b-365060.webp" alt="Lycus, base look (Dual Blades)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/lycus_a-4a4f10.webp" alt="Lycus in the Imperial Gold" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Lycus</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL BLADES</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FFC93C; text-align: right">IMPERIAL GOLD</span>
+</span>
+</figcaption>
+</figure>
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/lagerth_b-5ef672.webp" alt="Lagerth, base look (Sword &amp; Shield)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/lagerth_a-50e544.webp" alt="Lagerth in the Poison Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Lagerth</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">SWORD &amp; SHIELD</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #C084FC; text-align: right">POISON SET</span>
+</span>
+</figcaption>
+</figure>
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/barbara_b-bf9b7d.webp" alt="Barbara, base look (Dual Blades)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/barbara_a-aac1f4.webp" alt="Barbara in the Lightning Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Barbara</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL BLADES</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #4CC3F5; text-align: right">LIGHTNING SET</span>
+</span>
+</figcaption>
+</figure>
+
+<figure class="gcard" tabindex="0" style="margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
+<img class="bas" src="assets/asia_b-0240c9.webp" alt="Asia, base look (Dual Axes)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/asia_a-236702.webp" alt="Asia in the Flame Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<figcaption style="padding: 16px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Asia</span>
+<span style="position: relative; display: grid; justify-items: end">
+<span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL AXES</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF7A00; text-align: right">FLAME SET</span>
+</span>
+</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- WINTER FESTIVAL -->
+<section aria-label="Winter Festival" style="background: #241810; color: #F5E6C8; border-bottom: 1px solid #4A3520; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 360px; min-width: 0; padding: 72px 5%; border-right: 1px solid #4A3520; display: flex; flex-direction: column; gap: 20px; justify-content: center">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #4CC3F5">LIVE EVENT</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4vw, 60px); line-height: .95">Winter<br>Festival</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9B08A">Snow in the Colosseum and four festive looks: Santa, Nutcracker, Ice and Gingerbread. Cosmetic only. Power still comes from your gear.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+
+<figure style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520">
+<img class="lift" src="assets/santa-122bc3.webp" alt="SANTA SET" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 0; bottom: 0; background: #1E140C; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em">SANTA SET</figcaption>
+</figure>
+
+<figure style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520">
+<img class="lift" src="assets/nutcracker-035256.webp" alt="NUTCRACKER SET" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 0; bottom: 0; background: #1E140C; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em">NUTCRACKER SET</figcaption>
+</figure>
+
+<figure style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520">
+<img class="lift" src="assets/ice-82f159.webp" alt="ICE SET" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 0; bottom: 0; background: #1E140C; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em">ICE SET</figcaption>
+</figure>
+
+<figure style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520">
+<img class="lift" src="assets/gingerbread-f4f1bb.webp" alt="GINGERBREAD SET" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 0; bottom: 0; background: #1E140C; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em">GINGERBREAD SET</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- 03 TAZZOMANIA -->
+<section id="tazzomania" style="background: #06279C; color: #FFFFFF; border-bottom: 1px solid #2F52C9">
+<div style="padding: 72px 5% 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FFC93C">03 / NEW RELEASE</div>
+<h2 style="margin: 0"><img src="assets/tazzomania_logo_600-7f0f0d.png" alt="Tazzomania" style="width: 340px; max-width: 100%; display: block"></h2>
+<p style="margin: 0; max-width: 580px; font-size: 17px; line-height: 1.6; color: #D6E0FF">The street classic, rebuilt in 3D. Put your tasos on the table, slam them with your lucky taso, time the power bar and keep every taso you flip. Collect 100 tasos, craft back the ones you lose and climb the leaderboard.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em">
+<span style="border: 1px solid #6F8BEF; padding: 7px 12px">1V1 DUEL</span><span style="border: 1px solid #6F8BEF; padding: 7px 12px">4-PLAYER TABLE</span><span style="border: 1px solid #6F8BEF; padding: 7px 12px">REAL PHYSICS</span><span style="border: 1px solid #6F8BEF; padding: 7px 12px">100 TASOS</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://apps.apple.com/app/tazzomania/id6838644365" aria-label="Download on the App Store" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box"><svg width="22" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">Download on the</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">App Store</span></span></a>
+<span aria-label="Coming soon to Google Play" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box; opacity: .55"><svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD500" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"></path><path fill="#00C2FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"></path><path fill="#00E676" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"></path><path fill="#FF3D4A" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">COMING SOON TO</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">Google Play</span></span></span>
+</div>
+</div>
+<img src="assets/tazzomania_ikon_yuvarlak_512-b734ed.png" alt="Tazzomania app icon" style="flex: 0 1 260px; width: 260px; max-width: 60%; filter: drop-shadow(0 24px 48px rgba(0,0,0,.45))">
+</div>
+<div style="padding: 16px 0 64px 5%; display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; padding-right: 5%; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 3.4vw, 48px); line-height: .95">Inside the game</h3>
+<div class="strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 5% 16px 0">
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/01_splash-57f196.jpg" alt="Tazzomania start screen" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">01 — PRESS START</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/02_home-ecf25d.jpg" alt="Home screen with 1v1 Duel, 4-Player Table, Legend Table and Friendly modes" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">02 — CHOOSE A TABLE</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/08_taso_select-da5f9b.jpg" alt="Picking tasos and a lucky taso before the match" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">03 — PICK YOUR TASOS</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/10_strike-670842.jpg" alt="Aiming the lucky taso with the power bar" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">04 — STRIKE</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/04_collection-92119b.jpg" alt="Collection of 100 tasos" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">05 — COLLECTION</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/06_workshop-24c06d.jpg" alt="Workshop: craft back lost tasos with crystals" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">06 — WORKSHOP</figcaption>
+</figure>
+
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/03_leaderboard-80ac25.jpg" alt="Leaderboard of the best players by trophies" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #2F52C9; display: block">
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C7D3FF">07 — LEADERBOARD</figcaption>
+</figure>
+
+</div>
+</div>
+
+<!-- TAZZOMANIA: COLLECTION -->
+<div style="border-top: 1px solid #2F52C9; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 340px; min-width: 0; padding: 64px 5%; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FFC93C">THE COLLECTION</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">100 tasos.<br>One table.</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D6E0FF">Every taso is a creature with its own art and point value. The rarer the taso, the more it is worth, and the more it hurts to lose it.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em">
+<span style="display: flex; justify-content: space-between; border-bottom: 1px solid #2F52C9; padding-bottom: 8px"><span style="color: #8FC2FF">RARE</span><span>40 PTS</span></span>
+<span style="display: flex; justify-content: space-between; border-bottom: 1px solid #2F52C9; padding-bottom: 8px"><span style="color: #D2A6FF">VERY RARE</span><span>60 PTS</span></span>
+<span style="display: flex; justify-content: space-between; border-bottom: 1px solid #2F52C9; padding-bottom: 8px"><span style="color: #FFC93C">LEGENDARY</span><span>100 PTS</span></span>
+<span style="display: flex; justify-content: space-between"><span style="color: #FF9F5A">MYTHIC</span><span>200 PTS</span></span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #C7D3FF">HOVER A TASO TO SEE ITS BACK</span>
+</div>
+<div class="tgrid" style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/zorvath_on-9f3624.webp" alt="Zorvath taso, mythic, 200 pts"><img class="tface tback" src="assets/zorvath_arka-4ea798.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Zorvath</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF9F5A">MYTHIC · 200 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/istravon_on-ae1d0d.webp" alt="Istravon taso, mythic, 200 pts"><img class="tface tback" src="assets/zorvath_arka-00efa5.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Istravon</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF9F5A">MYTHIC · 200 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/zarethion_on-28064c.webp" alt="Zarethion taso, mythic, 200 pts"><img class="tface tback" src="assets/zorvath_arka-e5621a.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Zarethion</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF9F5A">MYTHIC · 200 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/velkaris_on-36c493.webp" alt="Velkaris taso, legendary, 100 pts"><img class="tface tback" src="assets/veyrion_arka-662cac.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Velkaris</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FFC93C">LEGENDARY · 100 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/veyrion_on-65249d.webp" alt="Veyrion taso, legendary, 100 pts"><img class="tface tback" src="assets/veyrion_arka-406329.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Veyrion</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FFC93C">LEGENDARY · 100 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/vaunaris_on-7ca27f.webp" alt="Vaunaris taso, legendary, 100 pts"><img class="tface tback" src="assets/veyrion_arka-b5fe07.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Vaunaris</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FFC93C">LEGENDARY · 100 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/eryxion_on-ddca1d.webp" alt="Eryxion taso, very rare, 60 pts"><img class="tface tback" src="assets/rhexalon_arka-8a6c54.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Eryxion</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #D2A6FF">VERY RARE · 60 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/rhexalon_on-766c65.webp" alt="Rhexalon taso, very rare, 60 pts"><img class="tface tback" src="assets/rhexalon_arka-ed3608.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Rhexalon</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #D2A6FF">VERY RARE · 60 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/morvakar_on-75e4f1.webp" alt="Morvakar taso, very rare, 60 pts"><img class="tface tback" src="assets/rhexalon_arka-d4c6ad.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Morvakar</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #D2A6FF">VERY RARE · 60 PTS</span>
+</figcaption>
+</figure>
+
+<figure class="tflip" tabindex="0" style="margin: 0; padding: 28px 16px 22px; border-right: 1px solid #2F52C9; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 600px">
+<div class="tcoin"><img class="tface" src="assets/rokharn_on-04b31e.webp" alt="Rokharn taso, rare, 40 pts"><img class="tface tback" src="assets/rokharn_arka-942893.webp" alt=""></div>
+<div class="tshadow" aria-hidden="true" style="width: 96px"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 16px">Rokharn</span>
+<span style="font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #8FC2FF">RARE · 40 PTS</span>
+</figcaption>
+</figure>
+
+</div>
+</div>
+
+<!-- TAZZOMANIA: HOW TO PLAY -->
+<div style="border-top: 1px solid #2F52C9">
+<div style="padding: 64px 5% 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FFC93C">HOW TO PLAY</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Slam. Flip. Keep.</h3>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid #2F52C9">
+<div style="padding: 32px 5% 40px; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_select-0ad2ab.webp" alt="Picking 2 to 4 tasos for the table, with the lucky taso Zorvath" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC93C">01</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 22px">Stack the table</span><span style="font-size: 16px; line-height: 1.6; color: #D6E0FF">Put 2 to 4 tasos on the table, worth at least 40% of what you could bet. Your lucky taso always stays with you.</span></div>
+<div style="padding: 32px 5% 40px; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_strike-9339b9.webp" alt="Aiming a strike with the power bar" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center center; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC93C">02</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 22px">Strike</span><span style="font-size: 16px; line-height: 1.6; color: #D6E0FF">Pick a target and stop the power bar at the right moment. Lucky tasos carry powers like Dragon Hit.</span></div>
+<div style="padding: 32px 5% 40px; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_match_pile-0cdb30.webp" alt="Won tasos piled up at the bottom left of the table" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center center; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC93C">03</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 22px">Keep what you flip</span><span style="font-size: 16px; line-height: 1.6; color: #D6E0FF">Real physics decides every flip. Every taso you turn over is yours to keep.</span></div>
+<div style="padding: 32px 5% 40px; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_workshop-d856d1.webp" alt="Workshop: crafting back lost tasos with crystals" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC93C">04</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 22px">Craft it back</span><span style="font-size: 16px; line-height: 1.6; color: #D6E0FF">Lost a favourite? The Workshop crafts back any lost taso with taso crystals.</span></div>
+</div>
+</div>
+
+<!-- TAZZOMANIA: MODES -->
+<div style="border-top: 1px solid #2F52C9; background: #041A6E">
+<div style="padding: 64px 5% 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FFC93C">GAME MODES</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Pick your table.</h3>
+</div>
+<div style="border-top: 1px solid #2F52C9; display: flex; flex-wrap: wrap">
+<div style="flex: 0 1 340px; min-width: 0; padding: 40px 4%; border-right: 1px solid #2F52C9; display: flex; justify-content: center; align-items: center">
+<div style="width: 220px; max-width: 100%; padding: 9px; border-radius: 44px; background: #3B3D43; box-shadow: inset 0 0 0 2px #5C5F66, 0 30px 70px rgba(0,0,0,.45)">
+<div style="position: relative; border-radius: 36px; overflow: hidden; aspect-ratio: 393 / 852; background: #000000">
+<img src="assets/02_home-ecf25d.jpg" alt="Tazzomania home screen with the four game modes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; top: 1.3%; left: 50%; transform: translateX(-50%); width: 32%; height: 4.2%; border-radius: 999px; background: #000000"></div>
+</div>
+</div>
+</div>
+<div class="modes2" style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div class="lift" style="padding: 28px 32px 32px; border-bottom: 1px solid #2F52C9; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 12px"><img src="assets/m_duel-cf125c.webp" alt="1v1 Duel mode button in the game" style="width: 100%; max-width: 210px; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 6px"><span style="align-self: flex-start; background: #FF4D5E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .12em; padding: 5px 10px">2 PLAYERS</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 20px">1v1 Duel</span><span style="font-size: 15px; line-height: 1.55; color: #D6E0FF">Head to head. Two collections, one table, winner keeps the flips.</span></div>
+<div class="lift" style="padding: 28px 32px 32px; border-bottom: 1px solid #2F52C9; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 12px"><img src="assets/m_four-0695a0.webp" alt="4-Player Table mode button in the game" style="width: 100%; max-width: 210px; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 6px"><span style="align-self: flex-start; background: #6F8BEF; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .12em; padding: 5px 10px">4 PLAYERS</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 20px">4-Player Table</span><span style="font-size: 15px; line-height: 1.55; color: #D6E0FF">Four players around one table. More tasos in the pile, more chaos on every strike.</span></div>
+<div class="lift" style="padding: 28px 32px 32px; border-bottom: 1px solid #2F52C9; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 12px"><img src="assets/m_legend-a6d5e7.webp" alt="Legend Table mode button in the game" style="width: 100%; max-width: 210px; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 6px"><span style="align-self: flex-start; background: #FFC93C; color: #041A6E; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .12em; padding: 5px 10px">HIGH STAKES</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 20px">Legend Table</span><span style="font-size: 15px; line-height: 1.55; color: #D6E0FF">Bigger stakes for bigger collections. Only for players ready to risk their best tasos.</span></div>
+<div class="lift" style="padding: 28px 32px 32px; border-bottom: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 12px"><img src="assets/m_friendly-43f388.webp" alt="Friendly mode button in the game" style="width: 100%; max-width: 210px; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 6px"><span style="align-self: flex-start; background: #1FC98A; color: #041A6E; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .12em; padding: 5px 10px">JUST FOR FUN</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 20px">Friendly</span><span style="font-size: 15px; line-height: 1.55; color: #D6E0FF">No tasos on the table and no energy used. Play with friends just for the fun of it.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 04 HOW WE BUILD -->
+<section aria-label="How we build games" style="border-bottom: 1px solid #1B1F2C">
+<div style="padding: 72px 5% 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">04 / HOW WE BUILD</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5.4vw, 84px); line-height: .92">From idea<br>to the arena.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid #1B1F2C">
+
+<div style="padding: 36px 5% 44px; border-right: 1px solid #1B1F2C; border-bottom: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF7A00">01</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 24px">3D-first production</span>
+<span style="font-size: 16px; line-height: 1.6; color: #9AA3B8">Characters, arenas and props built in 3D and tuned to run smoothly on every phone.</span>
+</div>
+
+<div style="padding: 36px 5% 44px; border-right: 1px solid #1B1F2C; border-bottom: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF7A00">02</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 24px">Fast prototyping</span>
+<span style="font-size: 16px; line-height: 1.6; color: #9AA3B8">Ideas become playable builds in days, tested with real players before they grow.</span>
+</div>
+
+<div style="padding: 36px 5% 44px; border-right: 1px solid #1B1F2C; border-bottom: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF7A00">03</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 24px">Fair by design</span>
+<span style="font-size: 16px; line-height: 1.6; color: #9AA3B8">No forced ads and no pay-to-win. Skill and persistence decide who reaches the top.</span>
+</div>
+
+<div style="padding: 36px 5% 44px; border-right: 1px solid #1B1F2C; border-bottom: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF7A00">04</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 24px">Data-driven live ops</span>
+<span style="font-size: 16px; line-height: 1.6; color: #9AA3B8">Seasons, events and updates shaped by live player data and community feedback.</span>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding: 104px 5% 88px; display: flex; flex-direction: column; gap: 40px; border-bottom: 1px solid #1B1F2C">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">05 / CONTACT</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 11vw, 180px); line-height: .86; letter-spacing: -.02em">Let's<br><span style="color: #FF7A00">play.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #9AA3B8">Publishers, partners, press and players: our inbox is open.</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding: 36px 5%; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #9AA3B8">
+<img src="assets/logo_hd-d07863.png" alt="3Dinoz Games" style="height: 36px">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px">
+<a class="navlink" href="#games">GAMES</a>
+<a class="navlink" href="[PRIVACY POLICY LINK]">PRIVACY</a>
+<a class="navlink" href="[TERMS LINK]">TERMS</a>
+<a class="navlink" href="https://ziylanmedya.com">ZIYLAN MEDYA</a>
+</nav>
+<span>© 2026 3DINOZ GAMES · ZIYLAN MEDYA A.Ş.</span>
+</footer>
+</div>
+<script>
+(function(){
+  var pre=document.getElementById('preloader'),bar=document.getElementById('pbar'),cnt=document.getElementById('pcount'),c=0;
+  if(pre){var t=setInterval(function(){c=Math.min(100,c+4);bar.style.width=c+'%';cnt.textContent=String(c).padStart(3,'0');
+    if(c>=100){clearInterval(t);setTimeout(function(){pre.style.transition='opacity .4s';pre.style.opacity='0';setTimeout(function(){pre.remove();},400);},250);}},28);}
+  var data=[{"title": "WINTER EDITION", "stat": "Snow has fallen on the arena"}, {"title": "RANKINGS", "stat": "Monthly & weekly seasons, Top 100"}, {"title": "NEW YEAR BOX", "stat": "Collect 4 pieces, unlock the Santa Set"}, {"title": "COSMETICS", "stat": "Looks only, power comes from gear"}],cur=0,imgs=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.sdot'),
+      tt=document.getElementById('stitle'),st=document.getElementById('sstat');
+  function show(i){cur=i;imgs.forEach(function(im){im.style.display=(+im.dataset.i===i)?'block':'none';});
+    dots.forEach(function(d){var on=+d.dataset.i===i,s=d.firstElementChild;s.style.width=on?'24px':'6px';s.style.background=on?'#FF7A00':'#3A4156';});
+    tt.textContent=data[i].title;st.textContent=data[i].stat;}
+  var timer=setInterval(function(){show((cur+1)%data.length);},3800);
+  dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.i);clearInterval(timer);timer=setInterval(function(){show((cur+1)%data.length);},3800);});});
+})();
+</script>
+</body>
+</html>
