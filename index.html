@@ -22,7 +22,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 .marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
-.navlink{color:#F2F4FA;text-decoration:none}.navlink:hover{color:#FF7A00}
+.navlink{color:#F2F4FA;text-decoration:none}.navgame{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.hdr .mnav{flex-wrap:nowrap !important}@media (min-width:701px){.hdr{flex-wrap:nowrap !important}}@media (max-width:1320px){.navx{display:none}}@media (max-width:1060px){.ngt{display:none}.navgame img{width:32px !important;height:32px !important}}.navlink:hover{color:#FF7A00}
 .gcard .arm,.gcard .lba{opacity:0}.gcard .arm,.gcard .bas,.gcard .lba,.gcard .lbb{transition:opacity .35s}
 .gcard:hover .arm,.gcard:focus .arm,.gcard:hover .lba,.gcard:focus .lba{opacity:1}.gcard:hover .bas,.gcard:focus .bas,.gcard:hover .lbb,.gcard:focus .lbb{opacity:0}
 .tcoin{position:relative;flex:none;width:clamp(76px,10vw,136px);height:clamp(76px,10vw,136px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tface{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(1px);display:block}.tback{transform:rotateY(180deg) translateZ(1px)}.tshadow{width:70%;height:12px;margin-top:-4px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px)}
@@ -114,10 +114,12 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 <!-- NAV -->
 <header class="hdr" style="position: sticky; top: 0; z-index: 30; background: #07080D; border-bottom: 1px solid #1B1F2C; display: flex; flex-wrap: wrap; align-items: stretch">
 <a href="#top" aria-label="3Dinoz Games home" style="padding: 12px 28px; border-right: 1px solid #1B1F2C; display: flex; align-items: center"><img src="assets/logo_hd-d07863.png" alt="3Dinoz Games" style="height: 40px; display: block"></a>
-<nav class="mnav" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 36px; padding: 12px 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em">
-<a class="navlink" href="#games">GAMES</a>
-<a class="navlink" href="#gladiators">GLADIATORS</a>
-<a class="navlink" href="#studio">STUDIO</a>
+<nav class="mnav" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 30px; padding: 12px 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em">
+<a class="navlink navgame" href="#games"><img src="assets/sg_icon-742f2a.webp" alt="" style="width: 26px; height: 26px; border-radius: 7px; display: block; flex: none"><span class="ngt">SPIN GLADIATORS</span></a>
+<a class="navlink navgame" href="#tazzomania"><img src="assets/tazzomania_ikon_yuvarlak_512-b734ed.png" alt="" style="width: 26px; height: 26px; border-radius: 7px; display: block; flex: none"><span class="ngt">TAZZOMANIA</span></a>
+<a class="navlink navgame" href="#skc"><img src="assets/skc_icon-b5c16e.webp" alt="" style="width: 26px; height: 26px; border-radius: 7px; display: block; flex: none"><span class="ngt">SURREAL KNOWLEDGE CLUB</span></a>
+<a class="navlink navx" href="#gladiators">GLADIATORS</a>
+<a class="navlink navx" href="#studio">STUDIO</a>
 <a class="navlink" href="#contact">CONTACT</a>
 </nav>
 <a href="#spin-gladiators" style="background: #FF7A00; color: #07080D; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .14em; padding: 0 32px; min-height: 64px; display: flex; align-items: center">PLAY NOW</a>
