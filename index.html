@@ -18,7 +18,7 @@
 body{margin:0;background:#07080D}
 a{color:#FF7A00}a:hover{color:#FFFFFF}
 .hero-img{background:linear-gradient(rgba(7,8,13,.7),rgba(7,8,13,0) 34%),url(assets/hero_kids2_4k-e4c82f.webp) center bottom/cover no-repeat #07080D}
-@media (max-width:700px){.hero-img{aspect-ratio:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids2_m2-3ea6a9.webp) center bottom/100% auto no-repeat #011759;padding-bottom:70vw}}
+@media (max-width:700px){.hero-img{aspect-ratio:auto !important;height:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids2_m2-3ea6a9.webp) center bottom/100% auto no-repeat #011759;padding-bottom:70vw}}
 .marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
@@ -125,16 +125,9 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 
 <!-- HERO -->
 <section id="top" style="border-bottom: 1px solid #1B1F2C">
-<div class="hero-img" style="position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 1040px">
-<div style="position: relative; padding: 56px 5% 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<h1 class="fade" style="margin: 0; text-shadow: 0 2px 30px rgba(0,0,0,.45); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 8.4vw, 136px); line-height: .9; letter-spacing: -.02em">Built for<br>the <span style="color: #FF7A00">arena.</span></h1>
-<div style="max-width: 380px; display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px">
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E1E6F2; text-shadow: 0 1px 12px rgba(0,0,0,.6)">3Dinoz Games is an independent studio making competitive 3D games for mobile, web and PC.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="#games" style="background: #F2F4FA; color: #07080D; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .12em; padding: 15px 22px; min-height: 48px; box-sizing: border-box">OUR GAMES</a>
-<a href="#contact" style="color: #F2F4FA; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .12em; padding: 14px 22px; border: 1px solid rgba(242,244,250,.7); background: rgba(7,8,13,.35); min-height: 48px; box-sizing: border-box">WORK WITH US</a>
-</div>
-</div>
+<div class="hero-img" style="position: relative; width: 100%; height: min(75vw, calc(100vh + 50px), 1200px); height: min(75vw, calc(100svh + 50px), 1200px)">
+<div style="position: relative; padding: 40px 5% 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<h1 class="fade" style="margin: 0; text-shadow: 0 2px 30px rgba(0,0,0,.45); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 6.6vw, 118px); line-height: .9; letter-spacing: -.02em">Built for<br>the <span style="color: #FF7A00">arena.</span></h1>
 </div>
 </div>
 
