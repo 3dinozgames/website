@@ -87,11 +87,11 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 .mtab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(7,8,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #1B1F2C;padding:0 0 env(safe-area-inset-bottom)}
 .mtab a{flex:1 1 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#F2F4FA;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em}
 .mtd{width:8px;height:8px;border-radius:50%;display:block}
-.mdl{display:flex;position:sticky;bottom:calc(56px + env(safe-area-inset-bottom));z-index:35;align-items:center;gap:8px;padding:10px 4%;background:rgba(7,8,13,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
-.mdln{flex:1 1 auto;min-width:0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mdlb{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#07080D;text-decoration:none;font-weight:700;font-size:13px}
+.mdl{display:flex;position:sticky;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom)) !important;z-index:35;align-items:center;gap:8px;padding:10px 4%;background:rgba(7,8,13,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
+.mdli{width:40px;height:40px;border-radius:10px;flex:none;display:block}.mdln{flex:1 1 auto;min-width:0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdlb{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#FFFFFF;color:#07080D;text-decoration:none;font-weight:700;font-size:13px}
 .mdlb.off{background:transparent;color:#9AA3B8;border:1px solid #3A4156;font-weight:500;font-size:12px}
-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important}
+footer{padding-bottom:calc(36px + env(safe-area-inset-bottom)) !important}
 footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 }
 </style>
@@ -247,7 +247,7 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 
 </div>
 </div>
-<div class="mdl" style="--c: #F2C14E"><span class="mdln">SPIN GLADIATORS</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/spin-gladiators/id6829014704" class="mdlb">App Store</a><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.threedinozgames.spingladiators" class="mdlb">Google Play</a></div>
+<div class="mdl" style="--c: #F2C14E"><img class="mdli" src="assets/sg_icon-742f2a.webp" alt="Spin Gladiators app icon"><span class="mdln">SPIN GLADIATORS</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/spin-gladiators/id6829014704" class="mdlb">App Store</a><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.threedinozgames.spingladiators" class="mdlb">Google Play</a></div>
 </section>
 
 <!-- GLADIATORS -->
@@ -639,7 +639,7 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 </div>
 </div>
 </div>
-<div class="mdl" style="--c: #FFC93C"><span class="mdln">TAZZOMANIA</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/tazzomania/id6838644365" class="mdlb">App Store</a><span class="mdlb off">Google Play · soon</span></div>
+<div class="mdl" style="--c: #FFC93C"><img class="mdli" src="assets/tazzomania_ikon_yuvarlak_512-b734ed.png" alt="Tazzomania app icon"><span class="mdln">TAZZOMANIA</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/tazzomania/id6838644365" class="mdlb">App Store</a><span class="mdlb off">Google Play · soon</span></div>
 </section>
 
 <!-- TRANSITION: FROM THE TABLE TO THE CLUB -->
@@ -847,7 +847,7 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 <figure class="lift" style="margin: 0; position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc2_animals_1-e52659.webp" alt="Animal Kingdom category scene" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><img class="catf" src="assets/skc2_animals_2-5f7eb9.webp" alt="" loading="lazy" style="animation-delay: -10.98s"><img class="catf" src="assets/skc2_animals_3-308590.webp" alt="" loading="lazy" style="animation-delay: -6.98s"><img class="catf" src="assets/skc2_animals_4-3c359e.webp" alt="" loading="lazy" style="animation-delay: -2.98s"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 30px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.92)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">ANIMAL KINGDOM</figcaption></figure>
 </div>
 </div>
-<div class="mdl" style="--c: #E8B84A"><span class="mdln">SURREAL KNOWLEDGE CLUB</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/surreal-knowledge-club/id6830348397" class="mdlb">App Store</a><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.threedinozgames.surrealknowledgeclub" class="mdlb">Google Play</a></div>
+<div class="mdl" style="--c: #E8B84A"><img class="mdli" src="assets/skc_icon-b5c16e.webp" alt="Surreal Knowledge Club app icon"><span class="mdln">SURREAL KNOWLEDGE CLUB</span><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/surreal-knowledge-club/id6830348397" class="mdlb">App Store</a><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.threedinozgames.surrealknowledgeclub" class="mdlb">Google Play</a></div>
 </section>
 
 <!-- 05 HOW WE BUILD -->
@@ -895,7 +895,6 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 </section>
 
 <!-- FOOTER -->
-<nav class="mtab" aria-label="Jump to a game"><a href="#games"><span class="mtd" style="background:#F2C14E"></span>SPIN</a><a href="#tazzomania"><span class="mtd" style="background:#2F7BEA"></span>TAZZO</a><a href="#skc"><span class="mtd" style="background:#9B5BF5"></span>SKC</a><a href="#contact"><span class="mtd" style="background:#FF7A00"></span>CONTACT</a></nav>
 <footer style="padding: 36px 5%; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #9AA3B8">
 <img src="assets/logo_hd-d07863.png" alt="3Dinoz Games" style="height: 36px">
 <nav style="display: flex; flex-wrap: wrap; gap: 24px">
