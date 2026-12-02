@@ -931,11 +931,12 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
     if(!sel.length){msg.style.color='#FF7A7A';msg.textContent='Please choose the games you play, or pick None yet.';boxes[0].focus();return;}
     gv.value=sel.join(', ');
     btn.disabled=true;btn.textContent='SENDING...';msg.textContent='';
-    fetch('https://formsubmit.co/ajax/3dinozgames@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+    var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.style.color='#9AA3B8';msg.textContent='Still sending, this can take a few seconds...';},8000),kill=setTimeout(function(){if(ac)ac.abort();},45000);
+    fetch('https://formsubmit.co/ajax/3dinozgames@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac?ac.signal:undefined})
       .then(function(r){return r.json();})
       .then(function(d){if(d&&(d.success===true||d.success==='true')){f.reset();gv.value='';msg.style.color='#5BD68A';msg.textContent='Thanks! Your message is on its way. We will get back to you soon.';}else{throw 0;}})
       .catch(function(){msg.style.color='#FF7A7A';msg.textContent='Something went wrong. Please try again in a moment.';})
-      .then(function(){btn.disabled=false;btn.textContent='SEND MESSAGE';});
+      .then(function(){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='SEND MESSAGE';});
   });
 })();
 </script>
