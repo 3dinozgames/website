@@ -67,6 +67,13 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 }
 .strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:#2A2F40;border-radius:3px}
 @media (max-width:700px){.scn{height:auto !important;display:flex !important;flex-direction:column-reverse !important;background:#241810 !important}.scn .ov{position:relative !important;padding:56px 6% 8px !important}.scn .bgimg{position:relative !important;top:0 !important;height:auto !important;aspect-ratio:16/9;background:#06279C}.scn .hh{font-size:29px !important}}
+.dcard{cursor:pointer;position:relative}.dcard .dop{opacity:0;transition:opacity .35s}.dcard .dcl{transition:opacity .35s,transform .35s}
+.dcard:hover .dop,.dcard:focus .dop{opacity:1}.dcard:hover .dcl,.dcard:focus .dcl{opacity:0}.dcard:hover,.dcard:focus{filter:drop-shadow(0 0 22px rgba(245,210,122,.55))}
+.dcard:first-child .bighand{display:flex}.dcard:hover .bighand,.dcard:focus .bighand{opacity:0}
+.demo .dcard .dop{animation:equipDemo 2.2s ease-in-out calc(var(--i)*.3s) 1}.demo .dcard .dcl{animation:unequipDemo 2.2s ease-in-out calc(var(--i)*.3s) 1}
+.ccard img{transition:transform .35s}.ccard:hover img{transform:translateX(-50%) translateY(-8px) scale(1.03)}
+@media (max-width:1100px){.skcchars{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.skccats{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.skcsteps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:700px){.skcchars{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.skcsteps{grid-template-columns:1fr !important}[ref][class^="dgrid"],.dgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:20px !important}.skcportal{flex-basis:100% !important}.skcportal>div{width:260px !important}.skcportal>img{width:80px !important;right:12% !important}}
 </style>
 </head>
 <body>
@@ -109,7 +116,7 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 
 <div aria-hidden="true" style="background: #FF7A00; color: #07080D; padding: 12px 0; overflow: hidden">
 <div class="marq" style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px; letter-spacing: .18em; white-space: nowrap">
-<span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span><span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span>
+<span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ SURREAL KNOWLEDGE CLUB — NOW ON APP STORE &amp; GOOGLE PLAY ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span><span>SPIN GLADIATORS — NOW ON APP STORE &amp; GOOGLE PLAY ✦ TAZZOMANIA — NOW ON APP STORE ✦ SURREAL KNOWLEDGE CLUB — NOW ON APP STORE &amp; GOOGLE PLAY ✦ 5,000+ PLAYERS IN THE ARENA ✦ 10,000+ MATCHES EVERY DAY ✦ WINTER FESTIVAL IS LIVE ✦&#160;</span>
 </div>
 </div>
 </section>
@@ -155,7 +162,7 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 <!-- STATS -->
 <section class="stats" aria-label="Studio in numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-bottom: 1px solid #1B1F2C">
 <div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">PLAYERS IN THE ARENA</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">5,000+</span></div>
-<div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">FEATURED GAMES LIVE</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">2</span></div>
+<div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">FEATURED GAMES LIVE</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">3</span></div>
 <div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">LANGUAGES SUPPORTED</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">8</span></div>
 <div style="padding: 48px 5%; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">MATCHES EVERY DAY</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1; color: #FF7A00">10,000+</span></div>
 </section>
@@ -595,10 +602,205 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 </div>
 </section>
 
-<!-- 04 HOW WE BUILD -->
+<!-- 04 SURREAL KNOWLEDGE CLUB -->
+<section id="skc" style="background: #150E2E; color: #EDE6FF; border-bottom: 1px solid #3A2C66">
+<div style="background: linear-gradient(180deg, #041A6E 0%, #150E2E 140px); padding: 88px 5% 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #E8B84A">04 / SURREAL KNOWLEDGE CLUB</div>
+<h2 style="margin: 0"><img src="assets/skc_logo-36dc8c.webp" alt="Surreal Knowledge Club" style="width: 420px; max-width: 100%; display: block; filter: drop-shadow(0 12px 30px rgba(0,0,0,.5))"></h2>
+<p style="margin: 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: #EDE6FF">A mysterious museum club that opens its doors at midnight. Pick your door, answer fast, sabotage your rivals and climb to the top of the Knowledge Pyramid.</p>
+<p style="margin: 0; max-width: 600px; font-size: 16px; line-height: 1.65; color: #BFB3E6">A surreal trivia game set among starry domes, gilded doors and floating books. Play with friends or players from around the world. Knowing the answer isn&#8217;t enough: the fastest correct answer wins, and a well-timed sabotage can turn the whole match around.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #F5D27A">
+<span style="border: 1px solid #5B4A96; padding: 7px 12px">1,240+ QUESTIONS</span><span style="border: 1px solid #5B4A96; padding: 7px 12px">15 CATEGORIES</span><span style="border: 1px solid #5B4A96; padding: 7px 12px">UP TO 6 PLAYERS</span><span style="border: 1px solid #5B4A96; padding: 7px 12px">7 LANGUAGES</span><span style="border: 1px solid #5B4A96; padding: 7px 12px">FREE · NO ADS</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://apps.apple.com/app/surreal-knowledge-club/id6830348397" aria-label="Download on the App Store" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box"><svg width="22" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">Download on the</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">App Store</span></span></a>
+<a href="https://play.google.com/store/apps/details?id=com.threedinozgames.surrealknowledgeclub" aria-label="Get it on Google Play" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 10px; padding: 7px 18px 7px 14px; min-height: 52px; box-sizing: border-box"><svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD500" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"></path><path fill="#00C2FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"></path><path fill="#00E676" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"></path><path fill="#FF3D4A" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 11px; font-weight: 500; letter-spacing: .02em">GET IT ON</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -.01em">Google Play</span></span></a>
+</div>
+</div>
+<div class="skcportal" style="flex: 0 1 380px; min-width: 0; position: relative; display: flex; justify-content: center">
+<div style="position: relative; width: 340px; max-width: 100%; aspect-ratio: 2 / 3; border-radius: 170px 170px 24px 24px; overflow: hidden; border: 2px solid #E8B84A; box-shadow: 0 0 0 8px rgba(232,184,74,.12), 0 40px 80px rgba(0,0,0,.55)">
+<img src="assets/skc_hall-7055de.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,14,46,0) 50%, rgba(21,14,46,.75) 100%)"></div>
+<img src="assets/skc_mina-453fb7.webp" alt="Mina, a member of the club" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 82%; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,.55))">
+</div>
+<img src="assets/skc_icon-b5c16e.webp" alt="Surreal Knowledge Club app icon" style="position: absolute; right: 0; bottom: -18px; width: 104px; border-radius: 24px; border: 2px solid #E8B84A; box-shadow: 0 16px 36px rgba(0,0,0,.5)">
+</div>
+</div>
+<div style="padding: 16px 0 64px 5%; display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; padding-right: 5%; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 3.4vw, 48px); line-height: .95">Inside the club</h3>
+<div class="strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 5% 16px 0">
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s02_character-164b61.webp" alt="Character select with Mina, master of art" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">01 — CHOOSE YOUR CHARACTER</figcaption></figure>
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s03_door-cb77f0.webp" alt="Players vote for one of four doors" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">02 — PICK YOUR DOOR</figcaption></figure>
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s04_questions-4cadff.webp" alt="A Lost Civilizations question with a countdown" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">03 — ANSWER FAST</figcaption></figure>
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s05_sabotage-0ead03.webp" alt="Freeze, confuse or hide a rival" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">04 — SABOTAGE A RIVAL</figcaption></figure>
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s06_leaderboard-12dd53.webp" alt="Global and friends leaderboard" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">05 — CLIMB THE RANKINGS</figcaption></figure>
+<figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px"><img src="assets/skc_s07_together-752450.webp" alt="Private rooms for up to six players" style="width: 220px; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 22px; border: 1px solid #3A2C66; display: block"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #BFB3E6">06 — PLAY WITH UP TO 6</figcaption></figure>
+</div>
+</div>
+<div style="border-top: 1px solid #3A2C66">
+<div style="padding: 64px 5% 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #E8B84A">MEET THE CLUB</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Six members.<br>Six specialties.</h3>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #BFB3E6">Join the club as one of its colourful members. Each has a style of their own and a favourite category.</p>
+</div>
+<div class="skcchars" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid #3A2C66">
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #FF7A5933, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_mina-453fb7.webp" alt="Mina, Master of art and fine details" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Mina</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Master of art and fine details</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #FF7A59">ART &amp; CULTURE</span>
+</figcaption>
+</figure>
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #6FA8FF33, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_orion-185c61.webp" alt="Orion, Knows the star charts by heart" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Orion</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Knows the star charts by heart</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #6FA8FF">COSMOS</span>
+</figcaption>
+</figure>
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #F3E3C333, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_zuri-5d1fd3.webp" alt="Zuri, Chasing every secret of nature" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Zuri</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Chasing every secret of nature</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #F3E3C3">NATURE MYSTERIES</span>
+</figcaption>
+</figure>
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #4CC38A33, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_rashid-854727.webp" alt="Rashid, Traveler of the world&#8217;s kitchens" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Rashid</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Traveler of the world&#8217;s kitchens</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #4CC38A">WORLD CUISINE</span>
+</figcaption>
+</figure>
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #B58CFF33, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_elise-f2bba9.webp" alt="Elise, Memory of lost civilizations" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Elise</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Memory of lost civilizations</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #B58CFF">LOST CIVILIZATIONS</span>
+</figcaption>
+</figure>
+<figure class="ccard" style="margin: 0; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: radial-gradient(60% 55% at 50% 62%, #D76BFF33, rgba(21,14,46,0) 70%), linear-gradient(180deg, #1D1440, #150E2E)">
+<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; top: 8%; bottom: 6%; border: 1px solid rgba(232,184,74,.35); border-radius: 999px 999px 8px 8px"></div>
+<img src="assets/skc_marco-8ecf23.webp" alt="Marco, Wizard of inventions and pop culture" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); height: 90%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))">
+</div>
+<figcaption style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Marco</span>
+<span style="font-size: 14px; line-height: 1.45; color: #BFB3E6">Wizard of inventions and pop culture</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #D76BFF">POP CULTURE</span>
+</figcaption>
+</figure>
+</div>
+<div style="padding: 36px 5% 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; background: linear-gradient(90deg, rgba(232,184,74,.08), rgba(232,184,74,0))">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 260px">
+<span style="align-self: flex-start; background: #E8B84A; color: #150E2E; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .12em; padding: 5px 10px">COMING IN 1.2</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1">New Year guests</span>
+<span style="font-size: 14px; line-height: 1.5; color: #BFB3E6">Five festive characters arrive in the market with the next update.</span>
+</div>
+<div style="flex: 1 1 520px; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px"><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><img src="assets/skc_ny_nutcracker-31f490.webp" alt="Nutcracker" style="height: 150px; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #BFB3E6">NUTCRACKER</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><img src="assets/skc_ny_mrsclaus-1c3be1.webp" alt="Mrs. Claus" style="height: 150px; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #BFB3E6">MRS. CLAUS</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><img src="assets/skc_ny_santa-19c414.webp" alt="Santa Claus" style="height: 150px; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #BFB3E6">SANTA CLAUS</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><img src="assets/skc_ny_snowman-fa971e.webp" alt="Snowman" style="height: 150px; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #BFB3E6">SNOWMAN</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><img src="assets/skc_ny_tree-e7fc6c.webp" alt="Christmas Tree" style="height: 150px; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))"><figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #BFB3E6">CHRISTMAS TREE</figcaption></figure></div>
+</div>
+</div>
+<div style="border-top: 1px solid #3A2C66; background: #1D1440">
+<div style="padding: 64px 5% 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #E8B84A">HOW TO PLAY</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Pick a door.<br>Beat the clock.</h3>
+</div>
+<span class="dbadge" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E8B84A; border-radius: 999px; padding: 6px 12px 6px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #E8B84A"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8B84A" stroke="#150E2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg><span class="hov">HOVER A DOOR TO OPEN IT</span><span class="tap">TAP A DOOR TO OPEN IT</span></span>
+</div>
+<div id="dgridEl" class="dgrid" style="padding: 36px 5% 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; justify-items: center; background: radial-gradient(70% 80% at 50% 100%, rgba(232,184,74,.16), rgba(232,184,74,0) 70%)">
+<figure class="dcard" tabindex="0" style="--i: 0; margin: 0; width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 14px; outline-offset: 6px">
+<div style="position: relative; width: 100%; max-width: 200px; aspect-ratio: 400 / 611">
+<img class="dcl" src="assets/skc_door_castle_c-bfc548.webp" alt="Closed Cosmos door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="dop" src="assets/skc_door_castle_o-066cd5.webp" alt="Open Cosmos door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<span class="bighand" aria-hidden="true" style="left: 50%; top: 44%; transform: translateX(-50%)"><span style="position: relative; display: block"><span class="rp"></span><span class="hd" style="display: block"><svg width="54" height="54" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#150E2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg></span></span><span style="background: #E8B84A; color: #150E2E; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .1em; padding: 6px 10px; border-radius: 6px; white-space: nowrap"><span class="hov">HOVER ME</span><span class="tap">TAP ME</span></span></span>
+</div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5D27A; text-align: center">COSMOS</figcaption>
+</figure>
+<figure class="dcard" tabindex="0" style="--i: 1; margin: 0; width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 14px; outline-offset: 6px">
+<div style="position: relative; width: 100%; max-width: 200px; aspect-ratio: 400 / 611">
+<img class="dcl" src="assets/skc_door_onion_c-e1b5c7.webp" alt="Closed Lost Civilizations door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="dop" src="assets/skc_door_onion_o-47ccf0.webp" alt="Open Lost Civilizations door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+
+</div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5D27A; text-align: center">LOST CIVILIZATIONS</figcaption>
+</figure>
+<figure class="dcard" tabindex="0" style="--i: 2; margin: 0; width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 14px; outline-offset: 6px">
+<div style="position: relative; width: 100%; max-width: 200px; aspect-ratio: 400 / 611">
+<img class="dcl" src="assets/skc_door_pointed_c-836039.webp" alt="Closed World Cuisine door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="dop" src="assets/skc_door_pointed_o-0a7eef.webp" alt="Open World Cuisine door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+
+</div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5D27A; text-align: center">WORLD CUISINE</figcaption>
+</figure>
+<figure class="dcard" tabindex="0" style="--i: 3; margin: 0; width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 14px; outline-offset: 6px">
+<div style="position: relative; width: 100%; max-width: 200px; aspect-ratio: 400 / 611">
+<img class="dcl" src="assets/skc_door_scallop_c-a651e6.webp" alt="Closed Mythology door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="dop" src="assets/skc_door_scallop_o-1990c9.webp" alt="Open Mythology door" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+
+</div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5D27A; text-align: center">MYTHOLOGY</figcaption>
+</figure>
+</div>
+<div class="skcsteps" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #3A2C66">
+<div style=" padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">01</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Pick your character</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Join as Mina, Orion, Zuri, Rashid, Elise or Marco.</span></div><div style=" padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">02</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Pick your door</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Vote for one of four doors. The winning door decides the round&#8217;s category.</span></div><div style=" padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">03</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Answer fast</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Find the right one of four answers. The faster you answer, the more points you earn.</span></div><div style=" padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">04</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Sabotage your rivals</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Surprise a rival at the right moment:</span><span style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; font-weight: 600"><span style="background: #2F7BEA; color: #FFFFFF; padding: 5px 9px">FREEZE</span><span style="background: #E2445C; color: #FFFFFF; padding: 5px 9px">MISLEAD</span><span style="background: #9B5BF5; color: #FFFFFF; padding: 5px 9px">HIDE</span></span></div><div style=" padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">05</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Shine in mini-games</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Swipe, match and sort rounds test different skills.</span></div><div style="background: linear-gradient(180deg, rgba(21,14,46,.55), rgba(21,14,46,.92)), url(assets/skc_pyramid-e8e6ad.webp) center 60% / cover; padding: 30px 5% 34px; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E8B84A">06</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 21px">Climb the Knowledge Pyramid</span><span style="font-size: 15px; line-height: 1.6; color: #BFB3E6">Reach the top in the final and win the champion&#8217;s letter.</span></div>
+</div>
+</div>
+<div style="border-top: 1px solid #3A2C66">
+<div style="padding: 64px 5% 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #E8B84A">15 CATEGORIES · 1,240+ QUESTIONS</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">A new world<br>behind every door.</h3>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #BFB3E6">Easy, Medium and Hard questions in Turkish, English, German, French, Spanish, Italian and Portuguese. Every player gets the same questions, whatever their language.</p>
+</div>
+<div class="skccats" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #3A2C66">
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_cosmos-72a5d5.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">COSMOS</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_civilizations-bb53f5.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">LOST CIVILIZATIONS</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_nature-eee7d6.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">NATURE MYSTERIES</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_pop-4325a7.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">POP CULTURE</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_art-811e03.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">ART &AMP; CULTURE</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_cuisine-16c6bc.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">WORLD CUISINE</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_inventions-1f1897.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">INVENTIONS &AMP; IDEAS</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_places-649526.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">PEOPLE &AMP; PLACES</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_sports-f19dc2.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">SPORTS</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_music-fddf3d.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">MUSIC</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_literature-c57898.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">LITERATURE</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_science-e4a16d.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">SCIENCE</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_geography-e0bef1.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">GEOGRAPHY</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_mythology-830875.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">MYTHOLOGY &AMP; LEGENDS</figcaption></figure>
+<figure class="lift" style="margin: 0; position: relative; overflow: hidden; border-right: 1px solid #3A2C66; border-bottom: 1px solid #3A2C66"><img src="assets/skc_cat_animals-33a0a2.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(180deg, rgba(21,14,46,0), rgba(21,14,46,.9)); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #EDE6FF">ANIMAL KINGDOM</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 05 HOW WE BUILD -->
 <section aria-label="How we build games" style="border-bottom: 1px solid #1B1F2C">
 <div style="padding: 72px 5% 32px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">04 / HOW WE BUILD</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">05 / HOW WE BUILD</div>
 <h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5.4vw, 84px); line-height: .92">From idea<br>to the arena.</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid #1B1F2C">
@@ -632,7 +834,7 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
 
 <!-- CONTACT -->
 <section id="contact" style="padding: 104px 5% 88px; display: flex; flex-direction: column; gap: 40px; border-bottom: 1px solid #1B1F2C">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">05 / CONTACT</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">06 / CONTACT</div>
 <h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 11vw, 180px); line-height: .86; letter-spacing: -.02em">Let's<br><span style="color: #FF7A00">play.</span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #9AA3B8">Publishers, partners, press and players: our inbox is open.</p>
@@ -657,7 +859,7 @@ section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:4
   if(pre){var t=setInterval(function(){c=Math.min(100,c+4);bar.style.width=c+'%';cnt.textContent=String(c).padStart(3,'0');
     if(c>=100){clearInterval(t);setTimeout(function(){pre.style.transition='opacity .4s';pre.style.opacity='0';setTimeout(function(){pre.remove();},400);},250);}},28);}
   if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('demo',e.isIntersecting);});},{threshold:0.35});
-    ['ggrid','tgridEl'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
+    ['ggrid','tgridEl','dgridEl'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
   var data=[{"title": "WINTER EDITION", "stat": "Snow has fallen on the arena"}, {"title": "RANKINGS", "stat": "Monthly & weekly seasons, Top 100"}, {"title": "NEW YEAR BOX", "stat": "Collect 4 pieces, unlock the Santa Set"}, {"title": "COSMETICS", "stat": "Looks only, power comes from gear"}],cur=0,imgs=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.sdot'),
       tt=document.getElementById('stitle'),st=document.getElementById('sstat');
   function show(i){cur=i;imgs.forEach(function(im){im.style.display=(+im.dataset.i===i)?'block':'none';});
