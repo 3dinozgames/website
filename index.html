@@ -22,7 +22,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 .marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
-.navlink{color:#F2F4FA;text-decoration:none}.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:#FF7A00 !important}@media (max-width:700px){.cform{grid-template-columns:1fr !important}}.navgame{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.hdr .mnav{flex-wrap:nowrap !important}@media (min-width:701px){.hdr{flex-wrap:nowrap !important}}@media (max-width:1320px){.navx{display:none}}@media (max-width:920px){.ngt{display:none}.navgame img{width:32px !important;height:32px !important}}.navlink:hover{color:#FF7A00}
+.navlink{color:#F2F4FA;text-decoration:none}.gchk{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border:1px solid #262C3D;border-radius:999px;background:#0E1119;cursor:pointer;font-size:15px;color:#F2F4FA;user-select:none;transition:border-color .2s,background .2s}.gchk:has(span:only-of-type):not(:has(img)){padding-left:16px}.gchk input{position:absolute;opacity:0;pointer-events:none}.gchk img{width:36px;height:36px;border-radius:9px;display:block}.gchk:has(input:checked){border-color:#FF7A00;background:rgba(255,122,0,.12)}.gchk:has(input:focus-visible){outline:2px solid #FF7A00;outline-offset:2px}.cform select:invalid{color:#6B7388 !important}.cform option{color:#F2F4FA}.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:#FF7A00 !important}@media (max-width:700px){.cform{grid-template-columns:1fr !important}}.navgame{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.hdr .mnav{flex-wrap:nowrap !important}@media (min-width:701px){.hdr{flex-wrap:nowrap !important}}@media (max-width:1320px){.navx{display:none}}@media (max-width:920px){.ngt{display:none}.navgame img{width:32px !important;height:32px !important}}.navlink:hover{color:#FF7A00}
 .gcard .arm,.gcard .lba{opacity:0}.gcard .arm,.gcard .bas,.gcard .lba,.gcard .lbb{transition:opacity .35s}
 .gcard:hover .arm,.gcard:focus .arm,.gcard:hover .lba,.gcard:focus .lba{opacity:1}.gcard:hover .bas,.gcard:focus .bas,.gcard:hover .lbb,.gcard:focus .lbb{opacity:0}
 .tcoin{position:relative;flex:none;width:clamp(76px,10vw,136px);height:clamp(76px,10vw,136px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tface{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(1px);display:block}.tback{transform:rotateY(180deg) translateZ(1px)}.tshadow{width:70%;height:12px;margin-top:-4px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px)}
@@ -862,22 +862,27 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 </section>
 
 <!-- CONTACT -->
-<section id="contact" style="padding: 104px 5% 88px; display: flex; flex-direction: column; gap: 40px; border-bottom: 1px solid #1B1F2C">
+<section id="contact" style="padding: 104px 5% 88px; border-bottom: 1px solid #1B1F2C">
+<div style="display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FF7A00">06 / CONTACT</div>
-<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 11vw, 180px); line-height: .86; letter-spacing: -.02em">Let's<br><span style="color: #FF7A00">play.</span></h2>
-<div style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #9AA3B8">Publishers, partners, press and players: our inbox is open. Send us a message and we will get back to you.</p>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 9vw, 160px); line-height: .86; letter-spacing: -.02em">Let's<br><span style="color: #FF7A00">play.</span></h2>
+<p style="margin: 0; max-width: 480px; font-size: 18px; line-height: 1.6; color: #9AA3B8">Publishers, partners, press and players: our inbox is open. Send us a message and we will get back to you.</p>
 <a href="mailto:3dinozgames@gmail.com" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: .06em; color: #FF7A00">3dinozgames@gmail.com</a>
 </div>
-<form id="cform" class="cform" action="https://formsubmit.co/3dinozgames@gmail.com" method="POST" style="flex: 1.4 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<form id="cform" class="cform" action="https://formsubmit.co/3dinozgames@gmail.com" method="POST" style="flex: 1.25 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
 <input type="hidden" name="_subject" value="New message from 3dinozgames.com">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8">NAME<input name="name" type="text" required autocomplete="name" placeholder="Your name" style="width: 100%; box-sizing: border-box; background: #0E1119; border: 1px solid #262C3D; border-radius: 12px; color: #F2F4FA; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; font-size: 16px; padding: 14px 16px; outline: none"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8">EMAIL<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; background: #0E1119; border: 1px solid #262C3D; border-radius: 12px; color: #F2F4FA; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; font-size: 16px; padding: 14px 16px; outline: none"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8; grid-column: 1 / -1">TOPIC<select name="topic" style="width: 100%; box-sizing: border-box; background: #0E1119; border: 1px solid #262C3D; border-radius: 12px; color: #F2F4FA; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; font-size: 16px; padding: 14px 16px; outline: none; appearance: none; cursor: pointer"><option>Publishing &amp; partnership</option><option>Press</option><option>Player support</option><option>Other</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8; grid-column: 1 / -1">TOPIC<select name="topic" required style="width: 100%; box-sizing: border-box; background: #0E1119; border: 1px solid #262C3D; border-radius: 12px; color: #F2F4FA; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; font-size: 16px; padding: 14px 16px; outline: none; appearance: none; cursor: pointer"><option value="" disabled selected>Choose a topic</option><option>Publishing &amp; partnership</option><option>Press</option><option>Player support</option><option>Other</option></select></label>
+<fieldset id="cgames" style="grid-column: 1 / -1; border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<legend style="padding: 0; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8">WHICH OF OUR GAMES DO YOU PLAY?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><label class="gchk"><input type="checkbox" value="Spin Gladiators"><img src="assets/sg_icon-742f2a.webp" alt=""><span>Spin Gladiators</span></label><label class="gchk"><input type="checkbox" value="Tazzomania"><img src="assets/tazzomania_ikon_yuvarlak_512-b734ed.png" alt=""><span>Tazzomania</span></label><label class="gchk"><input type="checkbox" value="Surreal Knowledge Club"><img src="assets/skc_icon-b5c16e.webp" alt=""><span>Surreal Knowledge Club</span></label><label class="gchk"><input type="checkbox" value="None yet" data-none="1"><span>None yet</span></label></div>
+<input type="hidden" name="games" id="cgamesv" value="">
+</fieldset>
 <label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3B8; grid-column: 1 / -1">MESSAGE<textarea name="message" required rows="6" placeholder="Tell us a bit about it" style="width: 100%; box-sizing: border-box; background: #0E1119; border: 1px solid #262C3D; border-radius: 12px; color: #F2F4FA; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; font-size: 16px; padding: 14px 16px; outline: none; resize: vertical; min-height: 150px"></textarea></label>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
 <button id="csend" type="submit" style="background: #FF7A00; color: #07080D; border: 0; border-radius: 999px; padding: 16px 32px; min-height: 52px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; letter-spacing: .14em; cursor: pointer">SEND MESSAGE</button>
@@ -919,11 +924,17 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 (function(){
   var f=document.getElementById('cform');if(!f)return;
   var msg=document.getElementById('cmsg'),btn=document.getElementById('csend');
+  var boxes=f.querySelectorAll('#cgames input[type=checkbox]'),gv=document.getElementById('cgamesv');
+  boxes.forEach(function(b){b.addEventListener('change',function(){if(!b.checked)return;
+    boxes.forEach(function(o){if(o!==b&&(b.dataset.none?true:o.dataset.none))o.checked=false;});msg.textContent='';});});
   f.addEventListener('submit',function(e){e.preventDefault();
+    var sel=[];boxes.forEach(function(b){if(b.checked)sel.push(b.value);});
+    if(!sel.length){msg.style.color='#FF7A7A';msg.textContent='Please choose the games you play, or pick None yet.';boxes[0].focus();return;}
+    gv.value=sel.join(', ');
     btn.disabled=true;btn.textContent='SENDING...';msg.textContent='';
     fetch('https://formsubmit.co/ajax/3dinozgames@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(function(r){return r.json();})
-      .then(function(d){if(d&&(d.success===true||d.success==='true')){f.reset();msg.style.color='#5BD68A';msg.textContent='Thanks! Your message is on its way. We will get back to you soon.';}else{throw 0;}})
+      .then(function(d){if(d&&(d.success===true||d.success==='true')){f.reset();gv.value='';msg.style.color='#5BD68A';msg.textContent='Thanks! Your message is on its way. We will get back to you soon.';}else{throw 0;}})
       .catch(function(){msg.style.color='#FF7A7A';msg.textContent='Something went wrong. Please try again or write to 3dinozgames@gmail.com.';})
       .then(function(){btn.disabled=false;btn.textContent='SEND MESSAGE';});
   });
