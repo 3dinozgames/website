@@ -17,8 +17,8 @@
 <style>
 body{margin:0;background:#07080D}
 a{color:#FF7A00}a:hover{color:#FFFFFF}
-.hero-img{background:linear-gradient(rgba(7,8,13,.7),rgba(7,8,13,0) 34%),url(assets/hero_kids2_4k-e4c82f.webp) center bottom/cover no-repeat #07080D}
-@media (max-width:700px){.hero-img{aspect-ratio:auto !important;height:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids2_m2-3ea6a9.webp) center bottom/100% auto no-repeat #011759;padding-bottom:70vw}}
+.herow{display:flex;flex-direction:column;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;max-height:calc(75vw + 150px)}.heroband{padding:22px 5% 18px;background:#07080D}.hero-img{flex:1 1 auto;min-height:0;background:linear-gradient(#07080D,rgba(7,8,13,0) 14%),url(assets/hero_kids2_4k-e4c82f.webp) center 70%/cover no-repeat #07080D}
+@media (max-width:700px){.herow{height:auto;min-height:0;max-height:none}.heroband{padding:28px 5% 18px}.hero-img{flex:none;aspect-ratio:4/3;background:url(assets/hero_kids2_m2-3ea6a9.webp) center bottom/cover no-repeat}}
 .marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
@@ -125,10 +125,11 @@ footer .navlink{min-height:44px;display:inline-flex;align-items:center;padding:0
 
 <!-- HERO -->
 <section id="top" style="border-bottom: 1px solid #1B1F2C">
-<div class="hero-img" style="position: relative; width: 100%; height: min(75vw, calc(100vh + 50px), 1200px); height: min(75vw, calc(100svh + 50px), 1200px)">
-<div style="position: relative; padding: 40px 5% 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<h1 class="fade" style="margin: 0; text-shadow: 0 2px 30px rgba(0,0,0,.45); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 6.6vw, 118px); line-height: .9; letter-spacing: -.02em">Built for<br>the <span style="color: #FF7A00">arena.</span></h1>
+<div class="herow">
+<div class="heroband">
+<h1 class="fade" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 5vw, 84px); line-height: .95; letter-spacing: -.02em">Built for the <span style="color: #FF7A00">arena.</span></h1>
 </div>
+<div class="hero-img" role="img" aria-label="Spin Gladiators gladiators and Surreal Knowledge Club members watching three kids play taso in a colosseum under a 3Dinoz Games banner"></div>
 </div>
 
 <div aria-hidden="true" style="background: #FF7A00; color: #07080D; padding: 12px 0; overflow: hidden">
