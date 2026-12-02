@@ -17,8 +17,8 @@
 <style>
 body{margin:0;background:#07080D}
 a{color:#FF7A00}a:hover{color:#FFFFFF}
-.hero-img{background:linear-gradient(rgba(7,8,13,.7),rgba(7,8,13,0) 34%),url(assets/hero_kids-9c55a2.webp) center bottom/cover no-repeat #07080D}
-@media (max-width:700px){.hero-img{aspect-ratio:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids-9c55a2.webp) center bottom/100% auto no-repeat #0A1440;padding-bottom:70vw}}
+.hero-img{background:linear-gradient(rgba(7,8,13,.7),rgba(7,8,13,0) 34%),url(assets/hero_kids_4k-a33762.webp) center bottom/cover no-repeat #07080D}
+@media (max-width:700px){.hero-img{aspect-ratio:auto !important;background:linear-gradient(#07080D,rgba(7,8,13,0) 40%),url(assets/hero_kids_4k-a33762.webp) center bottom/100% auto no-repeat #0A1440;padding-bottom:70vw}}
 .marq{animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .fade{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .lift{transition:transform .25s ease}.lift:hover{transform:translateY(-6px)}
@@ -43,7 +43,30 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 .gcard:first-child .bighand,.tflip:first-child .bighand{display:flex}
 .gcard:hover .bighand,.gcard:focus .bighand,.tflip:hover .bighand,.tflip:focus .bighand{opacity:0}
 .thand{transition:opacity .3s}.tflip:hover .thand,.tflip:focus .thand{opacity:0}
+@media (max-width:700px){
+.ggrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.ggrid figcaption{padding:10px 12px 14px !important;flex-direction:column;align-items:flex-start !important;gap:4px}
+.ggrid figcaption>span:first-child{font-size:17px !important}
+.ggrid .gbadge{top:8px !important;right:8px !important;padding:4px 8px 4px 6px !important;font-size:9px !important}
+.ggrid .bighand svg{width:40px;height:40px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.stats>div{padding:24px 6% !important;border-bottom:1px solid #1B1F2C}
+.stats>div span:first-child{font-size:10px !important}
+.steps4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.steps4>div{padding:18px 14px 24px !important;gap:8px !important}
+.steps4>div span{font-size:14px !important;line-height:1.45 !important}
+.steps4>div span:nth-of-type(2){font-size:16px !important}
+.modesphone{display:none !important}
+.modes2{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.modes2>div{padding:18px 14px 22px !important;gap:8px !important}
+.modes2>div span:nth-of-type(3){font-size:14px !important;line-height:1.45 !important}
+.modes2>div span:nth-of-type(2){font-size:16px !important}
+section [style*="padding: 72px 5%"],section [style*="padding: 64px 5%"]{padding-top:44px !important;padding-bottom:28px !important}
+section[style*="padding: 72px 5%"],section[style*="padding: 104px 5%"]{padding-top:48px !important;padding-bottom:40px !important}
+section [style*="padding: 88px 5%"]{padding-top:48px !important;padding-bottom:40px !important}
+}
 .strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:#2A2F40;border-radius:3px}
+@media (max-width:700px){.scn{height:auto !important;display:flex !important;flex-direction:column-reverse !important;background:#241810 !important}.scn .ov{position:relative !important;padding:56px 6% 8px !important}.scn .bgimg{position:relative !important;top:0 !important;height:auto !important;aspect-ratio:16/9;background:#06279C}.scn .hh{font-size:29px !important}}
 </style>
 </head>
 <body>
@@ -104,7 +127,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <div style="padding: 11px; border-radius: 56px; background: #3B3D43; box-shadow: inset 0 0 0 2px #5C5F66, 0 30px 80px rgba(0,0,0,.6)">
 <div style="position: relative; border-radius: 46px; overflow: hidden; aspect-ratio: 393 / 852; background: #000000; display: flex; flex-direction: column">
 <div style="position: absolute; inset: 0">
-<img class="fade slide" data-i="0" src="assets/p_splash-3b9219.webp" alt="Spin Gladiators start screen, winter edition" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<img class="fade slide" data-i="0" src="assets/p_splash_start-3e01f7.webp" alt="Spin Gladiators start screen, winter edition" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <img class="fade slide" data-i="1" src="assets/p_ranking-c68776.webp" alt="Spin Gladiators monthly ranking with the Arena Legends podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
 <img class="fade slide" data-i="2" src="assets/p_newyear-8e847c.webp" alt="New Year Box event in the market" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
 <img class="fade slide" data-i="3" src="assets/p_ginger-e1b083.webp" alt="Appearance tab with the Gingerbread Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none">
@@ -130,7 +153,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 </section>
 
 <!-- STATS -->
-<section aria-label="Studio in numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-bottom: 1px solid #1B1F2C">
+<section class="stats" aria-label="Studio in numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-bottom: 1px solid #1B1F2C">
 <div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">PLAYERS IN THE ARENA</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">5,000+</span></div>
 <div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">FEATURED GAMES LIVE</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">2</span></div>
 <div style="padding: 48px 5%; border-right: 1px solid #1B1F2C; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3B8">LANGUAGES SUPPORTED</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: 1">8</span></div>
@@ -154,12 +177,12 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <div class="strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 5% 16px 0">
 
 <figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
-<img src="assets/p_splash-3b9219.webp" alt="Spin Gladiators start screen, winter edition" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<img src="assets/p_splash_start-3e01f7.webp" alt="Spin Gladiators start screen, winter edition" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
 <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">01 — PRESS START</figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
-<img src="assets/s_char-e7df5c.webp" alt="Character screen: Brutus before any gear" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<img src="assets/s_char_full2-54d06a.webp" alt="Character screen: Brutus, Northern Barbarian, Power 326" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
 <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">02 — CHOOSE YOUR GLADIATOR</figcaption>
 </figure>
 
@@ -174,7 +197,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 </figure>
 
 <figure class="lift" style="margin: 0; flex: 0 0 220px; display: flex; flex-direction: column; gap: 10px">
-<img src="assets/s_rage-7eb04a.webp" alt="Arena duel with the Rage skill" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
+<img src="assets/s_rage_full-59be2f.webp" alt="Arena duel with the Rage skill" style="width: 220px; aspect-ratio: 393 / 852; object-fit: cover; border-radius: 22px; border: 1px solid #5A4228; display: block">
 <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #C9B08A">05 — INTO THE ARENA</figcaption>
 </figure>
 
@@ -194,14 +217,14 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #F2C14E">THE ROSTER</div>
 <h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5.4vw, 84px); line-height: .92">Six gladiators.<br>Six styles.</h2>
 </div>
-<span style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid #F2C14E; border-radius: 999px; padding: 10px 18px 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5E6C8"><span class="hintdot" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #F2C14E; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E140C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></span><span class="hov">HOVER A GLADIATOR TO EQUIP THE SET</span><span class="tap">TAP A GLADIATOR TO EQUIP THE SET</span></span>
+<span style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid #F2C14E; border-radius: 999px; padding: 10px 18px 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #F5E6C8"><span class="hintdot" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #F2C14E; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E140C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></span><span class="hov">HOVER A GLADIATOR TO EQUIP THE SET</span><span class="tap">TAP TO EQUIP THE SET</span></span>
 </div>
-<div id="ggrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid #4A3520">
+<div id="ggrid" class="ggrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid #4A3520">
 
 <figure class="gcard" tabindex="0" style="--i: 0; margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
 <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
 <img class="bas" src="assets/brutus_b-b08a41.webp" alt="Brutus, base look (Dual Axes)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
-<img class="arm" src="assets/brutus_a-eda7fa.webp" alt="Brutus in the Flame Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/brutus_ice-4df5cf.webp" alt="Brutus in the Ice Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
 <span class="gbadge" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(30,20,12,.85); border: 1px solid #F2C14E; border-radius: 999px; padding: 5px 11px 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; color: #F2C14E"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F2C14E" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg><span class="hov">HOVER TO EQUIP</span><span class="tap">TAP TO EQUIP</span></span>
 <span class="bighand" aria-hidden="true" style="left: 50%; top: 46%; transform: translateX(-50%)"><span style="position: relative; display: block"><span class="rp"></span><span class="hd" style="display: block"><svg width="54" height="54" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg></span></span><span style="background: #F2C14E; color: #1E140C; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .1em; padding: 6px 10px; border-radius: 6px; white-space: nowrap"><span class="hov">HOVER ME</span><span class="tap">TAP ME</span></span></span>
 </div>
@@ -209,7 +232,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Brutus</span>
 <span style="position: relative; display: grid; justify-items: end">
 <span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL AXES</span>
-<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FF7A00; text-align: right">FLAME SET</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #8FD8FF; text-align: right">ICE SET</span>
 </span>
 </figcaption>
 </figure>
@@ -217,7 +240,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <figure class="gcard" tabindex="0" style="--i: 1; margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
 <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
 <img class="bas" src="assets/maximus_b-370a6d.webp" alt="Maximus, base look (Sword &amp; Shield)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
-<img class="arm" src="assets/maximus_a-8de674.webp" alt="Maximus in the Imperial Silver" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/maximus_silver-663b01.webp" alt="Maximus in the Imperial Silver" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
 <span class="gbadge" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(30,20,12,.85); border: 1px solid #F2C14E; border-radius: 999px; padding: 5px 11px 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; color: #F2C14E"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F2C14E" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg><span class="hov">HOVER TO EQUIP</span><span class="tap">TAP TO EQUIP</span></span>
 <span class="bighand" aria-hidden="true" style="left: 50%; top: 46%; transform: translateX(-50%)"><span style="position: relative; display: block"><span class="rp"></span><span class="hd" style="display: block"><svg width="54" height="54" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg></span></span><span style="background: #F2C14E; color: #1E140C; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .1em; padding: 6px 10px; border-radius: 6px; white-space: nowrap"><span class="hov">HOVER ME</span><span class="tap">TAP ME</span></span></span>
 </div>
@@ -233,7 +256,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <figure class="gcard" tabindex="0" style="--i: 2; margin: 0; border-right: 1px solid #4A3520; border-bottom: 1px solid #4A3520; display: flex; flex-direction: column; outline-offset: -3px">
 <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: #2A1C10; overflow: hidden">
 <img class="bas" src="assets/lycus_b-365060.webp" alt="Lycus, base look (Dual Blades)" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
-<img class="arm" src="assets/lycus_a-4a4f10.webp" alt="Lycus in the Imperial Gold" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+<img class="arm" src="assets/lycus_gingerbread-79d3e6.webp" alt="Lycus in the Gingerbread Set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
 <span class="gbadge" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(30,20,12,.85); border: 1px solid #F2C14E; border-radius: 999px; padding: 5px 11px 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; color: #F2C14E"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F2C14E" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg><span class="hov">HOVER TO EQUIP</span><span class="tap">TAP TO EQUIP</span></span>
 <span class="bighand" aria-hidden="true" style="left: 50%; top: 46%; transform: translateX(-50%)"><span style="position: relative; display: block"><span class="rp"></span><span class="hd" style="display: block"><svg width="54" height="54" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#1E140C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.35 22 11.2 22H14a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"></path></svg></span></span><span style="background: #F2C14E; color: #1E140C; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .1em; padding: 6px 10px; border-radius: 6px; white-space: nowrap"><span class="hov">HOVER ME</span><span class="tap">TAP ME</span></span></span>
 </div>
@@ -241,7 +264,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 22px">Lycus</span>
 <span style="position: relative; display: grid; justify-items: end">
 <span class="lbb" style="grid-area: 1 / 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #C9B08A">DUAL BLADES</span>
-<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #FFC93C; text-align: right">IMPERIAL GOLD</span>
+<span class="lba" style="grid-area: 1 / 1; font-family: &#x27;JetBrains Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: #E0A36A; text-align: right">GINGERBREAD SET</span>
 </span>
 </figcaption>
 </figure>
@@ -329,6 +352,18 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 </div>
 </section>
 
+<!-- TRANSITION: FROM THE ARENA TO THE TABLE -->
+<section class="scn" aria-label="Next game: Tazzomania" style="position: relative; overflow: hidden; height: 900px; background: linear-gradient(180deg, #241810 0, #241810 150px, #06279C 151px); color: #FFFFFF">
+<div class="bgimg" style="position: absolute; left: 0; right: 0; top: 150px; bottom: 0">
+<img src="assets/arena_to_table-bdae2a.webp" alt="Brutus in the Ice Set throws a taso from the arena onto the Tazzomania table" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #241810 0%, rgba(36,24,16,0) 22%, rgba(6,39,156,0) 80%, #06279C 100%)"></div>
+</div>
+<div class="ov" style="position: absolute; left: 0; right: 0; top: 0; padding: 64px 6% 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; z-index: 2">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .18em; color: #FFC93C">NEXT GAME · 03 / TAZZOMANIA</div>
+<h2 class="hh" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 4.8vw, 76px); line-height: .95">From the arena<br><span style="color: #FFC93C">to the table.</span></h2>
+</div>
+</section>
+
 <!-- 03 TAZZOMANIA -->
 <section id="tazzomania" style="background: #06279C; color: #FFFFFF; border-bottom: 1px solid #2F52C9">
 <div style="padding: 72px 5% 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
@@ -400,7 +435,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <span style="display: flex; justify-content: space-between; border-bottom: 1px solid #2F52C9; padding-bottom: 8px"><span style="color: #FFC93C">LEGENDARY</span><span>100 PTS</span></span>
 <span style="display: flex; justify-content: space-between"><span style="color: #FF9F5A">MYTHIC</span><span>200 PTS</span></span>
 </div>
-<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; border: 1px solid #FFC93C; border-radius: 999px; padding: 10px 18px 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #FFFFFF"><span class="hintdot" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFC93C; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#041A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg></span><span class="hov">HOVER A TASO TO FLIP IT</span><span class="tap">TAP A TASO TO FLIP IT</span></span>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; border: 1px solid #FFC93C; border-radius: 999px; padding: 10px 18px 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #FFFFFF"><span class="hintdot" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFC93C; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#041A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg></span><span class="hov">HOVER A TASO TO FLIP IT</span><span class="tap">TAP TO FLIP</span></span>
 </div>
 <div id="tgridEl" class="tgrid" style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
 
@@ -523,7 +558,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #FFC93C">HOW TO PLAY</div>
 <h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Slam. Flip. Keep.</h3>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid #2F52C9">
+<div class="steps4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid #2F52C9">
 <div style="padding: 32px 5% 40px; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_select-0ad2ab.webp" alt="Picking 2 to 4 tasos for the table, with the lucky taso Zorvath" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC93C">01</span><span style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 22px">Stack the table</span><span style="font-size: 16px; line-height: 1.6; color: #D6E0FF">Put 2 to 4 tasos on the table, worth at least 40% of what you could bet. Your lucky taso always stays with you.</span></div>
 <div style="padding: 32px 5% 40px; border-right: 1px solid #2F52C9; display: flex; flex-direction: column; gap: 14px"><img src="assets/h_strike-9339b9.webp" alt="Aiming a strike with the power bar" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center center; border-radius: 18px; border: 1px solid #2F52C9; display: block; margin-bottom: 6px">
@@ -542,7 +577,7 @@ a{color:#FF7A00}a:hover{color:#FFFFFF}
 <h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 64px); line-height: .92">Pick your table.</h3>
 </div>
 <div style="border-top: 1px solid #2F52C9; display: flex; flex-wrap: wrap">
-<div style="flex: 0 1 340px; min-width: 0; padding: 40px 4%; border-right: 1px solid #2F52C9; display: flex; justify-content: center; align-items: center">
+<div class="modesphone" style="flex: 0 1 340px; min-width: 0; padding: 40px 4%; border-right: 1px solid #2F52C9; display: flex; justify-content: center; align-items: center">
 <div style="width: 220px; max-width: 100%; padding: 9px; border-radius: 44px; background: #3B3D43; box-shadow: inset 0 0 0 2px #5C5F66, 0 30px 70px rgba(0,0,0,.45)">
 <div style="position: relative; border-radius: 36px; overflow: hidden; aspect-ratio: 393 / 852; background: #000000">
 <img src="assets/02_home-ecf25d.jpg" alt="Tazzomania home screen with the four game modes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
