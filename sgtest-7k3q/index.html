@@ -127,6 +127,7 @@ window.SGCosPool=function(){const a=window.SG_XMAS!==false?['icearmor','ginger',
 #baGame .barow.me{background:rgba(255,213,107,.16);box-shadow:inset 0 0 0 1.5px #ffd56b}
 #baGame .barow .pl{width:22px;text-align:center;color:#ffd56b;font-weight:400}
 #baGame .barow i{width:12px;height:12px;border-radius:50%;border:1.5px solid #120a06;flex:none}
+#baGame .barow i.bapic{width:34px;height:34px;border:2.5px solid var(--c);background:radial-gradient(circle at 50% 35%,#5a3a1c,#1a0f08);overflow:hidden;box-shadow:0 0 0 1.5px #120a06}#baGame .barow i.bapic canvas{width:100%;height:100%;display:block}#baGame .barow{padding:4px 10px}
 #baGame .barow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #baGame .barow .mvp{font-style:normal;font-size:11px;padding:2px 6px;border-radius:6px;background:#e6a52a;color:#3a2208}
 #baGame .bacp{margin:4px 0 0;text-align:center;font-size:12px;color:#9fe08a}
@@ -16027,7 +16028,11 @@ const css=document.createElement('style');css.id='sg12x';css.textContent=`
 /* 1.2c: eşleşme (Rakip Aranıyor) ekranında yılbaşı süsleri */
 #mmOv .mmcard{position:relative;overflow:visible!important}
 #mmOv .mmcard::before{content:"";position:absolute;left:-6px;right:-6px;top:-20px;height:30px;background:url(${XI.cap}) center top/100% 100% no-repeat;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-#mmOv .mmcard::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:14px;background:${wireSvg},${bulbSet(0,1)},${bulbSet(1,1)};background-repeat:repeat-x;background-size:96px 14px;pointer-events:none;z-index:4;filter:drop-shadow(0 0 3px rgba(255,220,120,.8));animation:xlB 19.5s linear infinite;animation-timing-function:step-end;opacity:1}
+#mmOv .mmcard::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:14px;background:${wireSvg},${bulbSet(0,0)},${bulbSet(1,0)};background-repeat:repeat-x;background-size:96px 14px;pointer-events:none;z-index:4;filter:drop-shadow(0 0 3px rgba(255,220,120,.8));animation:none;opacity:1}
+#mmOv .mmcard>.xlt{position:absolute;left:10px;right:10px;bottom:-7px;height:14px;pointer-events:none;z-index:5}
+#mmOv .mmcard>.xlt>i{position:absolute;inset:0;background-repeat:repeat-x;background-size:96px 14px;filter:drop-shadow(0 0 3px rgba(255,220,120,.85)) drop-shadow(0 0 6px rgba(255,200,90,.45))}
+#mmOv .mmcard>.xlt>.la{background-image:${bulbSet(0,1)};animation:xlA 19.5s linear infinite;animation-timing-function:step-end}
+#mmOv .mmcard>.xlt>.lb{background-image:${bulbSet(1,1)};animation:xlB 19.5s linear infinite;animation-timing-function:step-end}
 #mmOv .xmh{position:absolute;width:40px;height:34px;background:url(${XI.holly}) center/contain no-repeat;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 #mmOv .xmh.l{left:-12px;top:-14px;transform:scaleX(-1) rotate(10deg)}#mmOv .xmh.r{right:-12px;top:-14px;transform:rotate(10deg)}
 #mmOv .xmsnow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
@@ -16042,7 +16047,7 @@ const css=document.createElement('style');css.id='sg12x';css.textContent=`
 #menu .bnav>.xlt>i{animation-delay:-.25s}
 ${lkf('xlA',0)}${lkf('xlB',1)}
 `;document.head.appendChild(css);
-{const lit=()=>{try{['#menu .hdr','#menu .bnav'].forEach(q=>{const e=document.querySelector(q);if(e&&!e.querySelector(':scope>.xlt'))e.insertAdjacentHTML('beforeend','<i class="xlt"><i class="la"></i><i class="lb"></i></i>')})}catch(e){}};try{new MutationObserver(lit).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setInterval(lit,500);lit()}
+{const lit=()=>{try{['#menu .hdr','#menu .bnav','#mmOv .mmcard'].forEach(q=>{const e=document.querySelector(q);if(e&&!e.querySelector(':scope>.xlt'))e.insertAdjacentHTML('beforeend','<i class="xlt"><i class="la"></i><i class="lb"></i></i>')})}catch(e){}};try{new MutationObserver(lit).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setInterval(lit,500);lit()}
 {const capIt=()=>{try{const b=document.querySelector('#menu .playbtn');if(b&&!b.querySelector('.xcap')){b.insertAdjacentHTML('beforeend','<i class="xcap"></i><i class="xho r"></i><i class="xho l"></i>')}}catch(e){}};
  /* 1.2b: menü her çizildiğinde boyamadan önce (mikro görev) şapka geri takılır, yanıp sönmez */
  try{new MutationObserver(capIt).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setInterval(capIt,400);capIt()}
@@ -17620,7 +17625,7 @@ function showResults(early){if(!G)return;const ov=document.getElementById('baGam
   const R=applyReward(myReward());const me=G.fs.find(f=>f.isMe);
   const ord=(G.order||G.fs.map(f=>f.idx)).map(i=>G.fs[i]);
   const title=G.teams?(R.win?L('ZAFER!','VICTORY!'):L('YENİLGİ','DEFEAT')):(R.place===1?L('BİRİNCİ!','FIRST!'):L(`${R.place}. OLDUN`,`YOU FINISHED #${R.place}`));
-  const rows=ord.map((f,i)=>`<div class="barow ${f.isMe?'me':''} ${G.teams&&f.team===G.winTeam?'w':''}"><b class="pl">${G.teams?(f.team===G.winTeam?'🏆':''):(i+1)}</b><i style="background:${f.col}"></i><span>${esc(f.name)}</span>${G.mvp===f.idx&&G.teams?'<em class="mvp">MVP</em>':''}</div>`).join('');
+  const rows=ord.map((f,i)=>`<div class="barow ${f.isMe?'me':''} ${G.teams&&f.team===G.winTeam?'w':''}"><b class="pl">${G.teams?(f.team===G.winTeam?'🏆':''):(i+1)}</b><i class="bapic" style="--c:${f.col}"><canvas width="88" height="88" data-pi="${f.idx}"></canvas></i><span>${esc(f.name)}</span>${G.mvp===f.idx&&G.teams?'<em class="mvp">MVP</em>':''}</div>`).join('');
   const d=document.createElement('div');d.className='bares2';
   d.innerHTML=`<div class="card"><h2 class="res-title ${R.win?'win':'lose'}">${title}</h2><p class="bamd">${L('Büyük Arena','Grand Arena')} · ${L(MODES[G.mode].t[0],MODES[G.mode].t[1])} ${L(MODES[G.mode].s[0],MODES[G.mode].s[1])}</p>
     <div class="barows">${rows}</div>
@@ -17628,7 +17633,7 @@ function showResults(early){if(!G)return;const ov=document.getElementById('baGam
     ${R.up?`<div class="lvup"><b>${L('SEVİYE ATLADIN!','LEVEL UP!')}</b><span>${S.lvl-R.up} › ${S.lvl}</span></div>`:''}
     ${R.chest!=null?`<div class="gotchest"><div class="r${R.chest}">${miniChest(R.chest)}<span style="color:var(--rc)">${CHEST_T[R.chest].n}</span></div></div>`:`<div class="pips">${[0,1,2].map(i=>`<i class="${i<(S.cp|0)?'on':''}"></i>`).join('')}</div>${R.win?`<p class="bacp">${L('Bu galibiyet sandık sayacında 2 sayıldı','This win counted as 2 towards your chest')}</p>`:''}`}
     <div class="row">${R.chest!=null?`<button class="btn btn-gold wide" data-ch>${L('SANDIĞI AÇ','OPEN CHEST')}</button>`:`<button class="btn btn-dark" data-ag>${L('TEKRAR','AGAIN')}</button><button class="btn btn-green" data-ok>${L('DEVAM ET','CONTINUE')}</button>`}</div></div>`;
-  ov.appendChild(d);try{if(R.win){snd(523,.15,'triangle',.06);setTimeout(()=>snd(659,.15,'triangle',.06),130);setTimeout(()=>snd(784,.3,'triangle',.06),260)}else snd(180,.4,'triangle',.05)}catch(e){}
+  ov.appendChild(d);/* 1.2.6: sonuç listesinde renkli nokta yerine oyuncu portreleri (HUD'daki çizimden kopyalanır) */try{d.querySelectorAll('canvas[data-pi]').forEach(c=>{const i=+c.dataset.pi,src=ov.querySelector(`.bachip[data-i="${i}"] canvas`);let ok=false;try{if(src&&src.width){c.getContext('2d').drawImage(src,0,0,c.width,c.height);ok=true}}catch(e){}if(!ok){const f=G.fs[i];if(f)setTimeout(()=>{try{drawPortrait(c,f.look)}catch(e){}},80+i*60)}})}catch(e){}try{if(R.win){snd(523,.15,'triangle',.06);setTimeout(()=>snd(659,.15,'triangle',.06),130);setTimeout(()=>snd(784,.3,'triangle',.06),260)}else snd(180,.4,'triangle',.05)}catch(e){}
   const mode=G.mode,net=G.net;
   const done=()=>{try{net&&net.leave&&net.leave()}catch(e){}endMatchView();try{render()}catch(e){}};
   const ok=d.querySelector('[data-ok]');if(ok)ok.onclick=()=>{done()};
