@@ -17701,7 +17701,7 @@ function guestMsg(ev,m){
 /* ---------- maç senkronu: ev sahibi simüle eder, misafir çizer ---------- */
 function hostNet(ch){const N={host:true,ch,acc:0,evq:[],lastFl:0,
   ev(e){this.evq.push(e)},
-  hostFrame(dt){this.acc+=dt;if(this.acc<.066)return;this.acc=0;if(!G)return;
+  hostFrame(dt){this.acc+=dt;if(this.acc<.066)return;this.acc=0;if(!G)return;if(G.phase==='end'){this.endN=(this.endN|0)+1;if(this.endN>15)return}
     const fl=G.floats.filter(f=>!f._s);fl.forEach(f=>f._s=1);
     ch.send('f',{tm:+G.timer.toFixed(1),ph:G.phase,rd:G.fs.filter(f=>f.ln).length,la:G.phase==='aim'?G.fs.map(f=>{const q=f.ln||f.lnPlan;return q?+q.a.toFixed(2):null}):null,f:G.fs.map(f=>[Math.round(f.x*10)/10,Math.round(f.y*10)/10,+f.ang.toFixed(2),Math.round(f.spin),Math.round(f.hp),f.gone?(f.why==='lava'?2:1):0,f.rushT>0?1:f.wallT>0?2:f.rageT>0?3:f.whirlT>0?4:f.buff>0?5:0,f.sk.map(k=>Math.ceil(k.cdT)),f.fearT>0?1:0]),fl:fl.slice(-8).map(f=>[Math.round(f.x),Math.round(f.y),f.t,f.c,f.big?1:0]),w:G.waves.filter(w=>!w._s).map(w=>(w._s=1,[Math.round(w.x),Math.round(w.y),w.c])),ev:this.evq.splice(0)})},
   end(){const m={order:G.order,win:G.winTeam,mvp:G.mvp,places:G.fs.map(f=>f.place)};ch.send('end',m);[500,1300,2600].forEach(t=>setTimeout(()=>{try{ch.send('end',m)}catch(e){}},t))},
