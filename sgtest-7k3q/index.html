@@ -10450,7 +10450,7 @@ function invite(p){
 /* 1.2r: RAKİP BUL — müsait çevrimiçi (gerçek) oyunculara sırayla tek tek düello daveti; reddeden ya da cevap vermeyen olursa sıradakine geçer.
    Arena havuzu oyuncuları dahil değildir. Kimse kabul etmezse açılan oda kapatılır. */
 const RB={on:false,tried:new Set(),cur:null,t:null,own:false,n:0,tot:0,iv:null};
-const RB_WAIT=15000;
+const RB_WAIT=2500;
 function rbCands(){const me=myId(),meT=S.trophies|0,out=[];
   for(const id in online){if(id===me||RB.tried.has(id))continue;if(window.SGMod&&SGMod.isBlocked&&SGMod.isBlocked(id))continue;
     const ps=online[id]||[];if(ps.some(x=>x&&x.busy))continue;const tr=ps.find(x=>x&&x.name)||{};if(!tr.name)continue;out.push({id,name:tr.name,t:tr.t|0})}
@@ -10478,21 +10478,33 @@ function rbFound(opp){const o=document.getElementById('mmOv');if(!o||!o.dataset.
   const T=document.getElementById('mmT');if(T)T.textContent=L('Rakip Bulundu!','Opponent Found!');const x=document.getElementById('rbX');if(x)x.hidden=true;
   try{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.16,'triangle',.06),110)}catch(e){}
   setTimeout(()=>{o.hidden=true;delete o.dataset.rb;delete o.dataset.found;try{paintRoom()}catch(e){}},1400)}
-async function rbStart(){if(RB.on)return;if(!signed())return toast(L('Önce giriş yap','Sign in first'));if(!onCh)return toast(L('Bağlantı yok','Not connected'));
-  const first=rbCands();if(!first.length)return sgAlert(L('Şu an müsait çevrimiçi oyuncu yok. Biraz sonra tekrar dene ya da oda kurup kodu paylaş.','No available online players right now. Try again soon, or create a room and share the code.'),L('Rakip Bul','Find Opponent'));
+async function rbStart(){if(RB.on)return;if(!signed())return toast(L('Önce giriş yap','Sign in first'));
+  if(window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}
+  const first=onCh?rbCands():[];
   RB.on=true;RB.tried=new Set();RB.n=0;RB.tot=first.length;RB.cur=null;rbBar();
   try{window.SGAn&&SGAn.ev('rb_start',{n:first.length})}catch(e){}
-  if(!ROOM){RB.own=true;await createRoom();if(!ROOM){RB.on=false;rbBar();return}}else RB.own=false;
-  if(ROOM.role!=='host'){RB.on=false;rbBar();return}
-  clearInterval(RB.iv);RB.iv=setInterval(()=>{if(!RB.on)return clearInterval(RB.iv);if(!ROOM){rbStop(false);return}if(ROOM.opp){const nm=ROOM.opp.name;try{rbFound(ROOM.opp)}catch(e){}rbStop(false,true);try{window.SGAn&&SGAn.ev('rb_ok',{n:RB.n})}catch(e){}}rbBar()},500);
+  clearTimeout(RB.cap);RB.cap=setTimeout(rbBot,first.length?6000:2600+Math.random()*2400);
+  if(!first.length)return;
+  if(!ROOM){RB.own=true;await createRoom();if(!ROOM){if(RB.on){clearTimeout(RB.cap);RB.cap=setTimeout(rbBot,1500)}return}}else RB.own=false;
+  if(ROOM.role!=='host'){rbStop(false);return}
+  clearInterval(RB.iv);RB.iv=setInterval(()=>{if(!RB.on)return clearInterval(RB.iv);if(!ROOM){return}if(ROOM.opp&&!ROOM.bot){try{rbFound(ROOM.opp)}catch(e){}rbStop(false,true);try{window.SGAn&&SGAn.ev('rb_ok',{n:RB.n})}catch(e){}}},500);
   rbNext()}
+/* 6 sn içinde gerçek rakip çıkmazsa: havuzdan, son karşılaşılanlar hariç rastgele bir rakip */
+function rbBot(){if(!RB.on)return;let rec=[];try{rec=JSON.parse(localStorage.getItem('sg_rbRecent')||'[]')}catch(e){}
+  let b=null;try{b=window.SGPool&&SGPool.pickRB&&SGPool.pickRB(rec)}catch(e){}
+  if(!b){rbStop(true);sgAlert(L('Şu an uygun rakip bulunamadı. Biraz sonra tekrar dene ya da SAVAŞ\'a bas.','No rival available right now. Try again soon or tap FIGHT.'),L('Rakip Bul','Find Opponent'));return}
+  rec=[b.id,...rec.filter(x=>x!==b.id)].slice(0,25);try{localStorage.setItem('sg_rbRecent',JSON.stringify(rec))}catch(e){}
+  const old=ROOM&&!ROOM.bot&&RB.own?ROOM.code:null;
+  try{rbFound(b)}catch(e){}rbStop(false,true);
+  if(old){try{C.rpc('leave_live_room',{p_code:old}).catch(()=>{})}catch(e){}}
+  try{SGPool.roomRB(b.id)}catch(e){}}
 function rbNext(){clearTimeout(RB.t);if(!RB.on)return;if(!ROOM||ROOM.opp)return;
   const c=rbCands();RB.tot=Math.max(RB.tot,RB.n+c.length);
-  if(!c.length){rbStop(true);sgAlert(L('Şu an uygun rakip bulunamadı. Biraz sonra tekrar dene ya da SAVAŞ\'a bas.','No rival available right now. Try again soon or tap FIGHT.'),L('Rakip Bul','Find Opponent'));try{window.SGAn&&SGAn.ev('rb_none',{n:RB.n})}catch(e){}return}
+  if(!c.length){return;sgAlert(L('Şu an uygun rakip bulunamadı. Biraz sonra tekrar dene ya da SAVAŞ\'a bas.','No rival available right now. Try again soon or tap FIGHT.'),L('Rakip Bul','Find Opponent'));try{window.SGAn&&SGAn.ev('rb_none',{n:RB.n})}catch(e){}return}
   const p=c[0];RB.tried.add(p.id);RB.cur=p;RB.n++;
   if(!onCh.send('inv',{to:p.id,from:myId(),name:S.name,code:ROOM.code})){rbStop(true);return toast(L('Bağlantı yok','Not connected'))}
   rbBar();RB.t=setTimeout(rbNext,RB_WAIT)}
-function rbStop(user,ok){const was=RB.on;RB.on=false;clearTimeout(RB.t);clearInterval(RB.iv);RB.cur=null;rbBar();
+function rbStop(user,ok){const was=RB.on;RB.on=false;clearTimeout(RB.cap);clearTimeout(RB.t);clearInterval(RB.iv);RB.cur=null;rbBar();
   if(was&&!ok&&RB.own&&ROOM&&!ROOM.opp){RB.own=false;try{leaveRoom()}catch(e){}}RB.own=false}
 /* davet edilen reddetti / maçta: hemen sıradakine geç */
 function rbMsg(ev,m){if(!RB.on||!RB.cur)return false;if(m&&m.name&&RB.cur.name&&m.name!==RB.cur.name)return false;
@@ -10503,7 +10515,7 @@ window.SGRakip={start:rbStart,stop:rbStop,state:()=>({on:RB.on,n:RB.n,cur:RB.cur
 #rbBar .rbt{flex:1;min-width:0}#rbBar b{display:block;font:400 17px var(--display);color:#ffe7b5}#rbBar small{display:block;font:500 12px Rubik,sans-serif;color:#e9cfa2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rbBar button{flex:none;height:36px;padding:0 14px;border-radius:10px;border:2px solid #120a06;background:linear-gradient(#5a4433,#2c1f15);box-shadow:inset 0 0 0 1.5px #a5773f;color:#ffe7b5;font:400 15px var(--display)}
 #rbBar .rbsp{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,213,107,.25);border-top-color:#ffd56b;animation:rbsp .8s linear infinite}@keyframes rbsp{to{transform:rotate(360deg)}}`;document.head.appendChild(st)}
-setInterval(()=>{try{if(RB.on&&(M||(typeof tab!=='undefined'&&tab!=='live'&&!ROOM)))rbStop(false)}catch(e){}},1000);
+setInterval(()=>{try{if(RB.on&&M)rbStop(false)}catch(e){}},1000);
 function showInvite(m){
   if(window.SGMod&&SGMod.isBlocked(m.from))return;
   if(M||ROOM||window.SGBA_ON||(window.SGBA&&SGBA.lobby)){onCh&&onCh.send('invbusy',{to:m.from,name:S.name});return}   // maçtayken ya da odadayken: davet edene "maçta" bilgisi gider
@@ -10624,7 +10636,7 @@ function roomHTML(){
     <div class="lvs">${card(R.me,R.ready.me,true)}<span class="vsx">VS</span>${card(R.opp,R.ready.opp,false)}</div>
     ${R.opp?`<div class="pclinks"><button class="plink" id="lvRep">${L('Rakibi şikâyet et','Report rival')}</button><span>·</span><button class="plink" id="lvBlk">${L('Engelle','Block')}</button></div>`:''}
     
-    <div class="lbtns"><button class="btn ${R.ready.me?'btn-dark':'btn-gold'} lbig" id="lvReady" ${both&&canPlay?'':'disabled'}>${R.ready.me?L('HAZIR · bekleniyor','READY · waiting'):'START'}</button>
+    <div class="lbtns"><button class="btn ${R.ready.me?'btn-dark':'btn-gold'} lbig" id="lvReady" ${both&&canPlay?'':'disabled'}>${R.ready.me?L('HAZIR · bekleniyor','READY · waiting'):`START <span class="sten1"><img src="mk/en_icon.webp" alt="">1</span>`}</button>
     <button class="btn danger" id="lvLeave">${L('Odadan çık','Leave room')}</button></div></section>
     ${R.role==='host'&&!both?`<section class="panel lbp llist"><div class="lseg"><button class="on">${L('Çevrimiçi arkadaşları davet et','Invite online friends')}</button></div><div id="lvList">${(V.friends||[]).filter(p=>isOnline(p.id)).map(p=>personRow(p,'online')).join('')||`<p class="lbempty">${L('Şu an çevrimiçi arkadaşın yok.','No friends online right now.')}</p>`}</div></section>`:''}
   </div>`;
@@ -10710,13 +10722,13 @@ function oppGone(){
     if(ROOM.role==='host'){ROOM.opp=null;ROOM.oppSeen=false;ROOM.ready={me:false,opp:false};toast(L('Rakip odadan ayrıldı','Rival left the room'));paintRoom()}
     else{toast(L('Oda sahibi ayrıldı','The host left'));closeRoom()}
 }
-function setReady(v){if(v&&!ROOM.bot&&window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});paintRoom();
+function setReady(v){if(v&&window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});paintRoom();
   /* bot odası: sen START'a basınca rakip de biraz sonra START'a basar; ikisi de basınca 3-2-1 */
   if(ROOM.bot){const R=ROOM;(R.botT||[]).forEach(clearTimeout);R.botT=[];if(v&&!R.ready.opp)R.botT.push(setTimeout(()=>{if(ROOM!==R||!R.ready.me)return;R.ready.opp=true;try{snd(740,.08,'triangle',.05)}catch(e){}paintRoom();maybeStart()},900+Math.random()*1800));return}
   if(v)maybeStart()}
 /* 1.1.0: iki taraf da hazır olunca hemen başlamaz: iki ekranda 3-2-1 geri sayım, sonra maç. Oda sahibi sayar, misafire 'cd' gider. */
 const bothReady=()=>ROOM&&ROOM.ready.me&&ROOM.ready.opp&&ROOM.opp&&!M;
-function maybeStart(){if(ROOM&&ROOM.bot&&bothReady()&&!ROOM.cdOn){ROOM.cdOn=true;const R=ROOM;countdown(()=>{if(ROOM!==R)return;R.cdOn=false;const f=R.onStart;ROOM=null;try{render()}catch(e){}f&&f()});return}
+function maybeStart(){if(ROOM&&ROOM.bot&&bothReady()&&!ROOM.cdOn){ROOM.cdOn=true;const R=ROOM;countdown(()=>{if(ROOM!==R)return;R.cdOn=false;const f=R.onStart;ROOM=null;try{render()}catch(e){}try{window.SGEn&&SGEn.spend('live')}catch(e){}f&&f()});return}
   if(ROOM&&ROOM.role==='host'&&bothReady()&&!ROOM.cdOn){ROOM.cdOn=true;ROOM.ch.send('cd',{});
   countdown(()=>{if(!ROOM){return}ROOM.cdOn=false;if(!bothReady()){hideCd();paintRoom();return}ROOM.round++;const info=startLive(ROOM.round);ROOM.ch.send('start',info)})}}
 let cdTm=[];
@@ -13411,7 +13423,7 @@ function search(l){
   const t0=performance.now();let prep=false;T(()=>{try{if(window.SGPrep)SGPrep.match(myLook(),lookFrom(bot.ch,bot.gear,TEAM_B),()=>{prep=true});else prep=true}catch(e){prep=true}},450);
   let wait=2000+Math.random()*4000;let rvT=0;
   /* 1.2.7: önce gerçek oyuncu aranır (en çok 7 sn); bulunamazsa bot */
-  const mmOn=(()=>{try{return !!(window.SGMM&&!window.SG_NOMM&&SGMM.start(l,curArena(),{found:mmFound,fail:mmFail}))}catch(e){return false}})();if(mmOn)wait=4500+Math.random()*2000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
+  const mmOn=(()=>{try{return !!(window.SGMM&&!window.SG_NOMM&&SGMM.start(l,curArena(),{found:mmFound,fail:mmFail}))}catch(e){return false}})();if(mmOn)wait=4000+Math.random()*2000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
   function mmFound(o){clearTimeout(rvT);clearInterval(flick);if(!bc.isConnected)return;
     const och=CHARS.find(c=>c.id===o.char)||CHARS[0],olk=lookFrom(och,(o.snapshot||{}).eq||{},TEAM_B);portrait(bc,olk);
     const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
@@ -13441,7 +13453,8 @@ const css=document.createElement('style');css.textContent=`
 .lroomp .llist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.lroomp .llist #lvList{flex:1;min-height:0;overflow:auto}
 .lvtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}.lvtop .lback{margin:0!important}.lvtop [data-enchip] .enchip{transform:scale(.9);transform-origin:right center}
 .rankp .duelbar .dleft:empty{display:none}.rankp .duelbar .dright{flex:1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rankp .duelbar .dright .dlog{width:100%;margin:0!important;white-space:nowrap}
-#mmOv .mmtip{margin:12px 6px 0;min-height:36px;font-size:12.5px;line-height:1.35;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
+.lbtns .sten1{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:1px 8px 1px 3px;border-radius:12px;background:rgba(0,0,0,.35);font-size:.8em;vertical-align:middle}.lbtns .sten1 img{width:22px;height:22px;object-fit:contain}
+#mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
 #lvOv .sgx,#mmOv .sgx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid #1a0f08;background:linear-gradient(#76604c,#45352a);color:#fbecd0;font:800 15px var(--body,sans-serif);cursor:pointer;box-shadow:0 2px 0 #140b06;z-index:2}
@@ -14045,7 +14058,7 @@ function mergeWeekNear(near){if(!near||!near.length)return near;const ts=near.ma
   G.filter(e=>e.week_score<=mx&&e.week_score>=mn).forEach(e=>{const ra=near.filter(x=>(x.week_score|0)>e.week_score).sort((a,b)=>b.rank-a.rank)[0];const realAbove=ra?(ra.rank|0):(near[0].rank|0)-1;e.rank=realAbove+ab(e.week_score)+1;out.push(e)});
   return out.sort((a,b)=>(b.week_score|0)-(a.week_score|0)||(a.rank-b.rank))}
 /* 1.1.0: Live Arena "Aktif oyuncular" listesi için havuzdan şu an çevrimiçi olanlar */
-window.SGPool={stats(id){build();const p=BYID[id];if(!p)return null;const t=tro(p,actIds().has(p.id)),lv=p.lvl|0,r=k=>H('st',p.key,k);const tot=Math.max(14,Math.round(lv*26+t/5+r(1)*60));const wr=Math.min(.71,Math.max(.44,.47+p.w*.17+(r(2)-.5)*.05));const w=Math.round(tot*wr),l=tot-w;const lvN=Math.round(tot*(.12+r(3)*.16)),lvW=Math.round(lvN*Math.max(.38,wr-.04-r(4)*.06)),bN=tot-lvN,bW=w-lvW;const day=Math.floor(now()/864e5),h=[];for(let i=0;i<16;i++){const x=H('sh',p.key,day,i);h.push((x<.2?'l':'b')+(H('sw',p.key,day,i)<wr?'1':'0'))}return{wins:w,losses:l,wr:{b:[Math.max(0,bW),Math.max(0,bN-bW)],l:[lvW,lvN-lvW],h}}},active(){if(!signed())return [];const t=now(),W=new Set(weekSet().map(p=>p.id));return build().filter(p=>!blocked(p.id)&&onlineP(p,t)).map(p=>({__g:1,id:p.id,name:p.name,char_id:p.char,lvl:p.lvl,trophies:tro(p,W.has(p.id)),__on:true,__bz:busyP(p,t)}))}};
+window.SGPool={stats(id){build();const p=BYID[id];if(!p)return null;const t=tro(p,actIds().has(p.id)),lv=p.lvl|0,r=k=>H('st',p.key,k);const tot=Math.max(14,Math.round(lv*26+t/5+r(1)*60));const wr=Math.min(.71,Math.max(.44,.47+p.w*.17+(r(2)-.5)*.05));const w=Math.round(tot*wr),l=tot-w;const lvN=Math.round(tot*(.12+r(3)*.16)),lvW=Math.round(lvN*Math.max(.38,wr-.04-r(4)*.06)),bN=tot-lvN,bW=w-lvW;const day=Math.floor(now()/864e5),h=[];for(let i=0;i<16;i++){const x=H('sh',p.key,day,i);h.push((x<.2?'l':'b')+(H('sw',p.key,day,i)<wr?'1':'0'))}return{wins:w,losses:l,wr:{b:[Math.max(0,bW),Math.max(0,bN-bW)],l:[lvW,lvN-lvW],h}}},pickRB(ex){ex=ex||[];const t=now(),W=new Set(weekSet().map(p=>p.id));const c=build().filter(p=>!blocked(p.id)&&!ex.includes(p.id));const on=c.filter(p=>onlineP(p,t)&&!busyP(p,t));const pl=on.length>=3?on:c;if(!pl.length)return null;const meT=S.trophies|0,tt=p=>tro(p,W.has(p.id));pl.sort((a,b)=>Math.abs(tt(a)-meT)-Math.abs(tt(b)-meT));const q=pl[Math.floor(Math.random()*Math.min(pl.length,12))];return {id:q.id,name:q.name,char:q.char,trophies:tt(q),snapshot:q.snap||{}}},roomRB(id){build();const q=BYID[id];if(q)roomFor(q,'host')},active(){if(!signed())return [];const t=now(),W=new Set(weekSet().map(p=>p.id));return build().filter(p=>!blocked(p.id)&&onlineP(p,t)).map(p=>({__g:1,id:p.id,name:p.name,char_id:p.char,lvl:p.lvl,trophies:tro(p,W.has(p.id)),__on:true,__bz:busyP(p,t)}))}};
 
 /* ---------- çevrimiçi / maçta ---------- */
 /* Oturum modeli: herkesin her gün, kendi ülkesinin saatine göre birkaç oturumu var (çoğu 15–20 dk).
