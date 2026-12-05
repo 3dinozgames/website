@@ -11000,6 +11000,17 @@ document.addEventListener('click',()=>{try{if(tab==='rank'||tab==='friends')wind
 if(location.port==='8765')window.__sgTestOn=()=>{onCh={send(){return true}}};if(location.port==='8765')window.__sgTestRoom=fr=>{ROOM={code:'K7Q2MX',role:'host',me:{id:'me_test',name:S.name,char:S.char,trophies:S.trophies|0,power:100},opp:null,ready:{me:false,opp:false},round:0,lastSeen:Date.now(),ch:{send(){return true},leave(){},trackMe(){},members(){return[]}}};if(fr){V.friends=fr;fr.forEach(f=>{online[f.id]=[{name:f.name,t:f.trophies}]})}tab='live';render()};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-enpk]');if(!t)return;e.stopPropagation();try{if(tab!=='shop'||shopTab!=='chest'){tab='shop';shopTab='chest';render()}}catch(_){}
   setTimeout(()=>{const c=document.querySelector('.shopit.enit');if(!c)return;c.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('.shopit.enit').forEach(x=>{x.classList.remove('enflash');void x.offsetWidth;x.classList.add('enflash')})},80);try{window.SGAn&&SGAn.ev('show_en',{})}catch(_){}},true);
+window.SGpcLayout=function(ov,p){const c=ov.querySelector('.plcard');if(!c||c.querySelector('.pcfight'))return;
+  const du=c.querySelector('#pcDuel'),ch=c.querySelector('#pcCh'),fr=c.querySelector('#pcFr'),rep=c.querySelector('#pcRep'),blk=c.querySelector('#pcBlk');if(!du&&!ch)return;
+  const on=p&&p.id&&window.SGLive?SGLive.isOnline(p.id):false,bz=on&&SGLive.isBusy&&SGLive.isBusy(p.id);
+  const box=document.createElement('div');box.className='pcfight'+(du&&ch?'':' one');
+  const cell=(btn,cap,cls)=>{const d=document.createElement('div');d.className='pcf '+(cls||'');d.appendChild(btn);const s=document.createElement('small');s.className='pcfc';s.textContent=cap;d.appendChild(s);box.appendChild(d)};
+  const ref=du||ch.closest('.row')||ch;ref.parentNode.insertBefore(box,ref);
+  if(du){const done=du.disabled;if(done)du.innerHTML='✓ '+L('Bugün yapıldı','Done today');du.classList.remove('wide');cell(du,done?L('Yarın tekrar düello yapabilirsin','Duel again tomorrow'):L('Kayıtlı gladyatörüne karşı','Against their saved gladiator'),'du')}
+  if(ch){const oldRow=ch.closest('.row');cell(ch,bz?L('Şu an maçta','In a match right now'):on?L('Gerçek zamanlı · çevrimiçi','Real time · online'):L('Çevrimdışı','Offline'),'ch'+(on&&!bz?' on':''));if(bz)ch.disabled=true;
+    c.querySelectorAll('.pcon,.pcoff').forEach(x=>x.remove());if(oldRow&&oldRow!==box&&!oldRow.querySelector('button'))oldRow.remove()}
+  if(rep&&blk){const r2=rep.closest('.row');if(fr&&r2){r2.insertBefore(fr,rep);r2.classList.add('pcsec')}else if(r2)r2.classList.add('pcsec');
+    c.querySelectorAll('.row').forEach(x=>{if(!x.children.length)x.remove()})}};
 window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
@@ -11090,6 +11101,7 @@ function playerCard(p,opt={}){
     <div class="row"><button class="btn btn-dark" id="pcRep">${L('Şikâyet et','Report')}</button><button class="btn ${blocked?'btn-green':'danger'}" id="pcBlk">${blocked?L('Engeli kaldır','Unblock'):L('Engelle','Block')}</button></div>
     <button class="btn btn-dark wide" id="pcClose">${L('Kapat','Close')}</button></div>`;
   try{drawPortrait($('pcPort'),(()=>{const lk=window.SGLooks&&p.id&&SGLooks.get(p.id);return lk?lookFrom(chOf(lk.char||p.char),lk.eq||{},TEAM_B):{...starterLook(chOf(p.char)),team:TEAM_B}})())}catch(e){}
+  setTimeout(()=>{try{window.SGpcLayout&&SGpcLayout(ov,p)}catch(e){console.warn(e)}},0);
   $('pcClose').onclick=()=>{ov.hidden=true};
   const d=$('pcDuel');if(d)d.onclick=()=>{ov.hidden=true;window.SGDuel&&SGDuel.confirmDuel(p.id)};
   const fb=$('pcFr');if(fb)fb.onclick=async()=>{fb.disabled=true;if(fb.dataset.acc){if(await SGLive.answerReq(p.id,true))fb.textContent='✓ '+L('Arkadaş','Friend');else fb.disabled=false;return}const r=await SGLive.addFriend(p);if(r==='accepted'||r==='already')fb.textContent='✓ '+L('Arkadaş','Friend');else if(r==='sent')fb.textContent=L('İstek gönderildi','Request sent');else fb.disabled=false};
@@ -13462,6 +13474,10 @@ small.stl{display:flex!important;flex-direction:column;align-items:inherit;gap:1
 .lbtns .sten1{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:1px 8px 1px 3px;border-radius:12px;background:rgba(0,0,0,.35);font-size:.8em;vertical-align:middle}.lbtns .sten1 img{width:22px;height:22px;object-fit:contain}
 @keyframes enfl{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 3px #ffd34a,0 0 22px rgba(255,200,60,.8)}}.shopit.enit.enflash{animation:enfl 1.6s ease 2}
 .en1{display:inline-flex;align-items:center;gap:1px;margin-left:5px;padding:1px 7px 1px 2px;border-radius:11px;background:rgba(0,0,0,.35);font-size:.82em;vertical-align:middle;line-height:1}.en1 img{width:20px;height:20px;min-width:20px;flex:none;object-fit:contain}.en1{flex:none!important}#pcCh{display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;padding-left:6px!important;padding-right:6px!important}.dlb.dldone{color:#9fd88a;font-weight:700}
+.plcard .pcfight{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:2px 0 4px}.plcard .pcfight.one{grid-template-columns:1fr}
+.plcard .pcf{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}.plcard .pcf .btn{width:100%;margin:0!important;min-height:52px;padding:4px 6px!important;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;font-size:17px!important}
+.plcard .pcf.ch .btn{font-size:13px!important;letter-spacing:-.1px}.plcard .pcf .btn:disabled{filter:grayscale(.7) brightness(.8)}.plcard .pcfc{font-size:11.5px;line-height:1.2;text-align:center;color:#c9a97a}.plcard .pcf.ch.on .pcfc{color:#8fe07a}.plcard .pcf.ch.on .pcfc::before{content:'● '}
+.plcard .row.pcsec{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.plcard .row.pcsec .btn{font-size:12.5px!important;min-height:40px;padding:4px 4px!important;white-space:nowrap;margin:0!important}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
