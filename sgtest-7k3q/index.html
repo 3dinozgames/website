@@ -8695,7 +8695,7 @@ function updHUD(){
 let resLook=null;
 function showResult(){
   const r=M.result,a=M.arena,win=r.win;
-  const txt={ring:win?'Rakibin çukura düştü!':'Kolonların arasından çukura düştün.',hp:win?'Rakibinin canı tükendi!':'Canın tükendi.',spin:win?'Rakibinin dönüşü durdu!':'Dönüşün durdu.',time:win?'Süre doldu, puanla kazandın.':'Süre doldu, puanla kaybettin.',quit:'Maçtan çekildin.'}[r.reason];
+  const txt={ring:win?'Rakibin çukura düştü!':'Kolonların arasından çukura düştün.',hp:win?'Rakibinin canı tükendi!':'Canın tükendi.',spin:win?'Rakibinin dönüşü durdu!':'Dönüşün durdu.',time:win?'Süre doldu, puanla kazandın.':'Süre doldu, puanla kaybettin.',quit:win?'Rakip pes etti.':'Maçtan çekildin.',ogone:'Rakibin bağlantısı koptu, zafer senin!'}[r.reason];
   let gold,tro,gems=0,chest=null,lucky=false,xp=0;
   if(a.practice&&!M.tut){gold=0;tro=0;xp=0;if(win)S.wins++;else S.losses++}   /* 1.1: pratik maçı — kupa, altın, XP ve sandık yok */
   else if(win){gold=a.win;tro=a.tro||5;S.wins++;xp=100;S.cp=0;if(M.tut){chest=0;S.cp=0;S.tut=2}else if(Math.random()<.2){chest=chestRoll();lucky=true}}
@@ -10727,12 +10727,13 @@ function buildMatch(role,round,info){
     P.maxHp=P.hp=info.mh.g;B.maxHp=B.hp=info.mh.h;
     if(info.sk){P.sk=info.sk.g.map(([id,l])=>({id,l,used:false,cdT:0}));B.sk=info.sk.h.map(([id,l])=>({id,l,used:false,cdT:0}))}}
   M={tut:false,tutK:0,tutRdy:1.2,ftime:0,tutOrder:null,tt:0,arena:{...ARENAS[0],skill:.6},phase:'aim',fs:[P,B],P,B,aim:{x:0,y:-1},baim:{x:0,y:1},at:0,bat:rnd(0,6),pt:0,btt:0,ps:'aim',bs:'aim',pL:false,bL:false,bT:99,needle:0,nt:0,bq:.5,goT:0,timer:60,parts:[],floats:[],shake:0,ptr:{down:false,x:0,y:0},result:null,q:0,quitArm:false,
-     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};
+     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};if(ROOM.mm){M.live.mm=true;M.arena={...ROOM.arena,skill:.6};mmPay()}
   showScreen('game');$('result').hidden=true;
   $('hpName').textContent=P.name;$('hbName').textContent=B.name;$('hpCls').textContent=CLS[(P.look.__mech||P.look).cls].n;$('hbCls').textContent='LIVE · '+tr(CLS[B.look.cls].n);
   {const pP=$('potP'),pB=$('potB');pP.getContext('2d').clearRect(0,0,pP.width,pP.height);pB.getContext('2d').clearRect(0,0,pB.width,pB.height);const mm=M;setTimeout(()=>{if(M===mm){drawPortrait(pP,P.look);drawPortrait(pB,B.look)}},450)}
   $('launchUI').hidden=false;$('pwrap').style.visibility='hidden';$('pwrap').hidden=true;$('dwrap').hidden=false;$('dneedle').classList.remove('lk');$('hint').textContent='Yön: ok istediğin yöndeyken dokun';updLaunchUI();
   $('skbar').hidden=true;P.sk.forEach((k,i)=>{const b=$('sk'+i),d=SKILLS[k.id];if(!b)return;b.style.setProperty('--c',d.c);b.className='skb';b.innerHTML=`${skIco(k.id)}<span>${skN(k.id)}</span><span class="lv">${k.l}</span><em class="cdn"></em>`});$('steerHint').hidden=true;$('quit').textContent='Pes et';
+  if(M.live.mm){try{$('hbCls').textContent=tr(CLS[B.look.cls].n)}catch(e){}}
   resize();updHUD();if(typeof LANG!=='undefined'&&LANG!=='tr'){try{trNode($('game'))}catch(e){}}
   return {P,B};
 }
@@ -10824,7 +10825,7 @@ setInterval(()=>{
   if(Lv.role==='host'&&(M.phase==='fight'||(M.phase==='end'&&(Lv.endN=(Lv.endN|0)+1)<=15)))sendL('st',{t:r1(M.timer),f:[packF(M.P),packF(M.B)]});
   if(Lv.role==='guest'&&M.phase==='fight'){const p=M.ptr,s=(p.down?1:0)+','+r1(p.x)+','+r1(p.y);if(s!==Lv.lastPtr||now-Lv.ptrT>500){Lv.lastPtr=s;Lv.ptrT=now;sendL('ptr',{d:p.down?1:0,x:r1(-p.x),y:r1(-p.y)})}}
   hbAcc+=66;if(hbAcc>=1000){hbAcc=0;sendL('hb',{})}
-  if(M.phase!=='end'&&now-Lv.last>9000)abortMatch(L('Rakibin bağlantısı koptu.','Your rival disconnected.'));
+  if(M.phase!=='end'&&now-Lv.last>9000){if(Lv.mm&&ROOM&&ROOM.ch&&ROOM.ch.joined&&navigator.onLine!==false)mmWin();else abortMatch(L('Rakibin bağlantısı koptu.','Your rival disconnected.'))}
 },66);
 function oppGoneAfterEnd(){
   toast(L('Rakip odadan ayrıldı','Rival left the room'));
@@ -10832,6 +10833,11 @@ function oppGoneAfterEnd(){
   const b=$('lrBack');if(b){b.textContent=L('KAPAT','CLOSE');b.classList.remove('btn-green');b.classList.add('btn-dark');b.onclick=()=>{$('result').hidden=true;M=null;resLook=null;showScreen('menu');tab='live';render();if(ROOM&&ROOM.role==='guest'){try{leaveRoom()}catch(x){}}else paintRoom()}}
 }
 function abortMatch(msg){
+  if(M&&M.live&&M.live.mm&&M.phase!=='end'){const Lv=M.live;M=null;resLook=null;$('result').hidden=true;mmCloseRoom();hideCd();
+    if(Lv.paid)try{SGEn.refund()}catch(e){}if(Lv.fee){S.gold=(S.gold|0)+Lv.fee;try{save()}catch(e){}}
+    showScreen('menu');try{render()}catch(e){}const ov=$('chestOv');ov.hidden=false;
+    ov.innerHTML=`<div class="card"><h2 class="res-title" style="font-size:26px">${L('Maç yarıda kaldı','Match interrupted')}</h2><p class="reason">${msg}<br>${L('Maç sayılmadı, kupa kaybetmedin.','The match was not counted, you lost no trophies.')}${Lv.paid?'<br>'+L('Enerjin iade edildi.','Your energy was refunded.'):''}</p><div class="row"><button class="btn btn-green wide" id="abOk">${L('TAMAM','OK')}</button></div></div>`;
+    $('abOk').onclick=()=>{ov.hidden=true};return}
   if(!M||!M.live||M.phase==='end')return;M=null;resLook=null;$('result').hidden=true;
   if(ROOM){ROOM.ready={me:false,opp:false}}
   showScreen('menu');tab='live';render();
@@ -10841,6 +10847,7 @@ function abortMatch(msg){
 }
 /* Sonuç */
 window.showResult=showResult=function(){
+  if(M&&M.live&&M.live.mm){const R0=ROOM;setTimeout(()=>{if(ROOM===R0)mmCloseRoom()},2500);const o=_showResult();try{const b=$('rAgain');if(b)b.hidden=true}catch(e){}return o}
   if(!M||!M.live)return _showResult();
   const r=M.result,Lv=M.live,el=$('result'),win=r.win,opp=(ROOM&&ROOM.opp)||Lv.opp||{id:null,name:L('Rakip','Rival')},meId=myId();/* 1.1.0: rakip sonuçtan önce çıksa da bilgisi maç başında saklandı */
   const winnerId=win?meId:opp.id,reason=Lv.reason||r.reason;
@@ -10893,6 +10900,58 @@ function botRoom(q,role,onStart){if(M)return;if(ROOM&&!ROOM.bot){try{ROOM.ch.lea
     ready:{me:false,opp:false},round:0,oppLeft:null,lastSeen:Date.now(),botT:[],ch:{send(){return true},leave(){},trackMe(){},members(){return []}}};
   tab='live';try{showScreen('menu')}catch(e){}paintRoom()}
 window.SGDeclined=function(n){const msg=()=>toast(esc(n)+' '+L('daveti reddetti','declined your invite'));if(!ROOM||ROOM.opp||M){msg();return}const R=ROOM;R.declined=n;try{snd(220,.18,'sawtooth',.05)}catch(e){}paintRoom();setTimeout(()=>{if(ROOM!==R||!R.declined||R.opp)return;Promise.resolve(leaveRoom()).catch(()=>{}).finally(()=>{if(typeof M!=='undefined'&&M)return;tab='rank';render()})},2000)};
+
+/* 1.2.7: SAVAŞ 1v1 gerçek oyuncu eşleşmesi. Live Arena hakkı ve veritabanı kullanılmaz; yalnızca Realtime kanalları.
+   Kuyruk: lig başına bir kanal; benzer güçteki oyuncu tercih edilir; küçük kimlikli taraf davet eder (oda sahibi olur).
+   Ödül/enerji bot maçıyla aynıdır. Bağlantı koparsa kalan oyuncu kazanır, kopan oyuncu kupa kaybetmez. */
+const MMT=(/github\.io$/.test(location.hostname)||location.port==='8765')?'t_':'';
+let MMQ=null;
+function mmMid(){if(window.__mmid)return window.__mmid;try{if(C.session&&C.session.user)return C.session.user.id}catch(e){}let k='';try{k=localStorage.getItem('sg_mmid')||'';if(!k){k='g'+Math.random().toString(36).slice(2,12);localStorage.setItem('sg_mmid',k)}}catch(e){k='g'+Math.random().toString(36).slice(2,12)}return k}
+function mmMe(){let pw=0,eq={};try{pw=power(stats())}catch(e){}try{eq=eqItems()}catch(e){}
+  return{id:mmMid(),name:S.name||L('Gladyatör','Gladiator'),char:S.char,lvl:S.lvl|0,tro:S.trophies|0,pw,snapshot:{v:1,char:S.char,name:S.name,lvl:S.lvl,skl:S.skl,eq,power:pw}}}
+function mmStop(){const q=MMQ;MMQ=null;if(!q)return;clearInterval(q.iv);clearTimeout(q.pT);try{q.ch&&q.ch.leave()}catch(e){}}
+function mmCloseRoom(){if(ROOM&&ROOM.mm){const R=ROOM;ROOM=null;clearTimeout(R.wT);clearTimeout(R.sT);clearTimeout(R.gT);try{R.ch.leave()}catch(e){}}}
+function mmWin(){if(!M||!M.live||!M.live.mm||M.phase==='end')return;M.live.reason='ogone';_finish(M.P,'ogone')}
+function mmOppGone(R,cb){if(ROOM!==R)return;
+  if(M&&M.live&&M.live.mm){if(M.phase!=='end')mmWin();return}
+  if(!M){mmCloseRoom();hideCd();cb&&cb.fail&&cb.fail()}}
+function mmPay(){const Lv=M.live,a=M.arena||{};try{const f=typeof feeOf==='function'?feeOf(a)|0:0;if(f>0&&S.gold>=f){S.gold-=f;Lv.fee=f}}catch(e){}
+  try{if(window.SGEn&&!a.practice&&a.lv!==0&&SGEn.spend('1v1'))Lv.paid=true}catch(e){}try{save()}catch(e){}}
+function mmStart(l,arena,cb){
+  mmStop();if(!window.SGRT||ROOM||(typeof M!=='undefined'&&M))return false;
+  const me=mmMe(),q={l,arena,cb,me,mid:me.id,fail:{},pend:null,done:false};MMQ=q;
+  const tk=b=>({n:me.name,pw:me.pw,lv:me.lvl,t:q.t0,b});q.t0=Date.now();
+  function cands(){const P=q.ch.pres||{},out=[];for(const k in P){if(k===q.mid||(q.fail[k]&&Date.now()-q.fail[k]<1200))continue;const m=(P[k]||[])[0];if(!m||m.b)continue;out.push({k,pw:+m.pw||0,t:+m.t||0})}
+    out.sort((a,b)=>Math.abs(a.pw-me.pw)-Math.abs(b.pw-me.pw)||a.t-b.t);return out}
+  function pick(){if(MMQ!==q||q.done||q.pend||!q.ch||!q.ch.joined)return;const c=cands()[0];if(!c||!(q.mid<c.k))return;
+    const code=Math.random().toString(36).slice(2,10);if(!q.ch.send('inv',{to:c.k,from:q.mid,code,me}))return;q.pend={to:c.k,code};
+    q.pT=setTimeout(()=>{if(MMQ!==q||!q.pend||q.pend.code!==code)return;q.fail[c.k]=Date.now();q.pend=null;pick()},1500)}
+  function onMsg(ev,m){if(MMQ!==q||q.done||!m||m.to!==q.mid)return;
+    if(ev==='inv'){if(q.pend||ROOM||(typeof M!=='undefined'&&M)){q.ch.send('no',{to:m.from,from:q.mid,code:m.code});return}
+      q.done=true;q.ch.send('acc',{to:m.from,from:q.mid,code:m.code,me});pair('guest',m.code,m.me);return}
+    if(!q.pend||m.code!==q.pend.code)return;
+    if(ev==='no'){clearTimeout(q.pT);q.fail[m.from]=Date.now();q.pend=null;pick();return}
+    if(ev==='acc'){clearTimeout(q.pT);q.done=true;pair('host',m.code,m.me)}}
+  function pair(role,code,opp){
+    try{q.ch.trackMe(tk(1))}catch(e){}setTimeout(()=>{if(MMQ===q)mmStop()},400);
+    opp=opp||{};const R={mm:true,role,code,opp:{id:opp.id,name:String(opp.name||L('Rakip','Rival')).slice(0,24),char:opp.char,lvl:opp.lvl|0,tro:opp.tro|0,snapshot:opp.snapshot||{}},arena,
+      ready:{me:true,opp:true},round:0,lastSeen:Date.now(),seen:false,go:false};
+    ROOM=R;
+    R.ch=SGRT.channel('mmr:'+MMT+code,{key:q.mid,
+      onJoin(){R.ch.trackMe({n:me.name})},
+      onPresence(p){if(ROOM!==R)return;const o=Object.keys(p).some(k=>k!==q.mid);
+        if(o){R.seen=true;clearTimeout(R.gT);R.gT=null;if(role==='host'&&!R.go){R.go=true;R.sT=setTimeout(()=>{if(ROOM===R&&!M)maybeStart()},1300)}}
+        else if(R.seen&&!R.gT){R.gT=setTimeout(()=>{R.gT=null;if(ROOM!==R)return;if((R.ch.members()||[]).some(k=>k!==q.mid))return;mmOppGone(R,cb)},3000)}},
+      onMsg:roomMsg,
+      onDown(){if(ROOM===R&&M&&M.live&&M.phase!=='end')abortMatch(L('Bağlantın koptu.','You lost connection.'))}});
+    R.wT=setTimeout(()=>{if(ROOM===R&&!M&&!R.cdOn&&!document.getElementById('lvCd')){mmCloseRoom();cb&&cb.fail&&cb.fail()}},role==='host'?6000:7000);
+    try{cb&&cb.found&&cb.found(R.opp)}catch(e){console.error(e)}
+  }
+  q.ch=SGRT.channel('mmq:'+MMT+(l.id|0),{key:q.mid,onJoin(){q.ch.trackMe(tk(0))},onPresence(){pick()},onMsg});
+  q.iv=setInterval(pick,700);
+  return true;
+}
+window.SGMM={start:mmStart,stop:mmStop,get q(){return MMQ},get room(){return ROOM&&ROOM.mm?ROOM:null}};
 window.SGLive={botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
@@ -11361,8 +11420,8 @@ setInterval(()=>{try{
     if(M.phase==='end'&&!M._anDone&&M.result){M._anDone=true;
       /* arena havuzundaki rakiplerle oynanan maçlar analitiğe hiç gönderilmez (panelde sayılmaz) */
       if(M.gl||(M.duel&&window.SGArena&&SGArena.isRound&&SGArena.isRound(M.duel.id)))return;
-      const mode=M.live?'live':M.duel?'duel':M.tut?'tut':'fight';
-      ev('match',{m:mode,w:!!M.result.win,r:String(M.result.reason||''),d:Math.round((Date.now()-(M._anT||Date.now()))/100)/10,l:lv(),ml:(()=>{try{return M.arena&&M.arena.lv!=null?M.arena.lv:-1}catch(e){return -1}})(),pr:(()=>{try{return M.arena&&M.arena.practice?1:0}catch(e){return 0}})(),a:(()=>{try{return ARENAS.findIndex(a=>a.n===M.arena.n)}catch(e){return -1}})()})}}
+      const mode=M.live?(M.live.mm?'fight':'live'):M.duel?'duel':M.tut?'tut':'fight';
+      ev('match',{m:mode,...(M.live&&M.live.mm?{rp:1}:{}),w:!!M.result.win,r:String(M.result.reason||''),d:Math.round((Date.now()-(M._anT||Date.now()))/100)/10,l:lv(),ml:(()=>{try{return M.arena&&M.arena.lv!=null?M.arena.lv:-1}catch(e){return -1}})(),pr:(()=>{try{return M.arena&&M.arena.practice?1:0}catch(e){return 0}})(),a:(()=>{try{return ARENAS.findIndex(a=>a.n===M.arena.n)}catch(e){return -1}})()})}}
   /* 1.1.1: yalnızca oyunda gerçekten atlanan seviyeler yollanır (SG_LVUP). Bulut kaydı yüklenince seviyenin birden artması seviye atlaması sayılmaz */
   const l=lv(),up=window.SG_LVUP|0;if(lastUp==null)lastUp=up;else if(up>lastUp){const d=Math.min(up-lastUp,5);for(let k=l-d+1;k<=l;k++)if(k>1)ev('lvl',{l:k});lastUp=up}
   const t=S.tut;if(lastTut==null)lastTut=t;else if(t!==lastTut){if(t===9&&lastTut!==9)ev('tut_done',{l});lastTut=t}
@@ -12642,6 +12701,7 @@ const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor
 const VER='1.2.5';
 const NOTES={
   '1.2.5':[
+    ["⚔️","<b>Gerçek rakiplerle savaş:</b> SAVAŞ'a bastığında artık o anda maç arayan oyuncularla eşleşebilirsin. Benzer güçteki rakip önceliklidir, arama en fazla birkaç saniye sürer. Rakibin bağlantısı koparsa zafer senin; senin bağlantın koparsa kupa kaybetmezsin.","<b>Fight real rivals:</b> when you tap FIGHT you can now be matched with players searching at the same moment. Rivals with similar power come first and the search takes only a few seconds. If your rival disconnects the win is yours; if you disconnect you lose no trophies."],
     ["🏟️","<b>Beklenen Büyük Arena geldi!</b> 4–6 gladyatör aynı anda: Herkes Tek, 2v2 ve 3v3. Lava düşen elenir. SAVAŞ'a bas, ligini ve modunu seç; boş koltuklara arkadaşını davet et.","<b>The long-awaited Grand Arena is here!</b> 4–6 gladiators at once: Free for All, 2v2 and 3v3. Fall in the lava and you are out. Tap FIGHT, pick your league and mode, and invite friends to empty seats."],
     ["🤝","<b>Canlı Arena artık Arkadaşlar sekmesinde:</b> oda kur, kodla katıl, arkadaşlarına canlı düello daveti gönder. Rakip Bul Sıralama ekranında.","<b>Live Arena now lives in Friends:</b> create a room, join with a code, invite friends to live duels. Find Opponent is on the Leaderboard."],
     ["⚡","<b>Savaş Enerjisi:</b> ödüllü maçlar 1 enerji harcar. 5 enerjin var, her saat 1 dolar. Pratik ligler ücretsiz. Yeni enerji sistemine özel hediyen: <b>24 saat sınırsız savaş!</b> Başlangıç Paketi'nde artık <b>12 saat sınırsız enerji</b> de var.","<b>Battle Energy:</b> rewarded matches use 1 energy. You have 5, and 1 refills every hour. Practice leagues are free. A special gift for the new system: <b>24 hours of unlimited battles!</b> The Starter Pack now also includes <b>12 hours of unlimited energy</b>."],
@@ -13302,7 +13362,7 @@ function search(l){
         <b class="mmn" id="mmBn">${L('Aranıyor…','Searching…')}</b><span class="mmtro" id="mmBt" style="visibility:hidden">${ico('cup')}${fmt(bot.tro)}</span></div>
     </div>
     <div class="mmlvl"><b style="color:${l.c}">${L(l.n[0],l.n[1])}</b><div class="mmrw">${prac(l)?`<span>${L('Pratik maçı · ödül yok','Practice match · no rewards')}</span>`:`<span>${L('Zafer','Win')} ${ico('coin')}+${fmt(l.win)} ${ico('cup')}+${l.tro}</span><span>${L('Yenilgi','Loss')} ${ico('cup')}−${loseOf(l)}</span>`}</div></div>
-    <div class="mmgo" id="mmGo"></div></div>`;
+    <div class="mmgo" id="mmGo"></div><div class="mmtip" id="mmTip"></div></div>`;
   ov.hidden=false;
   const me=document.getElementById('mmMe'),bc=document.getElementById('mmBot');
   T(()=>portrait(me,myLook()),40);
@@ -13310,24 +13370,40 @@ function search(l){
   /* siluetler ekran açıldıktan sonra birer birer çizilir (açılışta donma olmasın) */
   const sil=[];CHARS.forEach((ch,i)=>T(()=>{const c=document.createElement('canvas');c.width=c.height=240;portrait(c,lookFrom(ch,botGear(ch,0),TEAM_B));sil.push(c)},60+i*90));
   let k=0;const flick=setInterval(()=>{if(!bc.isConnected){clearInterval(flick);return}if(!sil.length)return;const g=bc.getContext('2d');g.clearRect(0,0,240,240);g.drawImage(sil[k++%sil.length],0,0);bc.classList.remove('pop');void bc.offsetWidth;bc.classList.add('pop')},380);
-  const cancel=()=>{clearInterval(flick);stopT();ov.hidden=true;window.__nextBot=null;try{window.SGAn&&SGAn.ev('mm_cancel',{lv:l.id})}catch(e){}};
+  const cancel=()=>{clearInterval(flick);stopT();clearTimeout(rvT);try{window.SGMM&&SGMM.stop()}catch(e){}ov.hidden=true;window.__nextBot=null;try{window.SGAn&&SGAn.ev('mm_cancel',{lv:l.id})}catch(e){}};
   document.getElementById('mmX').onclick=cancel;
+  /* 1.2.7: bekleme sıkıcı olmasın — ipuçları */
+  {const TIPS=[['Rakip kenara yakınken saldır: çukura düşen kaybeder!','Attack when your rival is near the edge: falling into the pit loses!'],['Yeteneklerini doğru anda kullan; bekleme süreleri var.','Use your skills at the right moment; they have cooldowns.'],['Görünüm setleri tüm özelliklere +%2 bonus verir.','Look sets give +2% to all stats.'],['Eşyalarını geliştir: 5. seviyede silahın element kazanır.','Upgrade your gear: at level 5 your weapon gains an element.'],['Günlük girişte ve çarkta savaş enerjisi kazanabilirsin.','You can win battle energy from daily login and the wheel.'],['Haftalık sıralamada ilk 10\'a gir, 10 enerji kazan!','Reach the weekly top 10 to win 10 energy!'],['Aynı element setini tamamlayınca ekstra bonus alırsın.','Complete an element set for an extra bonus.'],['Pratik liglerde enerji harcamadan antrenman yapabilirsin.','Practice leagues let you train without spending energy.']];
+   let ti=Math.floor(Math.random()*TIPS.length);const tipEl=document.getElementById('mmTip');const showTip=()=>{if(!tipEl||!tipEl.isConnected)return clearInterval(tipIv);tipEl.classList.remove('in');void tipEl.offsetWidth;tipEl.innerHTML='💡 '+L(TIPS[ti][0],TIPS[ti][1]);tipEl.classList.add('in');ti=(ti+1)%TIPS.length};const tipIv=setInterval(showTip,2600);showTip()}
   try{snd(440,.05,'sine',.03)}catch(e){}
   /* 1.0.9: arama 3–6 sn sürer; bu sürede maç arka planda hazırlanır (arena, iki gladyatör, efektler, performans testi) */
   const t0=performance.now();let prep=false;T(()=>{try{if(window.SGPrep)SGPrep.match(myLook(),lookFrom(bot.ch,bot.gear,TEAM_B),()=>{prep=true});else prep=true}catch(e){prep=true}},450);
-  const wait=2000+Math.random()*4000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
-  T(()=>{clearInterval(flick);
+  let wait=2000+Math.random()*4000;let rvT=0;
+  /* 1.2.7: önce gerçek oyuncu aranır (en çok 7 sn); bulunamazsa bot */
+  const mmOn=(()=>{try{return !!(window.SGMM&&!window.SG_NOMM&&SGMM.start(l,curArena(),{found:mmFound,fail:mmFail}))}catch(e){return false}})();if(mmOn)wait=4500+Math.random()*2000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
+  function mmFound(o){clearTimeout(rvT);clearInterval(flick);if(!bc.isConnected)return;
+    const och=CHARS.find(c=>c.id===o.char)||CHARS[0],olk=lookFrom(och,(o.snapshot||{}).eq||{},TEAM_B);portrait(bc,olk);
+    const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
+    const bl=document.getElementById('mmBl');bl.hidden=false;bl.textContent=o.lvl||1;document.getElementById('mmBn').textContent=o.name;const bt=document.getElementById('mmBt');bt.innerHTML=ico('cup')+fmt(o.tro|0);bt.style.visibility='';
+    document.getElementById('mmT').textContent=L('Rakip Bulundu!','Opponent Found!');document.getElementById('mmX').hidden=true;
+    try{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.16,'triangle',.06),110);buzz&&buzz(25)}catch(e){}
+    try{if(window.SGPrep)SGPrep.match(myLook(),olk,()=>{})}catch(e){}
+    const hw=performance.now(),hid=setInterval(()=>{if(document.getElementById('lvCd')||performance.now()-hw>9000||!window.SGMM.room){clearInterval(hid);if(window.SGMM.room||document.getElementById('lvCd'))ov.hidden=true}},80)}
+  function mmFail(){try{toast(L('Rakip bağlanamadı, yeni rakip bulunuyor…','Rival could not connect, finding another…'))}catch(e){}ov.hidden=false;clearTimeout(rvT);rvT=setTimeout(revealBot,600)}
+  function revealBot(){try{window.SGMM&&SGMM.stop()}catch(e){}if(!bc.isConnected||ov.hidden)return;clearInterval(flick);
     portrait(bc,lookFrom(bot.ch,bot.gear,TEAM_B));
     const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
     document.getElementById('mmBl').hidden=false;document.getElementById('mmBn').textContent=bot.name;document.getElementById('mmBt').style.visibility='';
     document.getElementById('mmT').textContent=L('Rakip Bulundu!','Opponent Found!');document.getElementById('mmX').hidden=true;
     try{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.16,'triangle',.06),110);buzz&&buzz(25)}catch(e){}
     const go=document.getElementById('mmGo');/* 1.2.3: rakip bulununca burada 3-2-1 sayılmaz; 1,5 sn sonra maçın kendi geri sayım ekranına geçilir */const fin=()=>{if(!go.isConnected)return;if(!prep&&performance.now()-t0<6000){T(fin,150);return}window.__nextBot={ch:bot.ch,name:bot.name,gear:bot.gear};goFightNow(ov)};T(fin,1500);
-  },wait);
+  }
+  rvT=setTimeout(revealBot,wait);
 }
 function rematch(){if(LAST)window.__nextBot={ch:LAST.ch,name:LAST.name,gear:LAST.gear}}
 
 const css=document.createElement('style');css.textContent=`
+#mmOv .mmtip{margin:12px 6px 0;min-height:36px;font-size:12.5px;line-height:1.35;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
 #lvOv .sgx,#mmOv .sgx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid #1a0f08;background:linear-gradient(#76604c,#45352a);color:#fbecd0;font:800 15px var(--body,sans-serif);cursor:pointer;box-shadow:0 2px 0 #140b06;z-index:2}
@@ -13596,7 +13672,7 @@ function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.
 }
 /* olay kancaları */
 {const _f=window.finish;if(typeof _f==='function'){window.finish=finish=function(w,r){try{if(typeof M!=='undefined'&&M&&!M._wk&&M.phase!=='end'&&!M.tut&&r!=='quit'){M._wk=1;const win=w===M.P;
-  ev('play');if(win)ev('win',1,{ch:S.char});if(M.live)ev('live');if(M.duel)ev('duel')}}catch(e){}return _f.apply(this,arguments)}}}
+  ev('play');if(win)ev('win',1,{ch:S.char});if(M.live&&!M.live.mm)ev('live');if(M.duel)ev('duel')}}catch(e){}return _f.apply(this,arguments)}}}
 {const _u=window.upgradeItem;if(typeof _u==='function'){window.upgradeItem=upgradeItem=function(){const r=_u.apply(this,arguments);if(r)ev('upg');return r}}}
 /* karakter ekranı: görev çipi (sandık/çark çiplerinin yanında) */
 const QSVG='<svg viewBox="0 0 24 24" style="width:22px;height:22px"><path fill="#f3dcb0" d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="#7a4a22" d="M7 7h9v1.6H7zm0 4h9v1.6H7zm0 4h6v1.6H7z"/><circle cx="18" cy="18" r="4" fill="#ffc23a" stroke="#6a3e08"/></svg>';
@@ -15442,7 +15518,7 @@ const f=window.friendsHTML;if(typeof f==='function'){window.friendsHTML=function
 const W=()=>{if(typeof S==='undefined'||!S)return null;if(!S.wr||typeof S.wr!=='object')S.wr={b:[0,0],l:[0,0],h:[],lw:S.wins|0,ll:S.losses|0};const w=S.wr;if(!Array.isArray(w.b))w.b=[0,0];if(!Array.isArray(w.l))w.l=[0,0];if(!Array.isArray(w.h))w.h=[];if(w.lw==null)w.lw=S.wins|0;if(w.ll==null)w.ll=S.losses|0;return w};
 /* maç sonucu: galibiyet/yenilgi sayaçları değişince geçmişe eklenir */
 setInterval(()=>{try{const w=W();if(!w)return;const dw=(S.wins|0)-w.lw,dl=(S.losses|0)-w.ll;if(dw<0||dl<0||dw>5||dl>5){w.lw=S.wins|0;w.ll=S.losses|0;return}if(!dw&&!dl)return;
-  const md=(typeof M!=='undefined'&&M&&M.live)?'l':'b';for(let i=0;i<dw;i++){w[md][0]++;w.h.push(md+'1')}for(let i=0;i<dl;i++){w[md][1]++;w.h.push(md+'0')}w.h=w.h.slice(-20);w.lw=S.wins|0;w.ll=S.losses|0;save();paint()}catch(e){}},1000);
+  const md=(typeof M!=='undefined'&&M&&M.live&&!M.live.mm)?'l':'b';for(let i=0;i<dw;i++){w[md][0]++;w.h.push(md+'1')}for(let i=0;i<dl;i++){w[md][1]++;w.h.push(md+'0')}w.h=w.h.slice(-20);w.lw=S.wins|0;w.ll=S.losses|0;save();paint()}catch(e){}},1000);
 const pct=(a,b)=>a+b?Math.round(a*100/(a+b)):null;
 const dots=h=>h&&h.length?`<div class="wrdots">${h.map(x=>`<i class="${x[1]==='1'?'w':'l'} ${x[0]==='l'?'lv':''}"></i>`).join('')}</div>`:'';
 function block(t){/* t:{w,l,b,lv,h} */const p=pct(t.w,t.l);return `<div class="wrbig"><b>${p==null?'–':'%'+p}</b><small>${L('Kazanma oranı','Win rate')}</small></div>
