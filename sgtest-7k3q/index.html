@@ -11332,7 +11332,7 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
     if(st&&st.display==='granted'){schedule();return}
     setTimeout(async()=>{await ask(false);schedule()},1200)};
   setInterval(tryAsk,4000);
-  const cancelOn=async()=>{const P=LN();if(!P)return;try{await P.cancel({notifications:IDS.map(id=>({id}))})}catch(e){}};/* 1.2.4: oyun açıkken bekleyen bildirimler iptal; yalnızca oyundan çıkınca kurulur (Mutlu Yıllar hariç) */window.__sgAway=!!document.hidden;
+  const cancelOn=async()=>{const P=LN();if(!P)return;try{await P.cancel({notifications:IDS.concat([7711]).map(id=>({id}))})}catch(e){}};/* 1.2.4: oyun açıkken bekleyen bildirimler iptal; yalnızca oyundan çıkınca kurulur (Mutlu Yıllar hariç) */window.__sgAway=!!document.hidden;
   setTimeout(async()=>{await refreshLive();if(window.__sgAway)schedule();else cancelOn()},6000);
   setInterval(()=>{if(document.visibilityState==='visible')refreshLive()},10*60e3);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){window.__sgAway=true;schedule()}else{window.__sgAway=false;cancelOn()}});
