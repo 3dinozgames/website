@@ -10792,7 +10792,7 @@ setInterval(()=>{
   const now=Date.now(),gap=now-lastIv;lastIv=now;
   if(!M||!M.live||!ROOM)return;const Lv=M.live;
   if(gap>1500)Lv.last=now; /* bu cihaz bir süre donduysa (ör. 3D yükleme) rakibi suçlama */
-  if(Lv.role==='host'&&(M.phase==='fight'||M.phase==='end'))sendL('st',{t:r1(M.timer),f:[packF(M.P),packF(M.B)]});
+  if(Lv.role==='host'&&(M.phase==='fight'||(M.phase==='end'&&(Lv.endN=(Lv.endN|0)+1)<=15)))sendL('st',{t:r1(M.timer),f:[packF(M.P),packF(M.B)]});
   if(Lv.role==='guest'&&M.phase==='fight'){const p=M.ptr,s=(p.down?1:0)+','+r1(p.x)+','+r1(p.y);if(s!==Lv.lastPtr||now-Lv.ptrT>500){Lv.lastPtr=s;Lv.ptrT=now;sendL('ptr',{d:p.down?1:0,x:r1(-p.x),y:r1(-p.y)})}}
   hbAcc+=66;if(hbAcc>=1000){hbAcc=0;sendL('hb',{})}
   if(M.phase!=='end'&&now-Lv.last>9000)abortMatch(L('Rakibin bağlantısı koptu.','Your rival disconnected.'));
