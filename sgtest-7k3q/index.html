@@ -18138,6 +18138,10 @@ function hookRpc(){const C=window.SGCloud;if(!C||!C.rpc||C.__en)return;C.__en=1;
       if(/no_duels_left/.test(err&&err.message||'')){try{await orig('refill_live');return await orig(name,args)}catch(e2){refund();throw e2}}
       refund();throw err}}}
 hookRpc();setInterval(hookRpc,1000);
+/* 1.2.7: bu sürüm sunucuya "enerji modundayım" der; günlük Live/düello hakları bu oyuncu için kalkar (eski sürümler etkilenmez) */
+function enMode(){try{const C=window.SGCloud;if(enMode.done||(enMode.f|0)>=5||!C||!C.session||!C.session.user||!C.rpc)return;if(enMode.busy)return;enMode.busy=1;
+  Promise.resolve(C.rpc('enable_energy_mode',{})).then(()=>{enMode.done=1}).catch(()=>{enMode.f=(enMode.f|0)+1}).finally(()=>{enMode.busy=0})}catch(e){}}
+setTimeout(enMode,3000);setInterval(enMode,60000);
 
 /* ---------- güncelleme hediyesi ---------- */
 function giftTick(){try{if(typeof S==='undefined'||!S)return;
