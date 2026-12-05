@@ -10391,7 +10391,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const signed=()=>!!(C&&C.on&&C.session&&C.session.user);
 const myId=()=>C.session.user.id;
 const chOf=id=>CHARS.find(c=>c.id===id)||CHARS[0];
-const ERR={no_live_left:['Bugünkü 5 Live Arena hakkın bitti. Haklar gece 00:00\'da yenilenir ya da Market\'ten hemen yenileyebilirsin.','You used all 5 Live Duel matches today. They reset at midnight (TR time), or refill them now in the Market.'],
+const ERR={no_live_left:['Canlı maç şu an başlatılamadı. Biraz sonra tekrar dene.','You used all 5 Live Duel matches today. They reset at midnight (TR time), or refill them now in the Market.'],
   room_not_found:['Bu koda ait açık bir oda bulunamadı.','No open room with this code.'],room_full:['Bu oda dolu.','This room is full.'],own_room:['Kendi odana katılamazsın.','You cannot join your own room.'],
   no_gladiator:['Önce bir maç oyna, gladyatörün kaydedilsin.','Play one match first so your gladiator is saved.'],
   blocked:['Bu oyuncuyla arkadaş olamazsın.','You cannot be friends with this player.'],too_many_requests:['Çok fazla bekleyen isteğin var.','You have too many pending requests.'],
@@ -10553,8 +10553,8 @@ function listHTML(){
   return sorted.map(p=>personRow(V.sub==='hist'?{...p,id:p.opp_id}:p,V.sub)).join('');
 }
 function lobbyHTML(){
-  const left=V.status?V.status.left|0:5;const on=(V.friends||[]).filter(p=>isOnline(p.id));
-  return `<div class="page livep"><button class="lback" id="lvBack">‹ ${L('Sıralama','Leaderboard')}</button>${rightsBar(left)}
+  const left=99;const on=(V.friends||[]).filter(p=>isOnline(p.id));
+  return `<div class="page livep"><button class="lback" id="lvBack">‹ ${L('Sıralama','Leaderboard')}</button>${(window.SGEn&&SGEn.chipHTML)?`<section class="panel duelbar lven">${SGEn.chipHTML()}<small class="dreset">${L('Her canlı maç 1 savaş enerjisi','Each live match uses 1 battle energy')}</small></section>`:''}
     <section class="panel lact"><div class="ribbon">${L('Canlı Düello','Live Duel')}</div>
       <button class="btn btn-green wide lbig" id="lvFind" ${left<=0?'disabled':''}>⚔️ ${L('RAKİP BUL','FIND OPPONENT')}</button>
       <button class="btn btn-gold wide lbig" id="lvCreate" ${left<=0?'disabled':''}>${ico('arena','')} ${L('ODA KUR','CREATE ROOM')}</button>
@@ -10690,7 +10690,7 @@ function oppGone(){
     if(ROOM.role==='host'){ROOM.opp=null;ROOM.oppSeen=false;ROOM.ready={me:false,opp:false};toast(L('Rakip odadan ayrıldı','Rival left the room'));paintRoom()}
     else{toast(L('Oda sahibi ayrıldı','The host left'));closeRoom()}
 }
-function setReady(v){ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});paintRoom();
+function setReady(v){if(v&&!ROOM.bot&&window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});paintRoom();
   /* bot odası: sen START'a basınca rakip de biraz sonra START'a basar; ikisi de basınca 3-2-1 */
   if(ROOM.bot){const R=ROOM;(R.botT||[]).forEach(clearTimeout);R.botT=[];if(v&&!R.ready.opp)R.botT.push(setTimeout(()=>{if(ROOM!==R||!R.ready.me)return;R.ready.opp=true;try{snd(740,.08,'triangle',.05)}catch(e){}paintRoom();maybeStart()},900+Math.random()*1800));return}
   if(v)maybeStart()}
@@ -10727,7 +10727,7 @@ function buildMatch(role,round,info){
     P.maxHp=P.hp=info.mh.g;B.maxHp=B.hp=info.mh.h;
     if(info.sk){P.sk=info.sk.g.map(([id,l])=>({id,l,used:false,cdT:0}));B.sk=info.sk.h.map(([id,l])=>({id,l,used:false,cdT:0}))}}
   M={tut:false,tutK:0,tutRdy:1.2,ftime:0,tutOrder:null,tt:0,arena:{...ARENAS[0],skill:.6},phase:'aim',fs:[P,B],P,B,aim:{x:0,y:-1},baim:{x:0,y:1},at:0,bat:rnd(0,6),pt:0,btt:0,ps:'aim',bs:'aim',pL:false,bL:false,bT:99,needle:0,nt:0,bq:.5,goT:0,timer:60,parts:[],floats:[],shake:0,ptr:{down:false,x:0,y:0},result:null,q:0,quitArm:false,
-     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};if(ROOM.mm){M.live.mm=true;M.arena={...ROOM.arena,skill:.6};mmPay()}
+     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};if(ROOM.mm){M.live.mm=true;M.arena={...ROOM.arena,skill:.6};mmPay()}else{try{if(window.SGEn&&SGEn.spend('live'))M.live.paid=true}catch(e){}}
   showScreen('game');$('result').hidden=true;
   $('hpName').textContent=P.name;$('hbName').textContent=B.name;$('hpCls').textContent=CLS[(P.look.__mech||P.look).cls].n;$('hbCls').textContent='LIVE · '+tr(CLS[B.look.cls].n);
   {const pP=$('potP'),pB=$('potB');pP.getContext('2d').clearRect(0,0,pP.width,pP.height);pB.getContext('2d').clearRect(0,0,pB.width,pB.height);const mm=M;setTimeout(()=>{if(M===mm){drawPortrait(pP,P.look);drawPortrait(pB,B.look)}},450)}
@@ -10838,7 +10838,7 @@ function abortMatch(msg){
     showScreen('menu');try{render()}catch(e){}const ov=$('chestOv');ov.hidden=false;
     ov.innerHTML=`<div class="card"><h2 class="res-title" style="font-size:26px">${L('Maç yarıda kaldı','Match interrupted')}</h2><p class="reason">${msg}<br>${L('Maç sayılmadı, kupa kaybetmedin.','The match was not counted, you lost no trophies.')}${Lv.paid?'<br>'+L('Enerjin iade edildi.','Your energy was refunded.'):''}</p><div class="row"><button class="btn btn-green wide" id="abOk">${L('TAMAM','OK')}</button></div></div>`;
     $('abOk').onclick=()=>{ov.hidden=true};return}
-  if(!M||!M.live||M.phase==='end')return;M=null;resLook=null;$('result').hidden=true;
+  if(!M||!M.live||M.phase==='end')return;if(M.live.paid)try{SGEn.refund()}catch(e){}M=null;resLook=null;$('result').hidden=true;
   if(ROOM){ROOM.ready={me:false,opp:false}}
   showScreen('menu');tab='live';render();
   const ov=$('chestOv');ov.hidden=false;
@@ -14145,7 +14145,7 @@ function build1(q,rr){const snap=q.snap,bch=chOf(q.char),pch=CH();
       const fb=$('lrFriend');if(fb&&!fr)fb.onclick=async()=>{fb.disabled=true;await C.rpc('send_friend_request',{p_to:q.id});fb.textContent=L('İstek gönderildi','Request sent')};
       $('lrRep').onclick=()=>window.SGMod&&SGMod.report({id:q.id,name:q.name},'live');$('lrBlk').onclick=()=>window.SGMod&&SGMod.block({id:q.id,name:q.name},()=>{el.hidden=true;M=null;resLook=null;showScreen('menu');tab='live';render()});
       const back=()=>{el.hidden=true;M=null;resLook=null;showScreen('menu');tab='live';render()};
-      $('lrBack').onclick=()=>{if(out.left<=0)return back();const b=$('lrBack');b.disabled=true;b.textContent=L('Bekleniyor…','Waiting…');
+      $('lrBack').onclick=()=>{if(window.SGEn&&!SGEn.has()){back();try{SGEn.paywall('live')}catch(e){}return}const b=$('lrBack');b.disabled=true;b.textContent=L('Bekleniyor…','Waiting…');
         setTimeout(()=>{if(H('rm',q.key,G.id)<.6&&onlineP(q)){el.hidden=true;M=null;resLook=null;startLive(q)}else{back();toast(esc(q.name)+' '+L('odadan ayrıldı','left the room'))}},1800+Math.random()*2500)};
       const ex=$('lrExit');if(ex)ex.onclick=back;
     }catch(e){paint(head+`<p class="reason">${L('Sonuç gönderilemedi','Could not save the result')}</p><div class="row"><button class="btn btn-gold" id="lrRetry">${L('Tekrar dene','Retry')}</button><button class="btn danger" id="lrExit2">${L('Çık','Exit')}</button></div>`);
@@ -18127,7 +18127,11 @@ hookBA();setInterval(hookBA,1000);
 
 /* ---------- Sıralama düelloları: 1 hak; sunucunun günlük düello sınırı enerjiyle yenilenir ---------- */
 function hookRpc(){const C=window.SGCloud;if(!C||!C.rpc||C.__en)return;C.__en=1;const orig=C.rpc.bind(C);
-  C.rpc=async function(name,args){if(name!=='start_duel')return orig(name,args);
+  C.rpc=async function(name,args){
+    /* 1.2.7: canlı odalar artık günlük hakla değil enerjiyle; sunucu eski sınırı söylerse otomatik yenilenir */
+    if(name==='create_live_room'||name==='join_live_room'){if(!has()){paywall('live');throw new Error('no_energy')}
+      try{return await orig(name,args)}catch(err){if(/no_live_left/.test(err&&err.message||'')){await orig('refill_live');return await orig(name,args)}throw err}}
+    if(name!=='start_duel')return orig(name,args);
     if(!has()){paywall('duel');throw new Error('no_energy')}
     spend('duel');
     try{return await orig(name,args)}catch(err){
