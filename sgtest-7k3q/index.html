@@ -10093,9 +10093,9 @@ let lbPer='month',wk=null,wkLoading=false,wkView='top';
 /* 1.0.8: Sıralama sekmesi her açıldığında Top 100 ile açılır */
 document.addEventListener('click',e=>{const t=e.target.closest('.nb.tab[data-tab="rank"]');if(t&&typeof tab!=='undefined'&&tab!=='rank'){lbView='top';nearScroll=false;lbPos.top=null}},true);
 const chOf=id=>CHARS.find(c=>c.id===id)||CHARS[0];
-const ERR={no_duels_left:['Bugünkü 5 düello hakkın bitti. Haklar gece 00:00\'da yenilenir ya da Market\'ten hemen yenileyebilirsin.','You used all 5 duels today. They reset at midnight (TR time), or refill them now in the Market.'],
+const ERR={no_duels_left:['Düello şu an başlatılamadı. Biraz sonra tekrar dene.','The duel could not start right now. Try again soon.'],
   defender_shielded:['Bu oyuncunun Koruma Kalkanı aktif. Şu an ona saldıramazsın.','This player has an active Protection Shield. You cannot attack them right now.'],
-  already_dueled_today:['Bu rakiple bugün zaten düello yaptın.','You already dueled this player today.'],
+  already_dueled_today:['Bu oyuncuyla bugün zaten düello yaptın. Yarın tekrar meydan okuyabilirsin.','You already dueled this player today. You can challenge them again tomorrow.'],
   defender_not_found:['Bu oyuncunun gladyatörü henüz hazır değil.','This player\'s gladiator is not ready yet.'],
   cannot_duel_self:['Kendinle düello yapamazsın.','You cannot duel yourself.'],
   duel_already_finished:['Bu düello zaten bitmiş.','This duel is already finished.']};
@@ -10128,7 +10128,7 @@ setInterval(()=>{const els=document.querySelectorAll('[data-reset]');if(!els.len
 
 function row(p,left,wkm){
   const me=p.is_me,c=chOf(p.char_id),sh=!!(p.shield_until&&Date.parse(p.shield_until)>Date.now());
-  return `<div class="lbr srv ${me?'me':''}" ${me?'':`data-pcard="${esc(p.id)}"`}><span class="rk ${wkm?(p.rank<=3?'rw1':p.rank<=10?'rw2':''):(p.rank<=3?'rw1':p.rank<=20?'rw2':p.rank<=50?'rw3':'')}">${p.rank}</span><canvas width="64" height="64" data-lb="${c.id}" ${me?'data-me="1"':`data-pid="${esc(p.id||'')}"`}></canvas><span class="ln">${esc(p.name)}${me?` <small>(${L('Sen','You')})</small>`:''}<em>${L('Güç','Power')} ${p.power|0}${me?'':` · <i class="ost" data-ost="${esc(p.id)}"></i>`}</em></span><span class="lt ${wkm?'wkt':''}">${ico('cup')}${wkm?'+'+(p.week_score|0):p.trophies|0}</span>${me?'<span></span>':`<button class="dlb ${left>0&&!sh?'':'off'} ${sh?'shd':''}" data-duel="${esc(p.id)}" aria-label="${L('Düello','Duel')}">${sh?'<i class="shb"></i>':ico('swords','')}</button>`}</div>`;
+  return `<div class="lbr srv ${me?'me':''}" ${me?'':`data-pcard="${esc(p.id)}"`}><span class="rk ${wkm?(p.rank<=3?'rw1':p.rank<=10?'rw2':''):(p.rank<=3?'rw1':p.rank<=20?'rw2':p.rank<=50?'rw3':'')}">${p.rank}</span><canvas width="64" height="64" data-lb="${c.id}" ${me?'data-me="1"':`data-pid="${esc(p.id||'')}"`}></canvas><span class="ln">${esc(p.name)}${me?` <small>(${L('Sen','You')})</small>`:''}<em>${L('Güç','Power')} ${p.power|0}${me?'':` · <i class="ost" data-ost="${esc(p.id)}"></i>`}</em></span><span class="lt ${wkm?'wkt':''}">${ico('cup')}${wkm?'+'+(p.week_score|0):p.trophies|0}</span>${me?'<span></span>':`${(()=>{const dn=window.SGdlDone&&SGdlDone(p.id);return `<button class="dlb ${left>0&&!sh&&!dn?'':'off'} ${sh?'shd':''} ${dn?'dldone':''}" data-duel="${esc(p.id)}" aria-label="${L('Düello','Duel')}">${sh?'<i class="shb"></i>':dn?'✓':ico('swords','')}</button>`})()}`}</div>`;
 }
 const liveBtn=()=>`<div class="lvrow"><button class="btn btn-green lvgo" id="goFind"><span class="lvl"><i class="live-dot"></i>⚔️ ${L('RAKİP BUL','FIND OPPONENT')}</span></button><button class="btn btn-dark lvgo frgo" id="goFriends"><span class="lvl"><i class="lvi lvi-friends"></i> ${L('ARKADAŞLAR','FRIENDS')}</span></button></div>`;
 const perSeg=()=>`<div class="lbper" role="group"><button data-lbp="month" class="${lbPer==='month'?'on':''}">${L('Aylık','Monthly')}</button><button data-lbp="week" class="${lbPer==='week'?'on':''}">${L('Haftalık','Weekly')}</button></div>`;
@@ -10205,8 +10205,11 @@ document.addEventListener('click',e=>{
   const pc=e.target.closest('[data-pcard]');if(pc&&window.SGMod&&cache){const p=cache.list.find(x=>x.id===pc.dataset.pcard)||(cache.near||[]).find(x=>x.id===pc.dataset.pcard)||(wk&&wk.list||[]).find(x=>x.id===pc.dataset.pcard)||(wk&&wk.near||[]).find(x=>x.id===pc.dataset.pcard);if(p)SGMod.playerCard({id:p.id,name:p.name,char:p.char_id,trophies:p.trophies,power:p.power,lvl:p.lvl},{duel:true,ctx:'leaderboard'})}
 });
 
+window.SGdlDay=()=>new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+window.SGdlDone=id=>{try{const t=S.dlT;return !!(t&&t.d===SGdlDay()&&t.ids&&t.ids.includes(id))}catch(e){return false}};
+window.SGdlMark=id=>{try{let t=S.dlT;if(!t||t.d!==SGdlDay())t={d:SGdlDay(),ids:[]};if(!t.ids.includes(id))t.ids.push(id);S.dlT=t;save()}catch(e){}};
 function confirmDuel(id){
-  if(!cache)return;const p=cache.list.find(x=>x.id===id)||(cache.near||[]).find(x=>x.id===id)||(wk&&wk.list||[]).find(x=>x.id===id)||(wk&&wk.near||[]).find(x=>x.id===id);if(!p)return;
+  if(!cache)return;if(SGdlDone(id)){sgAlert(L('Bu oyuncuyla bugün zaten düello yaptın. Yarın tekrar meydan okuyabilirsin.','You already dueled this player today. You can challenge them again tomorrow.'),L('Düello','Duel'));return}const p=cache.list.find(x=>x.id===id)||(cache.near||[]).find(x=>x.id===id)||(wk&&wk.list||[]).find(x=>x.id===id)||(wk&&wk.near||[]).find(x=>x.id===id);if(!p)return;
   const left=99;
   if(p.shield_until&&Date.parse(p.shield_until)>Date.now()){sgAlert(L(...ERR.defender_shielded),L('Koruma Kalkanı','Protection Shield'));return}
   if(left<=0){toast(L(...ERR.no_duels_left));return}
@@ -10216,15 +10219,15 @@ function confirmDuel(id){
   ov.innerHTML=`<div class="card duelc"><h2 class="res-title" style="font-size:28px">${L('Düello','Duel')}</h2>
     <div class="vs"><div><canvas width="120" height="120" id="dcMe"></canvas><b>${esc(S.name)}</b><small>${L('Güç','Power')} ${myPw} · ${ico('cup')}${S.trophies|0}</small></div><span class="vsx">VS</span><div><canvas width="120" height="120" id="dcOp"></canvas><b>${esc(p.name)}</b><small>${L('Güç','Power')} ${p.power|0} · ${ico('cup')}${p.trophies|0}</small></div></div>
     <div class="dstake"><span class="win">${L('Kazanırsan','Win')} <b>+${dl.win}</b> ${ico('cup')}</span><span class="lose">${L('Kaybedersen','Lose')} <b>−${dl.lose}</b> ${ico('cup')}</span></div>${_dg?`<p class="dnote">${L('Kazanırsan','If you win')} <b>+${_dg}</b> ${ico('coin')}</p>`:`<p class="dnote">${L('Bu rakip sıralamada senden 5 sıradan fazla aşağıda: altın kazanılmaz.','This rival is more than 5 places below you: no gold.')}</p>`}
-    <p class="dnote">${L('Kalan düello hakkı','Duels left')}: <b>${left}/5</b></p>
+    
     <div class="pclinks"><button class="plink" id="dcRep">${L('Şikâyet et','Report')}</button><span>·</span><button class="plink" id="dcBlk">${L('Engelle','Block')}</button></div>
-    <div class="row"><button class="btn btn-dark" id="dcNo">${L('Vazgeç','Cancel')}</button><button class="btn btn-gold" id="dcGo">${L('SAVAŞ','FIGHT')}</button></div></div>`;
+    <div class="row"><button class="btn btn-dark" id="dcNo">${L('Vazgeç','Cancel')}</button><button class="btn btn-gold" id="dcGo">${L('SAVAŞ','FIGHT')} <span class="en1"><img src="mk/en_icon.webp" alt="">1</span></button></div></div>`;
   try{drawPortrait($('dcMe'),myLook());drawPortrait($('dcOp'),(()=>{const lk=window.SGLooks&&SGLooks.get(p.id);return lk?lookFrom(chOf(lk.char||p.char_id),lk.eq||{},TEAM_B):{...starterLook(chOf(p.char_id)),team:TEAM_B}})())}catch(e){}
   $('dcNo').onclick=()=>{ov.hidden=true};
   $('dcRep').onclick=()=>window.SGMod&&SGMod.report({id:p.id,name:p.name},'duel');$('dcBlk').onclick=()=>window.SGMod&&SGMod.block({id:p.id,name:p.name});
   $('dcGo').onclick=async()=>{const b=$('dcGo');b.disabled=true;b.textContent=L('Bağlanıyor…','Connecting…');
-    try{const res=await C.rpc('start_duel',{p_defender:id});ov.hidden=true;lastLeft=res.left;if(cache){cache.st.left=res.left;cache.st.used=5-res.left}duelFight(res)}
-    catch(err){ov.hidden=true;sgAlert(errMsg(err));if(/no_duels_left|already_dueled/.test(err.message))load(true)}};
+    try{const res=await C.rpc('start_duel',{p_defender:id});SGdlMark(id);ov.hidden=true;lastLeft=res.left;if(cache){cache.st.left=res.left;cache.st.used=5-res.left}duelFight(res)}
+    catch(err){ov.hidden=true;sgAlert(errMsg(err));if(/already_dueled/.test(err.message)){SGdlMark(id);render()}if(/no_duels_left|already_dueled/.test(err.message))load(true)}};
 }
 
 /* Rakibin kayıtlı gladyatöründen dövüşçü kur */
@@ -11082,8 +11085,8 @@ function playerCard(p,opt={}){
   const ov=$('chestOv');ov.hidden=false;/* 1.2.1: kart alttaki menünün üstünde biter, menü kullanılabilir kalır */try{const bn=document.querySelector('.bnav');let h=0;if(bn&&!bn.hidden&&bn.offsetParent!==null){const pb=bn.querySelector('.playbtn'),top=Math.min(bn.getBoundingClientRect().top,pb?pb.getBoundingClientRect().top:1e9),H=(ov.parentElement||document.body).getBoundingClientRect().bottom;h=Math.max(0,Math.round(H-top+6))}document.documentElement.style.setProperty('--bnh',h+'px')}catch(e){}const blocked=isBlocked(p.id);
   ov.innerHTML=`<div class="card plcard"><div class="pcport"><canvas width="160" height="160" id="pcPort"></canvas></div><h2 class="res-title" style="font-size:26px">${esc(p.name)}</h2>
     <p class="dnote">${ico('cup')} ${p.trophies|0}${p.power?` · ${L('Güç','Power')} ${p.power|0}`:''}${p.lvl?` · ${L('Sv.','Lv.')} ${p.lvl}`:''}</p><div class="wrbox" data-wrid="${esc(p.id||'')}" data-me="${p.is_me?1:0}"></div><div class="pcssn" data-sid="${esc(p.id||'')}"></div>
-    ${opt.duel&&!blocked?`<button class="btn btn-gold wide" id="pcDuel">${ico('swords','')} ${L('DÜELLO','DUEL')}</button>`:''}
-    ${!blocked&&window.SGLive&&p.id&&!p.is_me?(()=>{const on=SGLive.isOnline(p.id),bz=on&&SGLive.isBusy&&SGLive.isBusy(p.id),fr=SGLive.isFriend(p.id);return `<p class="pcon ${bz?'busy':on?'on':''}">${bz?L('● Maçta','● In a match'):on?L('● Çevrimiçi','● Online'):L('○ Çevrimdışı','○ Offline')}</p><div class="row">${(()=>{const rs=SGLive.reqStatus?SGLive.reqStatus(p.id):(fr?'friend':'none');return rs==='friend'?`<button class="btn btn-dark" id="pcFr" disabled>✓ ${L('Arkadaş','Friend')}</button>`:rs==='sent'?`<button class="btn btn-dark" id="pcFr" disabled>${L('İstek gönderildi','Request sent')}</button>`:rs==='received'?`<button class="btn btn-gold" id="pcFr" data-acc="1">${L('İsteği kabul et','Accept request')}</button>`:`<button class="btn btn-dark" id="pcFr">${L('+ Arkadaş ekle','+ Add friend')}</button>`})()}<button class="btn btn-green" id="pcCh" ${on?'':'disabled'}>${L('Canlı meydan oku','Live challenge')}</button></div>${bz?`<p class="pcoff">${L('Daha sonra tekrar meydan okuyabilirsin','You can challenge them again later')}</p>`:on?'':`<p class="pcoff">${L('Çevrimiçi olunca meydan okuyabilirsin','You can challenge when they are online')}</p>`}`})():''}
+    ${opt.duel&&!blocked?`${window.SGdlDone&&SGdlDone(p.id)?`<button class="btn btn-dark wide" id="pcDuel" disabled>✓ ${L('Bugün düello yaptın','Dueled today')}</button>`:`<button class="btn btn-gold wide" id="pcDuel">${ico('swords','')} ${L('DÜELLO','DUEL')} <span class="en1"><img src="mk/en_icon.webp" alt="">1</span></button>`}`:''}
+    ${!blocked&&window.SGLive&&p.id&&!p.is_me?(()=>{const on=SGLive.isOnline(p.id),bz=on&&SGLive.isBusy&&SGLive.isBusy(p.id),fr=SGLive.isFriend(p.id);return `<p class="pcon ${bz?'busy':on?'on':''}">${bz?L('● Maçta','● In a match'):on?L('● Çevrimiçi','● Online'):L('○ Çevrimdışı','○ Offline')}</p><div class="row">${(()=>{const rs=SGLive.reqStatus?SGLive.reqStatus(p.id):(fr?'friend':'none');return rs==='friend'?`<button class="btn btn-dark" id="pcFr" disabled>✓ ${L('Arkadaş','Friend')}</button>`:rs==='sent'?`<button class="btn btn-dark" id="pcFr" disabled>${L('İstek gönderildi','Request sent')}</button>`:rs==='received'?`<button class="btn btn-gold" id="pcFr" data-acc="1">${L('İsteği kabul et','Accept request')}</button>`:`<button class="btn btn-dark" id="pcFr">${L('+ Arkadaş ekle','+ Add friend')}</button>`})()}<button class="btn btn-green" id="pcCh" ${on?'':'disabled'}>${L('Canlı meydan oku','Live challenge')} <span class="en1"><img src="mk/en_icon.webp" alt="">1</span></button></div>${bz?`<p class="pcoff">${L('Daha sonra tekrar meydan okuyabilirsin','You can challenge them again later')}</p>`:on?'':`<p class="pcoff">${L('Çevrimiçi olunca meydan okuyabilirsin','You can challenge when they are online')}</p>`}`})():''}
     <div class="row"><button class="btn btn-dark" id="pcRep">${L('Şikâyet et','Report')}</button><button class="btn ${blocked?'btn-green':'danger'}" id="pcBlk">${blocked?L('Engeli kaldır','Unblock'):L('Engelle','Block')}</button></div>
     <button class="btn btn-dark wide" id="pcClose">${L('Kapat','Close')}</button></div>`;
   try{drawPortrait($('pcPort'),(()=>{const lk=window.SGLooks&&p.id&&SGLooks.get(p.id);return lk?lookFrom(chOf(lk.char||p.char),lk.eq||{},TEAM_B):{...starterLook(chOf(p.char)),team:TEAM_B}})())}catch(e){}
@@ -13458,6 +13461,7 @@ const css=document.createElement('style');css.textContent=`
 small.stl{display:flex!important;flex-direction:column;align-items:inherit;gap:1px;line-height:1.25}small.stl span{display:block;white-space:nowrap}
 .lbtns .sten1{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:1px 8px 1px 3px;border-radius:12px;background:rgba(0,0,0,.35);font-size:.8em;vertical-align:middle}.lbtns .sten1 img{width:22px;height:22px;object-fit:contain}
 @keyframes enfl{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 3px #ffd34a,0 0 22px rgba(255,200,60,.8)}}.shopit.enit.enflash{animation:enfl 1.6s ease 2}
+.en1{display:inline-flex;align-items:center;gap:1px;margin-left:5px;padding:1px 7px 1px 2px;border-radius:11px;background:rgba(0,0,0,.35);font-size:.82em;vertical-align:middle;line-height:1}.en1 img{width:20px;height:20px;object-fit:contain}.dlb.dldone{color:#9fd88a;font-weight:700}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
