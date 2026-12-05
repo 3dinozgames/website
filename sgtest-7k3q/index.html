@@ -11041,7 +11041,7 @@ window.SGpcLayout=function(ov,p,opt){const frm=!opt||opt.ctx!=='leaderboard';con
       if(o.__pb!==pad){o.__pb=pad;if(pad)o.style.setProperty('padding-bottom',pad+'px','important');else o.style.removeProperty('padding-bottom')}
       const c=[...o.children].filter(x=>x.offsetHeight>60).sort((a,b)=>b.offsetHeight-a.offsetHeight)[0];if(!c)continue;
       const pt=parseFloat(cs.paddingTop)||0,pbx=parseFloat(getComputedStyle(o).paddingBottom)||0,av=o.clientHeight-pt-pbx;if(av<120)continue;
-      c.style.zoom='';c.style.setProperty('max-height','none','important');const nat=Math.max(c.offsetHeight,c.scrollHeight);let z=1;if(nat>av-4)z=Math.max(.8,(av-4)/nat);
+      c.style.zoom='';c.style.setProperty('max-height','none','important');const nat=Math.max(c.offsetHeight,c.scrollHeight);let z=1;if(nat>av-4)z=Math.max(c.classList.contains('settings')?.95:.8,(av-4)/nat);/* Ayarlar küçülmesin: gerekirse kayar */
       c.style.zoom=z<1?String(Math.floor(z*1000)/1000):'';c.style.setProperty('max-height',Math.floor((av-4)/(z||1))+'px','important');if(nat*z>av-4){c.style.setProperty('overflow-y','auto','important');c.style.webkitOverflowScrolling='touch'}}
   }catch(e){}}
   setInterval(tick,250);window.addEventListener('resize',tick);window.SGfitTick=tick;
@@ -18678,19 +18678,19 @@ function draw(){const c=CHARS.find(x=>x.id===pickSel)||CHARS[0],rc=ROLEC[c.role]
   ready=false;loop()}
 function tree(v){try{const X=SGVitrin.VT.S&&SGVitrin.VT.S.userData.xtree;if(X)X.visible=v}catch(e){}}
 /* ilk açılışta 3 adımlık çok kısa eğitim */
-function tut(){try{if(localStorage.getItem('sg.pkTut'))return}catch(e){return}if(document.getElementById('pkTut'))return;
+function tut(){try{if(localStorage.getItem('sg.pkTut2'))return}catch(e){return}if(document.getElementById('pkTut'))return;
   const steps=[{q:'.pkst',t:L('Sağa sola kaydır ya da oklara dokun: tüm gladyatörleri gez.','Swipe or tap the arrows to browse all gladiators.')},
     {q:'.pkpn',t:L('Seçmeden önce özelliklerine ve yeteneklerine bak. Her gladyatör farklı savaşır; seni rakiplerinden bu ayıracak.','Check their stats and skills before you choose. Each gladiator fights differently; this is what sets you apart.')},
     {q:'.pkgo',t:L('Beğendiğini seç ve arenaya gir!','Pick your favourite and enter the arena!')}];
   let k=0;const o=document.createElement('div');o.id='pkTut';document.body.appendChild(o);
   const show=()=>{const a=document.getElementById('pkA'),el=a&&a.querySelector(steps[k].q);if(!el){o.remove();return}const r=el.getBoundingClientRect(),ar={height:innerHeight},top=r.top,below=top<ar.height*.45;
     o.innerHTML=`<i class="pkhl" style="left:${r.left-4}px;top:${top-4}px;width:${r.width+8}px;height:${r.height+8}px"></i><div class="pkbb ${below?'dn':'up'}" style="${below?`top:${top+r.height+14}px`:`bottom:${ar.height-top+14}px`}"><small>${k+1} / ${steps.length}</small><p>${steps[k].t}</p><b>${k<steps.length-1?L('Dokun, devam et','Tap to continue'):L('Anladım','Got it')}</b></div>`};
-  o.onclick=e=>{e.stopPropagation();if(++k>=steps.length){o.remove();try{localStorage.setItem('sg.pkTut','1')}catch(_){}try{window.SGAn&&SGAn.ev('pick_tut_done',{})}catch(_){}return}show()};show()}
+  o.onclick=e=>{e.stopPropagation();if(++k>=steps.length){o.remove();try{localStorage.setItem('sg.pkTut2','1')}catch(_){}try{window.SGAn&&SGAn.ev('pick_tut_done',{})}catch(_){}return}show()};show()}
 function stop(){{const t=document.getElementById('pkTut');if(t)t.remove()}cancelAnimationFrame(raf);raf=0;window.__vtYaw=null;tree(true)}
 function loop(){cancelAnimationFrame(raf);let last=0;const step=now=>{const p=document.getElementById('pick'),st=document.querySelector('#pkA .pkst');if(!p||p.hidden||!st||!document.body.contains(st)){stop();return}
     raf=requestAnimationFrame(step);if(now-last<30)return;last=now;
     if(!(window.SGVitrin&&typeof MX!=='undefined'&&MX.ready))return;const Lk=look(pickSel);
-    const spl=document.getElementById('splash'),nsE=document.getElementById('nameStep'),spOn=!!document.getElementById('sgBoot')||!!(spl&&!spl.classList.contains('out'))||!!(nsE&&!nsE.hidden)||!S.name;if(spOn||document.getElementById('pkTut'))t0=now;if(ready&&!spOn&&!tutAsk){tutAsk=1;tut()}window.__vtYaw=ready?(now-t0)/1000*SPD:0;
+    const spl=document.getElementById('splash'),nsE=document.getElementById('nameStep'),vis=e=>!!(e&&e.isConnected&&!e.hidden&&!e.classList.contains('out')&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().height>0),spOn=vis(document.getElementById('sgBoot'))||vis(spl)||!!(nsE&&!nsE.hidden)||!S.name;if(spOn||document.getElementById('pkTut'))t0=now;if(ready&&!spOn&&!tutAsk){tutAsk=1;tut()}window.__vtYaw=ready?(now-t0)/1000*SPD:0;
     tree(false);try{SGVitrin.draw(st,Lk)}catch(e){}
     const V=SGVitrin.VT;if(!ready&&V&&V.M&&V.lastL===Lk&&V.key){ready=true;t0=now;window.__vtYaw=0;try{SGVitrin.draw(st,Lk)}catch(e){}st.classList.add('rdy')}};
   raf=requestAnimationFrame(step)}
@@ -18698,9 +18698,9 @@ const orig=window.renderPick;
 window.renderPick=renderPick=function(){try{renderName()}catch(e){}if(!pickSel)pickSel=(S.char&&CHARS.some(c=>c.id===S.char))?S.char:'maximus';try{const g=document.getElementById('pickGo');if(g)g.disabled=false}catch(e){}draw()};
 const css=document.createElement('style');css.textContent=`
 #pick.pka>.pick-head,#pick.pka>.pick-grid,#pick.pka>.pick-info,#pick.pka>footer.cta{display:none!important}
-#pkA{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);background-color:#1c120b;background-size:cover;background-position:center;color:#f3e2c2;overflow:hidden}
+#pkA{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 2px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);background-color:#1c120b;background-size:cover;background-position:center;color:#f3e2c2;overflow:hidden}
 #pkA>*{width:100%;max-width:520px;align-self:center;box-sizing:border-box}
-#pkA .pkh{position:relative;z-index:3;margin:0;text-align:center;font:400 24px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
+#pkA .pkh{position:relative;z-index:3;margin:-4px 0 0;line-height:1;text-align:center;font:400 24px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
 #pkA .pkh small{display:block;font:600 12.5px var(--body,Rubik,sans-serif);color:#e8d6b6;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:2px}
 #pkA .pkst{position:relative;flex:1;min-height:180px;touch-action:pan-y}
 #pkA .pkst #vtr{position:absolute!important;top:-78px;bottom:-52px;left:-150px;right:-150px;width:calc(100% + 300px)!important;height:calc(100% + 130px)!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;pointer-events:none;opacity:0;transition:opacity .35s}
