@@ -5929,7 +5929,7 @@ function render(){
   $('goBtn').innerHTML=`${ico('swords','')}${typeof LANG!=='undefined'&&LANG!=='tr'?'FIGHT':'SAVAŞ'}`;/* 1.1.2: butonda yalnızca kılıç + yazı */$('goBtn').disabled=window.SGLevels&&S.tut!==1?false:S.gold<f;
   document.querySelectorAll('.nb.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===tab));
   $('tabbody').innerHTML=tab==='gear'?gearHTML():tab==='rank'?rankHTML():tab==='live'?(window.liveHTML?liveHTML():''):tab==='friends'?(window.friendsHTML?friendsHTML():''):tab==='shop'?shopHTML():heroHTML();
-  bindTab();try{fitLines()}catch(e){}
+  bindTab();try{fitLines()}catch(e){}try{if((tab==='hero'||tab==='gear')&&window.SGVitrin){const c=$('pv'),stg=c&&c.parentNode,V=SGVitrin.VT;if(stg&&V&&V.r&&V.M&&!V.fail&&!V.lost&&SGVitrin.draw(stg,myLook())){c.style.visibility='';const vs=stg.querySelector('.vsil');if(vs)vs.remove();if(stg.querySelector('.vsum')&&typeof vReveal==='function')vReveal(stg)}}}catch(e){}
 }
 const RND_NAMES=['Marcus','Tiberius','Flavius','Cassia','Decimus','Aurelia','Varro','Corvus','Livia','Titus','Severa','Draco','Nero','Lucia','Felix','Rufus'];
 function renderName(){const st=$('nameStep');const need=!S.name;st.hidden=!need;if(!need)return;document.querySelectorAll('.lbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG))}
@@ -5989,7 +5989,7 @@ function heroHTML(){
   const slot=k=>{const it=eq[k],sl=SLOTS.find(x=>x.k===k),off=false,up=it&&it.xset?'':window.slotUpgrade?slotUpgrade(k):'';return `<button class="slot2 ${it?'r'+it.rar:''} ${off?'off':''}" data-goslot="${k}" aria-label="${sl.n}">${up?`<span class="upar slt ${up==='pot'?'pot':''}"></span>`:''}${it?`<canvas width="140" height="140" data-icon="${it.id}"></canvas>`:`<span class="ph"><i class="fbi fbi-${k} phi"></i></span>`}<span class="sl">${off?'Çift silah':it?it.name:sl.n}</span></button>`};
   const st4=k=>{const d=s[k]-bs[k];return `<div class="st4" style="--sc:${SCOL[k]}"><span class="ic">${ico('s'+k,'')}</span><div class="v">${s[k]}${d?`<b class="${d<0?'neg':''}">${d>0?'+':''}${d}</b>`:''}</div><div class="l">${STN[k]}</div></div>`};
   return `<div class="page hero">
-    <div class="htop"><div><div class="hname">${c.n}</div><div class="htitle">${c.t}</div></div><div class="hrt"><span class="hen" data-enchip>${window.SGEn?SGEn.chipHTML():''}</span><span class="stylechip">${ico(cls==='sword_shield'?'kalkan':'silah','')}${cl.n}</span></div></div>
+    <div class="htop"><div><div class="hname">${c.n}</div><div class="htitle">${c.t}</div></div><div class="hrt"><span class="hen" data-enchip>${window.SGEn?SGEn.chipHTML():''}</span></div></div>
     <div class="doll"><div class="dcol">${slot('kask')}${slot('silah')}${slot('aks')}</div>
       <div class="stage2"><canvas id="pv" width="360" height="360"></canvas><span class="pw"><small>GÜÇ</small>${power(s)}${(()=>{const b=impSetPct(eq)||xsetPct(eq),c=cosPct(),t=Math.round((b+c)*100);return t?`<em class="pwset" title="${LANG!=='tr'?'Bonus: all stats +'+t+'%':'Bonus: tüm özellikler +%'+t}">${b?'SET':'BONUS'} +${t}%</em>`:''})()}</span></div>
       <div class="dcol">${slot('zirh')}${chestChip()}</div></div>
@@ -13508,6 +13508,8 @@ small.stl{display:flex!important;flex-direction:column;align-items:inherit;gap:1
 #fpOv .fpval{margin:6px 0;color:#f3dcb0}#fpOv .fpval s{opacity:.7}#fpOv .fpval b{color:#7dff6a;font-size:18px}#fpOv .fpnote{display:block;margin-top:6px;font-size:10.5px;color:#b99a70}
 .page.hero .htop .hrt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.page.hero .hen .enchip{transform:scale(.86);transform-origin:right center;margin:-3px 0}
 .en0{display:inline-flex;align-items:center;margin-left:5px;padding:2px 7px;border-radius:10px;background:rgba(0,0,0,.3);font-size:.72em;color:#d9ffcc;white-space:nowrap}.lbtns .sten1.fr{font-size:.62em!important;white-space:nowrap}
+.page.hero .hwr small{font-size:.8em;opacity:.85;margin-left:2px}
+#menu .page.hero .wrchip{top:32px!important}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
