@@ -10842,7 +10842,7 @@ function abortMatch(msg){
   if(ROOM){ROOM.ready={me:false,opp:false}}
   showScreen('menu');tab='live';render();
   const ov=$('chestOv');ov.hidden=false;
-  ov.innerHTML=`<div class="card"><h2 class="res-title" style="font-size:26px">${L('Maç yarıda kaldı','Match interrupted')}</h2><p class="reason">${msg}<br>${L('Maç sayılmadı, hakkın gitmedi.','The match was not counted and did not use a match.')}</p><div class="row"><button class="btn btn-green wide" id="abOk">${L('TAMAM','OK')}</button></div></div>`;
+  ov.innerHTML=`<div class="card"><h2 class="res-title" style="font-size:26px">${L('Maç yarıda kaldı','Match interrupted')}</h2><p class="reason">${msg}<br>${L('Maç sayılmadı, enerjin iade edildi.','The match was not counted, your energy was refunded.')}</p><div class="row"><button class="btn btn-green wide" id="abOk">${L('TAMAM','OK')}</button></div></div>`;
   $('abOk').onclick=()=>{ov.hidden=true};
 }
 /* Sonuç */
@@ -10904,7 +10904,7 @@ window.SGDeclined=function(n){const msg=()=>toast(esc(n)+' '+L('daveti reddetti'
 /* 1.2.7: SAVAŞ 1v1 gerçek oyuncu eşleşmesi. Live Arena hakkı ve veritabanı kullanılmaz; yalnızca Realtime kanalları.
    Kuyruk: lig başına bir kanal; benzer güçteki oyuncu tercih edilir; küçük kimlikli taraf davet eder (oda sahibi olur).
    Ödül/enerji bot maçıyla aynıdır. Bağlantı koparsa kalan oyuncu kazanır, kopan oyuncu kupa kaybetmez. */
-const MMT=(/github\.io$/.test(location.hostname)||location.port==='8765')?'t_':'';
+const MMT=((/github\.io$/.test(location.hostname)||location.port==='8765')&&!/mmlive=1/.test(location.search))?'t_':'';
 let MMQ=null;
 function mmMid(){if(window.__mmid)return window.__mmid;try{if(C.session&&C.session.user)return C.session.user.id}catch(e){}let k='';try{k=localStorage.getItem('sg_mmid')||'';if(!k){k='g'+Math.random().toString(36).slice(2,12);localStorage.setItem('sg_mmid',k)}}catch(e){k='g'+Math.random().toString(36).slice(2,12)}return k}
 function mmMe(){let pw=0,eq={};try{pw=power(stats())}catch(e){}try{eq=eqItems()}catch(e){}
@@ -18432,7 +18432,7 @@ wrap();setInterval(wrap,1000);
 const go=(fn)=>{tab='live';try{render()}catch(e){}setTimeout(()=>{try{fn()}catch(e){}},60)};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('#goFind')){e.stopPropagation();e.preventDefault();go(()=>{const b=$('lvFind');if(b&&!b.disabled)b.click()});return}
-  if(t.closest('#frCreate')){e.stopPropagation();go(()=>{const b=$('lvCreate');if(b&&!b.disabled)b.click();else toast&&toast(L('Bugünkü canlı düello hakkın bitti','No live duels left today'))});return}
+  if(t.closest('#frCreate')){e.stopPropagation();go(()=>{const b=$('lvCreate');if(b&&!b.disabled)b.click()});return}
   if(t.closest('#frJoin')){e.stopPropagation();const v=(($('frCode')||{}).value||'').trim().toUpperCase();if(v.length!==6){try{toast(L('Kod 6 karakter olmalı','Code must be 6 characters'))}catch(x){}return}
     go(()=>{const i=$('lvCode'),b=$('lvJoin');if(i)i.value=v;if(b&&!b.disabled)b.click()});return}},true);
 const css=document.createElement('style');css.textContent=`
