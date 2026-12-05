@@ -18717,7 +18717,8 @@ const orig=window.renderPick;
 window.renderPick=renderPick=function(){try{renderName()}catch(e){}if(!pickSel)pickSel=(S.char&&CHARS.some(c=>c.id===S.char))?S.char:'maximus';try{const g=document.getElementById('pickGo');if(g)g.disabled=false}catch(e){}draw()};
 const css=document.createElement('style');css.textContent=`
 #pick.pka>.pick-head,#pick.pka>.pick-grid,#pick.pka>.pick-info,#pick.pka>footer.cta{display:none!important}
-#pkA{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:calc(var(--safeT,0px) + 2px) 14px calc(var(--safeB,0px) + 12px);background-color:#1c120b;background-size:cover;background-position:center;color:#f3e2c2;overflow:hidden}
+#pick.pka{overflow:visible!important}
+#pkA{position:absolute;top:calc(-1 * var(--safeT,0px));bottom:calc(-1 * var(--safeB,0px));left:0;right:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:calc(var(--safeT,0px) + 2px) 14px calc(var(--safeB,0px) + 12px);background-color:#1c120b;background-size:cover;background-position:center;color:#f3e2c2;overflow:hidden}
 #pkA>*{width:100%;max-width:520px;align-self:center;box-sizing:border-box}
 #pkA .pkh{position:relative;z-index:3;margin:-4px 0 0;line-height:1;text-align:center;font:400 24px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
 #pkA .pkh small{display:block;font:600 12.5px var(--body,Rubik,sans-serif);color:#e8d6b6;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:2px}
