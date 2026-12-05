@@ -18536,7 +18536,7 @@ const css=document.createElement('style');css.textContent=`
 
 /* ---------- 1.2.6: Live Arena → Arkadaşlar sekmesi; Sıralama'da Rakip Bul ---------- */
 (function(){const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t,$=id=>document.getElementById(id);
-const roomBox=()=>`<div class="frroom"><div class="frhd"><span class="frhi">🤝</span><div><b>${L('DOSTLUK ODASI','FRIENDLY ROOM')}</b><small><img src="mk/en_icon.webp" alt="">${L('Enerji harcamaz','No energy used')} · ${L('ödülsüz','no rewards')}</small></div></div><div class="frjn"><button class="btn btn-gold frcr" id="frCreate">${L('ODA KUR','CREATE')}</button><input id="frCode" maxlength="6" placeholder="${L('ODA KODU','ROOM CODE')}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-green" id="frJoin">${L('KATIL','JOIN')}</button></div><span class="frlb">${L('ARKADAŞ EKLE','ADD FRIEND')}</span></div>`;
+const roomBox=()=>`<div class="frroom"><div class="frhd"><img class="frhi" src="mk/fr_hand.webp" alt=""><div><b>${L('DOSTLUK ODASI','FRIENDLY ROOM')}</b><small><img src="mk/en_icon.webp" alt="">${L('Enerji harcamaz','No energy used')} · ${L('ödülsüz','no rewards')}</small></div></div><div class="frjn"><button class="btn btn-gold frcr" id="frCreate">${L('ODA KUR','CREATE')}</button><input id="frCode" maxlength="6" placeholder="${L('ODA KODU','ROOM CODE')}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-green" id="frJoin">${L('KATIL','JOIN')}</button></div><span class="frlb">${L('ARKADAŞ EKLE','ADD FRIEND')}</span></div>`;
 function wrap(){const f=window.friendsHTML;if(typeof f!=='function'||f.__room)return;const g=function(){let h=f.apply(this,arguments);try{const k='<section class="panel frtop">';const i=h.indexOf(k);if(i>=0&&h.indexOf('frroom')<0){const j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+roomBox()+h.slice(j)}}catch(e){}return h};g.__room=1;window.friendsHTML=g}
 wrap();setInterval(wrap,1000);
 const go=(fn)=>{tab='live';try{render()}catch(e){}setTimeout(()=>{try{fn()}catch(e){}},60)};
@@ -18550,8 +18550,8 @@ const css=document.createElement('style');css.textContent=`
 .frp .frtop{padding:8px 10px 10px!important;flex:none!important}
 .frp .frtop .ribbon{display:none!important}
 .frroom{display:flex;flex-direction:column;gap:5px}
-.frroom .frhd{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:12px;border:2px solid #173d10;background:linear-gradient(#3f9a2a,#22661a);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #0e2a08}
-.frroom .frhi{font-size:24px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.frroom .frhd{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;min-height:68px;padding:7px 10px 7px 100px;border-radius:12px;border:2px solid #173d10;background:linear-gradient(#3f9a2a,#22661a);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #0e2a08}
+.frroom .frhi{position:absolute;left:6px;bottom:-2px;height:74px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .frroom .frhd b{display:block;font:400 18px/1.05 var(--display);color:#fff;letter-spacing:.5px;text-shadow:0 2px 0 #0e3a08}
 .frroom .frhd small{display:flex;align-items:center;gap:4px;margin-top:2px;font:700 12.5px/1.1 var(--body,sans-serif);color:#e6ffd8}
 .frroom .frhd small img{width:16px;height:16px;object-fit:contain;filter:grayscale(1) brightness(1.6);opacity:.85;position:relative}
