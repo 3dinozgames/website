@@ -15516,7 +15516,7 @@ function post(){const pg=document.querySelector('#tabbody .page.rankp');if(!pg||
   const db=pg.querySelector('.duelbar'),ft=pg.querySelector('.lbfoot');if(db&&ft&&!ft.querySelector('.mydl')){const n=db.querySelectorAll('.pips3 i.on').length;
     const b=document.createElement('button');b.className='mydl';b.id='defLog';b.setAttribute('aria-label',L('Savunma kayıtları','Defense log'));b.innerHTML=`🛡️ ${L('Savunma kayıtları','Defense log')}`;
     const old=db.querySelector('#defLog');if(old)old.removeAttribute('id');const oa=db.querySelector('#actBtn');if(oa)oa.removeAttribute('id');
-    const a=document.createElement('button');a.className='mydl';a.id='actBtn';a.innerHTML=`👥 ${L('Aktif','Active')}<span class="actn"></span>`;ft.insertBefore(a,ft.children[1]||null);ft.insertBefore(b,a)}
+    ft.insertBefore(b,ft.children[1]||null)}
   /* podyum: liste kaydırılınca küçülür, en üste dönünce geri gelir */
   const l=pg.querySelector('.srvlist');if(l&&pg.querySelector('.podp')){const chk=()=>{const c=l.scrollTop>16;if(c!==pg.classList.contains('col'))pg.classList.toggle('col',c)};l.addEventListener('scroll',chk,{passive:true});
     let ty=0;l.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});l.addEventListener('touchmove',e=>{if(l.scrollTop<=0&&e.touches[0].clientY-ty>30)pg.classList.remove('col')},{passive:true});setTimeout(chk,150)}
