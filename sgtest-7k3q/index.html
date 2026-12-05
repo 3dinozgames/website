@@ -10041,7 +10041,7 @@ function showAuthSheet(onGuest){
 const GP_LV=[5,10,15,20];
 function gpIdle(){try{const h=id=>{const e=document.getElementById(id);return !e||e.hidden};
   return !document.getElementById('splash')&&!h('menu')&&h('game')&&h('result')&&h('chestOv')&&!document.querySelector('.sgTip')&&![...document.querySelectorAll('.overlay')].some(o=>!o.hidden&&o.id!=='gpOv')&&S.pendChest==null&&!(S.chq&&S.chq.length)&&document.visibilityState==='visible'}catch(e){return false}}
-function gpDue(){if(!ON||sess||!S||!S.char||(S.tut|0)<9)return false;if(!S.gpFirst&&(S.wins|0)>=1){return true}const lv=S.lvl|0;if(lv<5)return false;
+function gpDue(){if(!ON||sess||!S||!S.char||(S.tut|0)<9)return false;if(!S.gpFirst&&(S.wins|0)+(S.losses|0)>=3){return true}const lv=S.lvl|0;if(lv<5)return false;
   const seen=S.gpL|0,ms=GP_LV.filter(x=>lv>=x&&x>seen);if(ms.length)return true;return lv>=20&&Date.now()-(S.gpT||0)>3*864e5}
 function showGP(){try{if(!S.gpFirst){S.gpFirst=1;save()}}catch(e){}let ov=document.getElementById('gpOv');if(!ov){ov=document.createElement('div');ov.id='gpOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   const lv=S.lvl|0;S.gpL=Math.max(S.gpL|0,...GP_LV.filter(x=>lv>=x));S.gpT=Date.now();save();
@@ -11326,7 +11326,7 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
      Eğitimi bitirmiş ya da en az 1 maç oynamış oyuncuya, iOS izni henüz hiç sorulmadıysa menüde bir kez sorulur. */
   const LSK='sg.notifAsked';const askedHere=()=>{try{return localStorage.getItem(LSK)==='1'}catch(e){return false}};
   const tryAsk=async()=>{if(typeof S==='undefined'||!S||!S.char||askedHere()||document.getElementById('splash')||$('menu').hidden)return;
-    if(window.SGtutBusy&&SGtutBusy())return;if(!(S.tut===9||(S.wins|0)+(S.losses|0)>=1))return;
+    if(window.SGtutBusy&&SGtutBusy())return;if(!(S.tut===9||(S.wins|0)+(S.losses|0)>=1))return;if((window.SGlaunchN|0)<2&&(S.wins|0)+(S.losses|0)<5)return;
     try{localStorage.setItem(LSK,'1')}catch(e){}
     const P=LN();let st=null;try{st=await P.checkPermissions()}catch(e){}
     if(st&&st.display==='granted'){schedule();return}
@@ -16960,12 +16960,12 @@ const css=document.createElement('style');css.id='sg12e';css.textContent=`
 .t12 .tip button{height:34px;padding:0 16px;border-radius:10px;border:2px solid #120a06;background:linear-gradient(#ffd56b,#e6a52a);color:#3a2208;font:400 16px var(--display)}
 `;document.head.appendChild(css);
 const STEPS=[
-  {el:()=>document.querySelector('#menu .bnav .playbtn')||document.getElementById('goBtn'),t:()=>L('Savaş','Fight'),d:()=>L('Buradan ligini ve modunu seçip savaşa girersin.','Pick your league and mode here and jump into battle.')},
+  {el:()=>document.querySelector('#menu .bnav .playbtn')||document.getElementById('goBtn'),t:()=>L('Savaş','Fight'),d:()=>((o)=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en})({tr:'Buradan ligini ve modunu seçip savaşa girersin.',en:'Pick your league and mode here and jump into battle.',de:'Wähle hier Liga und Modus und stürz dich in den Kampf.',fr:'Choisis ici ta ligue et ton mode, puis lance le combat.',es:'Elige aquí tu liga y modo y entra en combate.',it:'Scegli qui lega e modalità e lanciati in battaglia.',ja:'ここでリーグとモードを選んでバトル開始！',zh:'在這裡選擇聯賽和模式，投入戰鬥。'})},
   {el:()=>document.querySelector('#menu .bnav [data-tab="hero"]'),t:()=>L('Gladyatörün','Your Gladiator'),d:()=>L('Karakterin, envanterin ve yeteneklerin burada. Eşya kuşanıp gücünü artırırsın.','Your character, inventory and skills live here. Equip gear to grow stronger.')},
   {el:()=>document.querySelector('#menu .bnav [data-tab="rank"]'),t:()=>L('Sıralama ve arkadaşlar','Leaderboard & friends'),d:()=>L('Diğer oyuncularla yarış ve düello at. Arkadaşlarınla dostluk maçı da buradan.','Compete with other players and duel them. Friendly matches with friends start here too.')},
-  {el:()=>document.querySelector('#menu .bnav [data-tab="shop"]'),t:()=>L('Market','Shop'),d:()=>L('Sandıklar, altın, setler ve sınırsız enerji burada.','Chests, gold, sets and unlimited energy are here.')},
+  {el:()=>document.querySelector('#menu .bnav [data-tab="shop"]'),t:()=>((o)=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en})({tr:'Market',en:'Shop',de:'Markt',fr:'Boutique',es:'Tienda',it:'Negozio',ja:'ショップ',zh:'商店'}),d:()=>((o)=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en})({tr:'Sandıklar, altın, setler ve sınırsız enerji burada.',en:'Chests, gold, sets and unlimited energy are here.',de:'Truhen, Gold, Sets und unbegrenzte Energie findest du hier.',fr:'Coffres, or, sets et énergie illimitée sont ici.',es:'Cofres, oro, sets y energía ilimitada están aquí.',it:'Forzieri, oro, set ed energia illimitata sono qui.',ja:'宝箱、ゴールド、セット、無制限エネルギーはここ。',zh:'寶箱、金幣、套裝和無限能量都在這裡。'})},
   {el:()=>$$('rwBtn'),t:()=>L('Ödüller burada','Rewards are here'),d:()=>L('Giriş takvimi, Şanslı Çark ve Haftalık Görevler artık bu tek butonda. Üstündeki sayı alınacak ödülleri gösterir.','Login calendar, Lucky Wheel and Weekly Quests now live behind this one button. The number shows rewards to collect.')},
-  {el:()=>$$('helpBtn'),t:()=>L('Ayarlar','Settings'),d:()=>L('Dil, ses, hesap ve gladyatör değiştirme burada.','Language, sound, account and gladiator change are here.')}];
+  {el:()=>$$('helpBtn'),t:()=>L('Ayarlar','Settings'),d:()=>L('Dil, ses, hesap ve gladyatör değiştirme burada.','Language, sound, account and gladiator change are here.')}].filter((x,i)=>i===0||i===3);/* yeni oyuncu akışı: yalnızca Savaş ve Market */
 let on=false;
 function idle(){try{const h=id=>{const e=$$(id);return !e||e.hidden};const menu=$$('menu');return menu&&!menu.hidden&&!$$('splash')&&!$$('sgBoot')&&h('chestOv')&&h('wnOv')&&h('whOv')&&h('wkOv')&&h('lvOv')&&h('impOv')&&h('coach')&&!document.querySelector('.sgTip,.svpop')&&S&&S.char&&S.tut===9&&S.pendChest==null&&document.visibilityState==='visible'}catch(e){return false}}
 function show(i){const st=STEPS[i];const el=st&&st.el();if(!el){return end()}
@@ -18652,16 +18652,24 @@ const css=document.createElement('style');css.textContent=`
 </script><script>/* Eğitim bitince bir kez: 3 kısa "ilk gün" kartı (enerji, lig, market) */
 (function(){
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
+const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
 const CARDS=()=>[
-  {img:'mk/en_icon.webp',t:L('Savaş Enerjisi','Battle Energy'),d:L('Her maç <b>1 enerji</b> harcar, en fazla <b>5</b> enerjin olur.<br>İlk 3 gün enerjin <b>30 dakikada 1</b> dolar.<br>Dostluk maçları <b>ücretsiz</b>.','Each match uses <b>1 energy</b>, you hold up to <b>5</b>.<br>For your first 3 days energy refills <b>every 30 min</b>.<br>Friendly matches are <b>free</b>.')},
-  {img:'mk/lg_acemi.webp',t:L('Ligin','Your League'),d:L('İsminin yanındaki rozet <b>ligin</b>.<br>Ligler: Acemi, Savaşçı, Şampiyon, Efsane.<br>Seviye atladıkça yeni lig açılır, <b>ödüller büyür</b>.','The badge next to your name is your <b>league</b>.<br>Leagues: Rookie, Warrior, Champion, Legend.<br>Level up to unlock the next one with <b>bigger rewards</b>.')},
-  {img:'mk/gu_chest.webp',t:L('Market','Shop'),d:L('Sandıklardan <b>eşya</b> çıkar.<br>Eşyalar gücünü artırır.<br>Enerjin bitince beklemek istemezsen <b>sınırsız enerji</b> burada.','Chests drop <b>gear</b>.<br>Gear makes you stronger.<br>Out of energy and don\'t want to wait? Get <b>unlimited energy</b> here.')}];
+  {img:'mk/en_icon.webp',
+   t:LX({tr:'Hoş geldin, gladyatör!',en:'Welcome, gladiator!',de:'Willkommen, Gladiator!',fr:'Bienvenue, gladiateur !',es:'¡Bienvenido, gladiador!',it:'Benvenuto, gladiatore!',ja:'ようこそ、グラディエーター！',zh:'歡迎，角鬥士！'}),
+   d:LX({tr:'<b>5</b> savaş enerjin + <b>10</b> hediye enerji seni bekliyor.<br>Her maç <b>1 enerji</b> harcar.<br>İlk 3 gün enerjin <b>30 dakikada 1</b> dolar.<br>Dostluk maçları <b>ücretsiz</b>.',
+     en:'You have <b>5</b> battle energy + <b>10</b> gift energy.<br>Each match uses <b>1 energy</b>.<br>For your first 3 days energy refills <b>every 30 min</b>.<br>Friendly matches are <b>free</b>.',
+     de:'Du hast <b>5</b> Kampfenergie + <b>10</b> Geschenkenergie.<br>Jeder Kampf kostet <b>1 Energie</b>.<br>In den ersten 3 Tagen lädt sie sich <b>alle 30 Minuten</b> auf.<br>Freundschaftsspiele sind <b>kostenlos</b>.',
+     fr:'Tu as <b>5</b> énergies de combat + <b>10</b> énergies offertes.<br>Chaque combat coûte <b>1 énergie</b>.<br>Les 3 premiers jours, l’énergie se recharge <b>toutes les 30 min</b>.<br>Les matchs amicaux sont <b>gratuits</b>.',
+     es:'Tienes <b>5</b> de energía de combate + <b>10</b> de regalo.<br>Cada combate gasta <b>1 energía</b>.<br>Los 3 primeros días se recarga <b>cada 30 min</b>.<br>Los combates amistosos son <b>gratis</b>.',
+     it:'Hai <b>5</b> energie da combattimento + <b>10</b> in regalo.<br>Ogni combattimento costa <b>1 energia</b>.<br>Nei primi 3 giorni si ricarica <b>ogni 30 min</b>.<br>Le amichevoli sono <b>gratuite</b>.',
+     ja:'バトルエネルギー<b>5</b> + プレゼント<b>10</b>！<br>1バトルで<b>1エネルギー</b>使います。<br>最初の3日間は<b>30分ごと</b>に回復。<br>フレンドバトルは<b>無料</b>です。',
+     zh:'你有 <b>5</b> 點戰鬥能量 + <b>10</b> 點贈送能量。<br>每場戰鬥消耗 <b>1 點能量</b>。<br>前 3 天能量<b>每 30 分鐘</b>回復 1 點。<br>友誼賽<b>免費</b>。'})}];
 let k=0;
 function show(){const c=CARDS(),x=c[k];let o=document.getElementById('fdOv');if(!o){o=document.createElement('div');o.id='fdOv';(document.getElementById('app')||document.body).appendChild(o)}
-  o.innerHTML=`<div class="fdc"><div class="fdi"><img src="${x.img}" alt=""></div><small class="fdn">${k+1} / ${c.length}</small><h2>${x.t}</h2><p>${x.d}</p>
-    <div class="fdd">${c.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
-    <button class="btn btn-gold fdb">${k<c.length-1?L('İleri','Next'):L('Arenaya!','To the arena!')}</button></div>`;
-  o.querySelector('.fdb').onclick=()=>{try{snd(660,.06,'triangle',.05)}catch(e){}if(k<c.length-1){k++;show()}else{o.remove();try{window.SGAn&&SGAn.ev('fd_cards_done',{})}catch(e){}}}}
+  o.innerHTML=`<div class="fdc"><div class="fdi"><img src="${x.img}" alt=""></div>${c.length>1?`<small class="fdn">${k+1} / ${c.length}</small>`:''}<h2>${x.t}</h2><p>${x.d}</p>
+    ${c.length>1?`<div class="fdd">${c.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
+    <button class="btn btn-gold fdb">${k<c.length-1?L('İleri','Next'):LX({tr:'Arenaya!',en:'To the arena!',de:'Ab in die Arena!',fr:'À l’arène !',es:'¡A la arena!',it:'All’arena!',ja:'アリーナへ！',zh:'前往競技場！'})}</button></div>`;
+  o.querySelector('.fdb').onclick=()=>{try{snd(660,.06,'triangle',.05)}catch(e){}if(k<c.length-1){k++;show()}else{o.remove();try{if(S.enGift==='new'){S.enGift='gotN';save();window.SGEn&&SGEn.chipHTML&&document.querySelectorAll('[data-enchip]').forEach(x=>x.innerHTML=SGEn.chipHTML())}}catch(e){}try{window.SGAn&&SGAn.ev('fd_cards_done',{})}catch(e){}}}}
 function busy(){return [...document.querySelectorAll('.overlay,#chestOv,#gpOv,#wnOv,#sgOffer,#enPw,#sgFight,#ccOv,.sgmkov,#coach:not([hidden])')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}
 let ready=0;setInterval(()=>{try{if(S.fdc||S.tut!==9||!S.name||!S.tour12||document.querySelector('.t12'))return;const m=document.getElementById('menu');if(!m||m.hidden||busy()){ready=0;return}if(++ready<4)return;S.fdc=1;save();k=0;show();try{window.SGAn&&SGAn.ev('fd_cards',{})}catch(e){}}catch(e){}},700);
 /* eski oyuncular görmesin: eğitimi çoktan bitirip en az 5 maç oynamış olanlar */
@@ -18822,4 +18830,30 @@ const css=document.createElement('style');css.textContent=`
 #pick .namestep.nmA footer.cta{margin-top:4px}
 #pick .namestep.nmA .brand.big img{max-height:clamp(54px,9vh,90px)!important}`;document.head.appendChild(css);
 })();
-</script><script>document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-stoff]");if(!t)return;e.stopPropagation();try{if(window.SGOffer)SGOffer.starter();window.SGAn&&SGAn.ev("vit_starter",{})}catch(_){}},true);(()=>{const c=document.createElement("style");c.textContent=".sgsl.sgst .sgsb{max-width:46%;font-size:11.5px;line-height:1.25;border-radius:12px}.sgsl.sgst .sgpr{animation:sgstp 1.6s ease-in-out infinite}@keyframes sgstp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}";document.head.appendChild(c)})()</script><style>.gp-st.sgdone{filter:saturate(.55);opacity:.85}.gp-st.sgdone .sw{display:none}.gp-start .btn.sgbought,.sgbought{flex:none;width:auto;height:auto;line-height:1.1;background:linear-gradient(#5a5048,#3c342e)!important;color:#f3ead9!important;border:2px solid #2a221c!important;box-shadow:0 3px 0 #1d1712!important;font:700 11.5px var(--body,sans-serif)!important;padding:7px 8px!important;min-width:0!important;max-width:84px;white-space:normal!important;text-align:center;pointer-events:none;opacity:1!important}</style><style>#sgOffer{padding-top:max(14px,env(safe-area-inset-top,0px),var(--safeT,0px))!important;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--safeB,0px))!important}</style></body></html>
+</script><script>document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-stoff]");if(!t)return;e.stopPropagation();try{if(window.SGOffer)SGOffer.starter();window.SGAn&&SGAn.ev("vit_starter",{})}catch(_){}},true);(()=>{const c=document.createElement("style");c.textContent=".sgsl.sgst .sgsb{max-width:46%;font-size:11.5px;line-height:1.25;border-radius:12px}.sgsl.sgst .sgpr{animation:sgstp 1.6s ease-in-out infinite}@keyframes sgstp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}";document.head.appendChild(c)})()</script><style>.gp-st.sgdone{filter:saturate(.55);opacity:.85}.gp-st.sgdone .sw{display:none}.gp-start .btn.sgbought,.sgbought{flex:none;width:auto;height:auto;line-height:1.1;background:linear-gradient(#5a5048,#3c342e)!important;color:#f3ead9!important;border:2px solid #2a221c!important;box-shadow:0 3px 0 #1d1712!important;font:700 11.5px var(--body,sans-serif)!important;padding:7px 8px!important;min-width:0!important;max-width:84px;white-space:normal!important;text-align:center;pointer-events:none;opacity:1!important}</style><style>#sgOffer{padding-top:max(14px,env(safe-area-inset-top,0px),var(--safeT,0px))!important;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--safeB,0px))!important}</style><script>/* Oyunun kaçıncı kez açıldığı (bildirim izni 2. açılışta sorulur) + sekmeler ilk açıldığında tek satırlık tanıtım balonu */
+(function(){
+try{const n=(+localStorage.getItem('sg.launchN')||0)+1;localStorage.setItem('sg.launchN',String(n));window.SGlaunchN=n}catch(e){window.SGlaunchN=1}
+const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
+const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
+const H={rank:()=>LX({tr:'Sıralama: gerçek oyunculara meydan oku, arkadaşlarınla dostluk maçı yap.',en:'Leaderboard: challenge real players and play friendly matches with friends.',de:'Rangliste: Fordere echte Spieler heraus und spiele Freundschaftsspiele mit Freunden.',fr:'Classement : défie de vrais joueurs et joue des matchs amicaux avec tes amis.',es:'Clasificación: desafía a jugadores reales y juega amistosos con tus amigos.',it:'Classifica: sfida giocatori veri e gioca amichevoli con i tuoi amici.',ja:'ランキング：本物のプレイヤーに挑戦し、フレンドとフレンドバトル。',zh:'排行榜：挑戰真實玩家，和好友進行友誼賽。'}),
+  gear:()=>LX({tr:'Ekipman: sandıktan çıkan eşyaları kuşan, gücünü artır.',en:'Gear: equip the items from your chests to grow stronger.',de:'Ausrüstung: Lege Gegenstände aus Truhen an und werde stärker.',fr:'Équipement : équipe les objets de tes coffres pour devenir plus fort.',es:'Equipo: equipa los objetos de tus cofres para hacerte más fuerte.',it:'Equipaggiamento: indossa gli oggetti dei forzieri per diventare più forte.',ja:'装備：宝箱のアイテムを装備して強くなろう。',zh:'裝備：裝上寶箱裡的物品，變得更強。'})};
+const css=document.createElement('style');css.textContent=`.sgth{position:fixed;z-index:60;max-width:min(300px,86vw);padding:9px 12px;border-radius:14px;border:2px solid #120a06;background:linear-gradient(#ffe08a,#f2b23a);color:#2b1606;font:600 13.5px/1.3 var(--body,sans-serif);box-shadow:0 6px 18px rgba(0,0,0,.5);animation:sgthIn .25s ease;pointer-events:auto}
+.sgth::after{content:'';position:absolute;left:var(--ax,50%);bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#f2b23a;border-bottom:0}
+.sgth.top::after{bottom:auto;top:-9px;border-top:0;border-bottom:8px solid #ffe08a}
+@keyframes sgthIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`;document.head.appendChild(css);
+let cur=null,tmr=0;
+function hide(){if(cur){cur.remove();cur=null}clearTimeout(tmr)}
+function show(k){hide();const txt=H[k]();const b=document.createElement('div');b.className='sgth';b.textContent=txt;document.body.appendChild(b);cur=b;
+  const btn=document.querySelector(`#menu .bnav [data-tab="${k}"]`),W=innerWidth;
+  if(btn&&btn.getBoundingClientRect().width){const r=btn.getBoundingClientRect(),bw=b.offsetWidth;let x=Math.max(8,Math.min(W-bw-8,r.left+r.width/2-bw/2));b.style.left=x+'px';b.style.bottom=(innerHeight-r.top+10)+'px';b.style.setProperty('--ax',(r.left+r.width/2-x)+'px')}
+  else{b.classList.add('top');b.style.left=Math.max(8,(W-b.offsetWidth)/2)+'px';b.style.top='calc(var(--safeT,0px) + 90px)'}
+  b.onclick=hide;tmr=setTimeout(hide,6000);try{window.SGAn&&SGAn.ev('tab_hint',{k})}catch(e){}}
+let last=null;
+setInterval(()=>{try{if(typeof S==='undefined'||!S||typeof tab==='undefined')return;const m=document.getElementById('menu');if(!m||m.hidden){hide();return}
+  if(tab!==last){if(last!==null&&cur)hide();last=tab}
+  if(!H[tab])return;S.tabHint=S.tabHint||{};if(S.tabHint[tab])return;
+  if(window.SGtutBusy&&SGtutBusy())return;if((S.wins|0)+(S.losses|0)>=8){S.tabHint[tab]=1;return}/* eski oyuncular görmez */
+  if([...document.querySelectorAll('.overlay,#sgOffer,#enPw,#sgFight,#fdOv,#gpOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length))return;
+  S.tabHint[tab]=1;try{save()}catch(e){}show(tab)}catch(e){}},700);
+})();
+</script></body></html>
