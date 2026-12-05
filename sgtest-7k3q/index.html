@@ -18669,19 +18669,20 @@ function draw(){const c=CHARS.find(x=>x.id===pickSel)||CHARS[0],rc=ROLEC[c.role]
     <div class="pknm"><b>${c.n}</b><span class="pkchip" style="--rc:${rc}">${tr0(c.t)}<i>${tr0(c.role)}</i></span></div>
     <div class="pkpn"><div class="pkstats">${['atk','spin','bal','hp'].map(k=>`<div class="pkstt" style="--sc:${SCOL[k]}" title="${STN[k]}">${ico('s'+k,'ico')}<i><u style="width:${pct(c.mods[k])}%"></u></i></div>`).join('')}</div>
       <div class="pksks">${c.sk.map(id=>`<div class="pksk2" style="--c:${SKILLS[id].c}"><span class="ic">${skIco(id)}</span><b>${skN(id)}</b><small>${L(...(SH[id]||['','']))}</small></div>`).join('')}</div></div>
-    <div class="pkth">${CHARS.map(x=>`<button class="${x.id===c.id?'on':''}" data-pks="${x.id}" aria-label="${x.n}" style="--im:url(mk/gl_${x.id}.webp)"></button>`).join('')}</div>
+    <div class="pkth">${CHARS.map(x=>`<button class="${x.id===c.id?'on':''}" data-pks="${x.id}" aria-label="${x.n}" style="--im:url(mk/gh_${x.id}.webp)"></button>`).join('')}</div>
     <button class="pkgo">${L('ARENAYA GİR','ENTER THE ARENA')}<small>${L(`${c.n} ile başla`,`Start as ${c.n}`)}</small></button>`;
   a.querySelectorAll('[data-pkd]').forEach(b=>b.onclick=()=>go(+b.dataset.pkd));
   a.querySelectorAll('[data-pks]').forEach(b=>b.onclick=()=>{if(pickSel!==b.dataset.pks){pickSel=b.dataset.pks;try{snd(520,.05,'triangle',.04)}catch(e){}renderPick()}});
   a.querySelector('.pkgo').onclick=()=>{const g=document.getElementById('pickGo');if(g){g.disabled=false;g.click()}};
   const st=a.querySelector('.pkst');let sx=null;st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX});st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
   ready=false;loop()}
-function stop(){cancelAnimationFrame(raf);raf=0;window.__vtYaw=null}
+function tree(v){try{const X=SGVitrin.VT.S&&SGVitrin.VT.S.userData.xtree;if(X)X.visible=v}catch(e){}}
+function stop(){cancelAnimationFrame(raf);raf=0;window.__vtYaw=null;tree(true)}
 function loop(){cancelAnimationFrame(raf);let last=0;const step=now=>{const p=document.getElementById('pick'),st=document.querySelector('#pkA .pkst');if(!p||p.hidden||!st||!document.body.contains(st)){stop();return}
     raf=requestAnimationFrame(step);if(now-last<30)return;last=now;
     if(!(window.SGVitrin&&typeof MX!=='undefined'&&MX.ready))return;const Lk=look(pickSel);
     window.__vtYaw=ready?(now-t0)/1000*SPD:0;
-    try{SGVitrin.draw(st,Lk)}catch(e){}
+    tree(false);try{SGVitrin.draw(st,Lk)}catch(e){}
     const V=SGVitrin.VT;if(!ready&&V&&V.M&&V.lastL===Lk&&V.key){ready=true;t0=now;st.classList.add('rdy')}};
   raf=requestAnimationFrame(step)}
 const orig=window.renderPick;
@@ -18689,6 +18690,7 @@ window.renderPick=renderPick=function(){try{renderName()}catch(e){}if(!pickSel)p
 const css=document.createElement('style');css.textContent=`
 #pick.pka>.pick-head,#pick.pka>.pick-grid,#pick.pka>.pick-info,#pick.pka>footer.cta{display:none!important}
 #pkA{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);background-color:#1c120b;background-size:cover;background-position:center;color:#f3e2c2;overflow:hidden}
+#pkA>*{width:100%;max-width:520px;align-self:center;box-sizing:border-box}
 #pkA .pkh{margin:0;text-align:center;font:400 24px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
 #pkA .pkh small{display:block;font:600 12.5px var(--body,Rubik,sans-serif);color:#e8d6b6;text-shadow:0 1px 3px #000,0 0 6px #000;margin-top:2px}
 #pkA .pkst{position:relative;flex:1;min-height:180px;touch-action:pan-y}
@@ -18710,11 +18712,11 @@ const css=document.createElement('style');css.textContent=`
 #pkA .pksk2 .ic{width:30px;height:30px;display:flex}#pkA .pksk2 .ic>*{width:30px;height:30px}
 #pkA .pksk2 b{font:400 13px/1.05 var(--display);color:#fff}#pkA .pksk2 small{font:600 10.5px/1.15 var(--body,Rubik,sans-serif);color:#c9a97a}
 #pkA .pkth{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-#pkA .pkth button{aspect-ratio:1;border-radius:50%;border:2px solid #120a06;background:#2a1c10 var(--im) 50% 8%/190% auto no-repeat;box-shadow:inset 0 0 0 2px #6b4f38;padding:0}
+#pkA .pkth button{aspect-ratio:1;border-radius:50%;border:2px solid #120a06;background:radial-gradient(#5a4330,#2a1d14);background-image:var(--im),radial-gradient(#5a4330,#2a1d14);background-size:100% 100%,auto;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px #6b4f38;padding:0}
 #pkA .pkth button.on{box-shadow:inset 0 0 0 3px #f2c14a,0 0 10px rgba(242,193,74,.6)}
 #pkA .pkgo{flex:none;height:58px;border-radius:16px;border:2px solid #4a2400;background:linear-gradient(#ffd25e,#f09a1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #6a3200;font:400 24px/1 var(--display);color:#fff;text-shadow:0 2px 0 #8a4300;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #pkA .pkgo small{font:600 12px var(--body,Rubik,sans-serif);text-shadow:none;color:#5a2a00;margin-top:3px}
-@media (max-height:700px){#pkA{gap:6px}#pkA .pkh{font-size:21px}#pkA .pknm b{font-size:27px}#pkA .pksk2 small{display:none}#pkA .pkgo{height:52px}}`;
+@media (max-height:700px){#pkA{gap:6px}#pkA .pkh{font-size:21px}#pkA .pknm b{font-size:27px}#pkA .pkgo{height:52px}}`;
 document.head.appendChild(css);
 })();
 </script></body></html>
