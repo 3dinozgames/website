@@ -18753,4 +18753,41 @@ const css=document.createElement('style');css.textContent=`
 @media (max-height:700px){#pkA{gap:6px}#pkA .pkh{font-size:21px}#pkA .pknm b{font-size:27px}#pkA .pkgo{height:52px}}`;
 document.head.appendChild(css);
 })();
+</script><script>/* İsim ekranı: arena arka planı + mermer tablet; yazdığın isim tablete kazınır */
+(function(){
+const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
+function setup(){const st=document.getElementById('nameStep');if(!st||st.__nm)return;st.__nm=1;st.classList.add('nmA');
+  try{const m=document.getElementById('menu'),cs=m&&getComputedStyle(m),bg=cs&&cs.backgroundImage;if(bg&&bg!=='none'){st.style.backgroundImage=bg;st.style.backgroundSize=cs.backgroundSize;st.style.backgroundPosition=cs.backgroundPosition;st.style.backgroundRepeat='no-repeat'}}catch(e){}
+  const card=st.querySelector('.nameCard');if(!card)return;
+  const art=document.createElement('div');art.className='nmArt';art.innerHTML='<img src="mk/nm_carve.webp" alt=""><span class="nmLive"><b></b></span>';card.insertBefore(art,card.firstChild);
+  const rnd=document.getElementById('nameRnd');if(rnd&&!rnd.querySelector('.nmDice'))rnd.innerHTML='<span class="nmDice">🎲</span>'+rnd.textContent;
+  const inp=document.getElementById('nameIn'),live=art.querySelector('.nmLive b');
+  const upd=()=>{const v=(inp.value||'').replace(/[<>&"]/g,'').trim();live.textContent=v||'?';live.parentNode.classList.toggle('emp',!v);const box=live.parentNode,bw=box.clientWidth||100;let fs=Math.round(bw*(v?.3:.55));live.style.fontSize=fs+'px';const ow=live.offsetWidth;if(ow>bw-6){fs=Math.max(10,Math.floor(fs*(bw-8)/ow));live.style.fontSize=fs+'px'}if(v){live.classList.remove('cv');void live.offsetWidth;live.classList.add('cv')}};
+  inp.addEventListener('input',upd);const o=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  /* Rastgele ya da kodla değer verildiğinde de tablet güncellensin */
+  setInterval(()=>{const w=art.clientWidth;if(inp.__lv!==inp.value||art.__w!==w||live.offsetWidth>live.parentNode.clientWidth-4){inp.__lv=inp.value;art.__w=w;upd()}},150);upd()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();setTimeout(setup,500);
+const css=document.createElement('style');css.textContent=`
+#pick .namestep.nmA{top:calc(-1 * var(--safeT,0px));bottom:calc(-1 * var(--safeB,0px));padding:calc(var(--safeT,0px) + 8px) 16px calc(var(--safeB,0px) + 14px);background-color:#1c120b;gap:10px}
+#pick .namestep.nmA:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(10,6,3,.25),rgba(10,6,3,.55) 45%,rgba(10,6,3,.85));pointer-events:none}
+#pick .namestep.nmA>*{position:relative;width:100%;max-width:480px;align-self:center;box-sizing:border-box}
+#pick .namestep.nmA .brand.big{margin:0 auto!important;font-size:0}
+#pick .namestep.nmA .brand.big img{max-height:clamp(70px,12vh,120px)!important;width:auto!important}
+#pick .namestep.nmA .nameCard{flex:1;min-height:0;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;gap:10px;display:flex;flex-direction:column}
+#pick .namestep.nmA .nmArt{position:relative;flex:none;border-radius:18px;overflow:hidden;border:2px solid #120a06;box-shadow:inset 0 0 0 2px #f2c14a,0 8px 22px rgba(0,0,0,.55);aspect-ratio:900/672;margin:0 auto;width:min(100%,calc(var(--apph,800px) * .36 * 900 / 672))}
+#pick .namestep.nmA .nmArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#pick .namestep.nmA .nmLive{position:absolute;left:37.5%;width:28%;top:28%;height:36%;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#pick .namestep.nmA .nmLive b{display:inline-block;max-width:none;white-space:nowrap;font:400 34px/1 var(--display);color:#6b5a48;letter-spacing:.5px;text-shadow:0 1.5px 0 rgba(255,255,255,.75),0 -1px 0 rgba(60,40,20,.45);transform-origin:center}
+#pick .namestep.nmA .nmLive.emp b{color:rgba(107,90,72,.45)}
+#pick .namestep.nmA .nmLive b.cv{animation:nmCarve .25s ease-out}
+@keyframes nmCarve{0%{transform:scale(1.12);filter:brightness(1.4)}100%{transform:none;filter:none}}
+#pick .namestep.nmA .nameCard h1{margin:4px 0 0;text-align:center;font:400 26px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
+#pick .namestep.nmA .nameCard>p{margin:-4px 0 2px;text-align:center;font:600 13.5px var(--body,Rubik,sans-serif);color:#e8d6b6;text-shadow:0 1px 3px #000}
+#pick .namestep.nmA .nrow{display:flex;gap:8px}
+#pick .namestep.nmA #nameIn{flex:1;min-width:0;height:54px;border-radius:14px;border:2px solid #120a06;background:rgba(14,9,5,.92);box-shadow:inset 0 0 0 2px #c48a32;color:#fff3d8;font:400 22px var(--display);padding:0 14px}
+#pick .namestep.nmA #nameRnd{flex:none;height:54px;padding:0 14px;border-radius:14px;display:flex;align-items:center;gap:6px;font:400 17px var(--display)}
+#pick .namestep.nmA .nmDice{font-size:20px}
+#pick .namestep.nmA .nerr{text-align:center;margin:0}
+#pick .namestep.nmA footer.cta{margin-top:auto}`;document.head.appendChild(css);
+})();
 </script></body></html>
