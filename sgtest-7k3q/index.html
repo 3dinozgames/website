@@ -9933,7 +9933,7 @@ async function checkGifts(){
     S.giftGot=S.giftGot||[];let gold=0,tro=0,lv=0,full=0;const ch=[],notes=[],cosL=[];
     for(const x of g){if(S.giftGot.includes(x.id))continue;S.giftGot.push(x.id);gold+=x.gold|0;tro+=x.trophies|0;
       if(x.chest!=null&&x.chest>=0&&x.chest<=3){S.gch=S.gch||[];S.gch.push(x.chest|0);ch.push(x.chest|0)}if(x.note)notes.push(String(x.note));if(x.levels)lv+=x.levels|0;if(x.fullset)full++;if(x.cos)cosL.push(String(x.cos))}
-    if(lv){const l0=S.lvl|0;S.lvl=Math.max(1,Math.min(typeof LV_MAX!=='undefined'?LV_MAX:60,(S.lvl|0)+lv));S.xp=0;window.SG_LVUP=(window.SG_LVUP|0)+Math.max(0,S.lvl-l0)}if(full){try{full=window.grantFullSet?grantFullSet():0}catch(e){full=0}}const cosN=[];try{const X=window.SG12cos,LL=(a)=>(typeof LANG!=='undefined'&&LANG!=='tr')?a[1]:a[0];cosL.forEach(c=>{const m=/^xbox:([0-9])$/.exec(c);if(m){const got=X.grant({kind:'xbox',n:Math.min(4,+m[1]||1)});if(got.length)got.forEach(k=>cosN.push(LL(X.PCS[k].n)));else cosN.push(LL(['Yılbaşı Kutusu (set zaten tam)','New Year Box (set already complete)']))}else if(/^eset:(fire|poison|lightning)$/.test(c)){const fx=c.slice(5);for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,fx);S.inv.push(it)}const NM={fire:['Alev Seti','Flame Set'],poison:['Zehir Seti','Poison Set'],lightning:['Yıldırım Seti','Lightning Set']}[fx];cosN.push(LL([NM[0]+' · 4 parça',NM[1]+' · 4 pieces']))}else{const v=c==='set_icearmor'?'icearmor':c==='set_ginger'?'ginger':c==='set_nutcracker'?'nutcracker':(/^set_[a-z]+$/.test(c)&&X.SETS[c.slice(4)]?c.slice(4):null);if(v){X.grant({kind:'xset',v});cosN.push(LL(X.SETS[v].n))}}})}catch(e){console.warn('giftcos',e)}
+    if(lv){const l0=S.lvl|0;S.lvl=Math.max(1,Math.min(typeof LV_MAX!=='undefined'?LV_MAX:60,(S.lvl|0)+lv));S.xp=0;window.SG_LVUP=(window.SG_LVUP|0)+Math.max(0,S.lvl-l0)}if(full){try{full=window.grantFullSet?grantFullSet():0}catch(e){full=0}}const cosN=[];try{const X=window.SG12cos,LL=(a)=>(typeof LANG!=='undefined'&&LANG!=='tr')?a[1]:a[0];cosL.forEach(c=>{const me=/^en:([0-9]{1,3})$/.exec(c),mu=/^enu:([0-9]{1,3})$/.exec(c);if(me||mu){try{if(window.SGEn){if(me){SGEn.addGift(+me[1],'rank');cosN.push(LL([`⚡ ${me[1]} savaş enerjisi`,`⚡ ${me[1]} battle energy`]))}else{SGEn.activate('rank',(+mu[1])*36e5);cosN.push(LL([`⚡ ${mu[1]} saat sınırsız enerji`,`⚡ ${mu[1]}h unlimited energy`]))}}}catch(e){}return}const m=/^xbox:([0-9])$/.exec(c);if(m){const got=X.grant({kind:'xbox',n:Math.min(4,+m[1]||1)});if(got.length)got.forEach(k=>cosN.push(LL(X.PCS[k].n)));else cosN.push(LL(['Yılbaşı Kutusu (set zaten tam)','New Year Box (set already complete)']))}else if(/^eset:(fire|poison|lightning)$/.test(c)){const fx=c.slice(5);for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,fx);S.inv.push(it)}const NM={fire:['Alev Seti','Flame Set'],poison:['Zehir Seti','Poison Set'],lightning:['Yıldırım Seti','Lightning Set']}[fx];cosN.push(LL([NM[0]+' · 4 parça',NM[1]+' · 4 pieces']))}else{const v=c==='set_icearmor'?'icearmor':c==='set_ginger'?'ginger':c==='set_nutcracker'?'nutcracker':(/^set_[a-z]+$/.test(c)&&X.SETS[c.slice(4)]?c.slice(4):null);if(v){X.grant({kind:'xset',v});cosN.push(LL(X.SETS[v].n))}}})}catch(e){console.warn('giftcos',e)}
     S.giftGot=S.giftGot.slice(-60);S.gold=(S.gold|0)+gold;save();await upload();
     const r=await rpc('claim_gifts',{p_ids:g.map(x=>x.id)});if(r&&typeof r.trophies==='number'){SGsetTro(r.trophies);writeLocal()}
     if(gold||tro||ch.length||lv||full||cosN.length){giftShow={gold,tro,ch,notes,lv,full,cosN};showGift()}
@@ -11548,7 +11548,7 @@ function show(){
   const cell=(r,i)=>{const k=i+1,s=d.miss.includes(k)&&k<today?'miss':k<today||(k===today&&!can)?'got':k===today?'now':'next';
     const chk=s==='got'?'<span class="chk">✓</span>':s==='miss'?'<span class="chk xx">✕</span>':'';
     const v=r.c!=null?miniChest(r.c):ico('coin'),n=r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
-    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${chk}</div>`};
+    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}<i class="den">⚡${r.big?5:2}</i>${chk}</div>`};
   const nb=REW.map((r,i)=>[r,i+1]).find(([r,k])=>r.big&&k>=today)||[REW[ND-1],ND],[br,bk]=nb,lft=bk-today;
   const bigTxt=br.c===5?(en()?'Gold Chest: a guaranteed Gold Imperial piece!':'Altın Sandık: garantili Altın İmparator parçası!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
   ov.hidden=false;ov.innerHTML=`<div class="card daily d30"><button class="dx" id="dlyX" aria-label="${en()?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:28px">${en()?'Daily Rewards':'Günlük Ödüller'}</h2>
@@ -11573,6 +11573,7 @@ function claim(k){
   const cellEl=document.querySelector(`.dc[data-d="${k}"]`);if(cellEl){cellEl.classList.remove('now');cellEl.classList.add('got','pop');cellEl.insertAdjacentHTML('beforeend','<span class="chk">✓</span>')}
   const b=$('dlyGo');if(b){b.disabled=true}
   try{snd(660,.08,'triangle');setTimeout(()=>snd(880,.12,'triangle'),90)}catch(e){}
+  try{if(window.SGEn&&SGEn.addGift){const ne=r.big?5:2;SGEn.addGift(ne,'daily');setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
   if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast((en()?'+':'+')+fmt(r.g)+(en()?' gold':' altın'))}catch(e){}if(r.c==null){setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},700);return}}
   /* sandık: mevcut sandık açma ekranı; başka sandık bekliyorsa sıraya girer */
   if(S.pendChest==null)S.pendChest=r.c;else S.chq=(S.chq||[]).concat([r.c]);
@@ -12615,6 +12616,7 @@ const NOTES={
     ["🏟️","<b>Beklenen Büyük Arena geldi!</b> 4–6 gladyatör aynı anda: Herkes Tek, 2v2 ve 3v3. Lava düşen elenir. SAVAŞ'a bas, ligini ve modunu seç; boş koltuklara arkadaşını davet et.","<b>The long-awaited Grand Arena is here!</b> 4–6 gladiators at once: Free for All, 2v2 and 3v3. Fall in the lava and you are out. Tap FIGHT, pick your league and mode, and invite friends to empty seats."],
     ["🤝","<b>Canlı Arena artık Arkadaşlar sekmesinde:</b> oda kur, kodla katıl, arkadaşlarına canlı düello daveti gönder. Rakip Bul Sıralama ekranında.","<b>Live Arena now lives in Friends:</b> create a room, join with a code, invite friends to live duels. Find Opponent is on the Leaderboard."],
     ["⚡","<b>Savaş Enerjisi:</b> ödüllü maçlar 1 enerji harcar. 5 enerjin var, her saat 1 dolar. Pratik ligler ücretsiz. Yeni enerji sistemine özel hediyen: <b>24 saat sınırsız savaş!</b> Başlangıç Paketi'nde artık <b>12 saat sınırsız enerji</b> de var.","<b>Battle Energy:</b> rewarded matches use 1 energy. You have 5, and 1 refills every hour. Practice leagues are free. A special gift for the new system: <b>24 hours of unlimited battles!</b> The Starter Pack now also includes <b>12 hours of unlimited energy</b>."],
+    ["🎁","<b>Ödüllerde enerji:</b> günlük giriş takvimi, Şanslı Çark, haftalık görevler ve sıralama ödüllerinde artık savaş enerjisi de var. Ödül enerjisi 5 sınırına takılmaz, birikir.","<b>Energy in rewards:</b> the daily login calendar, Lucky Wheel, weekly quests and leaderboard rewards now include battle energy. Reward energy is not capped at 5, it stacks."],
     ["⚔️","<b>Efsane Savaşçılar!</b> Altı yeni tam set: Samuray, İskelet Savaşçı, Anubis, Minotor, Ork Savaşçı ve Buz Devi. Her biri gladyatörünü bambaşka bir kahramana dönüştürür.","<b>Legendary Warriors!</b> Six new full sets: Samurai, Skeleton Warrior, Anubis, Minotaur, Orc Warrior and Frost Giant. Each one turns your gladiator into a new hero."],
     ["✨","<b>Set efektleri:</b> kiraz çiçekleri, ruh ateşi, çöl kumu, öfke buharı, savaş korları ve kar fırtınası arenada etrafında döner.","<b>Set effects:</b> cherry blossoms, soul fire, desert sand, raging steam, war embers and a snowstorm swirl around you in the arena."],
     ["🎁","<b>Efsane Savaşçılar Paketi:</b> altı seti birden indirimli al.","<b>Legendary Warriors Pack:</b> get all six sets at once and save."] ],
@@ -12877,8 +12879,8 @@ function showWeekRewards(myRank){
   ov.innerHTML=`<div class="card sezcard wkcard"><button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>
     <h2 class="res-title" style="font-size:27px;margin:0">${L('Haftalık Sıralama','Weekly Leaderboard')}</h2>
     <div class="sezleft">${L('Hafta bitimine','Week ends in')} <b data-wkend>${left(wEndsAt()-Date.now())}</b></div>
-    <div class="seztbl">${WTIERS.map(t=>`<div class="sezr wk ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}</span></div>`).join('')}</div>
-    <p class="seznote">${L('Haftalık puan, bu hafta kazandığın kupadır. Her Pazartesi 00:00\'da haftalık puanlar <b>sıfırlanır</b>; aylık kupaların aynen kalır. İlk 10\'a altın hediye gelir.','Your weekly score is the trophies you win this week. Every Monday at 00:00 weekly scores are <b>reset</b>; your monthly trophies stay. The top 10 receive a gold gift.')}</p>
+    <div class="seztbl">${WTIERS.map(t=>`<div class="sezr wk ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}<span class="sen">⚡10</span></span></div>`).join('')}</div>
+    <p class="seznote">${L('Haftalık puan, bu hafta kazandığın kupadır. Her Pazartesi 00:00\'da haftalık puanlar <b>sıfırlanır</b>; aylık kupaların aynen kalır. İlk 10\'a altın ve <b>10 savaş enerjisi</b> hediye gelir.','Your weekly score is the trophies you win this week. Every Monday at 00:00 weekly scores are <b>reset</b>; your monthly trophies stay. The top 10 receive gold and <b>10 battle energy</b>.')}</p>
     ${myRank?`<p class="sezme">${L('Bu haftaki sıran','Your rank this week')}: <b>#${myRank}</b>${mr?` · ${ico('coin')}${fmtN(mr.g)}`:` · ${L('ödül için ilk 10\'a gir','reach the top 10 for a reward')}`}</p>`:`<p class="sezme">${L('Bu hafta kupa kazan, sıralamaya gir!','Win trophies this week to get on the board!')}</p>`}
     <button class="btn btn-gold wide" id="sezOk">${L('TAMAM','OK')}</button></div>`;
   ov.hidden=false;const close=()=>{ov.hidden=true};ov.querySelector('.sgx').onclick=close;$('sezOk').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
@@ -12894,7 +12896,7 @@ function showRewards(myRank){
   ov.innerHTML=`<div class="card sezcard"><button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>
     <h2 class="res-title" style="font-size:27px;margin:0">${L('Aylık Sezon','Monthly Season')}</h2>
     <div class="sezleft">${L('Sezon bitimine','Season ends in')} <b data-sezend>${left(endsAt()-Date.now())}</b></div>
-    <div class="seztbl">${TIERS.map(t=>`<div class="sezr t${t.c} ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}</span><span class="sc">${miniChest(t.c)}<i>${CHN(t.c)}</i></span></div>`).join('')}</div>
+    <div class="seztbl">${TIERS.map(t=>`<div class="sezr t${t.c} ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}</span><span class="sc">${miniChest(t.c)}<i>${CHN(t.c)}</i></span></div>`).join('')}</div><div class="sezen">⚡ ${L('İlk 10\'a ayrıca <b>24 saat sınırsız enerji</b>','Top 10 also get <b>24 hours of unlimited energy</b>')}</div>
     <p class="seznote">${L('Ay sonunda tüm oyuncuların <b>kupaları sıfırlanır</b>. Altının, eşyaların ve karakterin aynen kalır. Ödüller hediye olarak gelir.','At the end of the month <b>all trophies are reset</b>. Your gold, items and gladiator stay. Rewards arrive as a gift.')}</p>
     ${myRank?`<p class="sezme">${L('Şu anki sıran','Your current rank')}: <b>#${myRank}</b>${mr?` · ${ico('coin')}${fmtN(mr.g)} + ${CHN(mr.c)}`:` · ${L('ödül için ilk 50\'ye gir','reach the top 50 for a reward')}`}</p>`:''}
     <button class="btn btn-gold wide" id="sezOk">${L('TAMAM','OK')}</button></div>`;
@@ -12943,11 +12945,13 @@ const STEPS=[5,10,20,50,100];/* 1.0.9: 50 ve 100. maç çevirmeleri eklendi */
 const PRN=[
   {k:'g',v:500,  w:22},/* 1.1.0: çark altın ödülleri yarıya indi */
   {k:'c',v:0,    w:20},
+  {k:'e',v:1,    w:12},/* 1.2.6: savaş enerjisi (en fazla 3) */
   {k:'t',v:50,   w:10},
   {k:'c',v:1,    w:16},
   {k:'g',v:2500, w:12},
   {k:'c',v:2,    w:8},
   {k:'t',v:100,  w:5},
+  {k:'e',v:3,    w:4},
   {k:'g',v:5000, w:5},
   {k:'c',v:3,    w:2}];
 /* 1.0.9: 50 ve 100 maç çevirmelerinde en değersiz 2 sandık (Sıradan, Nadir) yerine Gümüş ve Altın Sandık */
@@ -12960,7 +12964,8 @@ const WIM={};function wim(k){if(WIM[k])return WIM[k];const im=new Image();im.src
 const CHN=c=>[L('Sıradan Sandık','Common Chest'),L('Nadir Sandık','Rare Chest'),L('Epik Sandık','Epic Chest'),L('Efsane Sandık','Legendary Chest')][c];
 const CHC=['#c9d2da','#4a94ff','#b36af5','#ffab2e'];
 const fmtN=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
-const prName=p=>p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
+const EIM=new Image();EIM.onload=()=>{try{draw()}catch(e){}};EIM.src='mk/en_icon.webp';
+const prName=p=>p.k==='e'?`${p.v} ${L('savaş enerjisi','battle energy')}`:p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
 const dkey=()=>new Date(SGClock.now()+3*36e5).toISOString().slice(0,10);
 const st=()=>{if(!S.wq||typeof S.wq!=='object'||S.wq.d!==dkey())S.wq={d:dkey(),m:0,u:0};return S.wq};
 const earned=()=>STEPS.filter(x=>st().m>=x).length;
@@ -13011,7 +13016,7 @@ function draw(){
   g.beginPath();g.arc(cx,cy,R+6,0,Math.PI*2);g.fillStyle='#2a1406';g.fill();
   /* dilimler */
   g.save();g.translate(cx,cy);g.rotate(ang);
-  PR.forEach((p,i)=>{const a0=-Math.PI/2-sl/2+i*sl,col=p.k==='t'?['#3e5070','#1e2638']:(i%2?['#5a3618','#2e1a0a']:['#8a5528','#46280f']);
+  PR.forEach((p,i)=>{const a0=-Math.PI/2-sl/2+i*sl,col=p.k==='e'?['#2f7a3a','#12361a']:p.k==='t'?['#3e5070','#1e2638']:(i%2?['#5a3618','#2e1a0a']:['#8a5528','#46280f']);
     const sg=g.createRadialGradient(0,0,R*.15,0,0,R);sg.addColorStop(0,col[1]);sg.addColorStop(1,col[0]);
     g.beginPath();g.moveTo(0,0);g.arc(0,0,R,a0,a0+sl);g.closePath();g.fillStyle=sg;g.fill();
     if(i===winI){const k=.5+.5*Math.sin(now/120);g.fillStyle=`rgba(255,240,170,${.18+.25*k})`;g.fill()}
@@ -13022,6 +13027,7 @@ function draw(){
       g.beginPath();g.arc(0,-R*.57,R*.17,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.17);gl.addColorStop(0,'rgba(255,240,200,.45)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fill();
       if(im.complete&&im.naturalWidth)g.drawImage(im,-w/2,-R*.57-h/2,w,h)}
     else if(p.k==='g'){const im=wim(p.v>=5000?'coin3':p.v>=2500?'coin2':'coin1'),z=R*(p.v>=5000?.34:p.v>=2500?.32:.3);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);coins(g,R*.27);g.restore()}label(g,p.v>=1000?(p.v/1000)+'K':String(p.v),-R*.81,Math.round(R*.13))}
+    else if(p.k==='e'){const z=R*(p.v>=3?.34:.3);if(EIM.complete&&EIM.naturalWidth)g.drawImage(EIM,-z/2,-R*.56-z/2,z,z);label(g,'+'+p.v,-R*.81,Math.round(R*.13),'#ffe27a')}
     else{const im=wim(p.v>=100?'tro2':'tro1'),z=R*(p.v>=100?.34:.31);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);trophy(g,R*.3);g.restore()}label(g,'+'+p.v,-R*.81,Math.round(R*.12),'#ffe08a')}
     g.restore()});
   /* altın ayraçlar + çiviler */
@@ -13084,6 +13090,7 @@ async function done(p){
   try{if(window.SGSfx&&SGSfx.ok){SGSfx.play(p.k==='c'&&p.v>=2?'reveal_epic':'reveal',{gap:0});setTimeout(()=>SGSfx.play('crowd_cheer',{v:.6,gap:0}),250)}else{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.18,'triangle',.06),120)}buzz&&buzz(40)}catch(e){}
   const r=$('whRes');if(r){r.innerHTML=`<div class="whwin">${L('Kazandın','You won')}: <b>${prName(p)}</b></div>`}
   if(p.k==='g'){S.gold=(S.gold|0)+p.v;save()}
+  else if(p.k==='e'){try{window.SGEn&&SGEn.addGift(p.v,'wheel')}catch(e){}}
   else if(p.k==='t'){await addTrophies(p.v)}
   spinning=false;
   const ov=$('whOv');const x=$('whX');if(x)x.style.visibility='';
@@ -13519,7 +13526,7 @@ window.SGImp={got,show:showColl,title,decorate,aura:()=>{try{return done('g')}ca
    2) HAFTALIK GÖREVLER
    ===================================================================== */
 const POOL={
-  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000}},
+  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:5}},
   win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000}},
   login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3}},
   chest:{i:'🎁',t:n=>L(`${n} sandık aç`,`Open ${n} chests`),n:10,r:{c:2}},
@@ -13542,7 +13549,7 @@ function ev(type,n=1,extra){try{if(!S||!ready())return;const w=wk();let ch=false
     if(v!=null&&v!==q.p){const before=q.p<P.n;q.p=Math.min(P.n,v);ch=true;if(before&&q.p>=P.n)setTimeout(()=>{try{toast('📜 '+L('Haftalık görev tamamlandı!','Weekly quest complete!'))}catch(e){}},2400)}}
   if(ch)save()}catch(e){}}
 const claimable=()=>{try{const w=wk();return w.q.filter(q=>!q.c&&q.p>=POOL[q.id].n).length+((!w.bonus&&w.q.every(q=>q.c))?1:0)}catch(e){return 0}};
-function rwHTML(r){return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
+function rwHTML(r){if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
 function wleft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate());m.setDate(m.getDate()+7-((m.getDay()+6)%7));const s=Math.max(0,(m-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.floor(s%3600/60)}dk`,`${h}h ${Math.floor(s%3600/60)}m`)}
 function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.c);
   ov.innerHTML=`<div class="card gcard"><button class="gx" id="wkX">✕</button><h2 class="res-title" style="font-size:26px;margin:0">${L('Haftalık Görevler','Weekly Quests')}</h2>
@@ -13553,6 +13560,7 @@ function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.
     <div class="gfoot">${L('Görevler her pazartesi yenilenir.','Quests refresh every Monday.')}</div></div>`;
   ov.hidden=false;const close=()=>{ov.hidden=true;try{render()}catch(e){}};$('wkX').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
   ov.querySelectorAll('[data-wq]').forEach(b=>b.onclick=()=>{const q=w.q[+b.dataset.wq];if(!q||q.c||q.p<POOL[q.id].n)return;q.c=1;const r=POOL[q.id].r;try{SGAn&&SGAn.ev('week_q',{q:q.id})}catch(e){}
+    if(r.e){try{window.SGEn&&SGEn.addGift(r.e,'quest');setTimeout(()=>{try{toast('⚡ +'+r.e+L(' savaş enerjisi',' battle energy'))}catch(e){}},1300)}catch(e){}}
     if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast('+'+fmt(r.g)+L(' altın',' gold'))}catch(e){}try{snd(880,.1,'triangle')}catch(e){}showWeek()}else{save();ov.hidden=true;giveChest(r.c)}});
   const bb=$('wkB');if(bb)bb.onclick=()=>{if(w.bonus||!w.q.every(q=>q.c))return;w.bonus=1;save();try{SGAn&&SGAn.ev('week_all',{})}catch(e){}ov.hidden=true;giveChest(4)};
 }
@@ -17957,6 +17965,8 @@ function done(w){try{snd(523,.1,'triangle',.06);setTimeout(()=>snd(784,.12,'tria
   const f=document.getElementById('sgFight');if(f&&!f.hidden)paint()}
 /* TL: mağazadaki enerji ürünleri (sg_energy_day / sg_energy_week); ödül iap grant() içinde SGEn.grantIap ile verilir */
 function grantStarter(){activate('starter',12*HOUR)}
+/* 1.2.6: ödül enerjisi (takvim, çark, görev, sıralama) hediye havuzuna gider: 5 sınırını aşar, yenilenmeyi durdurmaz */
+function addGift(n,src){n=n|0;if(n<=0)return;const e=st();if(!e)return;e.b=Math.min(999,(e.b|0)+n);try{save()}catch(x){}ev('en_gift',{s:src||'',n});paintChips()}
 function grantIap(id){if(id==='starter12')return grantStarter();const w=id===PW;activate(w?'iap_w':'iap_d',w?7*DAY:DAY);const o=document.getElementById('enPw');if(o)o.hidden=true;setTimeout(()=>done(w),400)}
 /* ---------- market: Live Arena Yenile yerine ---------- */
 function shopHTML(){const u=unl(),cg=(S.gold|0)>=PRICE,cw=(S.gold|0)>=WPRICE;
@@ -18025,7 +18035,7 @@ function fitOv(){['.enpw:not([hidden]) .enpc','.engift:not([hidden]) .engc'].for
 setInterval(fitOv,400);addEventListener('resize',fitOv);
 
 setInterval(()=>{try{if(S&&S.enPend&&S.enPend.length){const q=S.enPend;S.enPend=[];q.forEach(grantIap);try{save()}catch(e){}}}catch(e){}},1500);
-window.SGEn={has,spend,refund,count,bonus,unl,nextIn,activate,paywall,open,chipHTML,grantIap,grantStarter};
+window.SGEn={has,spend,refund,count,bonus,unl,nextIn,activate,paywall,open,chipHTML,grantIap,grantStarter,addGift};
 
 
 /* ---------- enerji doldu bildirimi (oyundan çıkınca kurulur, açılınca iptal) ---------- */
@@ -18054,7 +18064,7 @@ setTimeout(()=>{if(document.visibilityState!=='hidden')nCancel()},5000);
 const css=document.createElement('style');css.textContent=`
 .enb{flex:none;overflow:visible}.enb path{fill:#ffd56b!important;stroke:#7a4a10!important;stroke-width:1.3px!important}
 .enchip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:14px;background:#120a06;border:2px solid #c48a32;color:#fff3d8;white-space:nowrap}
-.enchip b{font:400 17px var(--display)}.enchip small{font-size:12px;color:#c9a97a;font-weight:600}.enchip.zero b{color:#ff6a52}.enchip.unl{border-color:#5fd35a;box-shadow:0 0 10px rgba(95,211,90,.4)}.enchip.unl b{color:#9be07a;font-size:20px}.enchip.gift{border-color:#f2c14a;box-shadow:0 0 10px rgba(242,193,74,.45)}.enchip.gift small{color:#ffd56b}.sten{display:block;box-sizing:border-box;max-width:100%;margin:4px 0 0;padding:2px 7px;border-radius:9px;background:linear-gradient(#3fae3a,#21761f);border:1px solid #0d3a0c;color:#eaffd8;font-weight:700;font-size:11px;line-height:1.25;text-align:center;white-space:normal}
+.enchip b{font:400 17px var(--display)}.enchip small{font-size:12px;color:#c9a97a;font-weight:600}.enchip.zero b{color:#ff6a52}.enchip.unl{border-color:#5fd35a;box-shadow:0 0 10px rgba(95,211,90,.4)}.enchip.unl b{color:#9be07a;font-size:20px}.enchip.gift{border-color:#f2c14a;box-shadow:0 0 10px rgba(242,193,74,.45)}.enchip.gift small{color:#ffd56b}.sezr .sen{margin-left:10px;padding:1px 6px;vertical-align:middle;border-radius:8px;background:linear-gradient(#3fae3a,#21761f);border:1px solid #0d3a0c;color:#eaffd8;font:400 13px/18px var(--display);white-space:nowrap}.sezen{width:100%;box-sizing:border-box;margin-top:6px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,#1f5a24,#123a16);border:1.5px solid #3fae3a;color:#eaffd8;font:600 13px/1.25 var(--body);text-align:center}.sezen b{color:#b6ff8a}.dc .den{position:absolute;left:-3px;top:-5px;z-index:2;padding:0 4px;border-radius:7px;background:linear-gradient(#3fae3a,#21761f);border:1px solid #0d3a0c;color:#eaffd8;font:400 10px/14px var(--display);letter-spacing:0;pointer-events:none}.d30 .dc .den{font-size:9px;line-height:12px;padding:0 2px;left:-7px;top:-6px;letter-spacing:-.3px}.dc.got .den,.dc.miss .den{opacity:.5}.wkq .qr small.qre{color:#9be07a}.sten{display:block;box-sizing:border-box;max-width:100%;margin:4px 0 0;padding:2px 7px;border-radius:9px;background:linear-gradient(#3fae3a,#21761f);border:1px solid #0d3a0c;color:#eaffd8;font-weight:700;font-size:11px;line-height:1.25;text-align:center;white-space:normal}
 #sgFight{position:absolute;inset:0;z-index:440;background:radial-gradient(140% 60% at 50% -5%,#4a2c18 0%,#24170f 45%,#140c07 75%);display:flex;flex-direction:column}
 #sgFight[hidden]{display:none}
 #sgFight .fwrap{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:calc(var(--safeT,0px) + 10px) 12px calc(var(--safeB,0px) + 12px)}
