@@ -18758,27 +18758,42 @@ document.head.appendChild(css);
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 function setup(){const st=document.getElementById('nameStep');if(!st||st.__nm)return;st.__nm=1;st.classList.add('nmA');
   try{const m=document.getElementById('menu'),cs=m&&getComputedStyle(m),bg=cs&&cs.backgroundImage;if(bg&&bg!=='none'){st.style.backgroundImage=bg;st.style.backgroundSize=cs.backgroundSize;st.style.backgroundPosition=cs.backgroundPosition;st.style.backgroundRepeat='no-repeat'}}catch(e){}
-  const card=st.querySelector('.nameCard');if(!card)return;
-  const bgI=document.createElement('img');bgI.className='nmBg';bgI.src='mk/nm_full.webp';bgI.alt='';st.insertBefore(bgI,st.firstChild);
+  const card=st.querySelector('.nameCard');if(!card)return;const inp=document.getElementById('nameIn');
+  const bgI=document.createElement('img');bgI.className='nmBg';bgI.src='mk/nm_scene.webp';bgI.alt='';st.insertBefore(bgI,st.firstChild);
   const art=document.createElement('div');art.className='nmArt';art.innerHTML='<span class="nmLive"><b></b></span>';st.appendChild(art);
-  /* tablet görselin içindeki konumu (768x1376 görselde) */
-  const TB={x:236,y:262,w:318,h:440},IW=768,IH=1376;
-  const place=()=>{const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const sc=Math.max(W/IW,H/IH),ox=(W-IW*sc)/2,oy=0;const L0=art.querySelector('.nmLive');L0.style.left=(ox+TB.x*sc)+'px';L0.style.top=(oy+TB.y*sc)+'px';L0.style.width=(TB.w*sc)+'px';L0.style.height=(TB.h*sc)+'px'};
+  /* 896x1200 sahne: iki gladyatör + tablet (x 50-880, y 300-920); tabletin yazı alanı */
+  const IW=896,IH=1200,TB={x:326,y:392,w:268,h:345},SC={x:465,y:610,w:830,h:640};
+  const place=()=>{const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const cs=getComputedStyle(st),tp=parseFloat(cs.paddingTop)||0;
+    const ctrl=Math.max(tp+120,(card.offsetTop||H*.6)-6),av=ctrl-tp;const sc=Math.min(W/SC.w,av/SC.h),ox=W/2-SC.x*sc,oy=tp+av/2-SC.y*sc;
+    Object.assign(bgI.style,{left:ox+'px',top:oy+'px',width:IW*sc+'px',height:IH*sc+'px'});
+    const L0=art.querySelector('.nmLive');Object.assign(L0.style,{left:(ox+TB.x*sc)+'px',top:(oy+TB.y*sc)+'px',width:TB.w*sc+'px',height:TB.h*sc+'px'})};
+  /* klavye açılınca: sayfa kaymasın, sahne görünen alana küçülerek sığsın */
+  const unscroll=()=>{try{window.scrollTo(0,0);const se=document.scrollingElement;if(se)se.scrollTop=0;['app','pick'].forEach(i=>{const e=document.getElementById(i);if(e)e.scrollTop=0});st.scrollTop=0}catch(e){}};
+  const vv=window.visualViewport;let kb=false;
+  const kbFit=()=>{try{unscroll();const foc=document.activeElement===inp;const r=st.getBoundingClientRect(),k=(r.height/(st.offsetHeight||r.height))||1;const vb=vv?vv.offsetTop+vv.height:innerHeight;
+      const full=st.__fullH||(st.__fullH=st.offsetHeight);const avail=(vb-r.top)/k;const on=foc&&avail<full-60;
+      if(on){st.style.height=Math.max(260,avail)+'px';st.style.bottom='auto'}else{st.style.height='';st.style.bottom='';st.__fullH=0}
+      if(on!==kb){kb=on;st.classList.toggle('kb',on)}upd()}catch(e){}};
+  if(vv){vv.addEventListener('resize',kbFit);vv.addEventListener('scroll',()=>{if(kb)unscroll()})}
+  window.addEventListener('scroll',()=>{if(document.activeElement===inp)unscroll()},true);
   const rnd=document.getElementById('nameRnd');if(rnd&&!rnd.querySelector('.nmDice'))rnd.innerHTML='<span class="nmDice">🎲</span>'+rnd.textContent;
-  const inp=document.getElementById('nameIn'),live=art.querySelector('.nmLive b');
+  const live=art.querySelector('.nmLive b');inp.addEventListener('focus',()=>{unscroll();setTimeout(kbFit,50);setTimeout(kbFit,350);setTimeout(kbFit,700)});inp.addEventListener('blur',()=>setTimeout(kbFit,100));
   const upd=()=>{place();const v=(inp.value||'').replace(/[<>&"]/g,'').trim();live.textContent=v||'?';live.parentNode.classList.toggle('emp',!v);const box=live.parentNode,bw=box.clientWidth||100;let fs=Math.round(bw*(v?.3:.55));live.style.fontSize=fs+'px';const ow=live.offsetWidth;if(ow>bw-6){fs=Math.max(10,Math.floor(fs*(bw-8)/ow));live.style.fontSize=fs+'px'}if(v){live.classList.remove('cv');void live.offsetWidth;live.classList.add('cv')}};
   inp.addEventListener('input',upd);const o=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
   /* Rastgele ya da kodla değer verildiğinde de tablet güncellensin */
   setInterval(()=>{const w=st.clientWidth+'x'+st.clientHeight;if(inp.__lv!==inp.value||art.__w!==w||live.offsetWidth>live.parentNode.clientWidth-4){inp.__lv=inp.value;art.__w=w;upd()}},150);upd()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();setTimeout(setup,500);
 const css=document.createElement('style');css.textContent=`
-#pick .namestep.nmA{top:calc(-1 * var(--safeT,0px));bottom:calc(-1 * var(--safeB,0px));padding:calc(var(--safeT,0px) + 8px) 16px calc(var(--safeB,0px) + 14px);background-color:#1c120b;gap:10px}
-#pick .namestep.nmA:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,0) 14%,rgba(10,6,3,0) 58%,rgba(10,6,3,.55) 74%,rgba(10,6,3,.82));pointer-events:none}
+#pick .namestep.nmA{top:calc(-1 * var(--safeT,0px));bottom:calc(-1 * var(--safeB,0px));padding:calc(var(--safeT,0px) + 8px) 16px calc(var(--safeB,0px) + 14px);background:#3a2814 linear-gradient(#4a3420,#2a1c10 70%,#1c120b) !important;gap:10px}
+#pick .namestep.nmA:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(10,6,3,.3),rgba(10,6,3,0) 12%,rgba(10,6,3,0) 62%,rgba(10,6,3,.5) 78%,rgba(10,6,3,.75));pointer-events:none}
 #pick .namestep.nmA>*:not(.nmBg):not(.nmArt){position:relative;z-index:2;width:100%;max-width:480px;align-self:center;box-sizing:border-box}
 #pick .namestep.nmA .brand.big{display:none!important}
 #pick .namestep.nmA .brand.big img{max-height:clamp(70px,12vh,120px)!important;width:auto!important}
 #pick .namestep.nmA .nameCard{flex:none;margin-top:auto;min-height:0;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;gap:10px;display:flex;flex-direction:column}
-#pick .namestep.nmA .nmBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:0;max-width:none!important}
+#pick .namestep.nmA .nmBg{position:absolute;z-index:0;max-width:none!important;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+#pick .namestep.nmA{overflow:hidden}
+#pick .namestep.nmA.kb .nameCard>p,#pick .namestep.nmA.kb .nameCard h1{display:none}
+#pick .namestep.nmA{box-sizing:border-box}#pick .namestep.nmA.kb{gap:6px;padding-bottom:10px!important}#pick .namestep.nmA.kb .nmBg{-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,#000 70%,transparent 100%)}
 #pick .namestep.nmA .nmArt{position:absolute;inset:0;z-index:1;pointer-events:none;max-width:none!important}
 #pick .namestep.nmA .nmLive{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
 #pick .namestep.nmA .nmLive b{display:inline-block;max-width:none;white-space:nowrap;font:400 34px/1 var(--display);color:#6b5a48;letter-spacing:.5px;text-shadow:0 1.5px 0 rgba(255,255,255,.75),0 -1px 0 rgba(60,40,20,.45);transform-origin:center}
