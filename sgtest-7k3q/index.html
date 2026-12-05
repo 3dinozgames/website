@@ -10649,7 +10649,7 @@ window.liveHTML=function(){
   if(!C||!C.on)return `<div class="page livep"><section class="panel lbgate"><div class="ribbon">${L('Canlı Düello','Live Duel')}</div><p>${L('Canlı düello için sunucu bağlantısı gerekli.','Live duels need a server connection.')}</p></section></div>`;
   if(!signed())return gateHTML();
   ensureOnline();
-  if(ROOM)return roomHTML();
+  if(ROOM){setTimeout(()=>{try{const a=$('lcMe'),b=$('lcOp');if(a&&!a.__d){drawPortrait(a,myLook());a.__d=1}if(b&&ROOM&&ROOM.opp&&!b.__d){drawPortrait(b,{...lookFrom(chOf(ROOM.opp.char),(ROOM.opp.snapshot||{}).eq||{},TEAM_B)});b.__d=1}}catch(e){}},40);return roomHTML()}
   if(!V.t||Date.now()-V.t>30000)setTimeout(loadAll,0);
   setTimeout(()=>{if(tab==='live'&&!ROOM){tab=window.SGLvFrom||'rank';try{render()}catch(e){}}},0);return '<div class="page livep"></div>';
 };
@@ -18542,9 +18542,9 @@ wrap();setInterval(wrap,1000);
 const go=(fn)=>{tab='live';try{render()}catch(e){}setTimeout(()=>{try{fn()}catch(e){}},60)};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('#goFind')){e.stopPropagation();e.preventDefault();window.SGLvFrom='rank';try{SGLive.rbStart()}catch(x){}return}
-  if(t.closest('#frCreate')){e.stopPropagation();window.SGLvFrom='friends';try{if(SGLive.room){tab='live';render()}else SGLive.createRoom()}catch(x){}return}
+  if(t.closest('#frCreate')){e.stopPropagation();window.SGLvFrom='friends';try{if(SGLive.room){tab='live';render()}else{window.__lvFr=true;SGLive.createRoom()}}catch(x){}return}
   if(t.closest('#frJoin')){e.stopPropagation();const v=(($('frCode')||{}).value||'').trim().toUpperCase();if(v.length!==6){try{toast(L('Kod 6 karakter olmalı','Code must be 6 characters'))}catch(x){}return}
-    window.SGLvFrom='friends';try{SGLive.joinRoom(v)}catch(x){}return}},true);
+    window.SGLvFrom='friends';window.__lvFrG=true;try{SGLive.joinRoom(v)}catch(x){}return}},true);
 const css=document.createElement('style');css.textContent=`
 .frp .frinv{display:none!important}
 .frp .frtop{padding:8px 10px 10px!important;flex:none!important}
