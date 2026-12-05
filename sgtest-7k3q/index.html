@@ -11641,10 +11641,10 @@ const iv=setInterval(()=>{try{if(++n>600){clearInterval(iv);return}
 /* ================= GÜNLÜK GİRİŞ ÖDÜLLERİ (1.0.9: 30 günlük takvim · 1.1.0: kaçırılan günün ödülü yanar, takvim o gün kadar ilerler) =================
    Büyük günler: 7 Efsane Sandık · 14 Efsane Sandık + 5.000 altın · 20 Gümüş Sandık · 30 Altın Sandık (garantili Altın İmparator parçası) */
 (function(){
-const REW=[{g:500},{c:1},{g:1000},{g:1500},{c:2},{g:2000},{c:3,big:1},
-  {g:1000},{c:1},{g:2000},{c:2},{g:2500},{g:3000},{c:3,g:5000,big:1},
-  {g:1500},{c:2},{g:3000},{c:3},{g:3500},{c:4,big:1},{g:4500},
-  {g:2000},{c:2},{g:4000},{c:3},{g:5000},{c:2},{g:6000},{c:3},{c:5,big:2}];   /* c: 0 Sıradan,1 Nadir,2 Epik,3 Efsane,4 Gümüş,5 Altın */
+const REW=[{g:500},{c:1},{g:1000},{e:5},{c:2},{g:2000},{c:3,big:1},
+  {g:1000},{c:1},{e:5},{c:2},{g:2500},{g:3000},{c:3,g:5000,big:1},
+  {e:10},{c:2},{g:3000},{c:3},{e:5},{c:4,big:1},{g:4500},
+  {g:2000},{c:2},{e:10},{c:3},{g:5000},{c:2},{e:10},{c:3},{c:5,big:2}];   /* c: 0 Sıradan,1 Nadir,2 Epik,3 Efsane,4 Gümüş,5 Altın */
 const ND=REW.length;
 const en=()=>typeof LANG!=='undefined'&&LANG!=='tr';
 const pad=n=>String(n).padStart(2,'0');
@@ -11734,8 +11734,8 @@ function show(){
   const d=st();if((d.n|0)>=ND)d.n=0;const sok=SGClock.ok(),can=sok?canClaim():(!d.last||d.last<dkey()),today=can?d.n+1:d.n,day=en()?'D':'G';
   const cell=(r,i)=>{const k=i+1,s=d.miss.includes(k)&&k<today?'miss':k<today||(k===today&&!can)?'got':k===today?'now':'next';
     const chk=s==='got'?'<span class="chk">✓</span>':s==='miss'?'<span class="chk xx">✕</span>':'';
-    const v=r.c!=null?miniChest(r.c):ico('coin'),n=r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
-    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}<i class="den">⚡${r.big?5:2}</i>${chk}</div>`};
+    const v=r.e?'<img class="deni" src="mk/en_icon.webp" alt="">':r.c!=null?miniChest(r.c):ico('coin'),n=r.e?`<div class="dn den2">+${r.e}</div>`:r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
+    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.big?'<i class="den">⚡5</i>':''}${chk}</div>`};
   const nb=REW.map((r,i)=>[r,i+1]).find(([r,k])=>r.big&&k>=today)||[REW[ND-1],ND],[br,bk]=nb,lft=bk-today;
   const bigTxt=br.c===5?(en()?'Gold Chest: a guaranteed Gold Imperial piece!':'Altın Sandık: garantili Altın İmparator parçası!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
   ov.hidden=false;ov.innerHTML=`<div class="card daily d30"><button class="dx" id="dlyX" aria-label="${en()?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:28px">${en()?'Daily Rewards':'Günlük Ödüller'}</h2>
@@ -11760,7 +11760,8 @@ function claim(k){
   const cellEl=document.querySelector(`.dc[data-d="${k}"]`);if(cellEl){cellEl.classList.remove('now');cellEl.classList.add('got','pop');cellEl.insertAdjacentHTML('beforeend','<span class="chk">✓</span>')}
   const b=$('dlyGo');if(b){b.disabled=true}
   try{snd(660,.08,'triangle');setTimeout(()=>snd(880,.12,'triangle'),90)}catch(e){}
-  try{if(window.SGEn&&SGEn.addGift){const ne=r.big?5:2;SGEn.addGift(ne,'daily');setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
+  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big?5:0);if(ne)SGEn.addGift(ne,'daily');if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
+  if(r.e&&!r.g&&r.c==null){save();setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},900);return}
   if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast((en()?'+':'+')+fmt(r.g)+(en()?' gold':' altın'))}catch(e){}if(r.c==null){setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},700);return}}
   /* sandık: mevcut sandık açma ekranı; başka sandık bekliyorsa sıraya girer */
   if(S.pendChest==null)S.pendChest=r.c;else S.chq=(S.chq||[]).concat([r.c]);
@@ -13554,6 +13555,8 @@ html body #chestOv .card.settings #setName,html body #chestOv .card.settings #se
 html body #chestOv .card.settings .plink{font-size:11.5px!important}
 html body #chestOv .card.settings .buildtag{font-size:9.5px!important}
 html body #chestOv .card.settings .legalbox{gap:4px!important}
+.cimg i{z-index:3!important}.cimg canvas{position:relative;z-index:1}.gp-big .cimg .c2{z-index:0!important}.dc .deni{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.d30 .dc .deni{width:20px;height:20px}.dc .den2{color:#9be07a!important}
+#sgFight .fmd.mlk{filter:grayscale(.9) brightness(.5)!important;opacity:.9}#sgFight .fmd.mlk em.fmlk{filter:brightness(1.6)}#sgFight .flg.lk{cursor:default}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
@@ -13784,13 +13787,13 @@ window.SGImp={got,show:showColl,title,decorate,aura:()=>{try{return done('g')}ca
    ===================================================================== */
 const POOL={
   play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:5}},
-  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000}},
+  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:5}},
   login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3}},
   chest:{i:'🎁',t:n=>L(`${n} sandık aç`,`Open ${n} chests`),n:10,r:{c:2}},
-  wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000}},
-  upg:{i:'🔨',t:n=>L(`${n} kez eşya geliştir`,`Upgrade items ${n} times`),n:8,r:{g:3000}},
-  duel:{i:'🗡️',t:n=>L(`${n} sıralama düellosu yap`,`Fight ${n} ranking duels`),n:5,r:{g:3500}},
-  live:{i:'📡',t:n=>L(`Live Arena'da ${n} maç oyna`,`Play ${n} Live Arena matches`),n:3,r:{g:3000}}};
+  wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000,e:3}},
+  upg:{i:'🔨',t:n=>L(`${n} kez eşya geliştir`,`Upgrade items ${n} times`),n:8,r:{g:3000,e:3}},
+  duel:{i:'🗡️',t:n=>L(`${n} sıralama düellosu yap`,`Fight ${n} ranking duels`),n:5,r:{g:3500,e:3}},
+  live:{i:'📡',t:n=>L(`Live Arena'da ${n} maç oyna`,`Play ${n} Live Arena matches`),n:3,r:{g:3000,e:3}}};
 const FIX=['play','win','login'],OPT=['chest','wheel','upg','duel','live'];
 function wkey(d=SGClock.date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)}
 function wk(){const k=wkey();let w=S.wk;if(!w||typeof w!=='object'||(w.k!==k&&SGClock.ok())){
@@ -14434,7 +14437,7 @@ function btn(p){const b=st.busy===p.id;return `<button class="btn btn-green iapb
 function goldHTML0(){const s=byId('sg_starter'),c=byId('sg_chest5');const coin=ico('coin');
   return `<div class="gtab"><div class="guse"><b>${L('Altınla neler yaparsın?','What is gold for?')}</b><div class="gub"><button data-gouse="chest"><img src="mk/gu_chest.webp" alt="">${L('Sandık al','Buy chests')}</button><button data-gouse="hero"><img src="mk/gu_skill.webp" alt="">${L('Yetenek geliştir','Upgrade skills')}</button><button data-gouse="gear"><img src="mk/gu_gear.webp" alt="">${L('Eşya geliştir','Upgrade gear')}</button><button data-gouse="en"><img src="mk/en_icon.webp" alt="">${L('Enerji al','Get energy')}</button></div></div>${S.iapStarter?'':`<div class="gp-start gp-st shn"><i class="sw"></i><span class="tag">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="${ICO.g4}" alt=""><div style="flex:1;min-width:0"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small class="stl"><span>${coin} ${fmt(50000)}</span><span>${L('Efsane Sandık','Legendary Chest')}</span><span>⚡ ${L('12 saat enerji','12h energy')}</span></small><em class="once">${L('Yalnızca 1 kez alınabilir','Only once per account')}</em></div>${btn(s)}</div>`}
   <div class="gp-start gp-chest"><span class="tag tag2">${L('SÜPER FIRSAT','SUPER DEAL')}</span><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><i>×5</i></div><div style="flex:1;min-width:0"><b>${L('Sandık Paketi','Chest Pack')}</b><small>${L('5 Efsane Sandık','5 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar','Odds')}</em></div>${btn(c)}</div>
-  ${byId('sg_chest12')?`<div class="gp-start gp-chest gp-big"><span class="tag tag3">${L('+2 HEDİYE','+2 FREE')}</span><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><canvas class="c2" width="96" height="84" data-shopch="3"></canvas><i>×12</i></div><div style="flex:1;min-width:0"><b>${L('Büyük Sandık','Big Chest')}</b><small>${L('12 Efsane Sandık','12 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar · en avantajlı paket','Odds · best value')}</em></div>${btn(byId('sg_chest12'))}</div>`:''}
+  ${byId('sg_chest12')?`<div class="gp-start gp-chest gp-big"><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><canvas class="c2" width="96" height="84" data-shopch="3"></canvas><i>×12</i></div><div style="flex:1;min-width:0"><b>${L('Büyük Sandık','Big Chest')}</b><small>${L('12 Efsane Sandık','12 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar · en avantajlı paket','Odds · best value')}</em></div>${btn(byId('sg_chest12'))}</div>`:''}
   <div class="gp-grid">${PK.filter(p=>p.kind==='gold').map((p,i)=>`<div class="gp shn ${p.best?'best':''}" style="--sd:${(i*.7).toFixed(1)}s"><i class="sw"></i>${p.bon?`<span class="bon">${L('+%'+p.bon,'+'+p.bon+'%')}</span>`:''}<div class="pic"><img src="${ICO[p.ic]}" alt=""><div class="amt">${coin} ${fmt(p.gold)}</div></div>${btn(p)}</div>`).join('')}</div>
   ${native?'':`<p class="iapweb">${L('Satın alma yalnızca uygulamada.','Purchases are only available in the app.')}</p>`}</div>`}
 const tabs=()=>`<div class="mtabs ${IAP_ON()&&window.SG12cos?'mt4':'mt3'}"><button data-shopt="chest" class="${shopTab!=='gold'&&shopTab!=='sets'&&shopTab!=='cos'?'on':''}">${L('Sandıklar','Chests')}</button>${(()=>{try{const k=shopTab;if(k==='gold'||k==='sets'||k==='cos'){S.shopSeen=S.shopSeen||{};if(!S.shopSeen[k]){S.shopSeen[k]=1;save()}}}catch(e){}return ''})()}<button data-shopt="sets" class="${shopTab==='sets'?'on':window.SGshNew('sets')?'wink wkA':''}">${L('Setler','Sets')}${window.SGshNew('sets')?`<i class="newb">${L('YENİ','NEW')}</i>`:''}</button>${IAP_ON()?`<button data-shopt="gold" class="${shopTab==='gold'?'on':window.SGshNew('gold')?'wink wkB':''}">${ico('coin')}${L('Altın','Gold')}${window.SGshNew('gold')?`<i class="newb">${L('YENİ','NEW')}</i>`:''}</button>`:''}${IAP_ON()&&window.SG12cos?`<button data-shopt="cos" class="${shopTab==='cos'?'on':window.SGshNew('cos')?'wink wkA':''}">${L('Görünüm','Looks')}${window.SGshNew('cos')?`<i class="newb">${L('YENİ','NEW')}</i>`:''}</button>`:''}</div>`;
@@ -14854,7 +14857,7 @@ function slideHTML(s){
     <div class="sgtrio"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="sgchips"><em class="c1">🔥 ${L('YAKAR','BURNS')}</em><em class="c2">☠️ ${L('ZEHİRLER','POISONS')}</em><em class="c3">⚡ ${L('DÖNÜŞ ÇALAR','STEALS SPIN')}</em></div></div>`;
   const D={starter:['starter',L('TEK SEFERLİK','ONE-TIME'),'#ff3d6e',L('BAŞLANGIÇ PAKETİ','STARTER PACK'),L('<b>50.000</b> altın<br><b>Efsane</b> Sandık<br><b>12 saat</b> enerji','<b>50,000</b> gold<br><b>Legendary</b> Chest<br><b>12h</b> energy')],
            chest5:['chest5',L('ÇOK SATAN','BEST SELLER'),'#ff8a00',L('5x EFSANE SANDIK','5x LEGENDARY CHEST'),L('<b>5</b> Efsane Sandık','<b>5</b> Legendary Chests')],
-           big12:['big12',L('+2 HEDİYE','+2 FREE'),'#2f9a22',L('BÜYÜK SANDIK','BIG CHEST'),L('<b>10 + 2 hediye</b> = <b>12</b> Efsane Sandık','<b>10 + 2 free</b> = <b>12</b> Legendary Chests')]}[s.k];
+           big12:['big12',L('EN AVANTAJLI','BEST VALUE'),'#2f9a22',L('BÜYÜK SANDIK','BIG CHEST'),L('<b>12</b> Efsane Sandık','<b>12</b> Legendary Chests')]}[s.k];
   return `<div class="sgsl sgpk" data-shopt="gold" style="background-image:url(mk/${D[0]}.webp)"><span class="sgtg" style="background:${D[2]}">${D[1]}</span><h3>${D[3]}</h3><div class="sgsb">${D[4]}</div><div class="sgpr">${price(s.id)}</div></div>`}
 function vitrin(){const a=slides();if(VI>=a.length)VI=0;
   return `<div class="sgvit"><div class="sgvf"><div class="sgvt" style="transform:translateX(${-VI*100}%)">${a.map(slideHTML).join('')}${a.length>1?slideHTML(a[0]):''}</div></div>${a.length>1?`<div class="sgvd">${a.map((_,i)=>`<i class="${i===VI?'on':''}"></i>`).join('')}</div>`:''}</div>`}
@@ -18199,7 +18202,7 @@ function paint(first){const o=ov('sgFight');o.hidden=false;o.className='sgfight'
     const em=['acemi','savasci','sampiyon','efsane'][LV.indexOf(x)]||'acemi';
     const rr=`<span>+${fmt(x.win)}${IC('coin')}</span><span>+${x.tro}${IC('cup')}</span>`,lq=x.lvp&&x.lvp<900?`${L('Sv.','Lv.')} ${x.lvq}–${x.lvp}`:`${L('Sv.','Lv.')} ${x.lvq}+`;
     const rw=`<span class="flq">${!op?IC('lock'):''}${lq}${!op?' '+L('gerekli','required'):pq?' · '+L('seviyeni geçtin','you outgrew it'):''}</span>${op&&!pq?rr:`<s class="flx">${rr}</s>`}`;
-    return `<button class="flg lg-${em} ${x.id===l.id?'on':''} ${op?'':'lk'} ${pq?'pq':''}" data-flg="${x.id}" ${op?'':'disabled'}><span class="flem"><img src="mk/lg_${em}.webp" alt=""></span><span class="flt">${tag}<b>${L(x.n[0],x.n[1])}${pq||(op&&x.id===0)?`<em class="fnoen">${L('Enerji tüketmez','No energy')}</em>`:''}</b><small class="flr">${rw}</small></span></button>`};
+    return `<button class="flg lg-${em} ${x.id===l.id?'on':''} ${op?'':'lk'} ${pq?'pq':''}" data-flg="${x.id}" ${op?'':'data-flk="1" aria-disabled="true"'}><span class="flem"><img src="mk/lg_${em}.webp" alt=""></span><span class="flt">${tag}<b>${L(x.n[0],x.n[1])}${pq||(op&&x.id===0)?`<em class="fnoen">${L('Enerji tüketmez','No energy')}</em>`:''}</b><small class="flr">${rw}</small></span></button>`};
   const mC=(k,t,sub)=>{const r=rew(l,k==='team'?'team':k);const txt=pr?L('Ödül yok','No rewards'):`${k==='ffa4'||k==='ffa6'?`<i>${L('1.','1st')}</i>`:''}<span>+${fmt(r.g)}${IC('coin')}</span><span>+${r.t}${IC('cup')}</span>`;const lk=mLk(k);
     return `<button class="fmd hasimg ${MODE===k?'on':''} ${lk?'mlk':''}" data-fmd="${k}" ${lk?'disabled':''} style="--mi:url(mk/md_${k}.webp)"><span class="fmi">${MI[k]||''}</span><b>${t}</b><span class="fms">${sub}</span>${lk?`<em class="fmlk">${IC('lock')}${lowLv?L('Sv. 5\'te açılır','Unlocks at Lv. 5'):L('Pratikte yalnızca 1v1','Practice: 1v1 only')}</em>`:pr?'':`<em>${txt}</em>`}</button>`};
   const ba=MODE!=='1v1',bam=MODE==='team'?TEAM:MODE;
@@ -18220,7 +18223,7 @@ function paint(first){const o=ov('sgFight');o.hidden=false;o.className='sgfight'
     </div></div>`;
   paintChips();
   o.querySelector('[data-fx]').onclick=close;
-  o.querySelectorAll('[data-fls]').forEach(b=>b.onclick=()=>{SHEET=!SHEET;try{snd(480,.05,'triangle',.04)}catch(e){}paint()});o.querySelectorAll('[data-flsx]').forEach(b=>b.onclick=e=>{if(e.target===b){SHEET=false;paint()}});o.querySelectorAll('[data-flg]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.flg;SHEET=false;try{snd(520,.05,'triangle',.04)}catch(e){}paint()});
+  o.querySelectorAll('[data-fls]').forEach(b=>b.onclick=()=>{SHEET=!SHEET;try{snd(480,.05,'triangle',.04)}catch(e){}paint()});o.querySelectorAll('[data-flsx]').forEach(b=>b.onclick=e=>{if(e.target===b){SHEET=false;paint()}});o.querySelectorAll('[data-flk],.fmd.mlk').forEach(b=>{const no=e=>{e.preventDefault();e.stopPropagation()};['pointerdown','pointerup','touchstart','touchend','click'].forEach(t=>b.addEventListener(t,no,{passive:false}))});o.querySelectorAll('[data-flg]:not([data-flk])').forEach(b=>b.onclick=()=>{SEL=+b.dataset.flg;SHEET=false;try{snd(520,.05,'triangle',.04)}catch(e){}paint()});
   o.querySelectorAll('[data-fmd]').forEach(b=>b.onclick=()=>{if(b.disabled)return;MODE=b.dataset.fmd;S.fMode=MODE;try{snd(600,.05,'triangle',.04)}catch(e){}paint()});
   o.querySelectorAll('[data-ftm]').forEach(b=>b.onclick=()=>{TEAM=b.dataset.ftm;S.fTeam=TEAM;paint()});
   const fr=o.querySelector('[data-ffr]');if(fr)fr.onclick=()=>go(true);
@@ -18645,9 +18648,9 @@ const css=document.createElement('style');css.textContent=`
 (function(){
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const CARDS=()=>[
-  {img:'mk/en_icon.webp',t:L('Savaş Enerjisi','Battle Energy'),d:L('Her maç <b>1 enerji</b> harcar. Enerjin <b>5</b>\'e kadar dolar: ilk 3 gün <b>30 dakikada 1</b>, sonra saatte 1. Dostluk maçları <b>ücretsiz</b>.','Each match uses <b>1 energy</b>. You hold up to <b>5</b>: <b>+1 every 30 min</b> for your first 3 days, then +1 an hour. Friendly matches are <b>free</b>.')},
-  {img:'mk/lg_acemi.webp',t:L('Ligin','Your League'),d:L('İsminin yanındaki rozet <b>ligin</b>: Acemi, Savaşçı, Şampiyon, Efsane. Seviye atladıkça yeni lig açılır, <b>ödüller büyür</b>.','The badge next to your name is your <b>league</b>: Rookie, Warrior, Champion, Legend. Level up to unlock the next one with <b>bigger rewards</b>.')},
-  {img:'mk/gu_chest.webp',t:L('Market','Shop'),d:L('Sandıklardan <b>eşya</b> çıkar, eşyalar gücünü artırır. Enerjin bitince beklemek istemezsen <b>sınırsız enerji</b> burada.','Chests drop <b>gear</b> that makes you stronger. Out of energy and don\'t want to wait? Get <b>unlimited energy</b> here.')}];
+  {img:'mk/en_icon.webp',t:L('Savaş Enerjisi','Battle Energy'),d:L('Her maç <b>1 enerji</b> harcar, en fazla <b>5</b> enerjin olur.<br>İlk 3 gün enerjin <b>30 dakikada 1</b> dolar.<br>Dostluk maçları <b>ücretsiz</b>.','Each match uses <b>1 energy</b>, you hold up to <b>5</b>.<br>For your first 3 days energy refills <b>every 30 min</b>.<br>Friendly matches are <b>free</b>.')},
+  {img:'mk/lg_acemi.webp',t:L('Ligin','Your League'),d:L('İsminin yanındaki rozet <b>ligin</b>.<br>Ligler: Acemi, Savaşçı, Şampiyon, Efsane.<br>Seviye atladıkça yeni lig açılır, <b>ödüller büyür</b>.','The badge next to your name is your <b>league</b>.<br>Leagues: Rookie, Warrior, Champion, Legend.<br>Level up to unlock the next one with <b>bigger rewards</b>.')},
+  {img:'mk/gu_chest.webp',t:L('Market','Shop'),d:L('Sandıklardan <b>eşya</b> çıkar.<br>Eşyalar gücünü artırır.<br>Enerjin bitince beklemek istemezsen <b>sınırsız enerji</b> burada.','Chests drop <b>gear</b>.<br>Gear makes you stronger.<br>Out of energy and don\'t want to wait? Get <b>unlimited energy</b> here.')}];
 let k=0;
 function show(){const c=CARDS(),x=c[k];let o=document.getElementById('fdOv');if(!o){o=document.createElement('div');o.id='fdOv';(document.getElementById('app')||document.body).appendChild(o)}
   o.innerHTML=`<div class="fdc"><div class="fdi"><img src="${x.img}" alt=""></div><small class="fdn">${k+1} / ${c.length}</small><h2>${x.t}</h2><p>${x.d}</p>
@@ -18664,7 +18667,7 @@ const css=document.createElement('style');css.textContent=`#fdOv{position:fixed;
 #fdOv .fdi img{width:72px;height:72px;object-fit:contain}
 #fdOv .fdn{font:700 11px var(--body,Rubik,sans-serif);color:#c9a97a;letter-spacing:.5px}
 #fdOv h2{margin:2px 0 6px;font:400 26px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1c06}
-#fdOv p{margin:0 0 12px;font:600 14.5px/1.4 var(--body,Rubik,sans-serif);color:#e8d6b6}#fdOv p b{color:#ffd56b}
+#fdOv p{margin:0 0 12px;font:600 14px/1.5 var(--body,Rubik,sans-serif);color:#e8d6b6}#fdOv p b{color:#ffd56b}
 #fdOv .fdd{display:flex;justify-content:center;gap:6px;margin-bottom:12px}#fdOv .fdd i{width:8px;height:8px;border-radius:50%;background:#5a4330}#fdOv .fdd i.on{width:20px;border-radius:5px;background:#ffd56b}
 #fdOv .fdb{width:100%;height:50px;font:400 21px var(--display)}`;document.head.appendChild(css);
 window.SGFirstDay={show:()=>{k=0;show()}};
@@ -18678,7 +18681,7 @@ const SPD=Math.PI*2/36;/* bir tam tur 36 sn */
 const tr0=t=>{try{return LANG!=='tr'&&typeof I18N_EN!=='undefined'&&I18N_EN[t]?I18N_EN[t]:t}catch(e){return t}};
 const pct=v=>Math.max(14,Math.min(100,(10+v)/17*100));
 const LC={};const look=id=>LC[id]||(LC[id]=starterLook(CHARS.find(c=>c.id===id)));
-let raf=0,ready=false,t0=0,tutAsk=0;
+let raf=0,ready=false,t0=0,tutAsk=0,bad=0,lastSp=null;
 function dom(){const p=document.getElementById('pick');let a=document.getElementById('pkA');if(!a){a=document.createElement('div');a.id='pkA';p.appendChild(a);p.classList.add('pka')}
   try{const m=document.getElementById('menu');const cs=m&&getComputedStyle(m),bg=cs&&cs.backgroundImage;if(bg&&bg!=='none'&&!a.style.backgroundImage){a.style.backgroundImage=bg;a.style.backgroundSize=cs.backgroundSize;a.style.backgroundPosition=cs.backgroundPosition;a.style.backgroundRepeat='no-repeat'}}catch(e){}return a}
 function go(d){const i=CHARS.findIndex(c=>c.id===pickSel);pickSel=CHARS[(i+d+CHARS.length)%CHARS.length].id;try{snd(520,.05,'triangle',.04)}catch(e){}renderPick()}
@@ -18711,7 +18714,11 @@ function loop(){cancelAnimationFrame(raf);let last=0;const step=now=>{const p=do
     if(!(window.SGVitrin&&typeof MX!=='undefined'&&MX.ready))return;const Lk=look(pickSel);
     const spl=document.getElementById('splash'),nsE=document.getElementById('nameStep'),vis=e=>!!(e&&e.isConnected&&!e.hidden&&!e.classList.contains('out')&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().height>0),spOn=vis(document.getElementById('sgBoot'))||vis(spl)||!!(nsE&&!nsE.hidden)||!S.name;if(spOn||document.getElementById('pkTut'))t0=now;if(ready&&!spOn&&!tutAsk){tutAsk=1;tut()}window.__vtYaw=ready?(now-t0)/1000*SPD:0;
     tree(false);try{SGVitrin.draw(st,Lk)}catch(e){}
-    const V=SGVitrin.VT;if(!ready&&V&&V.M&&V.lastL===Lk&&V.key){ready=true;t0=now;window.__vtYaw=0;try{SGVitrin.draw(st,Lk)}catch(e){}st.classList.add('rdy')}};
+    const V=SGVitrin.VT;
+    /* bekçi: model yüklenmediyse ya da tuval başka yere taşındıysa yeniden kur */
+    {const ok=!!(V&&V.M&&V.cv&&V.cv.parentNode===st&&V.lastL===Lk&&V.cv.clientWidth>0);if(ok)bad=0;else{if(!bad)bad=now;if(now-bad>1400){bad=now;try{V.key='';V.failKey=null;if(V.cv&&V.cv.parentNode!==st)st.appendChild(V.cv);V.w=0}catch(e){}}}
+     if(spOn!==lastSp){lastSp=spOn;if(!spOn){try{V.key='';V.w=0}catch(e){}}}}
+    if(!ready&&V&&V.M&&V.lastL===Lk&&V.key){ready=true;t0=now;window.__vtYaw=0;try{SGVitrin.draw(st,Lk)}catch(e){}st.classList.add('rdy')}};
   raf=requestAnimationFrame(step)}
 const orig=window.renderPick;
 window.renderPick=renderPick=function(){try{renderName()}catch(e){}if(!pickSel)pickSel=(S.char&&CHARS.some(c=>c.id===S.char))?S.char:'maximus';try{const g=document.getElementById('pickGo');if(g)g.disabled=false}catch(e){}draw()};
