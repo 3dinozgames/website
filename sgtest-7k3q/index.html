@@ -5979,7 +5979,7 @@ window.addEventListener('resize',()=>setTimeout(fitName,50));try{document.fonts&
 function renderProfile(){
   const c=CH(),L=league(S.trophies),need=xpNeed(S.lvl),xp=S.xp||0;
   $('profile').innerHTML=`<div class="ava"><canvas id="avatar" width="112" height="112"></canvas></div>
-   <div style="min-width:0;flex:1"><div class="nm"><span class="nmt">${esc0(S.name||c.n)}</span><span class="lgchip" style="--lc:${L.c}">${L.n}</span></div>
+   <div style="min-width:0;flex:1"><div class="nm"><span class="nmt">${esc0(S.name||c.n)}</span><span class="lgchip rk" style="--lc:${L.c}" data-rk="1">${L.n}</span></div>
    <div class="tro xpline"><span class="xplv">Sv. ${S.lvl}</span><div class="bar xpbar2"><i style="width:${S.lvl>=LV_MAX?100:clamp(xp/need*100,2,100)}%"></i><em>${S.lvl>=LV_MAX?(LANG!=='tr'?'MAX LEVEL':'MAKS SEVİYE'):`${xpK(xp)} / ${xpK(need)}<small> XP</small>`}</em></div></div></div>`;
   fitName();
   drawPortrait($('avatar'),myLook());
@@ -10027,16 +10027,16 @@ function showAuthSheet(onGuest){
 const GP_LV=[5,10,15,20];
 function gpIdle(){try{const h=id=>{const e=document.getElementById(id);return !e||e.hidden};
   return !document.getElementById('splash')&&!h('menu')&&h('game')&&h('result')&&h('chestOv')&&!document.querySelector('.sgTip')&&![...document.querySelectorAll('.overlay')].some(o=>!o.hidden&&o.id!=='gpOv')&&S.pendChest==null&&!(S.chq&&S.chq.length)&&document.visibilityState==='visible'}catch(e){return false}}
-function gpDue(){if(!ON||sess||!S||!S.char||(S.tut|0)<9)return false;const lv=S.lvl|0;if(lv<5)return false;
+function gpDue(){if(!ON||sess||!S||!S.char||(S.tut|0)<9)return false;if(!S.gpFirst&&(S.wins|0)>=1){return true}const lv=S.lvl|0;if(lv<5)return false;
   const seen=S.gpL|0,ms=GP_LV.filter(x=>lv>=x&&x>seen);if(ms.length)return true;return lv>=20&&Date.now()-(S.gpT||0)>3*864e5}
-function showGP(){let ov=document.getElementById('gpOv');if(!ov){ov=document.createElement('div');ov.id='gpOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
+function showGP(){try{if(!S.gpFirst){S.gpFirst=1;save()}}catch(e){}let ov=document.getElementById('gpOv');if(!ov){ov=document.createElement('div');ov.id='gpOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   const lv=S.lvl|0;S.gpL=Math.max(S.gpL|0,...GP_LV.filter(x=>lv>=x));S.gpT=Date.now();save();
   ov.innerHTML=`<div class="card gpcard"><button class="gpx" id="gpX" aria-label="${L('Kapat','Close')}">✕</button>
     <h2 class="res-title" style="font-size:24px;margin:0;padding:0 30px;line-height:1.1">${L('Gladyatörünü koru!','Save your gladiator!')}</h2>
     <p class="gpsub">${L(`Sv. ${lv} gladyatörün şu an sadece bu telefonda kayıtlı. Telefon değişirse ya da oyun silinirse kaybolur.`,`Your Lv. ${lv} gladiator is only saved on this phone. It's lost if you change phones or delete the game.`)}</p>
     <div class="gprew"><div class="gpch">${typeof miniChest==='function'?miniChest(1):''}</div><div class="gpplus">+</div><div class="gpgold">${typeof ico==='function'?ico('coin'):''}<b>2.500</b></div></div>
     <div class="gprl">${L('Giriş yap, ödülü kap!','Sign in and grab your reward!')}</div>
-    <p class="gpsub sm">${L('Ayrıca sıralamaya gir, düello yap, Live Arena\'da arkadaşlarınla savaş.','Also join the leaderboard, duel and fight friends in Live Arena.')}</p>
+    <p class="gpsub sm">${L('Ayrıca sıralamaya gir, düello yap, arkadaşlarınla canlı savaş.','Also join the leaderboard, duel and fight friends in Live Arena.')}</p>
     ${authButtons('gp')}<button class="aguest" id="gpLater">${L('Sonra','Later')}</button></div>`;
   ov.hidden=false;const close=()=>{ov.hidden=true};$('gpX').onclick=close;$('gpLater').onclick=close;
   $('gpApple').onclick=async()=>{const ok=await signIn('apple');if(ok)close()};$('gpGoogle').onclick=async()=>{const ok=await signIn('google');if(ok)close()};
@@ -10636,10 +10636,10 @@ function roomHTML(){
   const R=ROOM,both=!!R.opp,canPlay=true;
   return `<div class="page livep lroomp"><div class="lvtop"><button class="lback" id="lvBack">‹ ${window.SGLvFrom==='friends'?L('Arkadaşlar','Friends'):L('Sıralama','Leaderboard')}</button>${window.SGEn?`<span data-enchip>${SGEn.chipHTML()}</span>`:''}</div><section class="panel lroom"><div class="ribbon">${L('Oda','Room')}</div>
     <div class="lcode"><span>${L('ODA KODU','ROOM CODE')}</span><b>${R.code}</b><div class="row"><button class="btn btn-dark" id="lvCopy">${L('Kopyala','Copy')}</button><button class="btn btn-dark" id="lvShare">${L('Paylaş','Share')}</button></div></div>
-    <div class="lvs">${card(R.me,R.ready.me,true)}<span class="vsx">VS</span>${card(R.opp,R.ready.opp,false)}</div>
+    ${R.fr?`<p class="dnote frm">🤝 ${L('Dostluk maçı: enerji harcanmaz, kupa ve ödül yok.','Friendly match: no energy, no trophies or rewards.')}</p>`:''}<div class="lvs">${card(R.me,R.ready.me,true)}<span class="vsx">VS</span>${card(R.opp,R.ready.opp,false)}</div>
     ${R.opp?`<div class="pclinks"><button class="plink" id="lvRep">${L('Rakibi şikâyet et','Report rival')}</button><span>·</span><button class="plink" id="lvBlk">${L('Engelle','Block')}</button></div>`:''}
     
-    <div class="lbtns"><button class="btn ${R.ready.me?'btn-dark':'btn-gold'} lbig" id="lvReady" ${both&&canPlay?'':'disabled'}>${R.ready.me?L('HAZIR · bekleniyor','READY · waiting'):`START <span class="sten1"><img src="mk/en_icon.webp" alt="">1</span>`}</button>
+    <div class="lbtns"><button class="btn ${R.ready.me?'btn-dark':'btn-gold'} lbig" id="lvReady" ${both&&canPlay?'':'disabled'}>${R.ready.me?L('HAZIR · bekleniyor','READY · waiting'):R.fr?`START <span class="sten1 fr">${L('Ücretsiz','Free')}</span>`:`START <span class="sten1"><img src="mk/en_icon.webp" alt="">1</span>`}</button>
     <button class="btn danger" id="lvLeave">${L('Odadan çık','Leave room')}</button></div></section>
     ${R.role==='host'&&!both?`<section class="panel lbp llist"><div class="lseg"><button class="on">${L('Çevrimiçi arkadaşları davet et','Invite online friends')}</button></div><div id="lvList">${(V.friends||[]).filter(p=>isOnline(p.id)).map(p=>personRow(p,'online')).join('')||`<p class="lbempty">${L('Şu an çevrimiçi arkadaşın yok.','No friends online right now.')}</p>`}</div></section>`:''}
   </div>`;
@@ -10681,7 +10681,7 @@ document.addEventListener('click',async e=>{
   const rf=t.closest('[data-rmf]');if(rf){if(!rf.dataset.arm){rf.dataset.arm=1;rf.textContent=L('Sil?','Del?');setTimeout(()=>{if(rf.isConnected){delete rf.dataset.arm;rf.textContent='✕'}},2500);return}try{await C.rpc('remove_friend',{p_friend:rf.dataset.rmf});V.t=0;loadAll()}catch(x){sgAlert(errMsg(x))}return}
   const iv=t.closest('[data-inv]');if(iv){const id=iv.dataset.inv;const ap=ACT.find(x=>x.id===id);if(ap&&ap.__g&&window.SGLive){SGLive.challenge(ap);return}
     const p=(V.friends||[]).find(x=>x.id===id)||(V.hist||[]).map(x=>({...x,id:x.opp_id})).find(x=>x.id===id)||ap;if(!isOnline(id))return toast(L('Bu oyuncu şu an çevrimdışı','This player is offline'));if(isBusy(id))return busyMsg(p&&p.name);
-    if(tab!=='live'){tab='live';render()}if(!ROOM){await createRoom();if(!ROOM)return}invite(p);return}
+    const frc=tab==='friends';if(tab!=='live'){tab='live';render()}if(!ROOM){window.__lvFr=frc;await createRoom();if(!ROOM)return}invite(p);return}
   if(t.closest('#lvCopy')){try{await navigator.clipboard.writeText(ROOM.code);toast(L('Kod kopyalandı','Code copied'))}catch(x){toast(ROOM.code)}return}
   if(t.closest('#lvShare')){const txt=L(`Spin Gladiators'ta benimle canlı düello yap! Oda kodu: ${ROOM.code}`,`Duel me live in Spin Gladiators! Room code: ${ROOM.code}`);try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast(L('Davet metni kopyalandı','Invite text copied'))}}catch(x){}return}
   if(t.closest('#lvReady')){if(document.getElementById('lvCd'))return;setReady(!ROOM.ready.me);return}
@@ -10702,7 +10702,7 @@ async function joinRoom(code){
 }
 function enterRoom(r){
   if(ROOM)ROOM.ch.leave();
-  ROOM={...r,ready:{me:false,opp:false},round:0,oppLeft:null,lastSeen:Date.now()};
+  ROOM={...r,ready:{me:false,opp:false},round:0,oppLeft:null,lastSeen:Date.now(),fr:r.role==='host'&&!!window.__lvFr};window.__lvFr=false;
   ROOM.ch=SGRT.channel('live:'+r.code,{key:myId(),
     onJoin(){ROOM&&ROOM.ch.trackMe({name:S.name,role:r.role})},
     onPresence:roomPresence,onMsg:roomMsg,
@@ -10711,7 +10711,7 @@ function enterRoom(r){
 }
 async function roomPresence(p){
   if(!ROOM)return;const others=Object.keys(p).filter(k=>k!==myId());
-  if(others.length&&!ROOM.opp&&ROOM.role==='host'){try{const g=await C.rpc('get_live_room',{p_code:ROOM.code});if(g.guest){ROOM.opp=g.guest;ROOM.oppGone=false;snd(660,.1,'triangle',.06);buzz(20);paintRoom()}}catch(e){}}
+  if(others.length&&!ROOM.opp&&ROOM.role==='host'){try{const g=await C.rpc('get_live_room',{p_code:ROOM.code});if(g.guest){ROOM.opp=g.guest;ROOM.oppGone=false;try{ROOM.ch.send('md',{fr:ROOM.fr?1:0});setTimeout(()=>{try{ROOM&&ROOM.ch.send('md',{fr:ROOM.fr?1:0})}catch(e){}},1200)}catch(e){}snd(660,.1,'triangle',.06);buzz(20);paintRoom()}}catch(e){}}
   if(others.length){ROOM.oppSeen=true;if(ROOM.goneT){clearTimeout(ROOM.goneT);ROOM.goneT=null}}
   /* 1.0.6: kanala yeni girince presence listesi bir an boş gelebiliyor (özellikle davetle hızlı katılımda).
      Rakip hiç görülmediyse 12 sn, görüldüyse 3 sn bekleyip tekrar bakıyoruz; anlık boşluk odayı kapatmasın. */
@@ -10725,7 +10725,7 @@ function oppGone(){
     if(ROOM.role==='host'){ROOM.opp=null;ROOM.oppSeen=false;ROOM.ready={me:false,opp:false};toast(L('Rakip odadan ayrıldı','Rival left the room'));paintRoom()}
     else{toast(L('Oda sahibi ayrıldı','The host left'));closeRoom()}
 }
-function setReady(v){if(v&&window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});paintRoom();
+function setReady(v){if(v&&!ROOM.fr&&window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}ROOM.ready.me=v;ROOM.ch.send('rdy',{r:v});if(ROOM.role==='host')ROOM.ch.send('md',{fr:ROOM.fr?1:0});paintRoom();
   /* bot odası: sen START'a basınca rakip de biraz sonra START'a basar; ikisi de basınca 3-2-1 */
   if(ROOM.bot){const R=ROOM;(R.botT||[]).forEach(clearTimeout);R.botT=[];if(v&&!R.ready.opp)R.botT.push(setTimeout(()=>{if(ROOM!==R||!R.ready.me)return;R.ready.opp=true;try{snd(740,.08,'triangle',.05)}catch(e){}paintRoom();maybeStart()},900+Math.random()*1800));return}
   if(v)maybeStart()}
@@ -10762,7 +10762,7 @@ function buildMatch(role,round,info){
     P.maxHp=P.hp=info.mh.g;B.maxHp=B.hp=info.mh.h;
     if(info.sk){P.sk=info.sk.g.map(([id,l])=>({id,l,used:false,cdT:0}));B.sk=info.sk.h.map(([id,l])=>({id,l,used:false,cdT:0}))}}
   M={tut:false,tutK:0,tutRdy:1.2,ftime:0,tutOrder:null,tt:0,arena:{...ARENAS[0],skill:.6},phase:'aim',fs:[P,B],P,B,aim:{x:0,y:-1},baim:{x:0,y:1},at:0,bat:rnd(0,6),pt:0,btt:0,ps:'aim',bs:'aim',pL:false,bL:false,bT:99,needle:0,nt:0,bq:.5,goT:0,timer:60,parts:[],floats:[],shake:0,ptr:{down:false,x:0,y:0},result:null,q:0,quitArm:false,
-     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};if(ROOM.mm){M.live.mm=true;M.arena={...ROOM.arena,skill:.6};mmPay()}else{try{if(window.SGEn&&SGEn.spend('live'))M.live.paid=true}catch(e){}}
+     live:{opp:{...ROOM.opp},role,round,code:ROOM.code,last:Date.now(),st:null,stT:0,ptrT:0,lastPtr:'',wait:0},rptr:{down:false,x:0,y:0}};if(ROOM.mm){M.live.mm=true;M.arena={...ROOM.arena,skill:.6};mmPay()}else if(ROOM.fr||(info&&info.fr)){ROOM.fr=true;M.live.fr=true}else{try{if(window.SGEn&&SGEn.spend('live'))M.live.paid=true}catch(e){}}
   showScreen('game');$('result').hidden=true;
   $('hpName').textContent=P.name;$('hbName').textContent=B.name;$('hpCls').textContent=CLS[(P.look.__mech||P.look).cls].n;$('hbCls').textContent='LIVE · '+tr(CLS[B.look.cls].n);
   {const pP=$('potP'),pB=$('potB');pP.getContext('2d').clearRect(0,0,pP.width,pP.height);pB.getContext('2d').clearRect(0,0,pB.width,pB.height);const mm=M;setTimeout(()=>{if(M===mm){drawPortrait(pP,P.look);drawPortrait(pB,B.look)}},450)}
@@ -10774,10 +10774,11 @@ function buildMatch(role,round,info){
 }
 function startLive(round){ // oda sahibi
   const {P,B}=buildMatch('host',round,null);
-  return {round,mh:{h:P.maxHp,g:B.maxHp},sk:{h:P.sk.map(k=>[k.id,k.l]),g:B.sk.map(k=>[k.id,k.l])}};
+  return {round,mh:{h:P.maxHp,g:B.maxHp},sk:{h:P.sk.map(k=>[k.id,k.l]),g:B.sk.map(k=>[k.id,k.l])},fr:ROOM&&ROOM.fr?1:0};
 }
 function roomMsg(ev,m){
   if(!ROOM)return;ROOM.lastSeen=Date.now();if(M&&M.live)M.live.last=Date.now();
+  if(ev==='md'){if(ROOM.role==='guest'){ROOM.fr=!!m.fr;paintRoom()}return}
   if(ev==='rdy'){ROOM.ready.opp=!!m.r;paintRoom();maybeStart();return}
   if(ev==='cd'&&ROOM.role==='guest'&&!M){countdown(()=>{cdTm.push(setTimeout(()=>{if(!M){hideCd();paintRoom()}},4000))});return}
   if(ev==='start'&&ROOM.role==='guest'&&!M){cdTm.forEach(clearTimeout);cdTm=[];{const b=document.querySelector('#lvCd b');if(b){b.textContent=L('SAVAŞ!','FIGHT!');b.classList.add('go')}}holdCdUntilGame();ROOM.round=m.round;buildMatch('guest',m.round,m);return}
@@ -10894,11 +10895,11 @@ window.showResult=showResult=function(){
   if(win){snd(523,.15,'triangle',.06);setTimeout(()=>snd(659,.15,'triangle',.06),130);setTimeout(()=>snd(784,.3,'triangle',.06),260)}else snd(180,.4,'triangle',.05);
   const isFriend=(V.friends||[]).some(f=>f.id===opp.id);
   const send=async()=>{
-    try{const out=await C.rpc('finish_live',{p_code:Lv.code,p_round:Lv.round,p_winner:winnerId,p_reason:reason});
+    try{const out=Lv.fr?{trophies:S.trophies|0,delta:0,rewarded:false,left:99,opp_left:99,fr:1}:await C.rpc('finish_live',{p_code:Lv.code,p_round:Lv.round,p_winner:winnerId,p_reason:reason});
       if(window.SGsetTro)SGsetTro(out.trophies,1);else{S.trophies=out.trophies|0;S._troSync=S.trophies}const lk=Lv.code+':'+Lv.round;S.liveGot=S.liveGot||[];let gx=null;const {g:lg,x:lx}=liveRew(win);if(out.rewarded&&!S.liveGot.includes(lk)){S.liveGot.push(lk);S.liveGot=S.liveGot.slice(-30);gx=grantGX(lg,lx)}save();if(ROOM){ROOM.left=out.left;ROOM.oppLeft=out.opp_left;ROOM.ready={me:false,opp:false}}V.t=0;
       const can=out.left>0&&out.opp_left>0&&!(ROOM&&ROOM.oppGone);
-      paint(head+`<div class="rewards"><span class="rw ${out.delta<0?'neg':''}">${ico('cup')} ${out.delta>0?'+':''}${out.delta|0}</span>${gx&&lg?`<span class="rw">${ico('coin')} +${lg}</span>`:''}${gx?`<span class="rw xp">+${lx} XP</span>`:''}</div>${gx&&gx.up?`<p class="reason"><b>${L('SEVİYE ATLADIN!','LEVEL UP!')}</b> ${ico('coin')} +${gx.lvG}</p>`:''}${out.rewarded===false?`<p class="dnote">${L('Günlük ödüllü maç hakkın bitti, bu maç ödülsüz.','Daily rewarded matches used up — no rewards for this one.')}</p>`:''}
-        <p class="reason">${L('Kalan canlı düello','Live duels left')}: <b>${out.left}/5</b></p>
+      paint(head+`<div class="rewards"><span class="rw ${out.delta<0?'neg':''}">${ico('cup')} ${out.delta>0?'+':''}${out.delta|0}</span>${gx&&lg?`<span class="rw">${ico('coin')} +${lg}</span>`:''}${gx?`<span class="rw xp">+${lx} XP</span>`:''}</div>${gx&&gx.up?`<p class="reason"><b>${L('SEVİYE ATLADIN!','LEVEL UP!')}</b> ${ico('coin')} +${gx.lvG}</p>`:''}${out.fr?`<p class="dnote">🤝 ${L('Dostluk maçı · enerji harcanmadı, kupa ve ödül yok.','Friendly match · no energy used, no trophies or rewards.')}</p>`:''}
+        
         <div class="pclinks"><button class="plink" id="lrRep">${L('Şikâyet et','Report')}</button><span>·</span><button class="plink" id="lrBlk">${L('Engelle','Block')}</button></div>
         <div class="row">${isFriend?'':`<button class="btn btn-dark" id="lrFriend">+👤 ${L('Arkadaş ekle','Add friend')}</button>`}<button class="btn btn-green" id="lrBack">${can?L('RÖVANŞ','REMATCH'):L('ODAYA DÖN','BACK')}</button></div>
         <button class="btn danger wide" id="lrExit">${L('Çık','Exit')}</button>`);
@@ -11028,6 +11029,9 @@ window.SGpcLayout=function(ov,p){const c=ov.querySelector('.plcard');if(!c||c.qu
   }catch(e){}}
   setInterval(tick,250);window.addEventListener('resize',tick);window.SGfitTick=tick;
   window.SGmenuPad=o=>{const top=menuTop();if(!top||!o)return 0;const r=o.getBoundingClientRect(),k=r.height/(o.offsetHeight||r.height)||1;return top<r.bottom?Math.round((r.bottom-top)/k)+8:0}})();
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;e.stopPropagation();try{const LG=[{n:'Bronz',t:0},{n:'Gümüş',t:300},{n:'Altın',t:800},{n:'Platin',t:1500},{n:'Elmas',t:2500}],T=S.trophies|0;let i=0;LG.forEach((x,k)=>{if(T>=x.t)i=k});const nx=LG[i+1];
+  toast(L(`🏆 Kupa rütben: ${LG[i].n}${nx?` · ${nx.t} kupada ${nx.n}`:''}. Savaştaki ligler (Acemi→Efsane) ise rakip zorluğudur.`,`🏆 Trophy rank: ${LG[i].n}${nx?` · ${nx.n} at ${nx.t} trophies`:''}. Battle leagues (Novice→Legend) set rival difficulty.`))}catch(_){}} ,true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gouse]');if(!b)return;e.stopPropagation();const k=b.dataset.gouse;try{if(k==='chest'||k==='en'){tab='shop';shopTab='chest';render();if(k==='en')setTimeout(()=>{const c=document.querySelector('.shopit.enit');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('.shopit.enit').forEach(x=>{x.classList.remove('enflash');void x.offsetWidth;x.classList.add('enflash')})}},80)}else{tab=k;render()}}catch(_){}},true);
 window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
@@ -12778,6 +12782,7 @@ const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor
 const VER='1.2.5';
 const NOTES={
   '1.2.5':[
+    ["🤝","<b>Dostluk maçları ücretsiz:</b> Arkadaşlar sekmesinden oda kurup arkadaşınla oynadığın maçlar enerji harcamaz (kupa ve ödül yok). Yeni gladyatörlere ilk 3 gün enerji 30 dakikada bir dolar.","<b>Friendly matches are free:</b> rooms you create from Friends to play with a friend use no energy (no trophies or rewards). New gladiators refill energy every 30 minutes for their first 3 days."],
     ["⚔️","<b>Gerçek rakiplerle savaş:</b> SAVAŞ'a bastığında artık o anda maç arayan oyuncularla eşleşebilirsin. Benzer güçteki rakip önceliklidir, arama en fazla birkaç saniye sürer. Rakibin bağlantısı koparsa zafer senin; senin bağlantın koparsa kupa kaybetmezsin.","<b>Fight real rivals:</b> when you tap FIGHT you can now be matched with players searching at the same moment. Rivals with similar power come first and the search takes only a few seconds. If your rival disconnects the win is yours; if you disconnect you lose no trophies."],
     ["🏟️","<b>Beklenen Büyük Arena geldi!</b> 4–6 gladyatör aynı anda: Herkes Tek, 2v2 ve 3v3. Lava düşen elenir. SAVAŞ'a bas, ligini ve modunu seç; boş koltuklara arkadaşını davet et.","<b>The long-awaited Grand Arena is here!</b> 4–6 gladiators at once: Free for All, 2v2 and 3v3. Fall in the lava and you are out. Tap FIGHT, pick your league and mode, and invite friends to empty seats."],
     ["🤝","<b>Canlı Arena artık Arkadaşlar sekmesinde:</b> oda kur, kodla katıl, arkadaşlarına canlı düello daveti gönder. Rakip Bul Sıralama ekranında.","<b>Live Arena now lives in Friends:</b> create a room, join with a code, invite friends to live duels. Find Opponent is on the Leaderboard."],
@@ -13495,6 +13500,8 @@ small.stl{display:flex!important;flex-direction:column;align-items:inherit;gap:1
 .plcard .pcf{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}.plcard .pcf .btn{width:100%;margin:0!important;min-height:52px;padding:4px 6px!important;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;font-size:17px!important}
 .plcard .pcf.ch .btn{font-size:13px!important;letter-spacing:-.1px}.plcard .pcf .btn:disabled{filter:grayscale(.7) brightness(.8)}.plcard .pcfc{font-size:11.5px;line-height:1.2;text-align:center;color:#c9a97a}.plcard .pcf.ch.on .pcfc{color:#8fe07a}.plcard .pcf.ch.on .pcfc::before{content:'● '}
 .plcard .row.pcsec{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.plcard .row.pcsec .btn{font-size:12.5px!important;min-height:40px;padding:4px 4px!important;white-space:nowrap;margin:0!important}
+.guse{margin:0 0 8px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,210,120,.25)}.guse>b{display:block;font:400 15px var(--display);color:#ffe7b5;margin-bottom:6px}.guse .gub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.guse .gub button{min-height:40px;border-radius:10px;border:1.5px solid #120a06;background:linear-gradient(#5a4330,#3a2a1e);color:#fff3d6;font:600 11.5px/1.15 var(--body,sans-serif);padding:3px 2px;white-space:normal}
+.lgchip.rk{cursor:pointer}.lgchip.rk::before{content:'🏆';font-size:.8em;margin-right:2px}.sten1.fr{padding:2px 9px;color:#bff5a8}.dnote.frm{margin:0;color:#9fe08a;text-align:center}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
@@ -14230,8 +14237,8 @@ function build1(q,rr){const snap=q.snap,bch=chOf(q.char),pch=CH();
       const lk='g:'+G.id;S.liveGot=S.liveGot||[];let gx=null;const {g:lg,x:lx}=window.SGLiveRew?SGLiveRew(win):{g:win?200:0,x:win?150:40};if(out.rewarded&&!S.liveGot.includes(lk)){S.liveGot.push(lk);S.liveGot=S.liveGot.slice(-30);gx=grantGX(lg,lx)}save();
       try{window.SGLive&&SGLive.refreshStatus&&C.rpc('live_status').then(st=>SGLive.refreshStatus(st)).catch(()=>{})}catch(e){}
       const fr=S.gFr&&S.gFr[q.id];
-      paint(head+`<div class="rewards"><span class="rw ${out.delta<0?'neg':''}">${ico('cup')} ${out.delta>0?'+':''}${out.delta|0}</span>${gx&&lg?`<span class="rw">${ico('coin')} +${lg}</span>`:''}${gx?`<span class="rw xp">+${lx} XP</span>`:''}</div>${gx&&gx.up?`<p class="reason"><b>${L('SEVİYE ATLADIN!','LEVEL UP!')}</b> ${ico('coin')} +${gx.lvG}</p>`:''}${out.rewarded===false?`<p class="dnote">${L('Günlük ödüllü maç hakkın bitti, bu maç ödülsüz.','Daily rewarded matches used up — no rewards for this one.')}</p>`:''}
-        <p class="reason">${L('Kalan canlı düello','Live duels left')}: <b>${out.left}/5</b></p>
+      paint(head+`<div class="rewards"><span class="rw ${out.delta<0?'neg':''}">${ico('cup')} ${out.delta>0?'+':''}${out.delta|0}</span>${gx&&lg?`<span class="rw">${ico('coin')} +${lg}</span>`:''}${gx?`<span class="rw xp">+${lx} XP</span>`:''}</div>${gx&&gx.up?`<p class="reason"><b>${L('SEVİYE ATLADIN!','LEVEL UP!')}</b> ${ico('coin')} +${gx.lvG}</p>`:''}${out.fr?`<p class="dnote">🤝 ${L('Dostluk maçı · enerji harcanmadı, kupa ve ödül yok.','Friendly match · no energy used, no trophies or rewards.')}</p>`:''}
+        
         <div class="pclinks"><button class="plink" id="lrRep">${L('Şikâyet et','Report')}</button><span>·</span><button class="plink" id="lrBlk">${L('Engelle','Block')}</button></div>
         <div class="row"><button class="btn btn-dark" id="lrFriend" ${fr?'disabled':''}>${fr?L('İstek gönderildi','Request sent'):'+👤 '+L('Arkadaş ekle','Add friend')}</button><button class="btn btn-green" id="lrBack">${out.left>0?L('RÖVANŞ','REMATCH'):L('TAMAM','OK')}</button></div>${out.left>0?`<button class="btn danger wide" id="lrExit">${L('Çık','Exit')}</button>`:''}`);
       const fb=$('lrFriend');if(fb&&!fr)fb.onclick=async()=>{fb.disabled=true;await C.rpc('send_friend_request',{p_to:q.id});fb.textContent=L('İstek gönderildi','Request sent')};
@@ -14373,7 +14380,7 @@ window.SGIAP={ico:k=>ICO[k],packs:()=>PK,byId:id=>byId(id),priceOf:p=>priceOf(p)
 function btn(p){const b=st.busy===p.id;return `<button class="btn btn-green iapb" data-iap="${p.id}" ${st.busy?'disabled':''}>${b?'<i class="iapsp"></i>':priceOf(p)}</button>`}
 /* 1.2b: 5x ve 12x sandık paketleri Sandıklar sekmesinde */const PKRX=/<div class="gp-start gp-chest[^"]*">[\s\S]*?<\/button><\/div>/g;function goldHTML(){return goldHTML0().replace(PKRX,'')}function chestPacks(){const h0=goldHTML0(),stx=(h0.match(/<div class="gp-start gp-st[^"]*">[\s\S]*?<\/button><\/div>/)||[''])[0];return stx+(h0.match(PKRX)||[]).join('')}/* 1.2.2: Başlangıç Paketi Sandıklar sekmesinde de */
 function goldHTML0(){const s=byId('sg_starter'),c=byId('sg_chest5');const coin=ico('coin');
-  return `<div class="gtab">${S.iapStarter?'':`<div class="gp-start gp-st shn"><i class="sw"></i><span class="tag">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="${ICO.g4}" alt=""><div style="flex:1;min-width:0"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small class="stl"><span>${coin} ${fmt(50000)}</span><span>${L('Efsane Sandık','Legendary Chest')}</span><span>⚡ ${L('12 saat enerji','12h energy')}</span></small><em class="once">${L('Yalnızca 1 kez alınabilir','Only once per account')}</em></div>${btn(s)}</div>`}
+  return `<div class="gtab"><div class="guse"><b>${L('Altınla neler yaparsın?','What is gold for?')}</b><div class="gub"><button data-gouse="chest">🧰 ${L('Sandık al','Buy chests')}</button><button data-gouse="hero">⚔️ ${L('Yetenek geliştir','Upgrade skills')}</button><button data-gouse="gear">🛡️ ${L('Eşya geliştir','Upgrade gear')}</button><button data-gouse="en">⚡ ${L('Enerji al','Get energy')}</button></div></div>${S.iapStarter?'':`<div class="gp-start gp-st shn"><i class="sw"></i><span class="tag">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="${ICO.g4}" alt=""><div style="flex:1;min-width:0"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small class="stl"><span>${coin} ${fmt(50000)}</span><span>${L('Efsane Sandık','Legendary Chest')}</span><span>⚡ ${L('12 saat enerji','12h energy')}</span></small><em class="once">${L('Yalnızca 1 kez alınabilir','Only once per account')}</em></div>${btn(s)}</div>`}
   <div class="gp-start gp-chest"><span class="tag tag2">${L('SÜPER FIRSAT','SUPER DEAL')}</span><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><i>×5</i></div><div style="flex:1;min-width:0"><b>${L('Sandık Paketi','Chest Pack')}</b><small>${L('5 Efsane Sandık','5 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar','Odds')}</em></div>${btn(c)}</div>
   ${byId('sg_chest12')?`<div class="gp-start gp-chest gp-big"><span class="tag tag3">${L('+2 HEDİYE','+2 FREE')}</span><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><canvas class="c2" width="96" height="84" data-shopch="3"></canvas><i>×12</i></div><div style="flex:1;min-width:0"><b>${L('Büyük Sandık','Big Chest')}</b><small>${L('12 Efsane Sandık','12 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar · en avantajlı paket','Odds · best value')}</em></div>${btn(byId('sg_chest12'))}</div>`:''}
   <div class="gp-grid">${PK.filter(p=>p.kind==='gold').map((p,i)=>`<div class="gp shn ${p.best?'best':''}" style="--sd:${(i*.7).toFixed(1)}s"><i class="sw"></i>${p.bon?`<span class="bon">${L('+%'+p.bon,'+'+p.bon+'%')}</span>`:''}<div class="pic"><img src="${ICO[p.ic]}" alt=""><div class="amt">${coin} ${fmt(p.gold)}</div></div>${btn(p)}</div>`).join('')}</div>
@@ -14603,7 +14610,7 @@ document.addEventListener('pointerup',end,true);document.addEventListener('point
 })();
 </script>
 <script>
-(function(){const sp=document.getElementById('splash'),b=document.getElementById('startBtn');document.querySelectorAll('#pick .brand').forEach(bl=>{bl.classList.add('haslogo');bl.innerHTML='<img alt="Spin Gladiators" style="width:260px;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))" src="'+sp.querySelector('.slogo').src+'">'});const close=()=>{sp.classList.add('out');/* 1.1.2: açılış videosunun çözücüsü hemen bırakılır */setTimeout(()=>{try{sp.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load()})}catch(e){}},440);setTimeout(()=>sp.remove(),480)};const lbl=b.textContent;const ready=()=>typeof MX==='undefined'||!(typeof USE3D!=='undefined'&&USE3D)||(MX.ready&&window.SG_WARM);if(!ready()){b.disabled=true;b.classList.add('ldg');const lw=(typeof LANG!=='undefined'&&LANG!=='tr')?'LOADING':'YÜKLENİYOR';let dn=0;const dots=()=>{dn=(dn+1)%4;b.innerHTML=lw+'<span style="display:inline-block;width:1.3em;text-align:left">'+'.'.repeat(dn)+'</span>'};dots();const lb=document.createElement('div');lb.className='sgload';lb.innerHTML='<i></i><b></b>';b.insertAdjacentElement('afterend',lb);const lf=lb.querySelector('b');let shown=0;const t0=Date.now();let tk=0;const iv=setInterval(()=>{const tot=window.SG_LT||1,ld=window.SG_LD|0,warm=window.SG_WARM?1:0;const target=Math.min(1,(ld/tot)*0.85+warm*0.15);shown+=Math.max(0.004,(target-shown)*0.25);if(shown>target&&target<1)shown=Math.max(shown-0.004,target);lf.style.transform='scaleX('+Math.min(1,shown).toFixed(3)+')';if(ready()||Date.now()-t0>30000){clearInterval(iv);lf.style.transform='scaleX(1)';setTimeout(()=>lb.remove(),250);b.disabled=false;b.classList.remove('ldg');b.textContent=lbl;return}if(++tk%2===0)dots()},100)}b.onclick=()=>{if(b.disabled)return;try{snd(520,.09,'triangle',.07);setTimeout(()=>snd(780,.14,'triangle',.07),90);roar&&roar(.04)}catch(e){}if(window.SGCloud&&SGCloud.shouldAsk())SGCloud.showAuthSheet(close);else close()}})();
+(function(){const sp=document.getElementById('splash'),b=document.getElementById('startBtn');document.querySelectorAll('#pick .brand').forEach(bl=>{bl.classList.add('haslogo');bl.innerHTML='<img alt="Spin Gladiators" style="width:260px;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))" src="'+sp.querySelector('.slogo').src+'">'});const close=()=>{sp.classList.add('out');/* 1.1.2: açılış videosunun çözücüsü hemen bırakılır */setTimeout(()=>{try{sp.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load()})}catch(e){}},440);setTimeout(()=>sp.remove(),480)};const lbl=b.textContent;const ready=()=>typeof MX==='undefined'||!(typeof USE3D!=='undefined'&&USE3D)||(MX.ready&&window.SG_WARM);if(!ready()){b.disabled=true;b.classList.add('ldg');const lw=(typeof LANG!=='undefined'&&LANG!=='tr')?'LOADING':'YÜKLENİYOR';let dn=0;const dots=()=>{dn=(dn+1)%4;b.innerHTML=lw+'<span style="display:inline-block;width:1.3em;text-align:left">'+'.'.repeat(dn)+'</span>'};dots();const lb=document.createElement('div');lb.className='sgload';lb.innerHTML='<i></i><b></b>';b.insertAdjacentElement('afterend',lb);const lf=lb.querySelector('b');let shown=0;const t0=Date.now();let tk=0;const iv=setInterval(()=>{const tot=window.SG_LT||1,ld=window.SG_LD|0,warm=window.SG_WARM?1:0;const target=Math.min(1,(ld/tot)*0.85+warm*0.15);shown+=Math.max(0.004,(target-shown)*0.25);if(shown>target&&target<1)shown=Math.max(shown-0.004,target);lf.style.transform='scaleX('+Math.min(1,shown).toFixed(3)+')';if(ready()||Date.now()-t0>30000){clearInterval(iv);lf.style.transform='scaleX(1)';setTimeout(()=>lb.remove(),250);b.disabled=false;b.classList.remove('ldg');b.textContent=lbl;return}if(++tk%2===0)dots()},100)}b.onclick=()=>{if(b.disabled)return;try{snd(520,.09,'triangle',.07);setTimeout(()=>snd(780,.14,'triangle',.07),90);roar&&roar(.04)}catch(e){}if(window.SGCloud&&SGCloud.shouldAsk()&&(S.tut|0)>=9)SGCloud.showAuthSheet(close);else close()}})();
 </script>
 <script type="application/octet-stream" data-mx="maximus" data-src="models/maximus.glb"></script>
 <script type="application/octet-stream" data-mx="brutus" data-src="models/brutus.glb"></script>
@@ -15951,7 +15958,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   function xmDraw(o){try{o.querySelectorAll('canvas[data-xmic]').forEach(c=>{const [slot,vis]=c.dataset.xmic.split(':');try{drawItemIcon(c,{id:-77,slot,vis,rar:4,st:{atk:0,spin:0,bal:0,hp:0},p:0,name:''})}catch(e){}})}catch(e){}}
   let xmSince=0;setInterval(()=>{try{if(S.xmOff||S.stOffSess===SESS||!iapOn()||typeof tab==='undefined'||tab!=='shop'){xmSince=0;return}const mn=document.getElementById('menu');if(!mn||mn.hidden||document.hidden){xmSince=0;return}
       if([...document.querySelectorAll('#chestOv,#ccOv,.sgmkov,.invsheet,#sgAlert,#gpOv,#wnOv,.overlay')].some(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getClientRects().length)){xmSince=0;return}
-      const o=document.getElementById('sgOffer');if(o&&!o.hidden)return;if(!xmOn()){return}
+      const o=document.getElementById('sgOffer');if(o&&!o.hidden)return;if(!xmOn()||window.SG_FIRST){return}
       if(!xmSince){xmSince=Date.now();return}if(Date.now()-xmSince<600)return;xmSince=0;
       if(open('xmas',xmasHTML())){xmDraw(document.getElementById('sgOffer'));S.xmOff=1;try{save()}catch(e){}}}catch(e){}},350);
   /* 1.2.3 teşhis: teklifler neden açılmadı — açılışta ve markete girişte bir kez durum kaydı */
@@ -16032,14 +16039,14 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
 })();
 /* 1.2.4: oyun açılınca pencereler üst üste yığılmasın. Oyunun açılışında en fazla 2, her maçtan menüye dönüşte en fazla 1 otomatik pencere;
    sırası gelmeyenler (geri dönüş ödülü, günlük takvim, yeni sezon, koleksiyon, Başlangıç Paketi) bir sonraki menü dönüşüne kalır. Yenilikler her zaman gösterilir ama sayılır. */
-(function(){let n=0,cap=2,was=false,hidAt=0;const skip={};
+(function(){let n=0,cap=2,was=false,hidAt=0;const skip={};try{window.SG_FIRST=(S.tut|0)<9}catch(e){}
   const inM=()=>{try{return typeof M!=='undefined'&&!!M}catch(e){return false}};
   setInterval(()=>{const m=inM();if(m&&!was)was=true;else if(!m&&was){was=false;n=0;cap=1}},500);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>15*60e3){n=0;cap=2}hidAt=0});
   const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o)}catch(e){}};
   /* teklif, bekleyen bir ödülün (geri dönüş, günlük takvim) önüne geçmez */
   const rewardWaiting=()=>{try{return !!S.cbPend||!!(window.SGDaily&&SGDaily.canClaim()&&!window.__dlyShown)}catch(e){return false}};
-  function take(k){if(inM())return false;if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
+  function take(k){if(inM())return false;if(window.SG_FIRST&&k!=='signin')return false;if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
   function mark(k){n++}
   window.SGPop={take,mark,state:()=>({n,cap})}})();
 /* 1.2.4: DÜŞÜK grafik modunda ek hafifletmeler (iPhone 12 gibi ısınıp yavaşlayan telefonlar). Yüksek modda hiçbir şey değişmez.
@@ -18076,6 +18083,8 @@ bindInput();
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const MAX=5,HOUR=3600e3,DAY=24*HOUR,PRICE=10000,WPRICE=50000,PD='sg_energy_day',PW='sg_energy_week';
 const now=()=>Date.now();
+/* 1.2.7: yeni oyuncuya ilk 3 gün enerji 30 dakikada bir dolar */
+const RG=()=>{try{if(!S.enNew&&(S.enGift==='new'||S.enGift==='gotN'))S.enNew=Date.now();const t=S.enNew;return t&&Date.now()-t<3*24*3600e3?1800e3:3600e3}catch(e){return 3600e3}};
 const fmt=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
 const p2=v=>String(v).padStart(2,'0');
 const hms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/HOUR),m=Math.floor(ms%HOUR/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}:${p2(m)}:${p2(s)}`:`${p2(m)}:${p2(s)}`};
@@ -18084,13 +18093,13 @@ const BOLT=s=>`<svg class="enb" width="${s}" height="${s}" viewBox="0 0 24 24" a
 
 /* ---------- çekirdek ---------- */
 function st(){if(typeof S==='undefined'||!S)return null;let e=S.en;if(!e||typeof e!=='object'){e=S.en={n:MAX,t:now(),u:0}}
-  if(!(e.n>=0))e.n=MAX;if(!(e.b>=0))e.b=0;if(e.n>=MAX){e.n=MAX;e.t=now()}else{const k=Math.floor((now()-(e.t||now()))/HOUR);if(k>0){e.n=Math.min(MAX,e.n+k);e.t=e.n>=MAX?now():(e.t+k*HOUR)}}
+  if(!(e.n>=0))e.n=MAX;if(!(e.b>=0))e.b=0;if(e.n>=MAX){e.n=MAX;e.t=now()}else{const R=RG(),k=Math.floor((now()-(e.t||now()))/R);if(k>0){e.n=Math.min(MAX,e.n+k);e.t=e.n>=MAX?now():(e.t+k*R)}}
   if(e.t>now()+HOUR)e.t=now();return e}
 const unl=()=>{const e=st();return !!(e&&e.u>now())};
 const count=()=>{const e=st();return e?e.n+(e.b|0):MAX};
 const bonus=()=>{const e=st();return e?(e.b|0):0};
 const has=()=>unl()||count()>0;
-const nextIn=()=>{const e=st();if(!e||e.n>=MAX)return 0;return Math.max(0,e.t+HOUR-now())};
+const nextIn=()=>{const e=st();if(!e||e.n>=MAX)return 0;return Math.max(0,e.t+RG()-now())};
 function spend(why){const e=st();if(!e)return true;if(e.u>now()){ev('en_spend',{w:why,u:1});return true}if(e.b>0){e.b--;e.lb=1;try{save()}catch(x){}ev('en_spend',{w:why,b:e.b});paintChips();return true}e.lb=0;if(e.n<=0)return false;if(e.n>=MAX)e.t=now();e.n--;try{save()}catch(x){}ev('en_spend',{w:why,n:e.n});paintChips();return true}
 function refund(){const e=st();if(!e||e.u>now())return;if(e.lb){e.b=(e.b|0)+1;e.lb=0}else e.n=Math.min(MAX,e.n+1);try{save()}catch(x){}paintChips()}
 function activate(src,dur){const e=st();if(!e)return;e.u=Math.max(now(),e.u||0)+(dur||DAY);try{save()}catch(x){}ev('en_unl',{s:src});paintChips()}
@@ -18174,8 +18183,9 @@ function paywall(src){ev('en_paywall',{s:src||''});const o=ov('enPw');o.classNam
   const cg=(S.gold|0)>=PRICE,cw=(S.gold|0)>=WPRICE;
   o.innerHTML=`<div class="enpc"><div class="enpi"><img src="mk/pw_tired.webp" alt=""><span class="enpt">${L('SAVAŞ HAKKIN BİTTİ','OUT OF BATTLE ENERGY')}</span><button class="enpx" data-px aria-label="${L('Kapat','Close')}">✕</button></div>
     <div class="enpb"><h2>${L('Gladyatörün yoruldu!','Your gladiator is exhausted!')}</h2>
-    <p class="enpn">${L('Sonraki hak','Next energy in')} <b data-pnx>${hms(nextIn())}</b> ${L('içinde dolar · 5 saatte hepsi dolar','· all refill in 5 hours')}</p>
+    <p class="enpn">${L('Sonraki hak','Next energy in')} <b data-pnx>${hms(nextIn())}</b> ${RG()<3600e3?L('içinde dolar · yeni oyuncu: 30 dakikada bir','· new player: every 30 min'):L('içinde dolar · 5 saatte hepsi dolar','· all refill in 5 hours')}</p>
     ${shopHTML()}
+    ${(()=>{try{const sp=!S.iapStarter&&window.SGIAP&&SGIAP.byId&&SGIAP.byId('sg_starter');if(!sp)return '';const pr=SGIAP.priceOf?SGIAP.priceOf(sp):'$1.99';return `<div class="enst1"><span class="enstt">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="mk/offer_starter.webp" alt=""><div class="enstx"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small>${L('50.000 altın · Efsane Sandık · <b>12 saat enerji</b>','50,000 gold · Legendary Chest · <b>12h energy</b>')}</small></div><button class="btn btn-green sbuy" data-iap="sg_starter">${pr}</button></div>`}catch(e){return ''}})()}
     <button class="enpl" data-pp>${L('Pratik ligde oyna · enerji harcamaz, kazanç yok','Play a practice league · no energy, no rewards')}</button></div></div>`;
   const cl=()=>{o.hidden=true};o.querySelector('[data-px]').onclick=cl;o.onclick=e=>{if(e.target===o)cl()};
   o.querySelector('[data-pp]').onclick=()=>{cl();const LV=LG();const k=LV.findIndex(x=>isOpen(x)&&isPrac(x));if(k>=0){SEL=k;paint()}else{toast&&toast(L('Henüz pratik ligin yok: bir üst lige çıkınca alt ligler pratik olur.','No practice league yet: lower leagues become practice once you move up.'))}};
@@ -18239,7 +18249,7 @@ setTimeout(enMode,3000);setInterval(enMode,60000);
 
 /* ---------- güncelleme hediyesi ---------- */
 function giftTick(){try{if(typeof S==='undefined'||!S)return;
-  if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old){const e=st();if(e){e.b=10;e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
+  if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old)S.enNew=now();if(!old){const e=st();if(e){e.b=10;e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
   const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;
   if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.M)||document.getElementById('menu')?.hidden)return;
   /* açılış ekranındaki Start'a basıldıktan sonra (ekran kalktıktan 2 sn sonra) gösterilir */if(document.getElementById('splash')||document.getElementById('sgBoot')){giftTick.sp=0;return}if(!giftTick.sp){giftTick.sp=now();return}if(now()-giftTick.sp<2000)return;
@@ -18249,7 +18259,7 @@ function giftTick(){try{if(typeof S==='undefined'||!S)return;
     <h2>${L('10 Savaş Enerjisi Bizden','10 Battle Energy On Us')}</h2>
     <p>${L('Arenaya hoş geldin! <b>10 savaş enerjisi</b> hediyemiz. Önce hediye enerjin harcanır, kendi 5 enerjin dolu kalır.','Welcome to the arena! <b>10 battle energy</b> as a gift. Your gift energy is used first, so your own 5 stay full.')}</p>
     <div class="engs">🎁 <b>+10</b> ${L('enerji','energy')}</div>
-    <p class="engn">${L('Ödüllü maçlar savaş enerjisi harcar. Her saat 1 enerji dolar. Pratik ligler ücretsiz.','Rewarded matches use battle energy. 1 refills every hour. Practice leagues are free.')}</p>
+    <p class="engn">${L('Ödüllü maçlar savaş enerjisi harcar. İlk 3 gün her 30 dakikada 1 enerji dolar. Pratik ligler ücretsiz.','Rewarded matches use battle energy. For your first 3 days 1 refills every 30 minutes. Practice leagues are free.')}</p>
     <button class="btn btn-gold" data-gok>${L('Harika!','Awesome!')}</button></div>`;
     o.querySelector('[data-gok]').onclick=()=>{S.enGift='gotN';try{save()}catch(e){}o.hidden=true};ev('en_welcome_show');return}
   o.innerHTML=`<div class="engc"><span class="engt">${L('HEDİYE!','A GIFT!')}</span><div class="engi"><img class="engimg" src="mk/en_icon.webp" alt=""></div>
@@ -18361,7 +18371,7 @@ const css=document.createElement('style');css.textContent=`
 #sgFight .fft .fgo{flex:1 1 auto;min-width:0}
 #sgFight .fft .ffr{flex:0 0 34%;height:58px;font-size:15px;line-height:1.1;white-space:normal;padding:0 6px;border-radius:18px}
 #sgFight .fprn{padding:6px 10px;font-size:13px}
-#sgFight .fgo{white-space:nowrap}.enchip .enci{width:26px;height:26px;object-fit:contain;flex:none;margin:-4px 0 -4px -4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}#sgFight .fgo .fcen{display:inline-flex;align-items:center;gap:2px;padding:1px 9px 1px 3px;border-radius:13px;background:rgba(0,0,0,.35);font-size:.8em}#sgFight .fgo .fcen img{width:26px;height:26px;object-fit:contain}#sgFight .fgo.prac{font-size:23px}
+#sgFight .fgo{white-space:nowrap}.enst1{position:relative;display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:8px 8px 8px 6px;border-radius:14px;border:2px solid #ff3d6e;background:linear-gradient(135deg,#5a1a2a,#2a0e14);box-shadow:0 0 14px rgba(255,61,110,.35)}.enst1 img{width:58px;height:58px;object-fit:contain;flex:none}.enstx{flex:1;min-width:0;text-align:left}.enstx b{display:block;font:400 16px var(--display);color:#fff}.enstx small{display:block;font-size:11.5px;line-height:1.25;color:#f3dcb0}.enstx small b{display:inline;font:inherit;color:#ffd56b}.enst1 .btn{flex:none;min-width:74px;height:40px;font-size:16px!important}.enstt{position:absolute;top:-9px;left:10px;font:400 10px var(--display);background:#ff3d6e;color:#fff;padding:1px 7px;border-radius:6px}.enchip .enci{width:26px;height:26px;object-fit:contain;flex:none;margin:-4px 0 -4px -4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}#sgFight .fgo .fcen{display:inline-flex;align-items:center;gap:2px;padding:1px 9px 1px 3px;border-radius:13px;background:rgba(0,0,0,.35);font-size:.8em}#sgFight .fgo .fcen img{width:26px;height:26px;object-fit:contain}#sgFight .fgo.prac{font-size:23px}
 #sgFight .fprn i{width:20px;height:20px;font-size:12px;line-height:16px}
 #sgFight .fmd{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:6px;row-gap:1px;padding:8px 8px 8px 6px;text-align:left}
 #sgFight .fmi{grid-row:1/3;justify-self:center;font-size:26px}
