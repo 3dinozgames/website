@@ -11035,7 +11035,7 @@ window.SGpcLayout=function(ov,p,opt){const frm=!opt||opt.ctx!=='leaderboard';con
   function tick(){try{const top=menuTop();const rw=document.body.classList.contains('rwpg');
     const list=new Set(['chestOv','whOv','sezOv','wnOv','sgOffer','enPw','actOv'].map(i=>document.getElementById(i)).filter(Boolean));document.querySelectorAll('.overlay').forEach(o=>list.add(o));
     for(const o of list){if(!o||o.hidden||EXC.has(o.id))continue;if(o.id==='chestOv'&&o.querySelector('.settings')){/* Ayarlar tam ekran modal: küçültme/menü boşluğu yok */if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}const sc=o.querySelector('.settings');if(sc&&sc.style.zoom){sc.style.zoom='';sc.style.removeProperty('max-height');sc.style.removeProperty('overflow-y')}continue}const cs=getComputedStyle(o);if(cs.display==='none'||cs.visibility==='hidden')continue;
-      if(rw&&/^(chestOv|whOv|wkOv)$/.test(o.id))continue;if(o.id==='chestOv'&&o.querySelector('.plcard'))continue;
+      if(rw&&/^(chestOv|whOv|wkOv)$/.test(o.id))continue;if(o.id==='chestOv'&&o.querySelector('.plcard')){if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}continue}
       const r=o.getBoundingClientRect();if(r.height<200)continue;const k=r.height/(o.offsetHeight||r.height)||1;
       const pad=top>0&&top<r.bottom?Math.round((r.bottom-top)/k)+12:0;
       if(o.__pb!==pad){o.__pb=pad;if(pad)o.style.setProperty('padding-bottom',pad+'px','important');else o.style.removeProperty('padding-bottom')}
@@ -11131,7 +11131,7 @@ function report(p,ctx){
 
 /* --- Oyuncu kartı --- */
 function playerCard(p,opt={}){
-  const ov=$('chestOv');ov.hidden=false;/* 1.2.1: kart alttaki menünün üstünde biter, menü kullanılabilir kalır */try{const bn=document.querySelector('.bnav');let h=0;if(bn&&!bn.hidden&&bn.offsetParent!==null){const pb=bn.querySelector('.playbtn'),top=Math.min(bn.getBoundingClientRect().top,pb?pb.getBoundingClientRect().top:1e9),H=(ov.parentElement||document.body).getBoundingClientRect().bottom;h=Math.max(0,Math.round(H-top+6))}document.documentElement.style.setProperty('--bnh',h+'px')}catch(e){}const blocked=isBlocked(p.id);
+  const ov=$('chestOv');ov.hidden=false;try{ov.__pb=0;ov.style.removeProperty('padding-bottom')}catch(e){}/* 1.2.1: kart alttaki menünün üstünde biter, menü kullanılabilir kalır */try{const bn=document.querySelector('.bnav');let h=0;if(bn&&!bn.hidden&&bn.offsetParent!==null){const pb=bn.querySelector('.playbtn'),top=Math.min(bn.getBoundingClientRect().top,pb?pb.getBoundingClientRect().top:1e9),H=(ov.parentElement||document.body).getBoundingClientRect().bottom;h=Math.max(0,Math.round(H-top+6))}document.documentElement.style.setProperty('--bnh',h+'px')}catch(e){}const blocked=isBlocked(p.id);
   ov.innerHTML=`<div class="card plcard"><div class="pcport"><canvas width="160" height="160" id="pcPort"></canvas></div><h2 class="res-title" style="font-size:26px">${esc(p.name)}</h2>
     <p class="dnote">${ico('cup')} ${p.trophies|0}${p.power?` · ${L('Güç','Power')} ${p.power|0}`:''}${p.lvl?` · ${L('Sv.','Lv.')} ${p.lvl}`:''}</p><div class="wrbox" data-wrid="${esc(p.id||'')}" data-me="${p.is_me?1:0}"></div><div class="pcssn" data-sid="${esc(p.id||'')}"></div>
     ${opt.duel&&!blocked?`${window.SGdlDone&&SGdlDone(p.id)?`<button class="btn btn-dark wide" id="pcDuel" disabled>✓ ${L('Bugün düello yaptın','Dueled today')}</button>`:`<button class="btn btn-gold wide" id="pcDuel">${ico('swords','')} ${L('DÜELLO','DUEL')} <span class="en1"><img src="mk/en_icon.webp" alt="">1</span></button>`}`:''}
