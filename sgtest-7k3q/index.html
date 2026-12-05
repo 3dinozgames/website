@@ -5972,14 +5972,14 @@ function fitName(){const n=document.querySelector('#profile .nm');if(!n)return;n
   /* 1.0.9: önce isim görünsün: sığmazsa lig rozeti kısalır (PLATINUM → PLAT.), yine sığmazsa rozet gizlenir */
   if(c){if(!/\.$/.test(c.textContent))c.dataset.full=c.textContent;else if(c.dataset.full)c.textContent=c.dataset.full}
   const over=()=>t&&t.scrollWidth>t.clientWidth;
-  if(over()&&c){const f=c.dataset.full;if(f.length>5){c.textContent=f.slice(0,4)+'.'}}
+  if(c&&c.classList.contains('rk')){c.style.fontSize='';c.style.letterSpacing='';if(over()){c.style.fontSize='10.5px';c.style.letterSpacing='0'}}if(over()&&c){const f=c.dataset.full;if(f.length>5){c.textContent=f.slice(0,4)+'.'}}
   if(over())n.classList.add('nochip')}
 setInterval(()=>{try{const n=document.querySelector('#profile .nm');if(!n)return;const k=n.textContent+'|'+n.clientWidth;if(n.__fk!==k){fitName();n.__fk=n.textContent+'|'+n.clientWidth}}catch(e){}},700);/* çeviri ya da ekran değişince yeniden sığdır */
 window.addEventListener('resize',()=>setTimeout(fitName,50));try{document.fonts&&document.fonts.ready.then(()=>setTimeout(fitName,50))}catch(e){}
 function renderProfile(){
   const c=CH(),L=league(S.trophies),need=xpNeed(S.lvl),xp=S.xp||0;
   $('profile').innerHTML=`<div class="ava"><canvas id="avatar" width="112" height="112"></canvas></div>
-   <div style="min-width:0;flex:1"><div class="nm"><span class="nmt">${esc0(S.name||c.n)}</span><span class="lgchip rk" style="--lc:${L.c}" data-rk="1">${L.n}</span></div>
+   <div style="min-width:0;flex:1"><div class="nm"><span class="nmt">${esc0(S.name||c.n)}</span>${(()=>{try{const LV=SGLevels.LV,op=l=>(S.lvl|0)>=(l.lvq||1)||LV.indexOf(l)<=(S.lvGf|0);let g=LV[0];for(const x of LV)if(op(x)&&!SGLevels.prac(x))g=x;const C=['#9fd88a','#5fb8ff','#c58bff','#ffb43a'][LV.indexOf(g)]||'#9fd88a';return `<span class="lgchip rk" style="--lc:${C}" data-rk="1">${LANG!=='tr'?g.n[1]:g.n[0]}</span>`}catch(e){return `<span class="lgchip" style="--lc:${L.c}">${L.n}</span>`}})()}</div>
    <div class="tro xpline"><span class="xplv">Sv. ${S.lvl}</span><div class="bar xpbar2"><i style="width:${S.lvl>=LV_MAX?100:clamp(xp/need*100,2,100)}%"></i><em>${S.lvl>=LV_MAX?(LANG!=='tr'?'MAX LEVEL':'MAKS SEVİYE'):`${xpK(xp)} / ${xpK(need)}<small> XP</small>`}</em></div></div></div>`;
   fitName();
   drawPortrait($('avatar'),myLook());
@@ -11030,8 +11030,20 @@ window.SGpcLayout=function(ov,p){const c=ov.querySelector('.plcard');if(!c||c.qu
   setInterval(tick,250);window.addEventListener('resize',tick);window.SGfitTick=tick;
   window.SGmenuPad=o=>{const top=menuTop();if(!top||!o)return 0;const r=o.getBoundingClientRect(),k=r.height/(o.offsetHeight||r.height)||1;return top<r.bottom?Math.round((r.bottom-top)/k)+8:0}})();
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;e.stopPropagation();try{const LG=[{n:'Bronz',t:0},{n:'Gümüş',t:300},{n:'Altın',t:800},{n:'Platin',t:1500},{n:'Elmas',t:2500}],T=S.trophies|0;let i=0;LG.forEach((x,k)=>{if(T>=x.t)i=k});const nx=LG[i+1];
-  toast(L(`🏆 Kupa rütben: ${LG[i].n}${nx?` · ${nx.t} kupada ${nx.n}`:''}. Savaştaki ligler (Acemi→Efsane) ise rakip zorluğudur.`,`🏆 Trophy rank: ${LG[i].n}${nx?` · ${nx.n} at ${nx.t} trophies`:''}. Battle leagues (Novice→Legend) set rival difficulty.`))}catch(_){}} ,true);
+  const LVv=SGLevels.LV,op=l=>(S.lvl|0)>=(l.lvq||1)||LVv.indexOf(l)<=(S.lvGf|0);let g=LVv[0];for(const x of LVv)if(op(x)&&!SGLevels.prac(x))g=x;const n2=LVv[LVv.indexOf(g)+1];toast(L(`⚔️ Ligin: ${g.n[0]}${n2?` · ${n2.n[0]} ligi Sv. ${n2.lvq}'te açılır`:' · en üst lig!'}`,`⚔️ Your league: ${g.n[1]}${n2?` · ${n2.n[1]} unlocks at Lv. ${n2.lvq}`:' · top league!'}`))}catch(_){}} ,true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gouse]');if(!b)return;e.stopPropagation();const k=b.dataset.gouse;try{if(k==='chest'||k==='en'){tab='shop';shopTab='chest';render();if(k==='en')setTimeout(()=>{const c=document.querySelector('.shopit.enit');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('.shopit.enit').forEach(x=>{x.classList.remove('enflash');void x.offsetWidth;x.classList.add('enflash')})}},80)}else{tab=k;render()}}catch(_){}},true);
+(function(){const ok=()=>{try{if(window.SG_FIRST||(S.iapN|0)||S.fpShown||S.fpUsed||(S.tut|0)<9)return false;if(!window.SGIAP||!SGIAP.byId||!SGIAP.byId('sg_gold_10k'))return false;const t0=S.enNew||S.fpT0||(S.fpT0=Date.now());if(Date.now()-t0>7*864e5)return false;return (S.wins|0)+(S.losses|0)>=3}catch(e){return false}};
+  function show(){const P=SGIAP.byId('sg_gold_10k'),pr=SGIAP.priceOf?SGIAP.priceOf(P):'$0.99';let o=document.getElementById('fpOv');if(!o){o=document.createElement('div');o.id='fpOv';o.className='overlay';(document.getElementById('app')||document.body).appendChild(o)}
+    S.fpShown=1;try{save()}catch(e){}try{window.SGAn&&SGAn.ev('fp_show',{})}catch(e){}
+    o.innerHTML=`<div class="card fpcard"><button class="sgx" id="fpX" aria-label="${L('Kapat','Close')}">✕</button><span class="fptag">${L('YALNIZCA 1 KEZ','ONLY ONCE')}</span><h2 class="res-title" style="font-size:27px;margin:4px 0 2px">${L('İlk Alım Hediyesi','First Purchase Gift')}</h2><p class="fpsub">${L('Sana özel, bir daha gösterilmeyecek!','Just for you — this won\'t show again!')}</p>
+      <div class="fpitems"><div><i>${ico('coin')}</i><b>10.000</b><small>${L('Altın','Gold')}</small></div><span>+</span><div><i><canvas width="96" height="84" data-shopch="1"></canvas></i><b>×1</b><small>${L('Nadir Sandık','Rare Chest')}</small></div><span>+</span><div><i><img src="mk/en_icon.webp" alt=""></i><b>24 ${L('saat','h')}</b><small>${L('Sınırsız enerji','Unlimited energy')}</small></div></div>
+      <p class="fpval">${L('Normalde','Normally')} <s>$1.98+</s> → <b>${pr}</b></p>
+      <button class="btn btn-green wide" id="fpGo" data-iap="sg_gold_10k" style="font-size:24px;min-height:56px">${pr}</button><small class="fpnote">${L('Satın alma ekranında “10.000 Altın” görünür; sandık ve enerji hediye olarak eklenir.','The store shows “10,000 Gold”; the chest and energy are added as a gift.')}</small></div>`;
+    o.hidden=false;try{drawShopChests&&drawShopChests(0)}catch(e){}
+    o.querySelector('#fpX').onclick=()=>{o.hidden=true};o.onclick=e=>{if(e.target===o)o.hidden=true};
+    o.querySelector('#fpGo').addEventListener('click',()=>{S.fpArm=Date.now();try{save()}catch(e){}setTimeout(()=>{o.hidden=true},300)},true)}
+  let w=0;setInterval(()=>{try{const h=id=>{const e=document.getElementById(id);return !e||e.hidden};if(!ok()||document.getElementById('splash')||h('menu')||!h('game')||!h('result')||!h('chestOv')||[...document.querySelectorAll('.overlay')].some(x=>!x.hidden)||(typeof M!=='undefined'&&M)){w=0;return}if(++w<4)return;w=0;if(window.SGPop&&!SGPop.take('fp'))return;show()}catch(e){}},1000);
+  window.SGFirstBuy={show,ok}})();
 window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
@@ -11282,7 +11294,7 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
   let busy=false;
   async function schedule(){const P=LN();if(!P||busy)return;busy=true;
     try{
-      const ALL=IDS.concat([NY_ID]).map(id=>({id}));
+      const ALL=IDS.concat([NY_ID,7711]).map(id=>({id}));
       if(typeof S==='undefined'||!S||!S.char||S.notif===false){await P.cancel({notifications:ALL}).catch(()=>{});return}
       const perm=await P.checkPermissions().catch(()=>({display:'denied'}));if(perm.display!=='granted')return;
       const M=NM[nLang()],now=new Date(),list=[],seed=Math.floor(Date.now()/864e5),pk=(a,k)=>a[(seed+k)%a.length];
@@ -11297,9 +11309,10 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
         list.push({id:IDS[k],title:m[0],body:m[1],schedule:{at,allowWhileIdle:true}})});
       /* yılbaşı: 31 Aralık 23:59 (telefonun yerel saati), herkese */
       /* 1.2.2: Mutlu Yıllar bildirimi yılbaşı gecesi tam 00:00'da (önceden 23:59'da, bir dakika erken geliyordu) */const nyA=new Date(now.getFullYear()+(now.getMonth()===0&&now.getDate()===1&&now.getHours()<1?0:1),0,1,0,0,0);if(nyA-now>60e3){const Y=String(nyA.getFullYear());list.push({id:NY_ID,title:M.ny[0].replace('{Y}',Y),body:M.ny[1].replace('{Y}',Y),schedule:{at:nyA,allowWhileIdle:true}})}
+      try{const f=window.SGEn&&SGEn.fullIn?SGEn.fullIn():0;if(f>5*60e3&&!(SGEn.unl&&SGEn.unl())){const tr=nLang()==='tr';list.push({id:7711,title:tr?'⚡ Enerjin doldu!':'⚡ Energy full!',body:tr?'Gladyatörün dinlendi, 5 savaş hakkın hazır. Arena seni bekliyor!':'Your gladiator is rested — 5 battles ready. The arena awaits!',schedule:{at:new Date(Date.now()+f),allowWhileIdle:true}})}}catch(e){}
       if(!window.__sgAway)return;/* 1.2.4: oyun açıkken bildirim kurulmaz (oynarken ekrana düşmesin) */
       await P.cancel({notifications:ALL}).catch(()=>{});
-      if(list.length)await P.schedule({notifications:list});if(!window.__sgAway)await P.cancel({notifications:IDS.map(id=>({id}))}).catch(()=>{});window.__NOTIF=list.map(x=>[x.id,x.schedule.at.toString(),x.title]);
+      if(list.length)await P.schedule({notifications:list});if(!window.__sgAway)await P.cancel({notifications:IDS.concat([7711]).map(id=>({id}))}).catch(()=>{});window.__NOTIF=list.map(x=>[x.id,x.schedule.at.toString(),x.title]);
     }catch(e){console.warn('[notif]',e)}finally{busy=false}}
   window.SGNotif={native:()=>!!LN(),ask,schedule};
   if(!LN())return;
@@ -13501,7 +13514,10 @@ small.stl{display:flex!important;flex-direction:column;align-items:inherit;gap:1
 .plcard .pcf.ch .btn{font-size:13px!important;letter-spacing:-.1px}.plcard .pcf .btn:disabled{filter:grayscale(.7) brightness(.8)}.plcard .pcfc{font-size:11.5px;line-height:1.2;text-align:center;color:#c9a97a}.plcard .pcf.ch.on .pcfc{color:#8fe07a}.plcard .pcf.ch.on .pcfc::before{content:'● '}
 .plcard .row.pcsec{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.plcard .row.pcsec .btn{font-size:12.5px!important;min-height:40px;padding:4px 4px!important;white-space:nowrap;margin:0!important}
 .guse{margin:0 0 8px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,210,120,.25)}.guse>b{display:block;font:400 15px var(--display);color:#ffe7b5;margin-bottom:6px}.guse .gub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.guse .gub button{min-height:40px;border-radius:10px;border:1.5px solid #120a06;background:linear-gradient(#5a4330,#3a2a1e);color:#fff3d6;font:600 11.5px/1.15 var(--body,sans-serif);padding:3px 2px;white-space:normal}
-.lgchip.rk{cursor:pointer}.lgchip.rk::before{content:'🏆';font-size:.8em;margin-right:2px}.sten1.fr{padding:2px 9px;color:#bff5a8}.dnote.frm{margin:0;color:#9fe08a;text-align:center}
+.lgchip.rk{cursor:pointer;letter-spacing:.4px!important;padding-left:6px!important;padding-right:6px!important}.sten1.fr{padding:2px 9px;color:#bff5a8}.dnote.frm{margin:0;color:#9fe08a;text-align:center}
+#fpOv .sgx{position:absolute;top:8px;right:8px}#fpOv .fpcard{position:relative;width:min(100%,370px);text-align:center;border:3px solid #ffc24a;background:radial-gradient(120% 70% at 50% 0%,#6a3410,#2a1206 70%)}#fpOv .fptag{display:inline-block;font:400 12px var(--display);background:#ff3d6e;color:#fff;padding:3px 10px;border-radius:8px}#fpOv .fpsub{margin:0 0 8px;color:#f3dcb0;font-size:13px}
+#fpOv .fpitems{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0}#fpOv .fpitems>div{flex:1;min-width:0;padding:6px 4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,210,120,.3);display:flex;flex-direction:column;align-items:center}#fpOv .fpitems i{height:46px;display:flex;align-items:center}#fpOv .fpitems i svg,#fpOv .fpitems i img{width:40px;height:40px}#fpOv .fpitems canvas{width:52px;height:46px}#fpOv .fpitems b{font:400 18px var(--display);color:#fff}#fpOv .fpitems small{font-size:11px;color:#e8cfa0}#fpOv .fpitems>span{font:400 20px var(--display);color:#ffd56b}
+#fpOv .fpval{margin:6px 0;color:#f3dcb0}#fpOv .fpval s{opacity:.7}#fpOv .fpval b{color:#7dff6a;font-size:18px}#fpOv .fpnote{display:block;margin-top:6px;font-size:10.5px;color:#b99a70}
 #mmOv .mmtip{margin:12px 4px 0;min-height:46px;font-size:15.5px;line-height:1.35;font-weight:600;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
@@ -13793,12 +13809,12 @@ function checkBack(){if(cbChecked||!ready()||!SGClock.ok())return;cbChecked=true
   if(p&&now-p>=DAY&&!S.cbPend){const d=Math.floor((now-p)/DAY);S.cbPend={d,t:d>=7?4:d>=3?3:2};try{SGAn&&SGAn.ev('comeback',{d})}catch(e){}}
   S.lastSeen=now;save()}
 window.SGBack={show:()=>showBack()};function showBack(){const c=S.cbPend;if(!c)return;const ov=ovEl('cbOv');
-  ov.innerHTML=`<div class="card gcard cbcard"><h2 class="res-title" style="font-size:28px;margin:0">${L('Hoş geldin, gladyatör!','Welcome back, gladiator!')}</h2>
+  ov.innerHTML=`<div class="card gcard cbcard"><h2 class="res-title" style="font-size:28px;margin:0">${(c.d|0)>=3?L('Seni özledik!','We missed you!'):L('Hoş geldin, gladyatör!','Welcome back, gladiator!')}</h2>
     <p class="gsub">${c.d>=2?L(`${c.d} gündür arenada yoktun. Kalabalık seni bekliyordu!`,`You've been away for ${c.d} days. The crowd missed you!`):L('Arena seni özledi! Dönüşüne özel bir hediye:','The arena missed you! A gift for your return:')}</p>
-    <div style="text-align:center">${miniChest(c.t).replace('<img','<img class="cbch"')}</div><div class="cbn">${cname(c.t)}</div>
+    <div style="text-align:center">${miniChest(c.t).replace('<img','<img class="cbch"')}</div><div class="cbn">${cname(c.t)}${(c.d|0)>=3?` + <img src="mk/en_icon.webp" alt="" style="width:24px;height:24px;vertical-align:-6px"> 5 ${L('enerji','energy')}`:''}</div>
     <button class="btn btn-gold wide" id="cbGo" style="font-size:22px;padding:12px">${L('HEDİYEYİ AL','CLAIM GIFT')}</button></div>`;
   ov.hidden=false;try{buzz&&buzz(20)}catch(e){}
-  $('cbGo').onclick=()=>{const t=c.t;S.cbPend=null;save();ov.hidden=true;giveChest(t)}}
+  $('cbGo').onclick=()=>{const t=c.t,d=c.d|0;S.cbPend=null;save();ov.hidden=true;if(d>=3){try{SGEn.addGift(5,'back')}catch(e){}}giveChest(t)}}
 setInterval(()=>{if(document.visibilityState==='visible')seen()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')seen();else{cbChecked=false}});
 
@@ -13807,7 +13823,7 @@ let wait=0;
 setInterval(()=>{try{
   if(!S||!ready())return;try{SGSet.impFix()}catch(e){}checkBack();decorate();
   if(!idle()){wait=0;return}if(++wait<2)return;wait=0;
-  if(S.cbPend){return}/* 1.2.4: geri dönüş ödülü kendiliğinden açılmaz; ödül butonunda ünlem, dokununca açılır */
+  if(S.cbPend){if((S.cbPend.d|0)>=3&&!S.cbPend.sh&&window.SGPop&&SGPop.take('back')){S.cbPend.sh=1;save();showBack()}return}/* 1.2.4: geri dönüş ödülü kendiliğinden açılmaz; ödül butonunda ünlem, dokununca açılır */
   if(S.impNew){if(window.SGPop&&!SGPop.take('coll'))return;const k=S.impNew;S.impNew=null;save();showColl(k);return}
 }catch(e){}},700);
 setTimeout(()=>{try{SGSet.impSync()}catch(e){}},1500);
@@ -14337,6 +14353,7 @@ function grant(p,tx,price,cur){
   if(p.kind==='energy'){try{if(window.SGEn)SGEn.grantIap(p.id);else S.enPend=(S.enPend||[]).concat(p.id)}catch(e){console.warn('[iap] energy',e)}}
   if((p.kind==='xbox'||p.kind==='xset')&&window.SG12cos){try{SG12cos.grant(p)}catch(e){console.warn('[iap] cos',e)}}
   if(p.kind==='set'&&p.fx){try{for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,p.fx);S.inv.push(it)}}catch(e){console.warn('[iap] set',e)}}
+  if(p.id==='sg_gold_10k'&&S.fpArm&&Date.now()-S.fpArm<20*60e3&&!S.fpUsed&&!(S.iapN|0)){S.fpUsed=1;S.chq=(S.chq||[]).concat([1]);try{window.SGEn&&SGEn.activate('first_buy',864e5)}catch(e){}try{window.SGAn&&SGAn.ev('fp_buy',{})}catch(e){}}S.fpArm=0;
   S.iapN=(S.iapN|0)+1;save();
   try{window.SGAn&&SGAn.ev('iap',{p:p.id,usd:p.usd,pr:price||null,cur:cur||null})}catch(e){}
   try{const N=Cap&&NAT();N&&N.afPurchase({product:p.id,revenue:Number(price||p.usd),currency:cur||'USD'})}catch(e){}
@@ -18274,7 +18291,7 @@ function fitOv(){['.enpw:not([hidden]) .enpc','.engift:not([hidden]) .engc'].for
 setInterval(fitOv,400);addEventListener('resize',fitOv);
 
 setInterval(()=>{try{if(S&&S.enPend&&S.enPend.length){const q=S.enPend;S.enPend=[];q.forEach(grantIap);try{save()}catch(e){}}}catch(e){}},1500);
-window.SGEn={has,spend,refund,count,bonus,unl,nextIn,activate,paywall,open,chipHTML,grantIap,grantStarter,addGift};
+window.SGEn={has,spend,refund,count,bonus,unl,nextIn,activate,paywall,open,chipHTML,grantIap,grantStarter,addGift,fullIn:()=>{const e=st();if(!e||e.n>=MAX)return 0;return nextIn()+(MAX-e.n-1)*RG()}};
 
 
 /* ---------- enerji doldu bildirimi (oyundan çıkınca kurulur, açılınca iptal) ---------- */
