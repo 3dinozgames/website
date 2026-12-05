@@ -10135,8 +10135,8 @@ const perSeg=()=>`<div class="lbper" role="group"><button data-lbp="month" class
 function weekHTML(){
   const left=99,WS=window.SGSeason&&SGSeason.week;
   const head=`${liveBtn()}
-    <section class="panel duelbar"><div class="dleft">${window.SGEn&&SGEn.chipHTML?SGEn.chipHTML():''}<small class="dreset">${L('Maç başı 1 enerji','1 energy per match')}</small></div>
-      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif','Active')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>`;
+    <section class="panel duelbar"><div class="dleft"></div>
+      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif oyuncular','Active players')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">🛡️ ${L('Savunma kayıtları','Defense log')}</button></div></section>`;
   if(!wk){loadWeek();return `<div class="page rankp">${head}${perSeg()}<section class="panel lbgate"><p>${L('Yükleniyor…','Loading…')}</p></section></div>`}
   if(Date.now()-wk.t>60000)setTimeout(()=>loadWeek(),0);
   if(wk.err)return `<div class="page rankp">${head}${perSeg()}<section class="panel lbgate"><p>${wk.err==='missing'?L('Haftalık sıralama çok yakında!','Weekly leaderboard is coming soon!'):L('Sıralama yüklenemedi. İnternet bağlantını kontrol et.','Could not load the leaderboard. Check your connection.')+`<br><small style="opacity:.55;font-size:11px">${String(wk.err).replace(/[<>&]/g,'').slice(0,90)}</small>`}</p></section></div>`;
@@ -10162,8 +10162,8 @@ function serverHTML(){
   const rows=view==='near'?near.map(p=>row(p,left)).join(''):list.slice(top.length===3?3:0).map(p=>row(p,left)).join('')+(!inList&&S.char?row({rank:me.rank||'—',id:'',name:S.name,char_id:S.char,power:(()=>{try{return power(stats())}catch(e){return 0}})(),trophies:S.trophies,is_me:true},left):'');
   return `<div class="page rankp">
     ${liveBtn()}
-    <section class="panel duelbar"><div class="dleft">${window.SGEn&&SGEn.chipHTML?SGEn.chipHTML():''}<small class="dreset">${L('Maç başı 1 enerji','1 energy per match')}</small></div>
-      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif','Active')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>
+    <section class="panel duelbar"><div class="dleft"></div>
+      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif oyuncular','Active players')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">🛡️ ${L('Savunma kayıtları','Defense log')}</button></div></section>
     ${perSeg()}${tabs}
     ${pod?`<section class="panel podp"><div class="ribbon">${L('Arena Efsaneleri','Arena Legends')}</div><div class="podium">${pod}</div></section>`:''}
     <section class="panel lbp srvlist ${view==='near'?'nearv':''}"><div class="lbfoot"><span>${L('Sıran','Your rank')}: <b>#${me.rank||'—'}</b>${myRw?` <span class="sezmine">· 🎁${ico('coin')}${(myRw.g).toLocaleString(L('tr-TR','en-US'))}</span>`:''}</span><span>${(typeof me.total==='number'&&me.total>0?me.total:list.length).toLocaleString(L('tr-TR','en-US'))} ${L('gladyatör','gladiators')}</span></div>${rows||`<p class="lbempty">${L('Henüz başka oyuncu yok. İlk sen ol!','No other players yet. Be the first!')}</p>`}</section>
@@ -10388,8 +10388,8 @@ window.SGRT={channel,get connected(){return open}};
 const C=window.SGCloud;
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const signed=()=>!!(C&&C.on&&C.session&&C.session.user);
-const myId=()=>C.session.user.id;
+const signed=()=>(location.port==='8765'&&!!window.__sgFake)||!!(C&&C.on&&C.session&&C.session.user);
+const myId=()=>(location.port==='8765'&&window.__sgFake)?'me_test':C.session.user.id;
 const chOf=id=>CHARS.find(c=>c.id===id)||CHARS[0];
 const ERR={no_live_left:['Canlı maç şu an başlatılamadı. Biraz sonra tekrar dene.','You used all 5 Live Duel matches today. They reset at midnight (TR time), or refill them now in the Market.'],
   room_not_found:['Bu koda ait açık bir oda bulunamadı.','No open room with this code.'],room_full:['Bu oda dolu.','This room is full.'],own_room:['Kendi odana katılamazsın.','You cannot join your own room.'],
@@ -10455,20 +10455,40 @@ function rbCands(){const me=myId(),meT=S.trophies|0,out=[];
   for(const id in online){if(id===me||RB.tried.has(id))continue;if(window.SGMod&&SGMod.isBlocked&&SGMod.isBlocked(id))continue;
     const ps=online[id]||[];if(ps.some(x=>x&&x.busy))continue;const tr=ps.find(x=>x&&x.name)||{};if(!tr.name)continue;out.push({id,name:tr.name,t:tr.t|0})}
   return out.sort((a,b)=>Math.abs(a.t-meT)-Math.abs(b.t-meT))}
-function rbBar(){let b=document.getElementById('rbBar');if(!RB.on){if(b)b.remove();return}
-  if(!b){b=document.createElement('div');b.id='rbBar';document.body.appendChild(b);b.addEventListener('click',e=>{if(e.target.closest('#rbX'))rbStop(true)})}
-  b.innerHTML=`<i class="rbsp"></i><div class="rbt"><b>${L('Rakip aranıyor…','Finding an opponent…')}</b><small>${RB.cur?`${esc(RB.cur.name)} ${L('davet edildi','invited')} · ${RB.n}/${Math.max(RB.n,RB.tot)}`:L('Müsait oyuncular kontrol ediliyor','Checking available players')}</small></div><button id="rbX">${L('İptal','Cancel')}</button>`}
+const RB_TIPS=[['Rakip kenara yakınken saldır: çukura düşen kaybeder!','Attack when your rival is near the edge!'],['Yeteneklerini doğru anda kullan; bekleme süreleri var.','Use your skills at the right moment.'],['Görünüm setleri tüm özelliklere +%2 bonus verir.','Look sets give +2% to all stats.'],['Eşyalarını geliştir: 5. seviyede silahın element kazanır.','Upgrade gear: at level 5 your weapon gains an element.'],['Canlı düello kazananı +12…+40 kupa alır.','Live duel winners get +12…+40 trophies.']];
+function rbBar(){let o=document.getElementById('mmOv');
+  if(!RB.on){if(o&&o.dataset.rb&&!o.dataset.found){o.hidden=true;delete o.dataset.rb;clearInterval(rbBar.ti)}return}
+  if(o&&o.dataset.rb&&!o.hidden)return;
+  if(!o){o=document.createElement('div');o.id='mmOv';o.className='overlay';(document.getElementById('app')||document.body).appendChild(o)}
+  o.dataset.rb=1;delete o.dataset.found;
+  o.innerHTML=`<div class="card mmcard" style="--c:#ffcf4a;--g:#b8741a"><button class="sgx" id="rbX" aria-label="${L('İptal','Cancel')}">✕</button>
+    <h2 class="res-title mmt" id="mmT">${L('Rakip Aranıyor','Finding Opponent')}<i class="mmdots"><b>.</b><b>.</b><b>.</b></i></h2>
+    <div class="mmrow"><div class="mmp me"><div class="mmring"><canvas id="mmMe" width="240" height="240"></canvas><span class="mmlv">${S.lvl|0}</span></div><b class="mmn">${esc(S.name||'')}</b><span class="mmtro">${ico('cup')}${(S.trophies|0).toLocaleString('tr-TR')}</span></div>
+      <div class="mmvs">VS</div>
+      <div class="mmp op" id="mmOp"><div class="mmring q"><canvas id="mmBot" width="240" height="240"></canvas><span class="mmq">?</span><span class="mmlv" hidden id="mmBl"></span></div><b class="mmn" id="mmBn">${L('Aranıyor…','Searching…')}</b><span class="mmtro" id="mmBt" style="visibility:hidden"></span></div></div>
+    <div class="mmlvl"><b style="color:#ffcf4a">${L('Canlı Düello','Live Duel')}</b><div class="mmrw"><span>${L('Gerçek rakip · maç başı 1 enerji','Real rival · 1 energy per match')}</span></div></div>
+    <div class="mmgo"></div><div class="mmtip" id="mmTip"></div></div>`;
+  o.hidden=false;try{drawPortrait(document.getElementById('mmMe'),myLook())}catch(e){}
+  o.querySelector('#rbX').onclick=()=>rbStop(true);
+  let ti=Math.floor(Math.random()*RB_TIPS.length);const tip=()=>{const el=document.getElementById('mmTip');if(!el||!o.dataset.rb){clearInterval(rbBar.ti);return}el.classList.remove('in');void el.offsetWidth;el.innerHTML='💡 '+L(RB_TIPS[ti][0],RB_TIPS[ti][1]);el.classList.add('in');ti=(ti+1)%RB_TIPS.length};clearInterval(rbBar.ti);rbBar.ti=setInterval(tip,2600);tip()}
+function rbFound(opp){const o=document.getElementById('mmOv');if(!o||!o.dataset.rb)return;o.dataset.found=1;clearInterval(rbBar.ti);
+  try{const c=document.getElementById('mmBot');drawPortrait(c,{...lookFrom(chOf(opp.char),(opp.snapshot||{}).eq||{},TEAM_B)})}catch(e){}
+  const op=document.getElementById('mmOp');if(op){op.classList.add('found');const r=op.querySelector('.mmring');if(r)r.classList.remove('q')}
+  const n=document.getElementById('mmBn');if(n)n.textContent=opp.name||L('Rakip','Rival');const t=document.getElementById('mmBt');if(t&&opp.trophies!=null){t.innerHTML=ico('cup')+(opp.trophies|0).toLocaleString('tr-TR');t.style.visibility=''}
+  const T=document.getElementById('mmT');if(T)T.textContent=L('Rakip Bulundu!','Opponent Found!');const x=document.getElementById('rbX');if(x)x.hidden=true;
+  try{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.16,'triangle',.06),110)}catch(e){}
+  setTimeout(()=>{o.hidden=true;delete o.dataset.rb;delete o.dataset.found;try{paintRoom()}catch(e){}},1400)}
 async function rbStart(){if(RB.on)return;if(!signed())return toast(L('Önce giriş yap','Sign in first'));if(!onCh)return toast(L('Bağlantı yok','Not connected'));
   const first=rbCands();if(!first.length)return sgAlert(L('Şu an müsait çevrimiçi oyuncu yok. Biraz sonra tekrar dene ya da oda kurup kodu paylaş.','No available online players right now. Try again soon, or create a room and share the code.'),L('Rakip Bul','Find Opponent'));
   RB.on=true;RB.tried=new Set();RB.n=0;RB.tot=first.length;RB.cur=null;rbBar();
   try{window.SGAn&&SGAn.ev('rb_start',{n:first.length})}catch(e){}
   if(!ROOM){RB.own=true;await createRoom();if(!ROOM){RB.on=false;rbBar();return}}else RB.own=false;
   if(ROOM.role!=='host'){RB.on=false;rbBar();return}
-  clearInterval(RB.iv);RB.iv=setInterval(()=>{if(!RB.on)return clearInterval(RB.iv);if(!ROOM){rbStop(false);return}if(ROOM.opp){const nm=ROOM.opp.name;rbStop(false,true);toast(esc(nm||'')+' '+L('daveti kabul etti!','accepted your invite!'));try{window.SGAn&&SGAn.ev('rb_ok',{n:RB.n})}catch(e){}}rbBar()},500);
+  clearInterval(RB.iv);RB.iv=setInterval(()=>{if(!RB.on)return clearInterval(RB.iv);if(!ROOM){rbStop(false);return}if(ROOM.opp){const nm=ROOM.opp.name;try{rbFound(ROOM.opp)}catch(e){}rbStop(false,true);try{window.SGAn&&SGAn.ev('rb_ok',{n:RB.n})}catch(e){}}rbBar()},500);
   rbNext()}
 function rbNext(){clearTimeout(RB.t);if(!RB.on)return;if(!ROOM||ROOM.opp)return;
   const c=rbCands();RB.tot=Math.max(RB.tot,RB.n+c.length);
-  if(!c.length){rbStop(true);sgAlert(L('Davet ettiğin oyunculardan kabul eden olmadı ve şu an başka müsait oyuncu yok. Biraz sonra tekrar dene.','Nobody accepted and no other players are available right now. Try again soon.'),L('Rakip Bul','Find Opponent'));try{window.SGAn&&SGAn.ev('rb_none',{n:RB.n})}catch(e){}return}
+  if(!c.length){rbStop(true);sgAlert(L('Şu an uygun rakip bulunamadı. Biraz sonra tekrar dene ya da SAVAŞ\'a bas.','No rival available right now. Try again soon or tap FIGHT.'),L('Rakip Bul','Find Opponent'));try{window.SGAn&&SGAn.ev('rb_none',{n:RB.n})}catch(e){}return}
   const p=c[0];RB.tried.add(p.id);RB.cur=p;RB.n++;
   if(!onCh.send('inv',{to:p.id,from:myId(),name:S.name,code:ROOM.code})){rbStop(true);return toast(L('Bağlantı yok','Not connected'))}
   rbBar();RB.t=setTimeout(rbNext,RB_WAIT)}
@@ -10583,7 +10603,7 @@ function friendsPageHTML(){const inc=incoming(),out=(V.reqs||[]).filter(r=>r.dir
   const reqRows=inc.map(p=>{const c=chOf(p.char_id);return `<div class="lbr lrow"><canvas width="64" height="64" data-lb="${c.id}" data-pid="${esc(p.id||'')}"></canvas><span class="ln">${esc(p.name)}<em>${ico('cup')}${p.trophies|0} · ${L('Sv.','Lv.')}${p.lvl||1}</em></span><button class="lmini acc" data-acc="${esc(p.id)}">${L('Kabul','Accept')}</button><button class="lmini ghost" data-dec="${esc(p.id)}" aria-label="${L('Reddet','Decline')}">✕</button></div>`}).join('');
   const outRows=out.map(p=>{const c=chOf(p.char_id);return `<div class="lbr lrow pend"><span class="ldot"></span><canvas width="64" height="64" data-lb="${c.id}" data-pid="${esc(p.id||'')}"></canvas><span class="ln">${esc(p.name)}<em>${ico('cup')}${p.trophies|0} · ${L('Sv.','Lv.')}${p.lvl||1}</em></span><span class="lpend">${L('Bekliyor','Pending')}</span><button class="lmini ghost" data-cxl="${esc(p.id)}" aria-label="${L('İptal','Cancel')}">✕</button></div>`}).join('');
   const frRows=fr?[...fr].sort((a,b)=>isOnline(b.id)-isOnline(a.id)).map(p=>personRow(p,'friends')).join(''):`<p class="lbempty">${L('Yükleniyor…','Loading…')}</p>`;
-  return `<div class="page livep frp"><button class="lback" id="lvBack">‹ ${L('Sıralama','Leaderboard')}</button>
+  return `<div class="page livep frp"><div class="lvtop"><button class="lback" id="lvBack">‹ ${L('Sıralama','Leaderboard')}</button>${window.SGEn?`<span data-enchip>${SGEn.chipHTML()}</span>`:''}</div>
     <section class="panel frtop"><div class="ribbon">${L('Arkadaşlar','Friends')}</div>${codeHTML()}</section>
     <section class="panel lbp llist">${inc.length?`<div class="lsub">${L('İstekler','Requests')} · ${inc.length}</div>${reqRows}`:''}
       <div class="lsub">${L('Arkadaşlar','Friends')}${fr?' · '+fr.length:''}</div>${frRows}${outRows}
@@ -10598,12 +10618,12 @@ window.friendsHTML=function(){
 function card(p,ready,me){const c=chOf(p&&p.char);return p?`<div class="lcard ${ready?'rdy':''}"><canvas width="120" height="120" ${me?'id="lcMe"':'id="lcOp"'}></canvas><b>${esc(p.name)}</b><small>${ico('cup')}${p.trophies|0} · ${L('Güç','Power')} ${p.power|0}</small><span class="lst">${ready?L('HAZIR ✓','READY ✓'):L('Bekliyor','Waiting')}</span></div>`
   :(ROOM&&ROOM.declined?`<div class="lcard wait dec"><div class="ldec">✕</div><b>${L('Rakip daveti reddetti','Rival declined the invite')}</b><small>${L('Sıralamaya dönülüyor…','Returning to the leaderboard…')}</small></div>`:`<div class="lcard wait"><div class="lspin"></div><b>${L('Rakip bekleniyor…','Waiting for rival…')}</b><small>${L('Kodu arkadaşına gönder','Send the code to a friend')}</small></div>`)}
 function roomHTML(){
-  const R=ROOM,both=!!R.opp,canPlay=(R.left==null||R.left>0)&&(R.oppLeft==null||R.oppLeft>0);
-  return `<div class="page livep"><button class="lback" id="lvBack">‹ ${window.SGLvFrom==='friends'?L('Arkadaşlar','Friends'):L('Sıralama','Leaderboard')}</button><section class="panel lroom"><div class="ribbon">${L('Oda','Room')}</div>
+  const R=ROOM,both=!!R.opp,canPlay=true;
+  return `<div class="page livep lroomp"><div class="lvtop"><button class="lback" id="lvBack">‹ ${window.SGLvFrom==='friends'?L('Arkadaşlar','Friends'):L('Sıralama','Leaderboard')}</button>${window.SGEn?`<span data-enchip>${SGEn.chipHTML()}</span>`:''}</div><section class="panel lroom"><div class="ribbon">${L('Oda','Room')}</div>
     <div class="lcode"><span>${L('ODA KODU','ROOM CODE')}</span><b>${R.code}</b><div class="row"><button class="btn btn-dark" id="lvCopy">${L('Kopyala','Copy')}</button><button class="btn btn-dark" id="lvShare">${L('Paylaş','Share')}</button></div></div>
     <div class="lvs">${card(R.me,R.ready.me,true)}<span class="vsx">VS</span>${card(R.opp,R.ready.opp,false)}</div>
     ${R.opp?`<div class="pclinks"><button class="plink" id="lvRep">${L('Rakibi şikâyet et','Report rival')}</button><span>·</span><button class="plink" id="lvBlk">${L('Engelle','Block')}</button></div>`:''}
-    ${!canPlay?`<p class="dnote">${L('Bugünkü canlı düello hakları bitti.','No live duels left today.')}</p>`:''}
+    
     <div class="lbtns"><button class="btn ${R.ready.me?'btn-dark':'btn-gold'} lbig" id="lvReady" ${both&&canPlay?'':'disabled'}>${R.ready.me?L('HAZIR · bekleniyor','READY · waiting'):'START'}</button>
     <button class="btn danger" id="lvLeave">${L('Odadan çık','Leave room')}</button></div></section>
     ${R.role==='host'&&!both?`<section class="panel lbp llist"><div class="lseg"><button class="on">${L('Çevrimiçi arkadaşları davet et','Invite online friends')}</button></div><div id="lvList">${(V.friends||[]).filter(p=>isOnline(p.id)).map(p=>personRow(p,'online')).join('')||`<p class="lbempty">${L('Şu an çevrimiçi arkadaşın yok.','No friends online right now.')}</p>`}</div></section>`:''}
@@ -10962,6 +10982,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ac
 setInterval(()=>{try{const n=signed()?activeList().length:0;document.querySelectorAll('.actn').forEach(x=>x.textContent=n?' · '+n:'')}catch(e){}},3000);
 /* hangi sekmeden geldin (oda kapanınca oraya dönülür) */
 document.addEventListener('click',()=>{try{if(tab==='rank'||tab==='friends')window.SGLvFrom=tab}catch(e){}},true);
+if(location.port==='8765')window.__sgTestOn=()=>{onCh={send(){return true}}};if(location.port==='8765')window.__sgTestRoom=fr=>{ROOM={code:'K7Q2MX',role:'host',me:{id:'me_test',name:S.name,char:S.char,trophies:S.trophies|0,power:100},opp:null,ready:{me:false,opp:false},round:0,lastSeen:Date.now(),ch:{send(){return true},leave(){},trackMe(){},members(){return[]}}};if(fr){V.friends=fr;fr.forEach(f=>{online[f.id]=[{name:f.name,t:f.trophies}]})}tab='live';render()};
 window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
@@ -13414,6 +13435,12 @@ function rematch(){if(LAST)window.__nextBot={ch:LAST.ch,name:LAST.name,gear:LAST
 
 const css=document.createElement('style');css.textContent=`
 #actOv{z-index:420;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}#actOv .actcard{position:relative;width:min(100%,400px);max-height:100%;display:flex;flex-direction:column}#actOv .actlist{overflow:auto;flex:1;min-height:80px;display:flex;flex-direction:column;gap:6px}#actOv .sgx{position:absolute;top:8px;right:8px}
+.lroomp .lroom .ribbon{display:none!important}.lroomp .lroom{gap:6px!important;padding-top:8px!important}
+.lroomp .lcode{flex-direction:row!important;justify-content:space-between;align-items:center;padding:6px 10px!important;gap:8px!important}.lroomp .lcode span{display:none}.lroomp .lcode b{font-size:26px!important;letter-spacing:4px!important}.lroomp .lcode .row{gap:6px;margin:0}.lroomp .lcode .row .btn{min-height:32px!important;padding:4px 10px!important;font-size:14px!important}
+.lroomp .lcard{padding:4px 6px!important}.lroomp .lcard canvas{width:56px!important;height:56px!important}.lroomp .lbtns .btn{min-height:44px!important}
+.lroomp .llist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.lroomp .llist #lvList{flex:1;min-height:0;overflow:auto}
+.lvtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}.lvtop .lback{margin:0!important}.lvtop [data-enchip] .enchip{transform:scale(.9);transform-origin:right center}
+.rankp .duelbar .dleft:empty{display:none}.rankp .duelbar .dright{flex:1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rankp .duelbar .dright .dlog{width:100%;margin:0!important;white-space:nowrap}
 #mmOv .mmtip{margin:12px 6px 0;min-height:36px;font-size:12.5px;line-height:1.35;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
