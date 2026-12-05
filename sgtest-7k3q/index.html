@@ -11049,7 +11049,7 @@ window.SGpcLayout=function(ov,p,opt){const frm=!opt||opt.ctx!=='leaderboard';con
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;e.stopPropagation();try{const LG=[{n:'Bronz',t:0},{n:'Gümüş',t:300},{n:'Altın',t:800},{n:'Platin',t:1500},{n:'Elmas',t:2500}],T=S.trophies|0;let i=0;LG.forEach((x,k)=>{if(T>=x.t)i=k});const nx=LG[i+1];
   const LVv=SGLevels.LV,op=l=>(S.lvl|0)>=(l.lvq||1)||LVv.indexOf(l)<=(S.lvGf|0);let g=LVv[0];for(const x of LVv)if(op(x)&&!SGLevels.prac(x))g=x;const n2=LVv[LVv.indexOf(g)+1];toast(L(`⚔️ Ligin: ${g.n[0]}${n2?` · ${n2.n[0]} ligi Sv. ${n2.lvq}'te açılır`:' · en üst lig!'}`,`⚔️ Your league: ${g.n[1]}${n2?` · ${n2.n[1]} unlocks at Lv. ${n2.lvq}`:' · top league!'}`))}catch(_){}} ,true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gouse]');if(!b)return;e.stopPropagation();const k=b.dataset.gouse;try{if(k==='chest'||k==='en'){tab='shop';shopTab='chest';render();if(k==='en')setTimeout(()=>{const c=document.querySelector('.shopit.enit');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('.shopit.enit').forEach(x=>{x.classList.remove('enflash');void x.offsetWidth;x.classList.add('enflash')})}},80)}else{tab=k;render()}}catch(_){}},true);
-window.SGshNew=k=>{try{return !(S.shopSeen&&S.shopSeen[k])}catch(e){return true}};window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
+window.SGshNew=k=>{try{return !(S.shopSeen&&S.shopSeen[k])}catch(e){return true}};window.SGtutBusy=()=>{try{if(typeof S==='undefined'||!S||!S.char)return true;if(S.tut!==9)return true;if(!S.fdc)return true;if(document.getElementById('fdOv'))return true;const c=document.getElementById('coach');if(c&&!c.hidden&&c.offsetParent!==null)return true}catch(e){}return false};window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
 
@@ -11326,7 +11326,7 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
      Eğitimi bitirmiş ya da en az 1 maç oynamış oyuncuya, iOS izni henüz hiç sorulmadıysa menüde bir kez sorulur. */
   const LSK='sg.notifAsked';const askedHere=()=>{try{return localStorage.getItem(LSK)==='1'}catch(e){return false}};
   const tryAsk=async()=>{if(typeof S==='undefined'||!S||!S.char||askedHere()||document.getElementById('splash')||$('menu').hidden)return;
-    if(!(S.tut===9||(S.wins|0)+(S.losses|0)>=1))return;
+    if(window.SGtutBusy&&SGtutBusy())return;if(!(S.tut===9||(S.wins|0)+(S.losses|0)>=1))return;
     try{localStorage.setItem(LSK,'1')}catch(e){}
     const P=LN();let st=null;try{st=await P.checkPermissions()}catch(e){}
     if(st&&st.display==='granted'){schedule();return}
@@ -12947,14 +12947,14 @@ function idle(){try{const h=id=>{const e=document.getElementById(id);return !e||
 /* START'a basınca: güncelleyen oyuncuya (kaydı olan) menüyü göstermeden Yenilikler */
 const needs=()=>{try{return !!(S&&S.char)&&seen()!==WN_ID&&(((S.wins|0)+(S.losses|0))>0||(S.tut|0)>=9)}catch(e){return false}};
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#startBtn'))return;
-  try{if(S&&S.char&&seen()!==WN_ID&&((S.wins|0)+(S.losses|0))===0&&(S.tut|0)<9){mark();return}}catch(x){}   /* yepyeni oyuncu: gösterme */
+  try{if(S&&S.char&&seen()!==WN_ID&&(S.fbNew||((S.wins|0)+(S.losses|0))===0&&(S.tut|0)<9)){mark();return}}catch(x){}   /* yepyeni oyuncu: gösterme */
   if(needs()){show(VER,true);window.SGPop&&SGPop.mark('wn')}},true);
 let wait=0;
 function tick(){
   if(typeof S==='undefined'||!S||seen()===WN_ID){wait=0;return}
   if(!idle()){wait=0;return}                        /* önce oyun tamamen yüklensin (bulut kaydı dahil) */
   if(!S.char)return;
-  if(((S.wins|0)+(S.losses|0))===0&&(S.tut|0)<9){mark();return}   /* yepyeni oyuncu: gösterme */
+  if(S.fbNew||((S.wins|0)+(S.losses|0))===0&&(S.tut|0)<9){mark();return}if(window.SGtutBusy&&SGtutBusy())return;   /* yepyeni oyuncu: gösterme */
   if((S.tut|0)<9&&S.tut!=null)return;               /* eğitim sürüyorsa bekle */
   if(++wait<2)return;                                /* menü ~1,5 sn boş kalsın */
   wait=0;show(VER,true);window.SGPop&&SGPop.mark('wn');   /* yedek: START'ta kayıt henüz yoksa (ör. buluttan sonra gelen kayıt) */
@@ -15050,7 +15050,7 @@ const css=document.createElement('style');css.textContent=`
       if(!S.char||S.tut===0||S.tut===1){ if(S.char&&(S.tut===0||S.tut===1)){} return }
       if(!t0){t0=Date.now();return}
       if(Date.now()-t0<6000)return;
-      const veteran=!S.fbNew&&((S.wins|0)+(S.losses|0)>=1||(S.lvl|0)>=2);
+      if(window.SGtutBusy&&SGtutBusy()){t0=0;return}const veteran=!S.fbNew&&((S.wins|0)+(S.losses|0)>=1||(S.lvl|0)>=2);
       S.g112=1;
       if(!veteran){save();clearInterval(iv);return}
       S.gold=(S.gold|0)+5000;S.gch=S.gch||[];S.gch.push(3);save();
@@ -16098,7 +16098,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o)}catch(e){}};
   /* teklif, bekleyen bir ödülün (geri dönüş, günlük takvim) önüne geçmez */
   const rewardWaiting=()=>{try{return !!S.cbPend||!!(window.SGDaily&&SGDaily.canClaim()&&!window.__dlyShown)}catch(e){return false}};
-  function take(k){if(inM())return false;if(window.SG_FIRST&&k!=='signin')return false;if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
+  function take(k){if(inM())return false;if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
   function mark(k){n++}
   window.SGPop={take,mark,state:()=>({n,cap})}})();
 /* 1.2.4: DÜŞÜK grafik modunda ek hafifletmeler (iPhone 12 gibi ısınıp yavaşlayan telefonlar). Yüksek modda hiçbir şey değişmez.
@@ -18318,7 +18318,7 @@ setTimeout(enMode,3000);setInterval(enMode,60000);
 /* ---------- güncelleme hediyesi ---------- */
 function giftTick(){try{if(typeof S==='undefined'||!S)return;
   if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old)S.enNew=now();if(!old){const e=st();if(e){e.b=10;e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
-  const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;
+  const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;if(window.SGtutBusy&&SGtutBusy())return;
   if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.M)||document.getElementById('menu')?.hidden)return;
   /* açılış ekranındaki Start'a basıldıktan sonra (ekran kalktıktan 2 sn sonra) gösterilir */if(document.getElementById('splash')||document.getElementById('sgBoot')){giftTick.sp=0;return}if(!giftTick.sp){giftTick.sp=now();return}if(now()-giftTick.sp<2000)return;
   if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;
