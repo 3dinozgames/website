@@ -14348,12 +14348,12 @@ function fitHero(force){try{try{if(window.SGImp&&SGImp.decorate){const D=SGImp.d
   const pb=document.querySelector('.bnav .playbtn')||document.querySelector('.bnav');const last=pg.querySelector('.skp3')||pg.lastElementChild;if(!pb||!last)return;
   const lim=()=>pb.getBoundingClientRect().top-10*(window.UIS||1);
   /* periyodik kontrolde yerleşim zaten doğruysa (taşma yok, boş yer az) dokunma; içerik değişip taşarsa (ör. unvan eklendi) yeniden hesapla */
-  if(!force&&pg.__fit===sig&&pg.querySelector('.stage2.vtr')){const gap=lim()-last.getBoundingClientRect().bottom;if(gap>=0&&(gap<16||pg.__rg===sig))return;if(gap>=16)pg.__rg=sig}pg.__fit=sig;
+  if(!force&&pg.__fit===sig){const gap=lim()-last.getBoundingClientRect().bottom;if(gap>=0)return}pg.__fit=sig;
   const st=pg.querySelector('.stage2'),pw=st&&st.querySelector('.pw');if(st)st.style.height='';if(pw)pw.style.bottom='';
   /* 1.0.9: sekmeye dönünce vitrin hazırsa yerleşim ilk karede vitrine göre yapılır ve karakter hemen çizilir (küçülüp büyüme/zıplama olmasın) */
   const VT=window.SGVitrin&&SGVitrin.VT,vOK=!!(VT&&VT.r&&VT.M&&!VT.fail&&!VT.lost),pend=!!(st&&vOK&&!st.classList.contains('vtr'));if(pend)st.classList.add('vtr');
-  LV.forEach(c=>pg.classList.remove(c));
-  for(let i=0;i<=LV.length;i++){if(last.getBoundingClientRect().bottom<=lim())break;if(i<LV.length)pg.classList.add(LV[i])}
+  const lvK=innerWidth+'x'+innerHeight,lv0=fitHero.lvK===lvK?(fitHero.lv|0):0;LV.forEach((c,i)=>pg.classList.toggle(c,i<lv0));
+  let lv=lv0;while(lv<LV.length&&last.getBoundingClientRect().bottom>lim()){pg.classList.add(LV[lv]);lv++}fitHero.lv=lv;fitHero.lvK=lvK;
   grow(pg,st,pw,last,lim);
   if(pend&&!fitHero.busy&&typeof myLook==='function'){fitHero.busy=1;try{SGVitrin.draw(st,myLook())}catch(e){}fitHero.busy=0}
 }catch(e){}}
