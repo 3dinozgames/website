@@ -10133,10 +10133,10 @@ function row(p,left,wkm){
 const liveBtn=()=>`<div class="lvrow"><button class="btn btn-green lvgo" id="goFind"><span class="lvl"><i class="live-dot"></i>⚔️ ${L('RAKİP BUL','FIND OPPONENT')}</span></button><button class="btn btn-dark lvgo frgo" id="goFriends"><span class="lvl"><i class="lvi lvi-friends"></i> ${L('ARKADAŞLAR','FRIENDS')}</span></button></div>`;
 const perSeg=()=>`<div class="lbper" role="group"><button data-lbp="month" class="${lbPer==='month'?'on':''}">${L('Aylık','Monthly')}</button><button data-lbp="week" class="${lbPer==='week'?'on':''}">${L('Haftalık','Weekly')}</button></div>`;
 function weekHTML(){
-  const left=cache.st.left|0,WS=window.SGSeason&&SGSeason.week;
+  const left=99,WS=window.SGSeason&&SGSeason.week;
   const head=`${liveBtn()}
-    <section class="panel duelbar"><div class="dleft"><b>${ico('swords','')} ${L('Düello','Duels')}</b><span class="pips3">${[0,1,2,3,4].map(i=>`<i class="${i<left?'on':''}"></i>`).join('')}</span><span class="dnum">${left}/5</span></div>
-      <div class="dright"><small class="dreset">${L('Yenilenme','Resets in')}<b data-reset="${nextReset()}">${fmtLeft(nextReset()-Date.now())}</b></small><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>`;
+    <section class="panel duelbar"><div class="dleft">${window.SGEn&&SGEn.chipHTML?SGEn.chipHTML():''}<small class="dreset">${L('Maç başı 1 enerji','1 energy per match')}</small></div>
+      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif','Active')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>`;
   if(!wk){loadWeek();return `<div class="page rankp">${head}${perSeg()}<section class="panel lbgate"><p>${L('Yükleniyor…','Loading…')}</p></section></div>`}
   if(Date.now()-wk.t>60000)setTimeout(()=>loadWeek(),0);
   if(wk.err)return `<div class="page rankp">${head}${perSeg()}<section class="panel lbgate"><p>${wk.err==='missing'?L('Haftalık sıralama çok yakında!','Weekly leaderboard is coming soon!'):L('Sıralama yüklenemedi. İnternet bağlantını kontrol et.','Could not load the leaderboard. Check your connection.')+`<br><small style="opacity:.55;font-size:11px">${String(wk.err).replace(/[<>&]/g,'').slice(0,90)}</small>`}</p></section></div>`;
@@ -10162,8 +10162,8 @@ function serverHTML(){
   const rows=view==='near'?near.map(p=>row(p,left)).join(''):list.slice(top.length===3?3:0).map(p=>row(p,left)).join('')+(!inList&&S.char?row({rank:me.rank||'—',id:'',name:S.name,char_id:S.char,power:(()=>{try{return power(stats())}catch(e){return 0}})(),trophies:S.trophies,is_me:true},left):'');
   return `<div class="page rankp">
     ${liveBtn()}
-    <section class="panel duelbar"><div class="dleft"><b>${ico('swords','')} ${L('Düello','Duels')}</b><span class="pips3">${[0,1,2,3,4].map(i=>`<i class="${i<left?'on':''}"></i>`).join('')}</span><span class="dnum">${left}/5</span></div>
-      <div class="dright"><small class="dreset">${L('Yenilenme','Resets in')}<b data-reset="${nextReset()}">${fmtLeft(nextReset()-Date.now())}</b></small><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>
+    <section class="panel duelbar"><div class="dleft">${window.SGEn&&SGEn.chipHTML?SGEn.chipHTML():''}<small class="dreset">${L('Maç başı 1 enerji','1 energy per match')}</small></div>
+      <div class="dright"><button class="btn btn-dark dlog" id="actBtn">👥 ${L('Aktif','Active')}<span class="actn"></span></button><button class="btn btn-dark dlog" id="defLog">${L('Savunma','Defense')}</button></div></section>
     ${perSeg()}${tabs}
     ${pod?`<section class="panel podp"><div class="ribbon">${L('Arena Efsaneleri','Arena Legends')}</div><div class="podium">${pod}</div></section>`:''}
     <section class="panel lbp srvlist ${view==='near'?'nearv':''}"><div class="lbfoot"><span>${L('Sıran','Your rank')}: <b>#${me.rank||'—'}</b>${myRw?` <span class="sezmine">· 🎁${ico('coin')}${(myRw.g).toLocaleString(L('tr-TR','en-US'))}</span>`:''}</span><span>${(typeof me.total==='number'&&me.total>0?me.total:list.length).toLocaleString(L('tr-TR','en-US'))} ${L('gladyatör','gladiators')}</span></div>${rows||`<p class="lbempty">${L('Henüz başka oyuncu yok. İlk sen ol!','No other players yet. Be the first!')}</p>`}</section>
@@ -10207,7 +10207,7 @@ document.addEventListener('click',e=>{
 
 function confirmDuel(id){
   if(!cache)return;const p=cache.list.find(x=>x.id===id)||(cache.near||[]).find(x=>x.id===id)||(wk&&wk.list||[]).find(x=>x.id===id)||(wk&&wk.near||[]).find(x=>x.id===id);if(!p)return;
-  const left=cache.st.left|0;
+  const left=99;
   if(p.shield_until&&Date.parse(p.shield_until)>Date.now()){sgAlert(L(...ERR.defender_shielded),L('Koruma Kalkanı','Protection Shield'));return}
   if(left<=0){toast(L(...ERR.no_duels_left));return}
   const _mr=(cache.me&&cache.me.rank)|0,_pm=cache.list.find(x=>x.id===id)||(cache.near||[]).find(x=>x.id===id),_or=(_pm&&_pm.rank)|0;window.SG_DCTX={id,myRank:_mr,oppRank:_or};const _dg=window.SGDuelGold?SGDuelGold(p.trophies|0,window.SG_DCTX):0;
@@ -10599,7 +10599,7 @@ function card(p,ready,me){const c=chOf(p&&p.char);return p?`<div class="lcard ${
   :(ROOM&&ROOM.declined?`<div class="lcard wait dec"><div class="ldec">✕</div><b>${L('Rakip daveti reddetti','Rival declined the invite')}</b><small>${L('Sıralamaya dönülüyor…','Returning to the leaderboard…')}</small></div>`:`<div class="lcard wait"><div class="lspin"></div><b>${L('Rakip bekleniyor…','Waiting for rival…')}</b><small>${L('Kodu arkadaşına gönder','Send the code to a friend')}</small></div>`)}
 function roomHTML(){
   const R=ROOM,both=!!R.opp,canPlay=(R.left==null||R.left>0)&&(R.oppLeft==null||R.oppLeft>0);
-  return `<div class="page livep"><button class="lback" id="lvBack">‹ ${L('Sıralama','Leaderboard')}</button><section class="panel lroom"><div class="ribbon">${L('Oda','Room')}</div>
+  return `<div class="page livep"><button class="lback" id="lvBack">‹ ${window.SGLvFrom==='friends'?L('Arkadaşlar','Friends'):L('Sıralama','Leaderboard')}</button><section class="panel lroom"><div class="ribbon">${L('Oda','Room')}</div>
     <div class="lcode"><span>${L('ODA KODU','ROOM CODE')}</span><b>${R.code}</b><div class="row"><button class="btn btn-dark" id="lvCopy">${L('Kopyala','Copy')}</button><button class="btn btn-dark" id="lvShare">${L('Paylaş','Share')}</button></div></div>
     <div class="lvs">${card(R.me,R.ready.me,true)}<span class="vsx">VS</span>${card(R.opp,R.ready.opp,false)}</div>
     ${R.opp?`<div class="pclinks"><button class="plink" id="lvRep">${L('Rakibi şikâyet et','Report rival')}</button><span>·</span><button class="plink" id="lvBlk">${L('Engelle','Block')}</button></div>`:''}
@@ -10616,7 +10616,7 @@ window.liveHTML=function(){
   ensureOnline();
   if(ROOM)return roomHTML();
   if(!V.t||Date.now()-V.t>30000)setTimeout(loadAll,0);
-  return lobbyHTML();
+  setTimeout(()=>{if(tab==='live'&&!ROOM){tab=window.SGLvFrom||'rank';try{render()}catch(e){}}},0);return '<div class="page livep"></div>';
 };
 function paintLists(){if(ROOM)return;if(tab==='friends'){render();return}const el=$('lvList');if(el&&tab==='live'){el.innerHTML=lvListHTML();
   try{const bs=document.querySelectorAll('.lvseg .lvc'),on=(V.friends||[]).filter(p=>isOnline(p.id)).length;if(bs[0])bs[0].textContent=on?' · '+on:'';if(bs[1])bs[1].textContent=ACT.length||activeList().length?' · '+ACT.length:''}catch(e){}try{drawLbIcons()}catch(e){}}}
@@ -10624,14 +10624,14 @@ setInterval(()=>{try{if(tab==='live'&&!$('menu').hidden&&!ROOM&&!M&&V.lt!=='fr'&
 function paintRoom(){if(tab==='live'&&!$('menu').hidden&&!M){render();setTimeout(()=>{try{if($('lcMe'))drawPortrait($('lcMe'),myLook());if($('lcOp')&&ROOM&&ROOM.opp)drawPortrait($('lcOp'),{...lookFrom(chOf(ROOM.opp.char),(ROOM.opp.snapshot||{}).eq||{},TEAM_B)})}catch(e){}},30)}}
 
 document.addEventListener('click',async e=>{
-  const tb=$('tabbody');if(!tb||!tb.contains(e.target)||(tab!=='live'&&tab!=='friends'))return;
+  const tb=$('tabbody'),inAct=e.target.closest&&e.target.closest('#actOv');if(!inAct&&(!tb||!tb.contains(e.target)||(tab!=='live'&&tab!=='friends')))return;if(inAct&&e.target.closest('[data-inv]'))setTimeout(()=>{const o=$('actOv');if(o)o.remove()},0);
   if(e.target.closest('#lvHist')){V.showHist=!V.showHist;render();return}
   const t=e.target;
   const si=t.closest('[data-signin]');if(si){C.signIn(si.dataset.signin);return}
   const sb=t.closest('[data-lsub]');if(sb){V.sub=sb.dataset.lsub;render();return}
   const lt=t.closest('[data-lvt]');if(lt){if(V.lt!==lt.dataset.lvt){V.lt=lt.dataset.lvt;render();try{window.SGAn&&SGAn.ev('lv_tab',{t:V.lt})}catch(_){}}return}
   const pn=t.closest('.lrow .ln');if(pn&&window.SGMod){const row=pn.closest('.lrow'),ib=row.querySelector('[data-inv]');const id=ib&&ib.dataset.inv;const p=(V.friends||[]).find(x=>x.id===id)||(V.hist||[]).map(x=>({...x,id:x.opp_id})).find(x=>x.id===id)||ACT.find(x=>x.id===id);if(p)SGMod.playerCard({id:p.id,name:p.name,char:p.char_id,trophies:p.trophies,lvl:p.lvl},{duel:false,ctx:'live'});return}
-  if(t.closest('#lvBack')){tab='rank';render();return}
+  if(t.closest('#lvBack')){tab=(tab==='live'&&window.SGLvFrom==='friends')?'friends':'rank';render();return}
   if(t.closest('#lvFind'))return rbStart();
   if(t.closest('#lvCreate'))return createRoom();
   if(t.closest('#lvJoin')){const v=($('lvCode').value||'').trim().toUpperCase();if(v.length!==6)return toast(L('Kod 6 karakter olmalı','Code must be 6 characters'));return joinRoom(v)}
@@ -10952,7 +10952,17 @@ function mmStart(l,arena,cb){
   return true;
 }
 window.SGMM={start:mmStart,stop:mmStop,get q(){return MMQ},get room(){return ROOM&&ROOM.mm?ROOM:null}};
-window.SGLive={botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
+/* 1.2.7: Aktif oyuncular — Sıralama'dan açılan panel (eski lobideki liste) */
+function actOpen(){if(!signed())return toast(L('Önce giriş yap','Sign in first'));ensureOnline();let o=$('actOv');if(!o){o=document.createElement('div');o.id='actOv';o.className='overlay';document.body.appendChild(o)}
+  o.hidden=false;o.innerHTML=`<div class="card actcard"><button class="sgx" id="actX" aria-label="${L('Kapat','Close')}">✕</button><h2 class="res-title" style="font-size:24px;margin:0 0 4px">${L('Aktif oyuncular','Active players')}</h2><p class="dnote" style="margin:0 0 8px">${L('Şu an oyunda olanlar. Davet et, canlı düello yapın.','Players online right now. Invite them to a live duel.')}</p><div class="actlist" id="actList">${activeHTML()}</div></div>`;
+  try{drawLbIcons()}catch(e){}
+  o.onclick=e=>{if(e.target===o||e.target.closest('#actX'))o.remove()};
+  clearInterval(actOpen.iv);actOpen.iv=setInterval(()=>{const ov=$('actOv'),l=$('actList');if(!ov||!l){clearInterval(actOpen.iv);return}l.innerHTML=activeHTML();try{drawLbIcons()}catch(e){}},4000)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#actBtn')){e.stopPropagation();actOpen()}},true);
+setInterval(()=>{try{const n=signed()?activeList().length:0;document.querySelectorAll('.actn').forEach(x=>x.textContent=n?' · '+n:'')}catch(e){}},3000);
+/* hangi sekmeden geldin (oda kapanınca oraya dönülür) */
+document.addEventListener('click',()=>{try{if(tab==='rank'||tab==='friends')window.SGLvFrom=tab}catch(e){}},true);
+window.SGLive={rbStart,botRoom,paintRoom,refreshStatus(st){if(st){V.status=st;if(ROOM){ROOM.left=st.left}}},get room(){return ROOM},get online(){return online},get liveLeft(){return V.status?V.status.left:null},createRoom,joinRoom,leaveRoom,isOnline,isBusy,isFriend,addFriend,challenge,reqStatus,answerReq,loadReqs};
 setTimeout(()=>{if(signed())loadReqs(true)},2500);
 })();
 
@@ -13403,6 +13413,7 @@ function search(l){
 function rematch(){if(LAST)window.__nextBot={ch:LAST.ch,name:LAST.name,gear:LAST.gear}}
 
 const css=document.createElement('style');css.textContent=`
+#actOv{z-index:420;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}#actOv .actcard{position:relative;width:min(100%,400px);max-height:100%;display:flex;flex-direction:column}#actOv .actlist{overflow:auto;flex:1;min-height:80px;display:flex;flex-direction:column;gap:6px}#actOv .sgx{position:absolute;top:8px;right:8px}
 #mmOv .mmtip{margin:12px 6px 0;min-height:36px;font-size:12.5px;line-height:1.35;color:#ffe9c2;text-align:center;opacity:0}#mmOv .mmtip.in{animation:mmTipIn .45s ease forwards}@keyframes mmTipIn{from{opacity:0;transform:translateY(6px)}to{opacity:.92;transform:none}}
 #lvOv,#mmOv{z-index:430;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 #lvOv .lvcard,#mmOv .mmcard{position:relative;max-width:380px;width:100%;padding:20px 14px 14px;gap:10px}
@@ -18431,10 +18442,10 @@ function wrap(){const f=window.friendsHTML;if(typeof f!=='function'||f.__room)re
 wrap();setInterval(wrap,1000);
 const go=(fn)=>{tab='live';try{render()}catch(e){}setTimeout(()=>{try{fn()}catch(e){}},60)};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
-  if(t.closest('#goFind')){e.stopPropagation();e.preventDefault();go(()=>{const b=$('lvFind');if(b&&!b.disabled)b.click()});return}
-  if(t.closest('#frCreate')){e.stopPropagation();go(()=>{const b=$('lvCreate');if(b&&!b.disabled)b.click()});return}
+  if(t.closest('#goFind')){e.stopPropagation();e.preventDefault();window.SGLvFrom='rank';try{SGLive.rbStart()}catch(x){}return}
+  if(t.closest('#frCreate')){e.stopPropagation();window.SGLvFrom='friends';try{if(SGLive.room){tab='live';render()}else SGLive.createRoom()}catch(x){}return}
   if(t.closest('#frJoin')){e.stopPropagation();const v=(($('frCode')||{}).value||'').trim().toUpperCase();if(v.length!==6){try{toast(L('Kod 6 karakter olmalı','Code must be 6 characters'))}catch(x){}return}
-    go(()=>{const i=$('lvCode'),b=$('lvJoin');if(i)i.value=v;if(b&&!b.disabled)b.click()});return}},true);
+    window.SGLvFrom='friends';try{SGLive.joinRoom(v)}catch(x){}return}},true);
 const css=document.createElement('style');css.textContent=`
 .frp .frinv{display:none!important}
 .frp .frtop{padding:8px 10px 10px!important;flex:none!important}
