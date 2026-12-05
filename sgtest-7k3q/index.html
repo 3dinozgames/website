@@ -283,6 +283,8 @@ body.ba-on .bnav,body.ba-on #rbBar{visibility:hidden}
 #baGame .bafin p b{color:#ffd56b}
 #baGame .bafin small{display:block;margin-top:6px;font:600 14px/1.3 var(--body,sans-serif);color:#e9cf9c;text-shadow:0 2px 3px #000}
 @keyframes bafinIn{from{opacity:0}to{opacity:1}}@keyframes bafinPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+
+#baGame .bafin p.baw{margin-top:8px;font-size:17px;color:#ffe9a3}
 </style></head><body>
 <script>/* 1.2.1 SES: iOS ses bağlamını (AudioContext) arka plana geçince, telefon/Siri/paylaşım ekranından sonra "askıya" alıyor ve kendiliğinden geri açmıyordu → sesler bazen hiç çıkmıyordu.
    Oyundaki tüm ses bağlamları kaydedilir; ekrana dönünce ve her dokunuşta askıdaysa yeniden açılır. */
@@ -17545,7 +17547,9 @@ function finale(){const ov=document.getElementById('baGame');if(!ov||G.lost)retu
   const how=f=>f.why==='lava'?L('lavaya düştü','fell into the lava'):f.why==='spin'?L('dönüşü bitti, durdu','ran out of spin'):L('canı bitti, elendi','was knocked out');
   const sub=tm?L('Süre doldu · kalan gladyatörlerin puanı karşılaştırıldı','Time is up · remaining gladiators compared on points'):last?`<b>${esc(last.name)}</b> ${how(last)}`:'';
   const sub2=!tm&&G.teams?(won?L('Rakip takımda ayakta kimse kalmadı','No one is left standing on the rival team'):L('Takımında ayakta kimse kalmadı','No one is left standing on your team')):!tm&&!G.teams?(won?L('Arenada son kalan sensin!','You are the last one standing!'):''):'';
-  const d=document.createElement('div');d.className='bafin '+(won?'w':'l');d.innerHTML=`<div class="bafc"><h3>${won?L('ZAFER!','VICTORY!'):L('YENİLGİ','DEFEAT')}</h3>${sub?`<p>${sub}</p>`:''}${sub2?`<small>${sub2}</small>`:''}</div>`;
+  let ttl=won?L('ZAFER!','VICTORY!'):L('YENİLGİ','DEFEAT'),s3='';
+  if(!G.teams){const pl=me&&me.place||0;ttl=pl===1?L('BİRİNCİ!','FIRST!'):pl?L(`${pl}. OLDUN`,`YOU FINISHED #${pl}`):ttl;const wf=G.fs.find(f=>f.place===1);if(wf&&!wf.isMe)s3=`🏆 <b>${esc(wf.name)}</b> ${tm?L('puanla birinci','wins on points'):L('arenada son kalan','is the last one standing')}`}
+  const d=document.createElement('div');d.className='bafin '+(won?'w':'l');d.innerHTML=`<div class="bafc"><h3>${ttl}</h3>${s3?`<p class="baw">${s3}</p>`:''}${sub?`<p>${sub}</p>`:''}${sub2?`<small>${sub2}</small>`:''}</div>`;
   ov.appendChild(d);try{if(won){sfx(523,.12,'triangle',.07);setTimeout(()=>sfx(784,.14,'triangle',.07),120);setTimeout(()=>sfx(1047,.3,'triangle',.07),250)}else sfx(220,.4,'sawtooth',.05)}catch(e){}}
 /* ---------- maç başı: 1v1 gibi önce YÖN, sonra GÜÇ; herkes hazır olunca hep birlikte fırlatılır ---------- */
 const SAFE_T=10;const PING=t=>{const u=(t/1.5)%2;return u<1?u*2-1:3-u*2},NEEDLE=t=>.5+.5*Math.sin(t*3.4-Math.PI/2),AIMW=1.05,LN_T=5;
