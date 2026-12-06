@@ -13483,7 +13483,7 @@ function search(l){
   let wait=2000+Math.random()*4000;let rvT=0;
   /* 1.2.7: önce gerçek oyuncu aranır (en çok 7 sn); bulunamazsa bot */
   const mmOn=(()=>{try{return !!(window.SGMM&&!window.SG_NOMM&&SGMM.start(l,curArena(),{found:mmFound,fail:mmFail}))}catch(e){return false}})();if(mmOn)wait=4000+Math.random()*2000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
-  function mmFound(o){clearTimeout(rvT);clearInterval(flick);if(!bc.isConnected)return;
+  function mmFound(o){clearTimeout(rvT);clearInterval(flick);if(!bc.isConnected)return;try{window.SGAn&&SGAn.ev('mm',{r:1,w:Math.round(performance.now()-t0),q:1})}catch(e){}
     const och=CHARS.find(c=>c.id===o.char)||CHARS[0],olk=snapLook(och,o.snapshot,TEAM_B);portrait(bc,olk);
     const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
     const bl=document.getElementById('mmBl');bl.hidden=false;bl.textContent=o.lvl||1;document.getElementById('mmBn').textContent=o.name;const bt=document.getElementById('mmBt');bt.innerHTML=ico('cup')+fmt(o.tro|0);bt.style.visibility='';
@@ -13492,7 +13492,7 @@ function search(l){
     try{if(window.SGPrep)SGPrep.match(myLook(),olk,()=>{})}catch(e){}
     const hw=performance.now(),hid=setInterval(()=>{if(document.getElementById('lvCd')||performance.now()-hw>9000||!window.SGMM.room){clearInterval(hid);if(window.SGMM.room||document.getElementById('lvCd'))ov.hidden=true}},80)}
   function mmFail(){try{toast(L('Rakip bağlanamadı, yeni rakip bulunuyor…','Rival could not connect, finding another…'))}catch(e){}ov.hidden=false;clearTimeout(rvT);rvT=setTimeout(revealBot,600)}
-  function revealBot(){try{window.SGMM&&SGMM.stop()}catch(e){}if(!bc.isConnected||ov.hidden)return;clearInterval(flick);
+  function revealBot(){try{window.SGMM&&SGMM.stop()}catch(e){}if(!bc.isConnected||ov.hidden)return;try{window.SGAn&&SGAn.ev('mm',{r:0,w:Math.round(performance.now()-t0),q:mmOn?1:0})}catch(e){}clearInterval(flick);
     portrait(bc,lookFrom(bot.ch,bot.gear,TEAM_B));
     const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
     document.getElementById('mmBl').hidden=false;document.getElementById('mmBn').textContent=bot.name;document.getElementById('mmBt').style.visibility='';
