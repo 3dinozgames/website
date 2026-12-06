@@ -9913,7 +9913,7 @@ function clearLocalAndReload(){try{localStorage.removeItem(LS);localStorage.remo
 /* ---------- BULUT KAYIT ---------- */
 function cleanData(){const d=JSON.parse(JSON.stringify(S));delete d._uid;delete d._ver;delete d._dirty;delete d._troSync;return d}
 function snapshot(){let pw=0;try{pw=power(stats())}catch(e){}
-  return{v:1,char:S.char,name:S.name,lvl:S.lvl,skl:S.skl,look:(()=>{try{const L=myLook(),f=x=>x&&x.vis?{vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}:null;return {kask:f(L.helm),zirh:f(L.arm)}}catch(e){return null}})(),eq:(()=>{try{return eqItems()}catch(e){return{}}})(),power:pw}}
+  return{v:1,char:S.char,name:S.name,lvl:S.lvl,skl:S.skl,look:(()=>{try{const L=myLook(),f=x=>x&&x.vis?{vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}:null;return {kask:f(L.helm),zirh:f(L.arm)}}catch(e){return null}})(),eq:(()=>{try{return eqItems()}catch(e){return{}}})(),power:pw,cos:(()=>{try{const c=S.cos||{},w=c.wear||{},own=c.own||{};if(w.set)return own['set_'+w.set]?{set:w.set}:null;const o={};for(const sl in w){if(w[sl]&&own[w[sl]])o[sl]=w[sl]}return Object.keys(o).length?o:null}catch(e){return null}})()}}
 function adopt(r){
   const uid=sess.user.id;S=Object.assign(fresh0(),r.data||{});
   S._uid=uid;S._ver=r.version;S._dirty=false;S.trophies=r.trophies|0;S._troSync=S.trophies;try{fixItems()}catch(e){}
@@ -10261,7 +10261,7 @@ function startDuelMatch(res){
   const a=ARENAS[tier],aM={...a,skill:Math.max(a.skill,.6)};
   const pch=CH();
   const P=mkFighter(stats(),TEAM_P,S.name||pch.n,myLook(),0,60,pch);
-  const B=mkFighter(defStats(snap,bch),TEAM_B,d.name||L('Rakip','Rival'),lookFrom(bch,items,TEAM_B),0,-60,bch);
+  const B=mkFighter(defStats(snap,bch),TEAM_B,d.name||L('Rakip','Rival'),snapLook(bch,snap,TEAM_B),0,-60,bch);
   P.sk=pch.sk.map((id,i)=>({id,l:S.skl[i]||1,used:false,cdT:0}));
   B.sk=bch.sk.map((id,i)=>({id,l:clamp((snap.skl||[])[i]||1,1,SK_MAX),used:false,cdT:0}));
   M={tut:false,tutK:0,tutRdy:1.2,ftime:0,tutOrder:null,tt:0,arena:aM,phase:'aim',fs:[P,B],P,B,aim:{x:0,y:-1},baim:{x:0,y:1},at:0,bat:rnd(0,6),pt:0,btt:0,ps:'aim',bs:'aim',pL:false,bL:false,bT:0,needle:0,nt:0,bq:0,goT:0,timer:45,parts:[],floats:[],shake:0,ptr:{down:false,x:0,y:0},result:null,q:0,quitArm:false,
@@ -10492,7 +10492,7 @@ function rbBar(){let o=document.getElementById('mmOv');
   o.querySelector('#rbX').onclick=()=>rbStop(true);
   let ti=Math.floor(Math.random()*RB_TIPS.length);const tip=()=>{const el=document.getElementById('mmTip');if(!el||!o.dataset.rb){clearInterval(rbBar.ti);return}el.classList.remove('in');void el.offsetWidth;el.innerHTML='💡 '+L(RB_TIPS[ti][0],RB_TIPS[ti][1]);el.classList.add('in');ti=(ti+1)%RB_TIPS.length};clearInterval(rbBar.ti);rbBar.ti=setInterval(tip,2600);tip()}
 function rbFound(opp){const o=document.getElementById('mmOv');if(!o||!o.dataset.rb)return;o.dataset.found=1;clearInterval(rbBar.ti);
-  try{const c=document.getElementById('mmBot');drawPortrait(c,{...lookFrom(chOf(opp.char),(opp.snapshot||{}).eq||{},TEAM_B)})}catch(e){}
+  try{const c=document.getElementById('mmBot');drawPortrait(c,{...snapLook(chOf(opp.char),opp.snapshot,TEAM_B)})}catch(e){}
   const op=document.getElementById('mmOp');if(op){op.classList.add('found');const r=op.querySelector('.mmring');if(r)r.classList.remove('q')}
   const n=document.getElementById('mmBn');if(n)n.textContent=opp.name||L('Rakip','Rival');const t=document.getElementById('mmBt');if(t&&opp.trophies!=null){t.innerHTML=ico('cup')+(opp.trophies|0).toLocaleString('tr-TR');t.style.visibility=''}
   const T=document.getElementById('mmT');if(T)T.textContent=L('Rakip Bulundu!','Opponent Found!');const x=document.getElementById('rbX');if(x)x.hidden=true;
@@ -10666,14 +10666,14 @@ window.liveHTML=function(){
   if(!C||!C.on)return `<div class="page livep"><section class="panel lbgate"><div class="ribbon">${L('Canlı Düello','Live Duel')}</div><p>${L('Canlı düello için sunucu bağlantısı gerekli.','Live duels need a server connection.')}</p></section></div>`;
   if(!signed())return gateHTML();
   ensureOnline();
-  if(ROOM){setTimeout(()=>{try{const a=$('lcMe'),b=$('lcOp');if(a&&!a.__d){drawPortrait(a,myLook());a.__d=1}if(b&&ROOM&&ROOM.opp&&!b.__d){drawPortrait(b,{...lookFrom(chOf(ROOM.opp.char),(ROOM.opp.snapshot||{}).eq||{},TEAM_B)});b.__d=1}}catch(e){}},40);return roomHTML()}
+  if(ROOM){setTimeout(()=>{try{const a=$('lcMe'),b=$('lcOp');if(a&&!a.__d){drawPortrait(a,myLook());a.__d=1}if(b&&ROOM&&ROOM.opp&&!b.__d){drawPortrait(b,{...snapLook(chOf(ROOM.opp.char),ROOM.opp.snapshot,TEAM_B)});b.__d=1}}catch(e){}},40);return roomHTML()}
   if(!V.t||Date.now()-V.t>30000)setTimeout(loadAll,0);
   setTimeout(()=>{if(tab==='live'&&!ROOM){tab=window.SGLvFrom||'rank';try{render()}catch(e){}}},0);return '<div class="page livep"></div>';
 };
 function paintLists(){if(ROOM)return;if(tab==='friends'){render();return}const el=$('lvList');if(el&&tab==='live'){el.innerHTML=lvListHTML();
   try{const bs=document.querySelectorAll('.lvseg .lvc'),on=(V.friends||[]).filter(p=>isOnline(p.id)).length;if(bs[0])bs[0].textContent=on?' · '+on:'';if(bs[1])bs[1].textContent=ACT.length||activeList().length?' · '+ACT.length:''}catch(e){}try{drawLbIcons()}catch(e){}}}
 setInterval(()=>{try{if(tab==='live'&&!$('menu').hidden&&!ROOM&&!M&&V.lt!=='fr'&&!document.hidden)paintLists()}catch(e){}},20000);
-function paintRoom(){if(tab==='live'&&!$('menu').hidden&&!M){render();setTimeout(()=>{try{if($('lcMe'))drawPortrait($('lcMe'),myLook());if($('lcOp')&&ROOM&&ROOM.opp)drawPortrait($('lcOp'),{...lookFrom(chOf(ROOM.opp.char),(ROOM.opp.snapshot||{}).eq||{},TEAM_B)})}catch(e){}},30)}}
+function paintRoom(){if(tab==='live'&&!$('menu').hidden&&!M){render();setTimeout(()=>{try{if($('lcMe'))drawPortrait($('lcMe'),myLook());if($('lcOp')&&ROOM&&ROOM.opp)drawPortrait($('lcOp'),{...snapLook(chOf(ROOM.opp.char),ROOM.opp.snapshot,TEAM_B)})}catch(e){}},30)}}
 
 document.addEventListener('click',async e=>{
   const tb=$('tabbody'),inAct=e.target.closest&&e.target.closest('#actOv');if(!inAct&&(!tb||!tb.contains(e.target)||(tab!=='live'&&tab!=='friends')))return;if(inAct&&e.target.closest('[data-inv]'))setTimeout(()=>{const o=$('actOv');if(o)o.remove()},0);
@@ -10753,7 +10753,7 @@ function maybeStart(){if(ROOM&&ROOM.bot&&bothReady()&&!ROOM.cdOn){ROOM.cdOn=true
   countdown(()=>{if(!ROOM){return}ROOM.cdOn=false;if(!bothReady()){hideCd();paintRoom();return}ROOM.round++;const info=startLive(ROOM.round);ROOM.ch.send('start',info)})}}
 let cdTm=[];
 function hideCd(){cdTm.forEach(clearTimeout);cdTm=[];const o=document.getElementById('lvCd');if(o)o.remove()}
-function countdown(done){hideCd();const o=document.createElement('div');o.id='lvCd';o.innerHTML=`<div class="lvflash"></div><div class="lvcdin"><div class="lvrib">${L('MAÇ BAŞLIYOR','MATCH STARTING')}</div><div class="lvvs"><div class="lvpl me"><canvas width="120" height="120" id="cdMe"></canvas><span>${String(S.name||L('Sen','You')).replace(/[<>&]/g,'')}</span></div><em>VS</em><div class="lvpl op"><canvas width="120" height="120" id="cdOp"></canvas><span>${String((ROOM&&ROOM.opp&&ROOM.opp.name)||L('Rakip','Rival')).replace(/[<>&]/g,'')}</span></div></div><div class="lvem"><img src="mk/fcd_emb.webp" alt=""><b></b></div><small class="lvtip">${L('Hazır ol, gladyatör!','Get ready, gladiator!')}</small></div>`;document.body.appendChild(o);try{drawPortrait(o.querySelector('#cdMe'),myLook());if(ROOM&&ROOM.opp)drawPortrait(o.querySelector('#cdOp'),{...lookFrom(chOf(ROOM.opp.char),(ROOM.opp.snapshot||{}).eq||{},TEAM_B)})}catch(e){}
+function countdown(done){hideCd();const o=document.createElement('div');o.id='lvCd';o.innerHTML=`<div class="lvflash"></div><div class="lvcdin"><div class="lvrib">${L('MAÇ BAŞLIYOR','MATCH STARTING')}</div><div class="lvvs"><div class="lvpl me"><canvas width="120" height="120" id="cdMe"></canvas><span>${String(S.name||L('Sen','You')).replace(/[<>&]/g,'')}</span></div><em>VS</em><div class="lvpl op"><canvas width="120" height="120" id="cdOp"></canvas><span>${String((ROOM&&ROOM.opp&&ROOM.opp.name)||L('Rakip','Rival')).replace(/[<>&]/g,'')}</span></div></div><div class="lvem"><img src="mk/fcd_emb.webp" alt=""><b></b></div><small class="lvtip">${L('Hazır ol, gladyatör!','Get ready, gladiator!')}</small></div>`;document.body.appendChild(o);try{drawPortrait(o.querySelector('#cdMe'),myLook());if(ROOM&&ROOM.opp)drawPortrait(o.querySelector('#cdOp'),{...snapLook(chOf(ROOM.opp.char),ROOM.opp.snapshot,TEAM_B)})}catch(e){}
   const b=o.querySelector('b');[3,2,1].forEach((n,i)=>cdTm.push(setTimeout(()=>{b.textContent=n;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');snd(i<2?660:880,.12,'triangle',.06);buzz(15)},i*1000)));
   cdTm.push(setTimeout(()=>{b.textContent=L('SAVAŞ!','FIGHT!');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop','go');o.classList.add('hold');snd(330,.2,'sawtooth',.05)},3000));
   /* 1.1.2: SAVAŞ! yazısı arena ekrana gelene kadar kalır; arkadaki oda ekranı bir an bile görünmez (en çok 7 sn) */
@@ -10772,7 +10772,7 @@ const sendL=(ev,p)=>{if(ROOM)ROOM.ch.send(ev,p)};
 function buildMatch(role,round,info){
   const opp=ROOM.opp,snap=opp.snapshot||{},bch=chOf(snap.char||opp.char),pch=CH();
   const P=mkFighter(stats(),TEAM_P,S.name||pch.n,myLook(),0,60,pch);
-  const B=mkFighter(defStats(snap,bch),TEAM_B,opp.name||L('Rakip','Rival'),lookFrom(bch,snap.eq||{},TEAM_B),0,-60,bch);
+  const B=mkFighter(defStats(snap,bch),TEAM_B,opp.name||L('Rakip','Rival'),snapLook(bch,snap,TEAM_B),0,-60,bch);
   P.sk=pch.sk.map((id,i)=>({id,l:S.skl[i]||1,used:false,cdT:0}));
   B.sk=bch.sk.map((id,i)=>({id,l:clamp((snap.skl||[])[i]||1,1,SK_MAX),used:false,cdT:0}));
   if(info){ // misafir: oda sahibinin hesapladığı değerler geçerli
@@ -13484,7 +13484,7 @@ function search(l){
   /* 1.2.7: önce gerçek oyuncu aranır (en çok 7 sn); bulunamazsa bot */
   const mmOn=(()=>{try{return !!(window.SGMM&&!window.SG_NOMM&&SGMM.start(l,curArena(),{found:mmFound,fail:mmFail}))}catch(e){return false}})();if(mmOn)wait=4000+Math.random()*2000;   /* 1.2.3: 1 sn daha hızlı (2–6 sn) */   /* 1.0.9: rakip 3–7 sn arasında (rastgele) bulunur */
   function mmFound(o){clearTimeout(rvT);clearInterval(flick);if(!bc.isConnected)return;
-    const och=CHARS.find(c=>c.id===o.char)||CHARS[0],olk=lookFrom(och,(o.snapshot||{}).eq||{},TEAM_B);portrait(bc,olk);
+    const och=CHARS.find(c=>c.id===o.char)||CHARS[0],olk=snapLook(och,o.snapshot,TEAM_B);portrait(bc,olk);
     const op=document.getElementById('mmOp');op.classList.add('found');op.querySelector('.mmring').classList.remove('q');
     const bl=document.getElementById('mmBl');bl.hidden=false;bl.textContent=o.lvl||1;document.getElementById('mmBn').textContent=o.name;const bt=document.getElementById('mmBt');bt.innerHTML=ico('cup')+fmt(o.tro|0);bt.style.visibility='';
     document.getElementById('mmT').textContent=L('Rakip Bulundu!','Opponent Found!');document.getElementById('mmX').hidden=true;
@@ -14271,7 +14271,7 @@ async function startLive(q){if(!signed())return;let rr;
   requestAnimationFrame(()=>setTimeout(()=>{try{build1(q,rr)}catch(e){console.error(e);M=null}if(!M){if(v)v.hidden=true;toMenu();return}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(v){v.classList.add('out');setTimeout(()=>{v.hidden=true},260)}}))},20))}
 function build1(q,rr){const snap=q.snap,bch=chOf(q.char),pch=CH();
   const P=mkFighter(stats(),TEAM_P,S.name||pch.n,myLook(),0,60,pch);
-  const B=mkFighter(defStats(snap,bch),TEAM_B,q.name,lookFrom(bch,snap.eq||{},TEAM_B),0,-60,bch);
+  const B=mkFighter(defStats(snap,bch),TEAM_B,q.name,snapLook(bch,snap,TEAM_B),0,-60,bch);
   P.sk=pch.sk.map((id,i)=>({id,l:S.skl[i]||1,used:false,cdT:0}));B.sk=bch.sk.map((id,i)=>({id,l:snap.skl[i]||1,used:false,cdT:0}));
   let tier=0;ARENAS.forEach((a,k)=>{if((rr.t|0)>=a.req)tier=k});const a=ARENAS[tier];
   M={tut:false,tutK:0,tutRdy:1.2,ftime:0,tutOrder:null,tt:0,arena:{...a,skill:Math.max(a.skill,.62)},phase:'aim',fs:[P,B],P,B,aim:{x:0,y:-1},baim:{x:0,y:1},at:0,bat:rnd(0,6),pt:0,btt:0,ps:'aim',bs:'aim',pL:false,bL:false,bT:0,needle:0,nt:0,bq:0,goT:0,timer:60,parts:[],floats:[],shake:0,ptr:{down:false,x:0,y:0},result:null,q:0,quitArm:false,
@@ -16555,7 +16555,7 @@ function apply(Lk,over){if(over&&!over.__cos)return Lk;if(!over&&window.__cosTry
   const o={...Lk,__mech:Lk.__mech||Lk};const el=Lk.wpn&&Lk.wpn.el;
   const put=(slot,vis)=>{if(slot==='zirh')o.arm={vis,rar:4};else if(slot==='kask')o.helm={vis,rar:4};else if(slot==='aks')o.acc=vis?{vis,rar:4}:null;else if(slot==='silah'){o.wpn={vis,rar:4};try{o.cls=STYLE[vis]==='one'?'sword_shield':STYLE[vis]}catch(e){}if(o.cls!=='sword_shield')o.sh=null}};
   if(w.set&&SETS[w.set]){const X=SETS[w.set];const FB=window.SGFB&&SGFB[w.set];if(FB){try{const fid=w.set+'_v_fight';if(!MX.models[fid]&&window.MX_LAZY&&MX_LAZY[fid]&&!window.__nutFL){window.__nutFL=1;mxLoadLazy(fid,()=>{window.__nutFL=0})}}catch(e){}}put('zirh',X.arm);put('kask',X.helm);put('silah',X.wpn);o.acc=null;if(FB&&FB.sh)o.sh={vis:FB.sh,rar:4};return o}
-  for(const k of PK_IDS)if(w[PCS[k].slot]===k&&owned(k))put(PCS[k].slot,PCS[k].vis);return o}
+  for(const k of PK_IDS)if(w[PCS[k].slot]===k&&(over&&over.__cos?true:owned(k)))put(PCS[k].slot,PCS[k].vis);return o}
 window.SGCosApply=apply;window.SG12PK=PK_IDS;
 let COSF='all';setInterval(()=>{try{if(typeof tab!=='undefined'&&(tab!=='gear'||!(window.SG12inv&&SG12inv.mode==='cos')))COSF='all'}catch(e){}},400);
 function wearSet(v){const c=C();c.wear=c.wear&&c.wear.set===v?{}:{set:v};save();render()}
@@ -19004,4 +19004,8 @@ document.addEventListener('visibilitychange',()=>{try{if(!ready)return;
 window.addEventListener('pagehide',()=>{try{if(ready&&done){snap();save()}}catch(e){}});
 window.SGAway={_show:show};
 })();
-</script></body></html>
+</script><script>/* 1.2.5f: kayıttan rakip görünümü — ekipman + giydiği kozmetik; eski kayıtlarda en azından kask/zırh görünümü */
+window.snapLook=function(ch,snap,team){snap=snap||{};let lk=lookFrom(ch,snap.eq||{},team);
+ try{const c=snap.cos;if(c&&typeof c==='object'&&Object.keys(c).length&&window.SGCosApply){const o=SGCosApply(lk,{__cos:c});if(o)return {...o,team:lk.team}}}catch(e){}
+ try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?{...(o||{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}:o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
+ return lk};</script></body></html>
