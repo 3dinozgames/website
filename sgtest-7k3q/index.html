@@ -11735,7 +11735,7 @@ function show(){
   const cell=(r,i)=>{const k=i+1,s=d.miss.includes(k)&&k<today?'miss':k<today||(k===today&&!can)?'got':k===today?'now':'next';
     const chk=s==='got'?'<span class="chk">✓</span>':s==='miss'?'<span class="chk xx">✕</span>':'';
     const v=r.e?'<img class="deni" src="mk/en_icon.webp" alt="">':r.c!=null?miniChest(r.c):ico('coin'),n=r.e?`<div class="dn den2">+${r.e}</div>`:r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
-    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.e?'':r.big===2?'<i class="den">⚡∞</i>':`<i class="den">⚡${r.big?5:2}</i>`}${chk}</div>`};
+    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.e?'':r.big===2?'<i class="den">⚡∞</i>':r.big?`<i class="den">∞${en()?'1h':'1sa'}</i>`:'<i class="den">⚡2</i>'}${chk}</div>`};
   const nb=REW.map((r,i)=>[r,i+1]).find(([r,k])=>r.big&&k>=today)||[REW[ND-1],ND],[br,bk]=nb,lft=bk-today;
   const bigTxt=br.c===5?(en()?'Gold Chest + 24 hours of unlimited energy!':'Altın Sandık + 24 saat sınırsız enerji!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
   ov.hidden=false;ov.innerHTML=`<div class="card daily d30"><button class="dx" id="dlyX" aria-label="${en()?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:28px">${en()?'Daily Rewards':'Günlük Ödüller'}</h2>
@@ -11760,7 +11760,7 @@ function claim(k){
   const cellEl=document.querySelector(`.dc[data-d="${k}"]`);if(cellEl){cellEl.classList.remove('now');cellEl.classList.add('got','pop');cellEl.insertAdjacentHTML('beforeend','<span class="chk">✓</span>')}
   const b=$('dlyGo');if(b){b.disabled=true}
   try{snd(660,.08,'triangle');setTimeout(()=>snd(880,.12,'triangle'),90)}catch(e){}
-  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big?5:2);if(ne)SGEn.addGift(ne,'daily');if(r.big===2){try{SGEn.activate('daily30',24*36e5);setTimeout(()=>{try{toast(en()?'⚡ 24 hours of unlimited energy!':'⚡ 24 saat sınırsız enerji!')}catch(e){}},2600)}catch(e){}}if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
+  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big===1?0:r.big?5:2);if(ne)SGEn.addGift(ne,'daily');if(r.big===1&&!r.e){try{SGEn.activate('daily_1h',36e5);setTimeout(()=>{try{toast(en()?'⚡ 1 hour of unlimited energy!':'⚡ 1 saat sınırsız enerji!')}catch(e){}},1300)}catch(e){}}if(r.big===2){try{SGEn.activate('daily30',24*36e5);setTimeout(()=>{try{toast(en()?'⚡ 24 hours of unlimited energy!':'⚡ 24 saat sınırsız enerji!')}catch(e){}},2600)}catch(e){}}if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
   if(r.e&&!r.g&&r.c==null){save();setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},900);return}
   if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast((en()?'+':'+')+fmt(r.g)+(en()?' gold':' altın'))}catch(e){}if(r.c==null){setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},700);return}}
   /* sandık: mevcut sandık açma ekranı; başka sandık bekliyorsa sıraya girer */
@@ -13143,7 +13143,7 @@ const PRN=[
   {k:'g',v:2500, w:10},
   {k:'c',v:2,    w:8},
   {k:'t',v:100,  w:5},
-  {k:'e',v:3,    w:6},
+  {k:'e',v:3,u:1,w:6},
   {k:'g',v:5000, w:5},
   {k:'c',v:3,    w:2}];
 /* 1.0.9: 50 ve 100 maç çevirmelerinde en değersiz 2 sandık (Sıradan, Nadir) yerine Gümüş ve Altın Sandık */
@@ -13157,7 +13157,7 @@ const CHN=c=>[L('Sıradan Sandık','Common Chest'),L('Nadir Sandık','Rare Chest
 const CHC=['#c9d2da','#4a94ff','#b36af5','#ffab2e'];
 const fmtN=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
 const EIM=new Image();EIM.onload=()=>{try{draw()}catch(e){}};EIM.src='mk/en_icon.webp';
-const prName=p=>p.k==='e'?`${p.v} ${L('savaş enerjisi','battle energy')}`:p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
+const prName=p=>p.k==='e'?(p.u?L('1 saat sınırsız enerji','1 hour unlimited energy'):`${p.v} ${L('savaş enerjisi','battle energy')}`):p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
 const dkey=()=>new Date(SGClock.now()+3*36e5).toISOString().slice(0,10);
 const st=()=>{if(!S.wq||typeof S.wq!=='object'||S.wq.d!==dkey())S.wq={d:dkey(),m:0,u:0};return S.wq};
 const earned=()=>STEPS.filter(x=>st().m>=x).length;
@@ -13219,7 +13219,7 @@ function draw(){
       g.beginPath();g.arc(0,-R*.57,R*.17,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.17);gl.addColorStop(0,'rgba(255,240,200,.45)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fill();
       if(im.complete&&im.naturalWidth)g.drawImage(im,-w/2,-R*.57-h/2,w,h)}
     else if(p.k==='g'){const im=wim(p.v>=5000?'coin3':p.v>=2500?'coin2':'coin1'),z=R*(p.v>=5000?.34:p.v>=2500?.32:.3);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);coins(g,R*.27);g.restore()}label(g,p.v>=1000?(p.v/1000)+'K':String(p.v),-R*.81,Math.round(R*.13))}
-    else if(p.k==='e'){const z=R*(p.v>=3?.34:.3);if(EIM.complete&&EIM.naturalWidth)g.drawImage(EIM,-z/2,-R*.56-z/2,z,z);label(g,'+'+p.v,-R*.81,Math.round(R*.13),'#ffe27a')}
+    else if(p.k==='e'){const z=R*(p.v>=3?.34:.3);if(EIM.complete&&EIM.naturalWidth)g.drawImage(EIM,-z/2,-R*.56-z/2,z,z);label(g,p.u?L('∞1sa','∞1h'):'+'+p.v,-R*.81,Math.round(R*.13),'#ffe27a')}
     else{const im=wim(p.v>=100?'tro2':'tro1'),z=R*(p.v>=100?.34:.31);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);trophy(g,R*.3);g.restore()}label(g,'+'+p.v,-R*.81,Math.round(R*.12),'#ffe08a')}
     g.restore()});
   /* altın ayraçlar + çiviler */
@@ -13282,7 +13282,7 @@ async function done(p){
   try{if(window.SGSfx&&SGSfx.ok){SGSfx.play(p.k==='c'&&p.v>=2?'reveal_epic':'reveal',{gap:0});setTimeout(()=>SGSfx.play('crowd_cheer',{v:.6,gap:0}),250)}else{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.18,'triangle',.06),120)}buzz&&buzz(40)}catch(e){}
   const r=$('whRes');if(r){r.innerHTML=`<div class="whwin">${L('Kazandın','You won')}: <b>${prName(p)}</b></div>`}
   if(p.k==='g'){S.gold=(S.gold|0)+p.v;save()}
-  else if(p.k==='e'){try{window.SGEn&&SGEn.addGift(p.v,'wheel')}catch(e){}}
+  else if(p.k==='e'){try{if(p.u)window.SGEn&&SGEn.activate('wheel_1h',36e5);else window.SGEn&&SGEn.addGift(p.v,'wheel')}catch(e){}}
   else if(p.k==='t'){await addTrophies(p.v)}
   spinning=false;
   const ov=$('whOv');const x=$('whX');if(x)x.style.visibility='';
@@ -14351,6 +14351,7 @@ const PK=[
  {id:'sg_set_fire',kind:'set',fx:'fire',gold:0,usd:14.99,nm:['Alev Seti','Flame Set']},
  {id:'sg_set_poison',kind:'set',fx:'poison',gold:0,usd:14.99,nm:['Zehir Seti','Poison Set']},
  {id:'sg_set_lightning',kind:'set',fx:'lightning',gold:0,usd:14.99,nm:['Yıldırım Seti','Lightning Set']},
+ {id:'sg_warrior_pack',kind:'set',fx:'lightning',wp:1,gold:0,usd:16.99,nm:['Savaşçı Paketi','Warrior Pack']},
  {id:'sg_gold_10k',kind:'gold',gold:10000,usd:.99,ic:'g1'},
  {id:'sg_gold_50k',kind:'gold',gold:50000,usd:3.99,ic:'g2',bon:24},
  {id:'sg_gold_100k',kind:'gold',gold:100000,usd:5.99,ic:'g3',bon:65,best:1},
@@ -14394,6 +14395,7 @@ function grant(p,tx,price,cur){
   if(p.kind==='starter'){S.iapStarter=1;try{if(window.SGEn&&SGEn.grantStarter)SGEn.grantStarter();else S.enPend=(S.enPend||[]).concat('starter12')}catch(e){console.warn('[iap] starter energy',e)}}
   if(p.kind==='energy'){try{if(window.SGEn)SGEn.grantIap(p.id);else S.enPend=(S.enPend||[]).concat(p.id)}catch(e){console.warn('[iap] energy',e)}}
   if((p.kind==='xbox'||p.kind==='xset')&&window.SG12cos){try{SG12cos.grant(p)}catch(e){console.warn('[iap] cos',e)}}
+  if(p.wp){S.iapWarrior=1;try{if(window.SGEn)SGEn.grantIap('sg_energy_week');else S.enPend=(S.enPend||[]).concat('sg_energy_week')}catch(e){console.warn('[iap] wp energy',e)}}
   if(p.kind==='set'&&p.fx){try{for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,p.fx);S.inv.push(it)}}catch(e){console.warn('[iap] set',e)}}
   S.iapN=(S.iapN|0)+1;save();
   try{window.SGAn&&SGAn.ev('iap',{p:p.id,usd:p.usd,pr:price||null,cur:cur||null})}catch(e){}
@@ -14414,6 +14416,7 @@ async function buy(id){const p=byId(id);if(!p)return;
   if(!native){sgMsg(L('Satın alma yalnızca uygulamada yapılabilir.','Purchases are only available in the app.'));return}
   if(!st.ready){await setup();if(!st.ready){sgMsg(L('Mağazaya bağlanılamadı. İnternetini kontrol edip tekrar dene.','Could not reach the store. Check your connection and try again.'));return}}
   if((p.kind==='xbox'||p.kind==='xset')&&window.SG12cos&&!SG12cos.canBuy(p)){sgMsg(p.mys?L('Gizemli Set için Efsane Savaşçılar setlerinden en az 3 tanesi sende olmamalı.','The Mystery Set needs at least 3 Legendary Warriors sets you do not own yet.'):p.vs?L('Efsane Savaşçılar setlerinden biri zaten sende olduğu için paket alınamaz. Eksik setleri tek tek ya da Gizemli Set ile alabilirsin.','You already own one of the Legendary Warriors sets, so the pack is unavailable. Buy the missing sets one by one or with the Mystery Set.'):L('Bu görünüm zaten sende.','You already own this look.'));return}
+  if(p.wp&&S.iapWarrior){sgMsg(L('Savaşçı Paketi\'ni zaten aldın.','You already bought the Warrior Pack.'));return}
   if(p.kind==='starter'&&S.iapStarter){sgMsg(L('Başlangıç Paketi\'ni zaten aldın.','You already bought the Starter Pack.'));return}
   if(p.kind==='set'){try{const k=FXS[p.fx].k;if((impC()[k]||[]).length>=4){sgMsg(L('Bu setin 4 parçası da sende var.','You already have all 4 pieces of this set.'));return}}catch(e){}}
   const prod=st.prod[id];if(!prod){await loadProducts();if(!st.prod[id]){sgMsg(L('Bu paket şu an alınamıyor. Biraz sonra tekrar dene.','This pack is not available right now. Try again later.'));return}}
@@ -14438,7 +14441,8 @@ window.SGIAP={ico:k=>ICO[k],packs:()=>PK,byId:id=>byId(id),priceOf:p=>priceOf(p)
 function btn(p){const b=st.busy===p.id;return `<button class="btn btn-green iapb" data-iap="${p.id}" ${st.busy?'disabled':''}>${b?'<i class="iapsp"></i>':priceOf(p)}</button>`}
 /* 1.2b: 5x ve 12x sandık paketleri Sandıklar sekmesinde */const PKRX=/<div class="gp-start gp-chest[^"]*">[\s\S]*?<\/button><\/div>/g;function goldHTML(){return goldHTML0().replace(PKRX,'')}function chestPacks(){const h0=goldHTML0(),stx=(h0.match(/<div class="gp-start gp-st[^"]*">[\s\S]*?<\/button><\/div>/)||[''])[0];return stx+(h0.match(PKRX)||[]).join('')}/* 1.2.2: Başlangıç Paketi Sandıklar sekmesinde de */
 function goldHTML0(){const s=byId('sg_starter'),c=byId('sg_chest5');const coin=ico('coin');
-  return `<div class="gtab"><div class="guse"><b>${L('Altınla neler yaparsın?','What is gold for?')}</b><div class="gub"><button data-gouse="chest"><img src="mk/gu_chest.webp" alt="">${L('Sandık al','Buy chests')}</button><button data-gouse="hero"><img src="mk/gu_skill.webp" alt="">${L('Yetenek geliştir','Upgrade skills')}</button><button data-gouse="gear"><img src="mk/gu_gear.webp" alt="">${L('Eşya geliştir','Upgrade gear')}</button><button data-gouse="en"><img src="mk/en_icon.webp" alt="">${L('Enerji al','Get energy')}</button></div></div>${`<div class="gp-start gp-st${S.iapStarter?' sgdone':' shn'}"><i class="sw"></i><span class="tag">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="${ICO.g4}" alt=""><div style="flex:1;min-width:0"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small class="stl"><span>${coin} ${fmt(50000)}</span><span>${L('Efsane Sandık','Legendary Chest')}</span><span>⚡ ${L('12 saat enerji','12h energy')}</span></small><em class="once">${L('Yalnızca 1 kez alınabilir','Only once per account')}</em></div>${S.iapStarter?`<button class="btn sgbought" disabled>✓ ${L('Satın alındı','Purchased')}</button>`:btn(s)}</div>`}
+  return `<div class="gtab"><div class="guse"><b>${L('Altınla neler yaparsın?','What is gold for?')}</b><div class="gub"><button data-gouse="chest"><img src="mk/gu_chest.webp" alt="">${L('Sandık al','Buy chests')}</button><button data-gouse="hero"><img src="mk/gu_skill.webp" alt="">${L('Yetenek geliştir','Upgrade skills')}</button><button data-gouse="gear"><img src="mk/gu_gear.webp" alt="">${L('Eşya geliştir','Upgrade gear')}</button><button data-gouse="en"><img src="mk/en_icon.webp" alt="">${L('Enerji al','Get energy')}</button></div></div>${(!S.iapStarter&&window.SGStarter&&!SGStarter.open())?'':`<div class="gp-start gp-st${S.iapStarter?' sgdone':' shn'}"><i class="sw"></i><span class="tag">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="${ICO.g4}" alt=""><div style="flex:1;min-width:0"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small class="stl"><span>${coin} ${fmt(50000)}</span><span>${L('Efsane Sandık','Legendary Chest')}</span><span>⚡ ${L('12 saat enerji','12h energy')}</span></small><em class="once">${L('Yalnızca 1 kez alınabilir','Only once per account')}${S.iapStarter?'':`<span class="stcd">⏳ <i data-stleft>${window.SGStarter?SGStarter.txt():''}</i></span>`}</em></div>${S.iapStarter?`<button class="btn sgbought" disabled>✓ ${L('Satın alındı','Purchased')}</button>`:btn(s)}</div>`}
+  ${(window.SGWarrior&&SGWarrior.ok())?`<div class="gp-start gp-st gp-wp shn"><i class="sw"></i><span class="tag" style="background:#2f7ad8">${L('SAVAŞÇI PAKETİ','WARRIOR PACK')}</span><img src="mk/warrior_v1.webp" alt="" style="object-fit:cover;border-radius:10px"><div style="flex:1;min-width:0"><b style="white-space:normal">${L('Yıldırım Seti','Lightning Set')}</b><small class="stl"><span>⚡ ${L('4 parça tam set','Full 4-piece set')}</span><span>${L('+%10 güç','+10% power')}</span><span>∞ ${L('7 gün sınırsız enerji','7 days unlimited energy')}</span></small><em class="once">${L('Başlangıç Paketi alanlara özel','For Starter Pack owners')}</em></div>${btn(byId('sg_warrior_pack'))}</div>`:''}
   <div class="gp-start gp-chest"><span class="tag tag2">${L('SÜPER FIRSAT','SUPER DEAL')}</span><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><i>×5</i></div><div style="flex:1;min-width:0"><b>${L('Sandık Paketi','Chest Pack')}</b><small>${L('5 Efsane Sandık','5 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar','Odds')}</em></div>${btn(c)}</div>
   ${byId('sg_chest12')?`<div class="gp-start gp-chest gp-big"><div class="cimg"><canvas width="96" height="84" data-shopch="3"></canvas><canvas class="c2" width="96" height="84" data-shopch="3"></canvas><i>×12</i></div><div style="flex:1;min-width:0"><b>${L('Büyük Sandık','Big Chest')}</b><small>${L('12 Efsane Sandık','12 Legendary Chests')}</small><em class="sgodds" data-sgodds="3">${L('Olasılıklar · en avantajlı paket','Odds · best value')}</em></div>${btn(byId('sg_chest12'))}</div>`:''}
   <div class="gp-grid">${PK.filter(p=>p.kind==='gold').map((p,i)=>`<div class="gp shn ${p.best?'best':''}" style="--sd:${(i*.7).toFixed(1)}s"><i class="sw"></i>${p.bon?`<span class="bon">${L('+%'+p.bon,'+'+p.bon+'%')}</span>`:''}<div class="pic"><img src="${ICO[p.ic]}" alt=""><div class="amt">${coin} ${fmt(p.gold)}</div></div>${btn(p)}</div>`).join('')}</div>
@@ -14849,9 +14853,9 @@ const ev=(n,o)=>{try{window.SGAn&&SGAn.ev(n,o||{})}catch(e){}};
 
 /* ---------- vitrin ---------- */
 /* görseller açılışta önceden yüklenir: afiş kayarken siyah alan görünmez */
-const PRE=[];['xb_legend6','xb_frost','xb_samurai','xb_skeleton','xb_anubis','xb_minotaur','xb_orc','xb_santa','xb_xmas3','en_show','xb_nutcracker','xb_icearmor','xb_ginger','elembg','starter_v2','chest5','big12','glb_fire','glb_poison','glb_lightning'].forEach(n=>{try{const im=new Image();im.decoding='async';im.src='mk/'+n+'.webp';PRE.push(im)}catch(e){}});
+const PRE=[];['xb_legend6','xb_frost','xb_samurai','xb_skeleton','xb_anubis','xb_minotaur','xb_orc','xb_santa','xb_xmas3','en_show','xb_nutcracker','xb_icearmor','xb_ginger','elembg','starter_v2','warrior_v1','chest5','big12','glb_fire','glb_poison','glb_lightning'].forEach(n=>{try{const im=new Image();im.decoding='async';im.src='mk/'+n+'.webp';PRE.push(im)}catch(e){}});
 let VI=0;
-function slides(){const a=[];try{if(window.SG_XMAS!==false)a.push({k:'xsanta',id:'sg_xbox1'},{k:'xtrio'})}catch(e){}(()=>{const LG={k:'xfb5',id:'sg_xsets_legend6'},XM=window.SG_XMAS!==false;if(XM&&a.length)a.splice(1,0,LG);else a.push(LG);if(!XM)a.push({k:'xsamurai',id:'sg_xset_samurai'},{k:'xskeleton',id:'sg_xset_skeleton'},{k:'xanubis',id:'sg_xset_anubis'},{k:'xminotaur',id:'sg_xset_minotaur'},{k:'xorc',id:'sg_xset_orc'},{k:'xfrost',id:'sg_xset_frost'})})();{const ei=a.findIndex(x=>x.k==='xtrio');a.splice(ei>=0?ei+1:Math.min(1,a.length),0,{k:'enpk'})}a.push({k:'elem'});if(iapOn()){a.push({k:'chest5',id:'sg_chest5'});if(SGIAP.byId('sg_chest12'))a.push({k:'big12',id:'sg_chest12'})}try{if(iapOn()&&!S.iapStarter&&SGIAP.byId('sg_starter'))a.unshift({k:'starter',id:'sg_starter'})}catch(e){}return a}
+function slides(){const a=[];try{if(window.SG_XMAS!==false)a.push({k:'xsanta',id:'sg_xbox1'},{k:'xtrio'})}catch(e){}(()=>{const LG={k:'xfb5',id:'sg_xsets_legend6'},XM=window.SG_XMAS!==false;if(XM&&a.length)a.splice(1,0,LG);else a.push(LG);if(!XM)a.push({k:'xsamurai',id:'sg_xset_samurai'},{k:'xskeleton',id:'sg_xset_skeleton'},{k:'xanubis',id:'sg_xset_anubis'},{k:'xminotaur',id:'sg_xset_minotaur'},{k:'xorc',id:'sg_xset_orc'},{k:'xfrost',id:'sg_xset_frost'})})();{const ei=a.findIndex(x=>x.k==='xtrio');a.splice(ei>=0?ei+1:Math.min(1,a.length),0,{k:'enpk'})}a.push({k:'elem'});if(iapOn()){a.push({k:'chest5',id:'sg_chest5'});if(SGIAP.byId('sg_chest12'))a.push({k:'big12',id:'sg_chest12'})}try{if(iapOn()&&(window.SGStarter?SGStarter.open():!S.iapStarter)&&SGIAP.byId('sg_starter'))a.unshift({k:'starter',id:'sg_starter'})}catch(e){}try{return window.SGStage?SGStage(a):a}catch(e){return a}}
 function slideHTML(s){
   if(s.k==='enpk')return `<div class="sgsl sgpk" data-enpk="1" style="background-image:url(mk/en_show.webp)"><span class="sgtg" style="background:#f0a020">${L('YENİ','NEW')}</span><h3>${L('SINIRSIZ ENERJİ','UNLIMITED ENERGY')}</h3><div class="sgsb">${L('24 saat ya da 7 gün<br><b>sınırsız savaş</b>','24 hours or 7 days<br><b>unlimited battles</b>')}</div><div class="sgpr"></div></div>`;
   const XS={xsanta:['xb_santa',L('ETKİNLİK','EVENT'),'#e0242f',L('NOEL BABA SETİ','SANTA SET'),L('Yılbaşı Kutusu\'ndan <b>4 parça</b> topla','Collect <b>4 pieces</b> from New Year Boxes'),L('1 Kutu · ','1 Box · ')],xice:['xb_icearmor',L('YENİ','NEW'),'#2a8fe0',L('BUZ SETİ','ICE SET'),L('Soğuk buhar efektli <b>tam set</b>','Full set with <b>frost mist</b>'),''],xginger:['xb_ginger',L('YENİ','NEW'),'#2f9a22',L('KURABİYE SETİ','GINGERBREAD SET'),L('Tatlı ama tehlikeli <b>tam set</b>','Sweet but deadly <b>full set</b>'),''],xtrio:['xb_xmas3',L('YENİ','NEW'),'#2a8fe0',L('YILBAŞI SETLERİ','HOLIDAY SETS'),L('Buz · Kurabiye · Fındıkkıran <b>tam setler</b>','Ice · Gingerbread · Nutcracker <b>full sets</b>'),''],xnut:['xb_nutcracker',L('YENİ','NEW'),'#e0453a',L('FINDIKKIRAN SETİ','NUTCRACKER SET'),L('Tamamen <b>fındıkkırana</b> dönüş','Turn fully into a <b>nutcracker</b>'),''],xfb5:['xb_legend6','-33%','#e0453a',L('EFSANE SAVAŞÇILAR','LEGENDARY WARRIORS'),L('6 tam setin hepsi','All six full sets'),''],xsamurai:['xb_samurai',L('YENİ','NEW'),'#d8395c',L('SAMURAY SETİ','SAMURAI SET'),L('İki katana ve <b>kiraz çiçekleri</b>','Two katanas and <b>cherry blossoms</b>'),''],xskeleton:['xb_skeleton',L('YENİ','NEW'),'#1aa6c8',L('İSKELET SAVAŞÇI','SKELETON WARRIOR'),L('Kemik kılıç ve <b>ruh ateşi</b>','Bone sword and <b>soul fire</b>'),''],xanubis:['xb_anubis',L('YENİ','NEW'),'#2c4ec2',L('ANUBİS SETİ','ANUBIS SET'),L('Altın khopesh ve <b>çöl kumu</b>','Golden khopesh and <b>desert sand</b>'),''],xminotaur:['xb_minotaur',L('YENİ','NEW'),'#b5591f',L('MİNOTOR SETİ','MINOTAUR SET'),L('Çift balta ve <b>öfke buharı</b>','Double axes and <b>raging steam</b>'),''],xorc:['xb_orc',L('YENİ','NEW'),'#4d8a1e',L('ORK SAVAŞÇI','ORC WARRIOR'),L('Dikenli baltalar ve <b>savaş korları</b>','Spiked axes and <b>war embers</b>'),''],xfrost:['xb_frost',L('YENİ','NEW'),'#1f7fc4',L('BUZ DEVİ','FROST GIANT'),L('Buz baltaları ve <b>kar fırtınası</b>','Ice axes and <b>a snowstorm</b>'),'']}[s.k];
@@ -14861,7 +14865,8 @@ function slideHTML(s){
   const D={starter:['starter_v2',L('TEK SEFERLİK','ONE-TIME'),'#ff3d6e',L('BAŞLANGIÇ PAKETİ','STARTER PACK'),L('<b>50.000</b> altın<br><b>Efsane</b> Sandık<br><b>12 saat</b> enerji','<b>50,000</b> gold<br><b>Legendary</b> Chest<br><b>12h</b> energy')],
            chest5:['chest5',L('ÇOK SATAN','BEST SELLER'),'#ff8a00',L('5x EFSANE SANDIK','5x LEGENDARY CHEST'),L('<b>5</b> Efsane Sandık','<b>5</b> Legendary Chests')],
            big12:['big12',L('EN AVANTAJLI','BEST VALUE'),'#2f9a22',L('BÜYÜK SANDIK','BIG CHEST'),L('<b>12</b> Efsane Sandık','<b>12</b> Legendary Chests')]}[s.k];
-  return `<div class="sgsl sgpk${s.k==='starter'?' sgst':''}" ${s.k==='starter'?'data-stoff="1"':'data-shopt="gold"'} style="background-image:url(mk/${D[0]}.webp)"><span class="sgtg" style="background:${D[2]}">${D[1]}</span><h3>${D[3]}</h3><div class="sgsb">${D[4]}</div><div class="sgpr">${price(s.id)}</div></div>`}
+  if(s.k==='warrior'){const p=window.SGIAP&&SGIAP.byId&&SGIAP.byId('sg_warrior_pack');const pr=p&&SGIAP.priceOf?SGIAP.priceOf(p):'$16.99';return `<div class="sgsl sgpk sgwp" style="background-image:url(mk/warrior_v1.webp)"><span class="sgtg" style="background:#2f7ad8">${L('SAVAŞÇI PAKETİ','WARRIOR PACK')}</span><h3>${L('YILDIRIM SETİ','LIGHTNING SET')}</h3><div class="sgsb">${L('4 parça tam set <b>+%10 güç</b><br>+ <b>7 gün sınırsız enerji</b>','Full 4-piece set <b>+10% power</b><br>+ <b>7 days unlimited energy</b>')}</div><div class="sgpr"><button class="btn btn-green" data-iap="sg_warrior_pack">${pr}</button></div></div>`}
+  return `<div class="sgsl sgpk${s.k==='starter'?' sgst':''}" ${s.k==='starter'?'data-stoff="1"':'data-shopt="gold"'} style="background-image:url(mk/${D[0]}.webp)">${s.k==='starter'?`<span class="sgcd">⏳ <i data-stleft>${window.SGStarter?SGStarter.txt():''}</i></span>`:''}<span class="sgtg" style="background:${D[2]}">${D[1]}</span><h3>${D[3]}</h3><div class="sgsb">${D[4]}</div><div class="sgpr">${price(s.id)}</div></div>`}
 function vitrin(){const a=slides();if(VI>=a.length||!document.querySelector('.sgvt')){VI=0;window.__vtT=performance.now()}
   return `<div class="sgvit"><div class="sgvf"><div class="sgvt" style="transform:translateX(${-VI*100}%)">${a.map(slideHTML).join('')}${a.length>1?slideHTML(a[0]):''}</div></div>${a.length>1?`<div class="sgvd">${a.map((_,i)=>`<i class="${i===VI?'on':''}"></i>`).join('')}</div>`:''}</div>`}
 function go(i,anim){const t=document.querySelector('.sgvt');if(!t)return;const n=slides().length;if(n<2)return;window.__vtT=performance.now();
@@ -15056,7 +15061,7 @@ const css=document.createElement('style');css.textContent=`
       if(!S.char||S.tut===0||S.tut===1){ if(S.char&&(S.tut===0||S.tut===1)){} return }
       if(!t0){t0=Date.now();return}
       if(Date.now()-t0<6000)return;
-      if(window.SGtutBusy&&SGtutBusy()){t0=0;return}const veteran=!S.fbNew&&((S.wins|0)+(S.losses|0)>=1||(S.lvl|0)>=2);
+      if(window.SGtutBusy&&SGtutBusy()){t0=0;return}const veteran=false&&!S.fbNew&&((S.wins|0)+(S.losses|0)>=1||(S.lvl|0)>=2);
       S.g112=1;
       if(!veteran){save();clearInterval(iv);return}
       S.gold=(S.gold|0)+5000;S.gch=S.gch||[];S.gch.push(3);save();
@@ -15967,7 +15972,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
     return `<div class="ofpk ${main?'main':''}">${main?`<span class="oftag op">${L('SANA EN UYGUN','BEST FIT FOR YOU')}</span>`:`<span class="oftag ob">${L('DAHA AVANTAJLI','BETTER VALUE')}</span>`}
       <img src="${ic}" alt=""><div class="t"><b>${coin()} ${fmt(p.gold)}</b>${p.bon?`<small>+%${p.bon} ${L('bonus','bonus')}</small>`:''}</div>
       <button class="btn btn-green iapb" data-iap="${p.id}">${price(p.id)||'…'}</button></div>`}
-  function noGoldHTML(need){const sp=!S.iapStarter&&price('sg_starter');const pk=sp?[]:goldPicks(need);
+  function noGoldHTML(need){const sp=(window.SGStarter?SGStarter.open():!S.iapStarter)&&price('sg_starter');const pk=sp?[]:goldPicks(need);
     return `<div class="ofc gold"><button class="ofx" aria-label="${L('Kapat','Close')}">✕</button>
       <h2>${L('Altının yetmiyor','Not enough gold')}</h2><p class="ofsub">${need?L(`Bunun için ${coin()} <b>${fmt(need)}</b> gerekiyor · sende ${fmt(S.gold|0)}`,`You need ${coin()} <b>${fmt(need)}</b> · you have ${fmt(S.gold|0)}`):L('Daha fazla altın topla ya da hemen al!','Earn more gold or get some now!')}</p>
       <div class="ofart" style="height:${sp?130:(pk.length?110:170)}px"><img src="mk/offer_gold.webp" alt=""></div>
@@ -15977,7 +15982,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   /* (1) Başlangıç Paketi: tek sefer, oturumdaki ilk maçtan sonra menüde */
   /* 1.2.4: Başlangıç Paketi teklifi yalnızca BİR KEZ çıkar: oyuna girip bir maç oynadıktan sonra menüye dönünce. Daha önce görmüş olan bir daha görmez. */
   let matchDone=false,wasM=false;setInterval(()=>{try{const m=typeof M!=='undefined'&&!!M;if(m)wasM=true;else if(wasM){wasM=false;matchDone=true}}catch(e){}},400);
-  function canStarter(){try{return matchDone&&iapOn()&&typeof S!=='undefined'&&S&&S.char&&((S.tut|0)>=9||(S.tut==null&&(S.wins|0)>0))&&!S.iapStarter&&(S.spOffN|0)<1}catch(e){return false}}
+  function canStarter(){try{return matchDone&&iapOn()&&typeof S!=='undefined'&&S&&S.char&&((S.tut|0)>=9||(S.tut==null&&(S.wins|0)>0))&&(window.SGStarter?SGStarter.open():!S.iapStarter)&&(S.spOffN|0)<1}catch(e){return false}}
   function idle(){try{if(document.hidden)return false;if(typeof M!=='undefined'&&M)return false;const mn=document.getElementById('menu');if(!mn||mn.hidden)return false;if(document.getElementById('splash')||document.getElementById('sgBoot'))return false;
       if([...document.querySelectorAll('.overlay,#chestOv,#ccOv,#wnOv,.sgmkov,.invsheet,#sgAlert')].some(x=>x.offsetParent&&!x.hidden&&x.id!=='sgOffer'))return false;const o=document.getElementById('sgOffer');return !(o&&!o.hidden)}catch(e){return false}}
   let since=0;setInterval(()=>{if(!canStarter()||!idle()){since=0;return}if(!since){since=Date.now();return}if(Date.now()-since<1500)return;since=0;
@@ -18145,7 +18150,14 @@ const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const MAX=5,HOUR=3600e3,DAY=24*HOUR,PRICE=10000,WPRICE=60000,PD='sg_energy_day',PW='sg_energy_week';
 const now=()=>Date.now();
 /* 1.2.7: yeni oyuncuya ilk 3 gün enerji 30 dakikada bir dolar */
-const RG=()=>{try{if(!S.enNew&&(S.enGift==='new'||S.enGift==='gotN'))S.enNew=Date.now();const t=S.enNew;return t&&Date.now()-t<3*24*3600e3?1800e3:3600e3}catch(e){return 3600e3}};
+const RG=()=>{try{if(!S.enNew&&(S.enGift==='new'||S.enGift==='gotN'))S.enNew=Date.now();const t=S.enNew;const a=t?Date.now()-t:1e15;return a<3*24*3600e3?1800e3:a<7*24*3600e3?2700e3:3600e3}catch(e){return 3600e3}};
+const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
+const RGM=()=>Math.round(RG()/60e3);
+const MK=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+const gmUsed=w=>!!(S&&S.enGM&&S.enGM[w?'w':'d']===MK());
+const gmDays=()=>{const d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,1);return Math.max(1,Math.ceil((n-d)/864e5))};
+const gmShort=()=>LX({tr:`Alındı · ${gmDays()} gün`,en:`Bought · ${gmDays()}d`,de:`Gekauft · ${gmDays()} T`,fr:`Acheté · ${gmDays()} j`,es:`Comprado · ${gmDays()} d`,it:`Preso · ${gmDays()} g`,ja:`購入済・${gmDays()}日`,zh:`已購・${gmDays()}天`});
+const gmTxt=()=>LX({tr:`Bu ay altınla alındı · ${gmDays()} gün sonra yenilenir`,en:`Bought with gold this month · renews in ${gmDays()} days`,de:`Diesen Monat mit Gold gekauft · in ${gmDays()} Tagen wieder`,fr:`Acheté avec de l’or ce mois-ci · retour dans ${gmDays()} j`,es:`Comprado con oro este mes · vuelve en ${gmDays()} días`,it:`Acquistato con oro questo mese · torna tra ${gmDays()} giorni`,ja:`今月はゴールドで購入済み・${gmDays()}日後に再購入可`,zh:`本月已用金幣購買・${gmDays()} 天後重置`});
 const fmt=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
 const p2=v=>String(v).padStart(2,'0');
 const hms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/HOUR),m=Math.floor(ms%HOUR/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}:${p2(m)}:${p2(s)}`:`${p2(m)}:${p2(s)}`};
@@ -18253,19 +18265,20 @@ function paywall(src){
     o.innerHTML=`<div class="enpc enf1"><div class="enpi"><img src="mk/pw_tired.webp" alt=""><span class="enpt">${L('İLK YORGUNLUK BİZDEN','FIRST REFILL IS ON US')}</span></div>
     <div class="enpb"><h2>${L('Enerjin doldu!','Energy refilled!')}</h2>
     <p class="enf1t">${L(`Enerjin bitmişti, ilkini biz doldurduk: <b>${MAX}/${MAX}</b>.`,`You ran out, so this one is on us: <b>${MAX}/${MAX}</b>.`)}</p>
-    <ul class="enf1l"><li>${L('Her maç <b>1 enerji</b> harcar','Each match uses <b>1 energy</b>')}</li><li>${RG()<HOUR?L('Yeni oyuncu bonusu: <b>30 dakikada 1</b> dolar','New player bonus: <b>+1 every 30 min</b>'):L('Enerji <b>saatte 1</b> dolar','Energy refills <b>+1 every hour</b>')}</li><li>${L('Dostluk maçları <b>ücretsiz</b>','Friendly matches are <b>free</b>')}</li><li>${L('Beklemek istemezsen markette <b>sınırsız enerji</b> var','Don\'t want to wait? Get <b>unlimited energy</b> in the shop')}</li></ul>
+    <ul class="enf1l"><li>${L('Her maç <b>1 enerji</b> harcar','Each match uses <b>1 energy</b>')}</li><li>${RG()<HOUR?L(`Yeni oyuncu bonusu: <b>${RGM()} dakikada 1</b> dolar`,`New player bonus: <b>+1 every ${RGM()} min</b>`):L('Enerji <b>saatte 1</b> dolar','Energy refills <b>+1 every hour</b>')}</li><li>${L('Dostluk maçları <b>ücretsiz</b>','Friendly matches are <b>free</b>')}</li><li>${L('Beklemek istemezsen markette <b>sınırsız enerji</b> var','Don\'t want to wait? Get <b>unlimited energy</b> in the shop')}</li></ul>
     <button class="btn btn-green enf1b" data-px>${L('SAVAŞA DEVAM','BACK TO BATTLE')}</button></div></div>`;
     const cl=()=>{o.hidden=true};o.querySelector('[data-px]').onclick=cl;o.onclick=ev2=>{if(ev2.target===o)cl()};requestAnimationFrame(()=>{try{fitOv()}catch(x){}});return}}
   ev('en_paywall',{s:src||''});const o=ov('enPw');o.className='enpw';o.hidden=false;requestAnimationFrame(()=>{try{fitOv()}catch(e){}});
   const cg=(S.gold|0)>=PRICE,cw=(S.gold|0)>=WPRICE;
   o.innerHTML=`<div class="enpc"><div class="enpi"><img src="mk/pw_tired.webp" alt=""><span class="enpt">${L('SAVAŞ HAKKIN BİTTİ','OUT OF BATTLE ENERGY')}</span><button class="enpx" data-px aria-label="${L('Kapat','Close')}">✕</button></div>
     <div class="enpb"><h2>${L('Gladyatörün yoruldu!','Your gladiator is exhausted!')}</h2>
-    <p class="enpn">${L('Sonraki hak','Next energy in')} <b data-pnx>${hms(nextIn())}</b> ${RG()<3600e3?L('içinde dolar · yeni oyuncu: 30 dakikada bir','· new player: every 30 min'):L('içinde dolar · 5 saatte hepsi dolar','· all refill in 5 hours')}</p>
+    <p class="enpn">${L('Sonraki hak','Next energy in')} <b data-pnx>${hms(nextIn())}</b> ${RG()<3600e3?L(`içinde dolar · yeni oyuncu: ${RGM()} dakikada bir`,`· new player: every ${RGM()} min`):L('içinde dolar · 5 saatte hepsi dolar','· all refill in 5 hours')}</p>
+    ${(()=>{const hp=LG().findIndex(x=>isOpen(x)&&isPrac(x))>=0;return `<button class="btn btn-green enfree" data-pp="${hp?'p':'f'}">▶ ${hp?LX({tr:'Pratik maçı oyna · ücretsiz',en:'Play a practice match · free',de:'Übungsmatch spielen · gratis',fr:'Jouer un match d’entraînement · gratuit',es:'Jugar partida de práctica · gratis',it:'Gioca una partita di allenamento · gratis',ja:'練習試合をプレイ・無料',zh:'進行練習賽・免費'}):LX({tr:'Arkadaşınla dostluk maçı · ücretsiz',en:'Friendly match with a friend · free',de:'Freundschaftsspiel · gratis',fr:'Match amical avec un ami · gratuit',es:'Amistoso con un amigo · gratis',it:'Amichevole con un amico · gratis',ja:'フレンドと親善試合・無料',zh:'和好友友誼賽・免費'})}<small>${LX({tr:'enerji harcamaz · ödül yok',en:'no energy · no rewards',de:'keine Energie · keine Belohnung',fr:'sans énergie · sans récompense',es:'sin energía · sin premios',it:'niente energia · niente premi',ja:'エネルギー不要・報酬なし',zh:'不耗能量・無獎勵'})}</small></button>`})()}
     ${shopHTML()}
-    ${(()=>{try{const sp=!S.iapStarter&&window.SGIAP&&SGIAP.byId&&SGIAP.byId('sg_starter');if(!sp)return '';const pr=SGIAP.priceOf?SGIAP.priceOf(sp):'$1.99';return `<div class="enst1"><span class="enstt">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="mk/offer_starter.webp" alt=""><div class="enstx"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small>${L('50.000 altın · Efsane Sandık · <b>12 saat enerji</b>','50,000 gold · Legendary Chest · <b>12h energy</b>')}</small></div><button class="btn btn-green sbuy" data-iap="sg_starter">${pr}</button></div>`}catch(e){return ''}})()}
-    <button class="enpl" data-pp>${L('Pratik ligde oyna · enerji harcamaz, kazanç yok','Play a practice league · no energy, no rewards')}</button></div></div>`;
+    ${(()=>{try{const sp=window.SGStarter?SGStarter.open():!S.iapStarter&&window.SGIAP&&SGIAP.byId&&SGIAP.byId('sg_starter');if(!sp)return '';const pr=SGIAP.priceOf?SGIAP.priceOf(sp):'$1.99';return `<div class="enst1"><span class="enstt">${L('TEK SEFERLİK','ONE-TIME')}</span><img src="mk/offer_starter.webp" alt=""><div class="enstx"><b>${L('Başlangıç Paketi','Starter Pack')}</b><small>${L('50.000 altın · Efsane Sandık · <b>12 saat enerji</b>','50,000 gold · Legendary Chest · <b>12h energy</b>')}</small></div><button class="btn btn-green sbuy" data-iap="sg_starter">${pr}</button></div>`}catch(e){return ''}})()}
+    </div></div>`;
   const cl=()=>{o.hidden=true};o.querySelector('[data-px]').onclick=cl;o.onclick=e=>{if(e.target===o)cl()};
-  o.querySelector('[data-pp]').onclick=()=>{cl();const LV=LG();const k=LV.findIndex(x=>isOpen(x)&&isPrac(x));if(k>=0){SEL=k;paint()}else{toast&&toast(L('Henüz pratik ligin yok: bir üst lige çıkınca alt ligler pratik olur.','No practice league yet: lower leagues become practice once you move up.'))}};
+  o.querySelector('[data-pp]').onclick=()=>{cl();ev('en_pp',{t:o.querySelector('[data-pp]').dataset.pp});if(o.querySelector('[data-pp]').dataset.pp==='f'){try{const f=document.getElementById('sgFight');if(f)f.hidden=true;tab='friends';render()}catch(x){}return}const LV=LG();const k=LV.findIndex(x=>isOpen(x)&&isPrac(x));if(k>=0){SEL=k;paint()}else{toast&&toast(L('Henüz pratik ligin yok: bir üst lige çıkınca alt ligler pratik olur.','No practice league yet: lower leagues become practice once you move up.'))}};
 }
 setInterval(()=>{const el=document.querySelector('#enPw:not([hidden]) [data-pnx]');if(el)el.textContent=hms(nextIn())},1000);setInterval(()=>{if(document.querySelector('.enpw:not([hidden]),.engift:not([hidden])'))try{fitOv()}catch(e){}},400);
 function done(w){try{snd(523,.1,'triangle',.06);setTimeout(()=>snd(784,.12,'triangle',.06),110);setTimeout(()=>snd(1047,.25,'triangle',.06),230);buzz&&buzz(30)}catch(e){}
@@ -18278,20 +18291,20 @@ function addGift(n,src){n=n|0;if(n<=0)return;const e=st();if(!e)return;e.b=Math.
 function grantIap(id){if(id==='starter12')return grantStarter();const w=id===PW;activate(w?'iap_w':'iap_d',w?7*DAY:DAY);const o=document.getElementById('enPw');if(o)o.hidden=true;setTimeout(()=>done(w),400)}
 /* ---------- market: Live Arena Yenile yerine ---------- */
 function shopHTML(){const u=unl(),cg=(S.gold|0)>=PRICE,cw=(S.gold|0)>=WPRICE;
-  const row=(t,sub,g,id,fb,can,wk)=>`<div class="enrow ${wk?'wk':''}">${wk?`<span class="enbest">${L('EN AVANTAJLI','BEST VALUE')}</span>`:''}<div class="ent"><b>${t}</b><small>${sub}</small></div><div class="enbt"><button class="btn ${can?'btn-gold':'btn-dark ennog'}" data-eng="${wk?'w':'d'}">${fmt(g)} ${L('altın','gold')}${can?'':`<small>${L('Sende','You have')} ${fmt(S.gold|0)} ›</small>`}</button><button class="btn btn-green" data-iap="${id}">${tlOf(id,fb)}</button></div></div>`;
+  const row=(t,sub,g,id,fb,can,wk)=>`<div class="enrow ${wk?'wk':''}">${wk?`<span class="enbest">${L('EN AVANTAJLI','BEST VALUE')}</span>`:''}<div class="ent"><b>${t}</b><small>${sub}</small></div><div class="enbt">${gmUsed(wk)?`<button class="btn btn-dark engmu" disabled><small>${gmTxt()}</small></button>`:`<button class="btn ${can?'btn-gold':'btn-dark ennog'}" data-eng="${wk?'w':'d'}">${fmt(g)} ${L('altın','gold')}${can?'':`<small>${L('Sende','You have')} ${fmt(S.gold|0)} ›</small>`}<small class="engm1">${LX({tr:'ayda 1 kez',en:'once a month',de:'1× pro Monat',fr:'1× par mois',es:'1 vez al mes',it:'1 volta al mese',ja:'月1回',zh:'每月1次'})}</small></button>`}<button class="btn btn-green" data-iap="${id}">${tlOf(id,fb)}</button></div></div>`;
   return `<div class="enshop ${u?'on':''}"><span class="enst">${u?L('AKTİF','ACTIVE'):L('YENİ','NEW')}</span><div class="enhd"><div class="enic"><img class="enimg" src="mk/en_icon.webp" alt=""></div><div class="ent"><b>${L('Sınırsız Savaş Enerjisi','Unlimited Battle Energy')}</b><small>${u?`${L('Bitmesine','Ends in')} <i data-enleft>${hms(st().u-now())}</i>`:L('Süre boyunca sınırsız maç · galibiyetlerde <b class="enbon">+%10 altın</b>','Unlimited matches · <b class="enbon">+10% gold</b> on wins')}</small><span data-enchip="ng"></span></div></div>
-    ${row(L('Günlük · 24 saat','Daily · 24 hours'),L('Alındığı andan itibaren sınırsız maç','Unlimited matches from purchase'),PRICE,PD,'$0.99',cg,false)}
-    ${row(L('Haftalık · 7 gün','Weekly · 7 days'),L(`Günlüğe göre %${WOFF} ucuz`,`${WOFF}% cheaper than daily`),WPRICE,PW,'$3.99',cw,true)}</div>`}
+    ${row(L('Haftalık · 7 gün','Weekly · 7 days'),LX({tr:'7 günü yaklaşık 4 günlük fiyatına',en:'7 days for about the price of 4',de:'7 Tage für ca. den Preis von 4',fr:'7 jours pour le prix d’environ 4',es:'7 días por el precio de unos 4',it:'7 giorni al prezzo di circa 4',ja:'約4日分の価格で7日間',zh:'約4天的價格享7天'}),WPRICE,PW,'$3.99',cw,true)}
+    ${row(L('Günlük · 24 saat','Daily · 24 hours'),L('Alındığı andan itibaren sınırsız maç','Unlimited matches from purchase'),PRICE,PD,'$0.99',cg,false)}</div>`}
 setInterval(()=>{const el=document.querySelector('[data-enleft]');if(el)el.textContent=hms((st()||{u:0}).u-now())},1000);
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-eng]');if(!g||g.disabled)return;e.stopPropagation();
-  const w=g.dataset.eng==='w',pr=w?WPRICE:PRICE;if((S.gold|0)<pr){ev('en_need_gold',{w:w?1:0});{const pw=document.getElementById('enPw');if(pw)pw.hidden=true}{const f=document.getElementById('sgFight');if(f)f.hidden=true}try{tab='shop';window.shopTab='gold';try{shopTab='gold'}catch(_){}render();toast(L(`${fmt(pr-(S.gold|0))} altın daha gerekiyor`,`You need ${fmt(pr-(S.gold|0))} more gold`))}catch(x){}return}S.gold-=pr;activate(w?'shop_gold_w':'shop_gold_d',w?7*DAY:DAY);{const pw=document.getElementById('enPw');if(pw)pw.hidden=true}done(w);try{render()}catch(x){}},true);
+  const w=g.dataset.eng==='w',pr=w?WPRICE:PRICE;if(gmUsed(w)){try{toast(gmTxt())}catch(x){}return}if((S.gold|0)<pr){ev('en_need_gold',{w:w?1:0});{const pw=document.getElementById('enPw');if(pw)pw.hidden=true}{const f=document.getElementById('sgFight');if(f)f.hidden=true}try{tab='shop';window.shopTab='gold';try{shopTab='gold'}catch(_){}render();toast(L(`${fmt(pr-(S.gold|0))} altın daha gerekiyor`,`You need ${fmt(pr-(S.gold|0))} more gold`))}catch(x){}return}S.gold-=pr;S.enGM=S.enGM||{};S.enGM[w?'w':'d']=MK();ev('en_gold_buy',{w:w?1:0});activate(w?'shop_gold_w':'shop_gold_d',w?7*DAY:DAY);{const pw=document.getElementById('enPw');if(pw)pw.hidden=true}done(w);try{render()}catch(x){}},true);
 function shopItems(){const u=unl(),loc=typeof LANG!=='undefined'&&LANG!=='tr'?'en-US':'tr-TR';
   const it=(w)=>{const g=w?WPRICE:PRICE,id=w?PW:PD,can=(S.gold|0)>=g;
     return `<div class="shopit enit ${w?'wk':''} ${u?'on':''}"><div class="enii"><img src="mk/en_icon.webp" alt=""><span class="enid"><b>${w?7:24}</b>${w?L('GÜN','DAYS'):L('SAAT','HRS')}</span>${w?`<span class="enib">%${WOFF} ${L('UCUZ','OFF')}</span>`:''}</div>
     <span class="stx"><b>${L('Sınırsız Enerji','Unlimited Energy')}</b><small class="odds">${u?`<i style="--rc:#9fd88a">${L('Aktif','Active')} · <span data-enleft>${hms(st().u-now())}</span></i>`:`<i>${w?L('7 gün sınırsız maç','7 days of matches'):L('24 saat sınırsız maç','24h of matches')}</i>`}</small></span>
-    <button class="btn ${can?'btn-gold':'btn-dark'} sbuy" data-eng="${w?'w':'d'}">${IC('coin')}<span>${g.toLocaleString(loc)}</span></button>
+    ${gmUsed(w)?`<button class="btn btn-dark sbuy engmu" disabled><small>${gmShort()}</small></button>`:`<button class="btn ${can?'btn-gold':'btn-dark'} sbuy" data-eng="${w?'w':'d'}">${IC('coin')}<span>${g.toLocaleString(loc)}</span><small class="engm1">${LX({tr:'ayda 1',en:'1/month',de:'1/Monat',fr:'1/mois',es:'1/mes',it:'1/mese',ja:'月1',zh:'每月1'})}</small></button>`}
     <button class="btn btn-green sbuy enitl" data-iap="${id}">${tlOf(id,w?'$3.99':'$0.99')}</button></div>`};
-  return `<div class="enshdr"><img src="mk/en_icon.webp" alt=""><b>${L('Sınırsız Enerji','Unlimited Energy')}</b><small>${L('Beklemeden savaş · galibiyetlerde +%10 altın','No waiting · +10% gold on wins')}</small></div>`+it(false)+it(true)}
+  return `<div class="enshdr"><img src="mk/en_icon.webp" alt=""><b>${L('Sınırsız Enerji','Unlimited Energy')}</b><small>${L('Beklemeden savaş · galibiyetlerde +%10 altın','No waiting · +10% gold on wins')}</small></div>`+it(true)+it(false)}
 try{if(typeof liveRefillHTML==='function'){liveRefillHTML=function(){return shopItems()}}}catch(e){}
 
 /* ---------- 1v1: ödüllü maç başlarken 1 hak ---------- */
@@ -18856,5 +18869,59 @@ setInterval(()=>{try{if(typeof S==='undefined'||!S||typeof tab==='undefined')ret
   if(window.SGtutBusy&&SGtutBusy())return;if((S.wins|0)+(S.losses|0)>=8){S.tabHint[tab]=1;return}/* eski oyuncular görmez */
   if([...document.querySelectorAll('.overlay,#sgOffer,#enPw,#sgFight,#fdOv,#gpOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length))return;
   S.tabHint[tab]=1;try{save()}catch(e){}show(tab)}catch(e){}},700);
+})();
+</script><script>/* 1.2.5b: Starter Pack 72 saat, vitrin aşaması, Savaşçı Paketi, 4. gün bilgisi, günaydın enerjisi */
+(function(){
+const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
+const H72=72*36e5;
+const iapOK=()=>{try{return !!(window.SGIAP&&SGIAP.byId&&(!SGIAP.on||SGIAP.on()))}catch(e){return false}};
+function t0(){try{if(!S.stT0){S.stT0=Date.now();save()}return S.stT0}catch(e){return Date.now()}}
+window.SGStarter={
+  open(){try{return !S.iapStarter&&(Date.now()-t0())<H72}catch(e){return false}},
+  left(){try{return Math.max(0,H72-(Date.now()-t0()))}catch(e){return 0}},
+  txt(){const ms=this.left(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+};
+setInterval(()=>{try{const t=SGStarter.txt();document.querySelectorAll('[data-stleft]').forEach(e=>e.textContent=t)}catch(e){}},1000);
+/* elementli tam set (4 parça) sahibi mi */
+function hasElem(){try{const c=impC();return ['f','p','l'].some(k=>(c[k]||[]).length>=4)}catch(e){return false}}
+function hasLight(){try{return (impC().l||[]).length>=4}catch(e){return false}}
+window.SGWarrior={ok(){try{return !!S.iapStarter&&!S.iapWarrior&&!hasLight()&&iapOK()&&SGIAP.byId('sg_warrior_pack')}catch(e){return false}}};
+const ageD=()=>{try{const t=S.enNew;return t?(Date.now()-t)/864e5:99}catch(e){return 99}};
+/* vitrin: ilk kart oyuncunun aşamasına göre */
+window.SGStage=function(a){try{
+  const mv=k=>{const i=a.findIndex(x=>x.k===k);if(i>0){const [x]=a.splice(i,1);a.unshift(x)}return i>=0};
+  if(SGWarrior.ok()&&!a.some(x=>x.k==='warrior'))a.splice(Math.min(1,a.length),0,{k:'warrior',id:'sg_warrior_pack'});
+  const unl=window.SGEn&&SGEn.unl&&SGEn.unl();
+  if(a.some(x=>x.k==='starter')){mv('starter');return a}
+  if((S.lvl|0)>=15&&!hasElem()){if(!mv('warrior'))mv('elem');return a}
+  if(hasElem()){mv('xfb5');return a}
+  if(ageD()>=3&&!unl){mv('enpk');return a}
+}catch(e){}return a};
+/* ekranda başka pencere yokken çalıştır */
+function calm(){try{const m=document.getElementById('menu');if(!m||m.hidden)return false;if(window.SGtutBusy&&SGtutBusy())return false;if((S.tut|0)<9)return false;
+  return ![...document.querySelectorAll('.overlay,#sgOffer,#enPw,#sgFight,#fdOv,#gpOv,#wnOv,#d4Ov,.t12')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}catch(e){return false}}
+const css=document.createElement('style');css.textContent=`
+#enPw .enfree{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:6px 0 10px;padding:10px 12px;font-size:16px}
+#enPw .enfree small{font-size:11.5px;opacity:.85;font-weight:600;letter-spacing:0}
+.engmu{opacity:1!important;pointer-events:none;white-space:normal!important;line-height:1.15;max-width:150px}.engmu small{font-size:10.5px;color:#e8dcc8}
+.engm1{display:block;font-size:9.5px;opacity:.8;font-weight:600;margin-top:1px}
+.sgsl .sgcd{position:absolute;right:10px;top:10px;background:rgba(20,8,2,.82);color:#ffd77a;border:1.5px solid #f0b43a;border-radius:10px;padding:3px 8px;font:800 12px/1.1 var(--body,sans-serif);z-index:3}
+.gp-st .stcd{display:inline-block;margin-left:6px;color:#ffd77a;font-weight:800}
+#d4Ov{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);padding:calc(var(--safeT,0px) + 16px) 18px calc(var(--safeB,0px) + 16px)}
+#d4Ov .d4c{width:min(360px,92vw);background:linear-gradient(#3a2414,#22140a);border:3px solid #c8962e;border-radius:20px;padding:18px 18px 16px;text-align:center;color:#f3e6cf;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#d4Ov img{width:72px;height:72px;object-fit:contain}#d4Ov h3{margin:6px 0 8px;font:900 22px var(--title,serif);color:#ffd77a}#d4Ov p{margin:0 0 6px;font:500 14.5px/1.4 var(--body,sans-serif)}#d4Ov .btn{width:100%;margin-top:10px}`;
+document.head.appendChild(css);
+/* 4. gün bilgisi: acemilik dönemi bitti */
+function d4(){try{if(S.d4c)return;const a=ageD();if(a<3||a>=8||!S.enNew)return;if(!calm())return;S.d4c=1;save();
+  const o=document.createElement('div');o.id='d4Ov';o.innerHTML=`<div class="d4c"><img src="mk/en_icon.webp" alt=""><h3>${LX({tr:'Acemilik dönemin bitti!',en:'Rookie period complete!',de:'Anfängerzeit vorbei!',fr:'Période de recrue terminée !',es:'¡Fin del periodo de novato!',it:'Periodo da recluta finito!',ja:'ルーキー期間終了！',zh:'新手期結束！'})}</h3>
+  <p>${LX({tr:'Enerjin artık <b>45 dakikada 1</b> doluyor, 8. günden sonra saatte 1.',en:'Energy now refills <b>every 45 min</b>, and every hour from day 8.',de:'Energie lädt jetzt <b>alle 45 Min.</b>, ab Tag 8 stündlich.',fr:'L’énergie se recharge <b>toutes les 45 min</b>, puis chaque heure dès le jour 8.',es:'La energía se recarga <b>cada 45 min</b>, y cada hora desde el día 8.',it:'L’energia si ricarica <b>ogni 45 min</b>, e ogni ora dal giorno 8.',ja:'エネルギーは<b>45分ごと</b>に回復、8日目からは1時間ごと。',zh:'能量現在<b>每45分鐘</b>回復1點，第8天起每小時1點。'})}</p>
+  <p>${LX({tr:'Günlük giriş, günün ilk zaferi, görevler ve çark enerji vermeye devam ediyor. Enerjin bitse de pratik maçlar ücretsiz.',en:'Daily login, first win of the day, quests and the wheel keep giving energy. Practice matches are always free.',de:'Login, erster Sieg des Tages, Quests und Glücksrad geben weiter Energie. Übungsmatches sind immer gratis.',fr:'Connexion, première victoire du jour, quêtes et roue donnent toujours de l’énergie. Les matchs d’entraînement restent gratuits.',es:'El inicio diario, la primera victoria, las misiones y la ruleta siguen dando energía. La práctica siempre es gratis.',it:'Accesso, prima vittoria del giorno, missioni e ruota danno ancora energia. Gli allenamenti sono sempre gratis.',ja:'ログイン、その日の初勝利、クエスト、ルーレットでエネルギーがもらえます。練習試合はいつでも無料。',zh:'每日登入、當日首勝、任務和轉盤會繼續給能量。練習賽永遠免費。'})}</p>
+  <button class="btn btn-gold" data-d4>${LX({tr:'Anladım',en:'Got it',de:'Verstanden',fr:'Compris',es:'Entendido',it:'Capito',ja:'OK',zh:'知道了'})}</button></div>`;
+  document.body.appendChild(o);o.querySelector('[data-d4]').onclick=()=>o.remove();try{window.SGAn&&SGAn.ev('en_d4card',{})}catch(e){}}catch(e){}}
+/* sabah ilk girişte +2 enerji (05:00–12:00, günde bir) */
+function morning(){try{const d=new Date(),h=d.getHours(),k=d.toDateString();if(h<5||h>=12)return;if(S.gmDay===k)return;if(S.enGift==='new'||!S.char)return;if(!calm())return;
+  if(S.gmDay==null&&(S.wins|0)+(S.losses|0)<1){S.gmDay=k;save();return}
+  S.gmDay=k;save();window.SGEn&&SGEn.addGift(2,'morning');setTimeout(()=>{try{toast(LX({tr:'☀️ Günaydın! +2 savaş enerjisi',en:'☀️ Good morning! +2 battle energy',de:'☀️ Guten Morgen! +2 Kampfenergie',fr:'☀️ Bonjour ! +2 énergie de combat',es:'☀️ ¡Buenos días! +2 de energía',it:'☀️ Buongiorno! +2 energia',ja:'☀️ おはよう！バトルエネルギー+2',zh:'☀️ 早安！+2 戰鬥能量'}))}catch(e){}},400)}catch(e){}}
+setInterval(()=>{d4();morning()},2500);
 })();
 </script></body></html>
