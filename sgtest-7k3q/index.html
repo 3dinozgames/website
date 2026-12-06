@@ -18354,10 +18354,10 @@ function giftTick(){try{if(typeof S==='undefined'||!S)return;
   if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;
   const o=ov('enGift');o.className='engift';o.hidden=false;requestAnimationFrame(()=>{try{fitOv()}catch(e){}});
   if(NEW){o.innerHTML=`<div class="engc"><span class="engt">${L('HOŞ GELDİN!','WELCOME!')}</span><div class="engi"><img class="engimg" src="mk/en_icon.webp" alt=""></div>
-    <h2>${L('10 Savaş Enerjisi Bizden','10 Battle Energy On Us')}</h2>
-    <p>${L('Arenaya hoş geldin! <b>${ECF.welcome} savaş enerjisi</b> hediyemiz. Önce hediye enerjin harcanır, kendi 5 enerjin dolu kalır.','Welcome to the arena! <b>${ECF.welcome} battle energy</b> as a gift. Your gift energy is used first, so your own 5 stay full.')}</p>
+    <h2>${L(ECF.welcome+' Savaş Enerjisi Bizden',ECF.welcome+' Battle Energy On Us')}</h2>
+    <p>${L('Arenaya hoş geldin! <b>'+ECF.welcome+' savaş enerjisi</b> hediyemiz. Önce hediye enerjin harcanır, kendi 5 enerjin dolu kalır.','Welcome to the arena! <b>'+ECF.welcome+' battle energy</b> as a gift. Your gift energy is used first, so your own 5 stay full.')}</p>
     <div class="engs">🎁 <b>+${ECF.welcome}</b> ${L('enerji','energy')}</div>
-    <p class="engn">${L('Ödüllü maçlar savaş enerjisi harcar. İlk 3 gün her 30 dakikada 1 enerji dolar. Pratik ligler ücretsiz.','Rewarded matches use battle energy. For your first 3 days 1 refills every 30 minutes. Practice leagues are free.')}</p>
+    <p class="engn">${L('Ödüllü maçlar savaş enerjisi harcar. İlk '+ECF.nd1+' gün her '+ECF.rg1+' dakikada 1 enerji dolar. Pratik ligler ücretsiz.','Rewarded matches use battle energy. For your first '+ECF.nd1+' days 1 refills every '+ECF.rg1+' minutes. Practice leagues are free.')}</p>
     <button class="btn btn-gold" data-gok>${L('Harika!','Awesome!')}</button></div>`;
     o.querySelector('[data-gok]').onclick=()=>{S.enGift='gotN';try{save()}catch(e){}o.hidden=true};ev('en_welcome_show');return}
   o.innerHTML=`<div class="engc"><span class="engt">${L('HEDİYE!','A GIFT!')}</span><div class="engi"><img class="engimg" src="mk/en_icon.webp" alt=""></div>
