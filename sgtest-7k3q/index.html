@@ -18928,13 +18928,15 @@ setInterval(()=>{d4();morning()},2500);
 (function(){
 const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
 const MAXN=5,MIN_AWAY=10*60e3;
-let AW0=null,ready=false,done=false,pend=null;
+let AW0=null,ready=false,done=false,pend=null,started=false;
+/* yalnızca açılış ekranındaki Başlat butonuna basıldıktan sonra */
+document.addEventListener('click',e=>{try{if(e.target.closest&&e.target.closest('#startBtn'))started=true}catch(x){}},true);
 const depot=()=>{try{return SGEn.count()-SGEn.bonus()}catch(e){return null}};
 const snap=()=>{try{if(typeof S==='undefined'||!S||!window.SGEn)return;const n=depot();if(n==null)return;S.enAw={n,at:Date.now()}}catch(e){}};
 function evalAway(prev){try{if(!prev||!(prev.at>0))return null;const away=Date.now()-prev.at;if(away<MIN_AWAY)return null;
   if(SGEn.unl())return null;const n=depot();if(n==null)return null;const g=n-(prev.n|0);if(g<1)return null;
   return {g,n,away,b:SGEn.bonus()}}catch(e){return null}}
-function calm(){try{if(document.getElementById('splash')||document.getElementById('sgBoot'))return false;const m=document.getElementById('menu');if(!m||m.hidden)return false;if(typeof tab!=='undefined'&&tab!=='hero')return false;
+function calm(){try{if(!started)return false;if(document.getElementById('splash')||document.getElementById('sgBoot'))return false;const m=document.getElementById('menu');if(!m||m.hidden)return false;if(typeof tab!=='undefined'&&tab!=='hero')return false;
   if(window.SGtutBusy&&SGtutBusy())return false;if((S.tut|0)<9||!S.char||S.enGift==='new')return false;
   return ![...document.querySelectorAll('.overlay,#sgOffer,#enPw,#sgFight,#fdOv,#gpOv,#wnOv,#d4Ov,#awOv,.t12,#chestOv,#langOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}catch(e){return false}}
 const awTxt=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60);
@@ -18986,7 +18988,7 @@ setInterval(()=>{try{init();if(!ready)return;
 setInterval(()=>{try{if(ready&&done&&!document.hidden){snap();save()}}catch(e){}},20000);
 document.addEventListener('visibilitychange',()=>{try{if(!ready)return;
   if(document.hidden){if(done){snap();save()}return}
-  if(done){const r=evalAway(S.enAw);if(r){pend=r;done=false}}}catch(e){}});
+  }catch(e){}});
 window.addEventListener('pagehide',()=>{try{if(ready&&done){snap();save()}}catch(e){}});
 window.SGAway={_show:show};
 })();
