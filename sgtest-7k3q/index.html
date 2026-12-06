@@ -11735,7 +11735,7 @@ function show(){
   const cell=(r,i)=>{const k=i+1,s=d.miss.includes(k)&&k<today?'miss':k<today||(k===today&&!can)?'got':k===today?'now':'next';
     const chk=s==='got'?'<span class="chk">✓</span>':s==='miss'?'<span class="chk xx">✕</span>':'';
     const v=r.e?'<img class="deni" src="mk/en_icon.webp" alt="">':r.c!=null?miniChest(r.c):ico('coin'),n=r.e?`<div class="dn den2">+${r.e}</div>`:r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
-    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.e?'':r.big===2?'<i class="den">⚡∞</i>':r.big?`<i class="den">∞${en()?'1h':'1sa'}</i>`:'<i class="den">⚡2</i>'}${chk}</div>`};
+    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.e?'':r.big===2?'<i class="den">⚡∞</i>':r.big?`<i class="den">∞${en()?'30m':'30dk'}</i>`:'<i class="den">⚡2</i>'}${chk}</div>`};
   const nb=REW.map((r,i)=>[r,i+1]).find(([r,k])=>r.big&&k>=today)||[REW[ND-1],ND],[br,bk]=nb,lft=bk-today;
   const bigTxt=br.c===5?(en()?'Gold Chest + 24 hours of unlimited energy!':'Altın Sandık + 24 saat sınırsız enerji!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
   ov.hidden=false;ov.innerHTML=`<div class="card daily d30"><button class="dx" id="dlyX" aria-label="${en()?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:28px">${en()?'Daily Rewards':'Günlük Ödüller'}</h2>
@@ -11760,7 +11760,7 @@ function claim(k){
   const cellEl=document.querySelector(`.dc[data-d="${k}"]`);if(cellEl){cellEl.classList.remove('now');cellEl.classList.add('got','pop');cellEl.insertAdjacentHTML('beforeend','<span class="chk">✓</span>')}
   const b=$('dlyGo');if(b){b.disabled=true}
   try{snd(660,.08,'triangle');setTimeout(()=>snd(880,.12,'triangle'),90)}catch(e){}
-  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big===1?0:r.big?5:2);if(ne)SGEn.addGift(ne,'daily');if(r.big===1&&!r.e){try{SGEn.activate('daily_1h',36e5);setTimeout(()=>{try{toast(en()?'⚡ 1 hour of unlimited energy!':'⚡ 1 saat sınırsız enerji!')}catch(e){}},1300)}catch(e){}}if(r.big===2){try{SGEn.activate('daily30',24*36e5);setTimeout(()=>{try{toast(en()?'⚡ 24 hours of unlimited energy!':'⚡ 24 saat sınırsız enerji!')}catch(e){}},2600)}catch(e){}}if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
+  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big===1?0:r.big?5:2);if(ne)SGEn.addGift(ne,'daily');if(r.big===1&&!r.e){try{SGEn.activate('daily_30m',18e5);setTimeout(()=>{try{toast(en()?'⚡ 30 minutes of unlimited energy!':'⚡ 30 dakika sınırsız enerji!')}catch(e){}},1300)}catch(e){}}if(r.big===2){try{SGEn.activate('daily30',24*36e5);setTimeout(()=>{try{toast(en()?'⚡ 24 hours of unlimited energy!':'⚡ 24 saat sınırsız enerji!')}catch(e){}},2600)}catch(e){}}if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
   if(r.e&&!r.g&&r.c==null){save();setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},900);return}
   if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast((en()?'+':'+')+fmt(r.g)+(en()?' gold':' altın'))}catch(e){}if(r.c==null){setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},700);return}}
   /* sandık: mevcut sandık açma ekranı; başka sandık bekliyorsa sıraya girer */
@@ -13157,7 +13157,7 @@ const CHN=c=>[L('Sıradan Sandık','Common Chest'),L('Nadir Sandık','Rare Chest
 const CHC=['#c9d2da','#4a94ff','#b36af5','#ffab2e'];
 const fmtN=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
 const EIM=new Image();EIM.onload=()=>{try{draw()}catch(e){}};EIM.src='mk/en_icon.webp';
-const prName=p=>p.k==='e'?(p.u?L('1 saat sınırsız enerji','1 hour unlimited energy'):`${p.v} ${L('savaş enerjisi','battle energy')}`):p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
+const prName=p=>p.k==='e'?(p.u?L('30 dk sınırsız enerji','30 min unlimited energy'):`${p.v} ${L('savaş enerjisi','battle energy')}`):p.k==='g'?`${fmtN(p.v)} ${L('altın','gold')}`:p.k==='t'?`${p.v} ${L('kupa','trophies')}`:CHN(p.v);
 const dkey=()=>new Date(SGClock.now()+3*36e5).toISOString().slice(0,10);
 const st=()=>{if(!S.wq||typeof S.wq!=='object'||S.wq.d!==dkey())S.wq={d:dkey(),m:0,u:0};return S.wq};
 const earned=()=>STEPS.filter(x=>st().m>=x).length;
@@ -13219,7 +13219,7 @@ function draw(){
       g.beginPath();g.arc(0,-R*.57,R*.17,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.17);gl.addColorStop(0,'rgba(255,240,200,.45)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fill();
       if(im.complete&&im.naturalWidth)g.drawImage(im,-w/2,-R*.57-h/2,w,h)}
     else if(p.k==='g'){const im=wim(p.v>=5000?'coin3':p.v>=2500?'coin2':'coin1'),z=R*(p.v>=5000?.34:p.v>=2500?.32:.3);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);coins(g,R*.27);g.restore()}label(g,p.v>=1000?(p.v/1000)+'K':String(p.v),-R*.81,Math.round(R*.13))}
-    else if(p.k==='e'){const z=R*(p.v>=3?.34:.3);if(EIM.complete&&EIM.naturalWidth)g.drawImage(EIM,-z/2,-R*.56-z/2,z,z);label(g,p.u?L('∞1sa','∞1h'):'+'+p.v,-R*.81,Math.round(R*.13),'#ffe27a')}
+    else if(p.k==='e'){const z=R*(p.v>=3?.34:.3);if(EIM.complete&&EIM.naturalWidth)g.drawImage(EIM,-z/2,-R*.56-z/2,z,z);label(g,p.u?L('∞30dk','∞30m'):'+'+p.v,-R*.81,Math.round(R*.13),'#ffe27a')}
     else{const im=wim(p.v>=100?'tro2':'tro1'),z=R*(p.v>=100?.34:.31);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.56-z/2,z,z);else{g.save();g.translate(0,-R*.52);trophy(g,R*.3);g.restore()}label(g,'+'+p.v,-R*.81,Math.round(R*.12),'#ffe08a')}
     g.restore()});
   /* altın ayraçlar + çiviler */
@@ -13282,7 +13282,7 @@ async function done(p){
   try{if(window.SGSfx&&SGSfx.ok){SGSfx.play(p.k==='c'&&p.v>=2?'reveal_epic':'reveal',{gap:0});setTimeout(()=>SGSfx.play('crowd_cheer',{v:.6,gap:0}),250)}else{snd(660,.1,'triangle',.06);setTimeout(()=>snd(990,.18,'triangle',.06),120)}buzz&&buzz(40)}catch(e){}
   const r=$('whRes');if(r){r.innerHTML=`<div class="whwin">${L('Kazandın','You won')}: <b>${prName(p)}</b></div>`}
   if(p.k==='g'){S.gold=(S.gold|0)+p.v;save()}
-  else if(p.k==='e'){try{if(p.u)window.SGEn&&SGEn.activate('wheel_1h',36e5);else window.SGEn&&SGEn.addGift(p.v,'wheel')}catch(e){}}
+  else if(p.k==='e'){try{if(p.u)window.SGEn&&SGEn.activate('wheel_30m',18e5);else window.SGEn&&SGEn.addGift(p.v,'wheel')}catch(e){}}
   else if(p.k==='t'){await addTrophies(p.v)}
   spinning=false;
   const ov=$('whOv');const x=$('whX');if(x)x.style.visibility='';
@@ -18923,5 +18923,71 @@ function morning(){try{const d=new Date(),h=d.getHours(),k=d.toDateString();if(h
   if(S.gmDay==null&&(S.wins|0)+(S.losses|0)<1){S.gmDay=k;save();return}
   S.gmDay=k;save();window.SGEn&&SGEn.addGift(2,'morning');setTimeout(()=>{try{toast(LX({tr:'☀️ Günaydın! +2 savaş enerjisi',en:'☀️ Good morning! +2 battle energy',de:'☀️ Guten Morgen! +2 Kampfenergie',fr:'☀️ Bonjour ! +2 énergie de combat',es:'☀️ ¡Buenos días! +2 de energía',it:'☀️ Buongiorno! +2 energia',ja:'☀️ おはよう！バトルエネルギー+2',zh:'☀️ 早安！+2 戰鬥能量'}))}catch(e){}},400)}catch(e){}}
 setInterval(()=>{d4();morning()},2500);
+})();
+</script><script>/* 1.2.5d: "Sen yokken enerji doldu" penceresi — Başlat'tan sonra Gladyatör ekranında, bir kez */
+(function(){
+const LX=o=>{const l=(typeof LANG!=='undefined'&&LANG)||'en';return o[l]||o.en};
+const MAXN=5,MIN_AWAY=10*60e3;
+let AW0=null,ready=false,done=false,pend=null;
+const depot=()=>{try{return SGEn.count()-SGEn.bonus()}catch(e){return null}};
+const snap=()=>{try{if(typeof S==='undefined'||!S||!window.SGEn)return;const n=depot();if(n==null)return;S.enAw={n,at:Date.now()}}catch(e){}};
+function evalAway(prev){try{if(!prev||!(prev.at>0))return null;const away=Date.now()-prev.at;if(away<MIN_AWAY)return null;
+  if(SGEn.unl())return null;const n=depot();if(n==null)return null;const g=n-(prev.n|0);if(g<1)return null;
+  return {g,n,away,b:SGEn.bonus()}}catch(e){return null}}
+function calm(){try{if(document.getElementById('splash')||document.getElementById('sgBoot'))return false;const m=document.getElementById('menu');if(!m||m.hidden)return false;if(typeof tab!=='undefined'&&tab!=='hero')return false;
+  if(window.SGtutBusy&&SGtutBusy())return false;if((S.tut|0)<9||!S.char||S.enGift==='new')return false;
+  return ![...document.querySelectorAll('.overlay,#sgOffer,#enPw,#sgFight,#fdOv,#gpOv,#wnOv,#d4Ov,#awOv,.t12,#chestOv,#langOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}catch(e){return false}}
+const awTxt=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60);
+  if(h>=24){const d=Math.floor(h/24);return LX({tr:`${d} gün`,en:`${d} day${d>1?'s':''}`,de:`${d} Tag${d>1?'e':''}`,fr:`${d} jour${d>1?'s':''}`,es:`${d} día${d>1?'s':''}`,it:`${d} giorn${d>1?'i':'o'}`,ja:`${d}日`,zh:`${d} 天`})}
+  if(h>=1)return LX({tr:`${h} saat`,en:`${h} h`,de:`${h} Std.`,fr:`${h} h`,es:`${h} h`,it:`${h} ore`,ja:`${h}時間`,zh:`${h} 小時`});
+  return LX({tr:`${m} dakika`,en:`${m} min`,de:`${m} Min.`,fr:`${m} min`,es:`${m} min`,it:`${m} min`,ja:`${m}分`,zh:`${m} 分鐘`})};
+function show(r){const full=r.n>=MAXN;const o=document.createElement('div');o.id='awOv';
+  const pips=Array.from({length:MAXN},(_,i)=>`<i class="${i<r.n-r.g?'on':i<r.n?'on nw':''}" style="--d:${(i-(r.n-r.g))*.12}s"></i>`).join('');
+  let nx='';try{const ms=SGEn.nextIn();if(!full&&ms>0){const mm=Math.max(1,Math.ceil(ms/60e3));nx=LX({tr:`Sonraki hak <b>${mm} dk</b> içinde`,en:`Next charge in <b>${mm} min</b>`,de:`Nächste Ladung in <b>${mm} Min.</b>`,fr:`Prochaine charge dans <b>${mm} min</b>`,es:`Siguiente carga en <b>${mm} min</b>`,it:`Prossima carica tra <b>${mm} min</b>`,ja:`次の回復まで<b>${mm}分</b>`,zh:`下次恢復 <b>${mm} 分鐘</b>`})}}catch(e){}
+  o.innerHTML=`<div class="awc"><div class="awi"><img src="mk/en_icon.webp" alt=""></div>
+  <h3>${LX({tr:'Sen yokken enerji doldu!',en:'Energy refilled while you were away!',de:'Energie aufgeladen, während du weg warst!',fr:'Énergie rechargée pendant ton absence !',es:'¡Tu energía se recargó mientras no estabas!',it:'Energia ricaricata mentre eri via!',ja:'不在中にエネルギーが回復！',zh:'你不在時能量已恢復！'})}</h3>
+  <p class="awt">${LX({tr:`${awTxt(r.away)} boyunca gladyatörün dinlendi`,en:`Your gladiator rested for ${awTxt(r.away)}`,de:`Dein Gladiator hat ${awTxt(r.away)} geruht`,fr:`Ton gladiateur s’est reposé ${awTxt(r.away)}`,es:`Tu gladiador descansó ${awTxt(r.away)}`,it:`Il tuo gladiatore ha riposato ${awTxt(r.away)}`,ja:`グラディエーターは${awTxt(r.away)}休みました`,zh:`你的角鬥士休息了 ${awTxt(r.away)}`})}</p>
+  <div class="awg">+${r.g}<small>${LX({tr:'savaş hakkı',en:'battle charge'+(r.g>1?'s':''),de:'Kampfladung'+(r.g>1?'en':''),fr:'charge'+(r.g>1?'s':'')+' de combat',es:'carga'+(r.g>1?'s':'')+' de combate',it:'caric'+(r.g>1?'he':'a')+' di battaglia',ja:'バトル回数',zh:'次戰鬥機會'})}</small></div>
+  <div class="awbar">${pips}</div><div class="awn">${r.n}/${MAXN}</div>
+  <p class="aws">${full?LX({tr:'Deponu doldu! Dolu depo daha fazla dolmaz, hakkını kullan.',en:'Your tank is full! A full tank stops refilling — use your charges.',de:'Dein Speicher ist voll! Ein voller Speicher lädt nicht weiter.',fr:'Réserve pleine ! Elle ne se recharge plus, utilise tes charges.',es:'¡Depósito lleno! Ya no se recarga, usa tus cargas.',it:'Serbatoio pieno! Non si ricarica più, usa le cariche.',ja:'満タン！これ以上は回復しません。今のうちに戦おう。',zh:'能量已滿！滿了就不再恢復，快去戰鬥吧。'}):nx}</p>
+  ${r.b>0?`<p class="awb">🎁 ${LX({tr:`+${r.b} hediye enerjin de seni bekliyor`,en:`+${r.b} gift energy is waiting too`,de:`+${r.b} Geschenkenergie wartet auch`,fr:`+${r.b} énergie cadeau t’attend aussi`,es:`+${r.b} de energía de regalo te espera`,it:`+${r.b} energia regalo ti aspetta`,ja:`ギフトエネルギー+${r.b}も待っています`,zh:`還有 +${r.b} 禮物能量`})}</p>`:''}
+  <div class="awbt"><button class="btn btn-dark" data-awx>${LX({tr:'Sonra',en:'Later',de:'Später',fr:'Plus tard',es:'Luego',it:'Dopo',ja:'あとで',zh:'稍後'})}</button><button class="btn btn-gold" data-awgo>${LX({tr:'SAVAŞA GİR',en:'FIGHT NOW',de:'KÄMPFEN',fr:'COMBATTRE',es:'¡A LUCHAR!',it:'COMBATTI',ja:'バトルへ',zh:'立即戰鬥'})}</button></div></div>`;
+  (document.getElementById('app')||document.body).appendChild(o);
+  const cl=()=>{o.classList.add('out');setTimeout(()=>o.remove(),180)};
+  o.querySelector('[data-awx]').onclick=cl;o.onclick=e=>{if(e.target===o)cl()};
+  o.querySelector('[data-awgo]').onclick=()=>{cl();try{SGEn.open()}catch(e){}};
+  try{typeof snd==='function'&&(snd(660,.08,'triangle',.05),setTimeout(()=>snd(990,.14,'triangle',.05),90))}catch(e){}
+  try{window.SGAn&&SGAn.ev('en_away',{g:r.g,n:r.n,m:Math.round(r.away/60e3)})}catch(e){}}
+const css=document.createElement('style');css.textContent=`
+#awOv{position:fixed;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);padding:calc(var(--safeT,env(safe-area-inset-top,0px)) + 16px) 18px calc(var(--safeB,env(safe-area-inset-bottom,0px)) + 16px);animation:awf .2s ease-out}
+#awOv.out{opacity:0;transition:opacity .18s}
+@keyframes awf{from{opacity:0}}@keyframes awp{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+#awOv .awc{width:min(350px,92vw);max-height:100%;overflow:auto;background:linear-gradient(#3a2414,#22140a);border:3px solid #c8962e;border-radius:20px;padding:14px 16px 16px;text-align:center;color:#f3e6cf;box-shadow:0 12px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,150,.15);animation:awp .32s cubic-bezier(.2,.9,.3,1.2)}
+#awOv .awi{width:96px;height:96px;margin:-2px auto 0;border-radius:50%;background:radial-gradient(circle,rgba(110,255,120,.35),rgba(110,255,120,0) 68%);display:flex;align-items:center;justify-content:center}
+#awOv .awi img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(110,255,110,.55))}
+#awOv h3::before,#awOv h3::after{display:none!important}#awOv h3{margin:2px 0 4px;font:400 22px/1.15 var(--display,serif);color:#ffd77a;text-shadow:0 2px 0 #5a2a00}
+#awOv .awt{margin:0 0 8px;font:600 13.5px/1.35 var(--body,system-ui,sans-serif);color:#d8c4a3}
+#awOv .awg{font:400 44px/1 var(--display,serif);color:#7dff6a;text-shadow:0 3px 0 #1d5a12,0 0 18px rgba(110,255,90,.45)}
+#awOv .awg small{display:block;margin-top:2px;font:700 12px var(--body,system-ui,sans-serif);color:#a9e79a;text-shadow:none;text-transform:uppercase;letter-spacing:1px}
+#awOv .awbar{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+#awOv .awbar i{width:42px;height:16px;border-radius:6px;border:2px solid #1a0d05;background:#3b2a1c;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+#awOv .awbar i.on{background:linear-gradient(#b8ff8a,#4fcf3a);box-shadow:inset 0 -3px 0 rgba(0,80,0,.35)}
+#awOv .awbar i.nw{animation:awn .5s var(--d) both,awgl 1.6s calc(var(--d) + .5s) ease-in-out 2}
+@keyframes awn{from{transform:scaleX(0);opacity:.2}}@keyframes awgl{50%{box-shadow:0 0 12px #8dff6a,inset 0 -3px 0 rgba(0,80,0,.35)}}
+#awOv .awn{font:800 13px var(--body,system-ui,sans-serif);color:#cfe9c2;letter-spacing:.5px}
+#awOv .aws{margin:8px 0 0;font:600 13.5px/1.4 var(--body,system-ui,sans-serif);color:#f3e6cf}#awOv .aws b{color:#ffd77a}
+#awOv .awb{margin:6px 0 0;font:700 13px var(--body,system-ui,sans-serif);color:#ffcf6a}
+#awOv .awbt{display:flex;gap:10px;margin-top:14px}#awOv .awbt .btn{flex:1;min-height:46px}#awOv .awbt .btn-gold{flex:1.4}`;
+document.head.appendChild(css);
+function init(){if(ready)return;if(typeof S==='undefined'||!S||!window.SGEn||!S.char)return;ready=true;AW0=S.enAw?{...S.enAw}:null;pend=evalAway(AW0);if(!pend)done=true}
+setInterval(()=>{try{init();if(!ready)return;
+  if(!done){if(calm()){done=true;const r=pend;pend=null;if(r)show(r)}return}
+  if(!document.hidden)snap()}catch(e){}},1000);
+setInterval(()=>{try{if(ready&&done&&!document.hidden){snap();save()}}catch(e){}},20000);
+document.addEventListener('visibilitychange',()=>{try{if(!ready)return;
+  if(document.hidden){if(done){snap();save()}return}
+  if(done){const r=evalAway(S.enAw);if(r){pend=r;done=false}}}catch(e){}});
+window.addEventListener('pagehide',()=>{try{if(ready&&done){snap();save()}}catch(e){}});
+window.SGAway={_show:show};
 })();
 </script></body></html>
