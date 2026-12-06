@@ -19007,5 +19007,5 @@ window.SGAway={_show:show};
 </script><script>/* 1.2.5f: kayıttan rakip görünümü — ekipman + giydiği kozmetik; eski kayıtlarda en azından kask/zırh görünümü */
 window.snapLook=function(ch,snap,team){snap=snap||{};let lk=lookFrom(ch,snap.eq||{},team);
  try{const c=snap.cos;if(c&&typeof c==='object'&&Object.keys(c).length&&window.SGCosApply){const o=SGCosApply(lk,{__cos:c});if(o)return {...o,team:lk.team}}}catch(e){}
- try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?{...(o||{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}:o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
+ try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?(x.vis===(o&&o.vis)?o:{...(o&&o.slot?{slot:o.slot}:{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}):o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
  return lk};</script></body></html>
