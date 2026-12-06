@@ -11735,9 +11735,9 @@ function show(){
   const cell=(r,i)=>{const k=i+1,s=d.miss.includes(k)&&k<today?'miss':k<today||(k===today&&!can)?'got':k===today?'now':'next';
     const chk=s==='got'?'<span class="chk">✓</span>':s==='miss'?'<span class="chk xx">✕</span>':'';
     const v=r.e?'<img class="deni" src="mk/en_icon.webp" alt="">':r.c!=null?miniChest(r.c):ico('coin'),n=r.e?`<div class="dn den2">+${r.e}</div>`:r.c!=null?`<div class="dn sm">${r.g?'+'+kf(r.g):cs(r.c)}</div>`:`<div class="dn">${kf(r.g)}</div>`;
-    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.big?'<i class="den">⚡5</i>':''}${chk}</div>`};
+    return `<div class="dc ${s} ${r.big===2?'big big2':r.big?'big':''}" data-d="${k}"><div class="dd">${k}</div><div class="dv">${v}</div>${n}${r.e?'':r.big===2?'<i class="den">⚡∞</i>':`<i class="den">⚡${r.big?5:2}</i>`}${chk}</div>`};
   const nb=REW.map((r,i)=>[r,i+1]).find(([r,k])=>r.big&&k>=today)||[REW[ND-1],ND],[br,bk]=nb,lft=bk-today;
-  const bigTxt=br.c===5?(en()?'Gold Chest: a guaranteed Gold Imperial piece!':'Altın Sandık: garantili Altın İmparator parçası!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
+  const bigTxt=br.c===5?(en()?'Gold Chest + 24 hours of unlimited energy!':'Altın Sandık + 24 saat sınırsız enerji!'):br.c===4?(en()?'Silver Chest: a Silver Imperial piece!':'Gümüş Sandık: Gümüş İmparator parçası!'):(cn(br.c)+(br.g?` + ${fmt(br.g)} ${en()?'gold':'altın'}`:''));
   ov.hidden=false;ov.innerHTML=`<div class="card daily d30"><button class="dx" id="dlyX" aria-label="${en()?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:28px">${en()?'Daily Rewards':'Günlük Ödüller'}</h2>
     <p class="dsub">${en()?`30-day calendar · Day <b>${today}</b>/30`:`30 günlük takvim · <b>${today}</b>/30. gün`}</p>
     <div class="dprog"><i style="width:${Math.round((today-(can?1:0))/ND*100)}%"></i></div>
@@ -11760,7 +11760,7 @@ function claim(k){
   const cellEl=document.querySelector(`.dc[data-d="${k}"]`);if(cellEl){cellEl.classList.remove('now');cellEl.classList.add('got','pop');cellEl.insertAdjacentHTML('beforeend','<span class="chk">✓</span>')}
   const b=$('dlyGo');if(b){b.disabled=true}
   try{snd(660,.08,'triangle');setTimeout(()=>snd(880,.12,'triangle'),90)}catch(e){}
-  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big?5:0);if(ne)SGEn.addGift(ne,'daily');if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
+  try{if(window.SGEn&&SGEn.addGift){const ne=r.e||(r.big?5:2);if(ne)SGEn.addGift(ne,'daily');if(r.big===2){try{SGEn.activate('daily30',24*36e5);setTimeout(()=>{try{toast(en()?'⚡ 24 hours of unlimited energy!':'⚡ 24 saat sınırsız enerji!')}catch(e){}},2600)}catch(e){}}if(ne)setTimeout(()=>{try{toast('⚡ +'+ne+(en()?' battle energy':' savaş enerjisi'))}catch(e){}},r.g?1300:300)}}catch(e){}
   if(r.e&&!r.g&&r.c==null){save();setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},900);return}
   if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast((en()?'+':'+')+fmt(r.g)+(en()?' gold':' altın'))}catch(e){}if(r.c==null){setTimeout(()=>{$('chestOv').hidden=true;try{render()}catch(e){}},700);return}}
   /* sandık: mevcut sandık açma ekranı; başka sandık bekliyorsa sıraya girer */
@@ -12807,7 +12807,7 @@ const NOTES={
     ["🏟️","<b>Beklenen Büyük Arena geldi!</b> 4–6 gladyatör aynı anda: Herkes Tek, 2v2 ve 3v3. Lava düşen elenir. SAVAŞ'a bas, ligini ve modunu seç; boş koltuklara arkadaşını davet et.","<b>The long-awaited Grand Arena is here!</b> 4–6 gladiators at once: Free for All, 2v2 and 3v3. Fall in the lava and you are out. Tap FIGHT, pick your league and mode, and invite friends to empty seats."],
     ["🤝","<b>Canlı Arena artık Arkadaşlar sekmesinde:</b> oda kur, kodla katıl, arkadaşlarına canlı düello daveti gönder. Rakip Bul Sıralama ekranında.","<b>Live Arena now lives in Friends:</b> create a room, join with a code, invite friends to live duels. Find Opponent is on the Leaderboard."],
     ["⚡","<b>Savaş Enerjisi:</b> ödüllü maçlar 1 enerji harcar. 5 enerjin var, her saat 1 dolar. Pratik ligler ücretsiz. Yeni enerji sistemine özel hediyen: <b>24 saat sınırsız savaş!</b> Başlangıç Paketi'nde artık <b>12 saat enerji</b> de var.","<b>Battle Energy:</b> rewarded matches use 1 energy. You have 5, and 1 refills every hour. Practice leagues are free. A special gift for the new system: <b>24 hours of unlimited battles!</b> The Starter Pack now also includes <b>12 hours of energy</b>."],
-    ["🎁","<b>Ödüllerde enerji:</b> günlük giriş takvimi, Şanslı Çark, haftalık görevler ve sıralama ödüllerinde artık savaş enerjisi de var. Ödül enerjisi 5 sınırına takılmaz, birikir.","<b>Energy in rewards:</b> the daily login calendar, Lucky Wheel, weekly quests and leaderboard rewards now include battle energy. Reward energy is not capped at 5, it stacks."],
+    ["🎁","<b>Bol enerji hediyesi:</b> giriş takviminde her gün enerji (30. günde 24 saat sınırsız), günün ilk zaferine +2, haftalık görevlerde, Şanslı Çark'ta ve sıralama ödüllerinde enerji. Ödül enerjisi 5 sınırına takılmaz, birikir.","<b>Plenty of free energy:</b> energy every day in the login calendar (24h unlimited on day 30), +2 for your first win of the day, plus energy from weekly quests, the Lucky Wheel and leaderboard rewards. Reward energy is not capped at 5, it stacks."],
     ["⚔️","<b>Efsane Savaşçılar!</b> Altı yeni tam set: Samuray, İskelet Savaşçı, Anubis, Minotor, Ork Savaşçı ve Buz Devi. Her biri gladyatörünü bambaşka bir kahramana dönüştürür.","<b>Legendary Warriors!</b> Six new full sets: Samurai, Skeleton Warrior, Anubis, Minotaur, Orc Warrior and Frost Giant. Each one turns your gladiator into a new hero."],
     ["👕","<b>Görünüm setleri güçlendi:</b> bir görünüm setini giyince tüm özelliklere <b>+%2</b>; diğer set bonuslarının üstüne eklenir.","<b>Look sets now add power:</b> wearing a look set gives <b>+2%</b> to all stats, on top of other set bonuses."],
     ["✨","<b>Set efektleri:</b> kiraz çiçekleri, ruh ateşi, çöl kumu, öfke buharı, savaş korları ve kar fırtınası arenada etrafında döner.","<b>Set effects:</b> cherry blossoms, soul fire, desert sand, raging steam, war embers and a snowstorm swirl around you in the arena."],
@@ -13135,15 +13135,15 @@ const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const STEPS=[5,10,20,50,100];/* 1.0.9: 50 ve 100. maç çevirmeleri eklendi */
 /* dilimler (eşit görünür, şans ağırlıkla) */
 const PRN=[
-  {k:'g',v:500,  w:22},/* 1.1.0: çark altın ödülleri yarıya indi */
+  {k:'g',v:500,  w:18},/* 1.1.0: çark altın ödülleri yarıya indi */
   {k:'c',v:0,    w:20},
-  {k:'e',v:1,    w:12},/* 1.2.6: savaş enerjisi (en fazla 3) */
-  {k:'t',v:50,   w:10},
+  {k:'e',v:1,    w:18},/* 1.2.6: savaş enerjisi (en fazla 3) */
+  {k:'t',v:50,   w:8},
   {k:'c',v:1,    w:16},
-  {k:'g',v:2500, w:12},
+  {k:'g',v:2500, w:10},
   {k:'c',v:2,    w:8},
   {k:'t',v:100,  w:5},
-  {k:'e',v:3,    w:4},
+  {k:'e',v:3,    w:6},
   {k:'g',v:5000, w:5},
   {k:'c',v:3,    w:2}];
 /* 1.0.9: 50 ve 100 maç çevirmelerinde en değersiz 2 sandık (Sıradan, Nadir) yerine Gümüş ve Altın Sandık */
@@ -13789,14 +13789,14 @@ window.SGImp={got,show:showColl,title,decorate,aura:()=>{try{return done('g')}ca
    2) HAFTALIK GÖREVLER
    ===================================================================== */
 const POOL={
-  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:5}},
-  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:5}},
-  login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3}},
+  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:8}},
+  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:8}},
+  login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3,e:5}},
   chest:{i:'🎁',t:n=>L(`${n} sandık aç`,`Open ${n} chests`),n:10,r:{c:2}},
-  wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000,e:3}},
-  upg:{i:'🔨',t:n=>L(`${n} kez eşya geliştir`,`Upgrade items ${n} times`),n:8,r:{g:3000,e:3}},
-  duel:{i:'🗡️',t:n=>L(`${n} sıralama düellosu yap`,`Fight ${n} ranking duels`),n:5,r:{g:3500,e:3}},
-  live:{i:'📡',t:n=>L(`Live Arena'da ${n} maç oyna`,`Play ${n} Live Arena matches`),n:3,r:{g:3000,e:3}}};
+  wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000,e:5}},
+  upg:{i:'🔨',t:n=>L(`${n} kez eşya geliştir`,`Upgrade items ${n} times`),n:8,r:{g:3000,e:5}},
+  duel:{i:'🗡️',t:n=>L(`${n} sıralama düellosu yap`,`Fight ${n} ranking duels`),n:5,r:{g:3500,e:5}},
+  live:{i:'📡',t:n=>L(`Live Arena'da ${n} maç oyna`,`Play ${n} Live Arena matches`),n:3,r:{g:3000,e:5}}};
 const FIX=['play','win','login'],OPT=['chest','wheel','upg','duel','live'];
 function wkey(d=SGClock.date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)}
 function wk(){const k=wkey();let w=S.wk;if(!w||typeof w!=='object'||(w.k!==k&&SGClock.ok())){
@@ -13829,7 +13829,7 @@ function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.
 }
 /* olay kancaları */
 {const _f=window.finish;if(typeof _f==='function'){window.finish=finish=function(w,r){try{if(typeof M!=='undefined'&&M&&!M._wk&&M.phase!=='end'&&!M.tut&&r!=='quit'){M._wk=1;const win=w===M.P;
-  ev('play');if(win)ev('win',1,{ch:S.char});if(M.live&&!M.live.mm)ev('live');if(M.duel)ev('duel')}}catch(e){}return _f.apply(this,arguments)}}}
+  ev('play');if(win)ev('win',1,{ch:S.char});try{const pr=M.arena&&M.arena.practice;const dk=(typeof SGClock!=='undefined'?SGClock.date():new Date()).toDateString();if(win&&!M.fr&&!pr&&!M.tut&&S.fwDay!==dk&&window.SGEn){S.fwDay=dk;save();SGEn.addGift(2,'firstwin');setTimeout(()=>{try{toast((typeof LANG!=='undefined'&&LANG!=='tr')?'⚡ +2 energy · first win of the day!':'⚡ +2 enerji · günün ilk zaferi!')}catch(e){}},2200)}}catch(e){}if(M.live&&!M.live.mm)ev('live');if(M.duel)ev('duel')}}catch(e){}return _f.apply(this,arguments)}}}
 {const _u=window.upgradeItem;if(typeof _u==='function'){window.upgradeItem=upgradeItem=function(){const r=_u.apply(this,arguments);if(r)ev('upg');return r}}}
 /* karakter ekranı: görev çipi (sandık/çark çiplerinin yanında) */
 const QSVG='<svg viewBox="0 0 24 24" style="width:22px;height:22px"><path fill="#f3dcb0" d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="#7a4a22" d="M7 7h9v1.6H7zm0 4h9v1.6H7zm0 4h6v1.6H7z"/><circle cx="18" cy="18" r="4" fill="#ffc23a" stroke="#6a3e08"/></svg>';
