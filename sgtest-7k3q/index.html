@@ -11641,10 +11641,10 @@ const iv=setInterval(()=>{try{if(++n>600){clearInterval(iv);return}
 /* ================= GÜNLÜK GİRİŞ ÖDÜLLERİ (1.0.9: 30 günlük takvim · 1.1.0: kaçırılan günün ödülü yanar, takvim o gün kadar ilerler) =================
    Büyük günler: 7 Efsane Sandık · 14 Efsane Sandık + 5.000 altın · 20 Gümüş Sandık · 30 Altın Sandık (garantili Altın İmparator parçası) */
 (function(){
-const REW=[{g:500},{c:1},{g:1000},{e:5},{c:2},{g:2000},{c:3,big:1},
-  {g:1000},{c:1},{e:5},{c:2},{g:2500},{g:3000},{c:3,g:5000,big:1},
-  {e:10},{c:2},{g:3000},{c:3},{e:5},{c:4,big:1},{g:4500},
-  {g:2000},{c:2},{e:10},{c:3},{g:5000},{c:2},{e:10},{c:3},{c:5,big:2}];   /* c: 0 Sıradan,1 Nadir,2 Epik,3 Efsane,4 Gümüş,5 Altın */
+const REW=[{g:500},{c:1},{g:1000},{e:2},{c:2},{g:2000},{c:3,big:1},
+  {g:1000},{c:1},{e:2},{c:2},{g:2500},{g:3000},{c:3,g:5000,big:1},
+  {e:5},{c:2},{g:3000},{c:3},{e:2},{c:4,big:1},{g:4500},
+  {g:2000},{c:2},{e:5},{c:3},{g:5000},{c:2},{e:5},{c:3},{c:5,big:2}];   /* c: 0 Sıradan,1 Nadir,2 Epik,3 Efsane,4 Gümüş,5 Altın */
 const ND=REW.length;
 const en=()=>typeof LANG!=='undefined'&&LANG!=='tr';
 const pad=n=>String(n).padStart(2,'0');
@@ -13071,8 +13071,8 @@ function showWeekRewards(myRank){
   ov.innerHTML=`<div class="card sezcard wkcard"><button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>
     <h2 class="res-title" style="font-size:27px;margin:0">${L('Haftalık Sıralama','Weekly Leaderboard')}</h2>
     <div class="sezleft">${L('Hafta bitimine','Week ends in')} <b data-wkend>${left(wEndsAt()-Date.now())}</b></div>
-    <div class="seztbl">${WTIERS.map(t=>`<div class="sezr wk ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}<span class="sen">⚡10</span></span></div>`).join('')}</div>
-    <p class="seznote">${L('Haftalık puan, bu hafta kazandığın kupadır. Her Pazartesi 00:00\'da haftalık puanlar <b>sıfırlanır</b>; aylık kupaların aynen kalır. İlk 10\'a altın ve <b>10 savaş enerjisi</b> hediye gelir.','Your weekly score is the trophies you win this week. Every Monday at 00:00 weekly scores are <b>reset</b>; your monthly trophies stay. The top 10 receive gold and <b>10 battle energy</b>.')}</p>
+    <div class="seztbl">${WTIERS.map(t=>`<div class="sezr wk ${mr===t?'me':''}"><span class="sk">${t.a===t.b?(t.a<=3?`<img class="sezmd" alt="${t.a}" src="${MEDAL[t.a-1]}">`:'#'+t.a):`${t.a}–${t.b}`}</span><span class="sg">${ico('coin')}${fmtN(t.g)}<span class="sen">⚡5</span></span></div>`).join('')}</div>
+    <p class="seznote">${L('Haftalık puan, bu hafta kazandığın kupadır. Her Pazartesi 00:00\'da haftalık puanlar <b>sıfırlanır</b>; aylık kupaların aynen kalır. İlk 10\'a altın ve <b>5 savaş enerjisi</b> hediye gelir.','Your weekly score is the trophies you win this week. Every Monday at 00:00 weekly scores are <b>reset</b>; your monthly trophies stay. The top 10 receive gold and <b>5 battle energy</b>.')}</p>
     ${myRank?`<p class="sezme">${L('Bu haftaki sıran','Your rank this week')}: <b>#${myRank}</b>${mr?` · ${ico('coin')}${fmtN(mr.g)}`:` · ${L('ödül için ilk 10\'a gir','reach the top 10 for a reward')}`}</p>`:`<p class="sezme">${L('Bu hafta kupa kazan, sıralamaya gir!','Win trophies this week to get on the board!')}</p>`}
     <button class="btn btn-gold wide" id="sezOk">${L('TAMAM','OK')}</button></div>`;
   ov.hidden=false;const close=()=>{ov.hidden=true};ov.querySelector('.sgx').onclick=close;$('sezOk').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
@@ -13475,7 +13475,7 @@ function search(l){
   const cancel=()=>{clearInterval(flick);stopT();clearTimeout(rvT);try{window.SGMM&&SGMM.stop()}catch(e){}ov.hidden=true;window.__nextBot=null;try{window.SGAn&&SGAn.ev('mm_cancel',{lv:l.id})}catch(e){}};
   document.getElementById('mmX').onclick=cancel;
   /* 1.2.7: bekleme sıkıcı olmasın — ipuçları */
-  {const TIPS=[['Rakip kenara yakınken saldır: çukura düşen kaybeder!','Attack when your rival is near the edge: falling into the pit loses!'],['Yeteneklerini doğru anda kullan; bekleme süreleri var.','Use your skills at the right moment; they have cooldowns.'],['Görünüm setleri tüm özelliklere +%2 bonus verir.','Look sets give +2% to all stats.'],['Eşyalarını geliştir: 5. seviyede silahın element kazanır.','Upgrade your gear: at level 5 your weapon gains an element.'],['Günlük girişte ve çarkta savaş enerjisi kazanabilirsin.','You can win battle energy from daily login and the wheel.'],['Haftalık sıralamada ilk 10\'a gir, 10 enerji kazan!','Reach the weekly top 10 to win 10 energy!'],['Aynı element setini tamamlayınca ekstra bonus alırsın.','Complete an element set for an extra bonus.'],['Pratik liglerde enerji harcamadan antrenman yapabilirsin.','Practice leagues let you train without spending energy.']];
+  {const TIPS=[['Rakip kenara yakınken saldır: çukura düşen kaybeder!','Attack when your rival is near the edge: falling into the pit loses!'],['Yeteneklerini doğru anda kullan; bekleme süreleri var.','Use your skills at the right moment; they have cooldowns.'],['Görünüm setleri tüm özelliklere +%2 bonus verir.','Look sets give +2% to all stats.'],['Eşyalarını geliştir: 5. seviyede silahın element kazanır.','Upgrade your gear: at level 5 your weapon gains an element.'],['Günlük girişte ve çarkta savaş enerjisi kazanabilirsin.','You can win battle energy from daily login and the wheel.'],['Haftalık sıralamada ilk 10\'a gir, 5 enerji kazan!','Reach the weekly top 10 to win 5 energy!'],['Aynı element setini tamamlayınca ekstra bonus alırsın.','Complete an element set for an extra bonus.'],['Pratik liglerde enerji harcamadan antrenman yapabilirsin.','Practice leagues let you train without spending energy.']];
    let ti=Math.floor(Math.random()*TIPS.length);const tipEl=document.getElementById('mmTip');const showTip=()=>{if(!tipEl||!tipEl.isConnected)return clearInterval(tipIv);tipEl.classList.remove('in');void tipEl.offsetWidth;tipEl.innerHTML='💡 '+L(TIPS[ti][0],TIPS[ti][1]);tipEl.classList.add('in');ti=(ti+1)%TIPS.length};const tipIv=setInterval(showTip,2600);showTip()}
   try{snd(440,.05,'sine',.03)}catch(e){}
   /* 1.0.9: arama 3–6 sn sürer; bu sürede maç arka planda hazırlanır (arena, iki gladyatör, efektler, performans testi) */
@@ -13789,8 +13789,8 @@ window.SGImp={got,show:showColl,title,decorate,aura:()=>{try{return done('g')}ca
    2) HAFTALIK GÖREVLER
    ===================================================================== */
 const POOL={
-  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:8}},
-  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:8}},
+  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:5}},
+  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:5}},
   login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3,e:5}},
   chest:{i:'🎁',t:n=>L(`${n} sandık aç`,`Open ${n} chests`),n:10,r:{c:2}},
   wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000,e:5}},
