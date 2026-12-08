@@ -10438,6 +10438,7 @@ function ensureOnline(){
       if(ev==='inv'&&m.to===myId())showInvite(m);
       else if(ev==='invno'&&m.to===myId()){if(!rbMsg(ev,m))SGDeclined(m.name)}
       else if(ev==='invbusy'&&m.to===myId()){if(!rbMsg(ev,m))busyMsg(m.name)}
+      else if(ev==='invacc'&&m.to===myId()){try{rbAcc(m)}catch(e){}}
       else if(ev==='freq'&&m.to===myId()){if(window.SGMod&&SGMod.isBlocked(m.from))return;toast(esc(m.name)+' '+L('sana arkadaşlık isteği gönderdi','sent you a friend request'));snd(660,.1,'triangle',.05);loadReqs()}
       else if(ev==='facc'&&m.to===myId()){toast(esc(m.name)+' '+L('arkadaşlık isteğini kabul etti','accepted your friend request'));V.t=0;loadAll()}
     }});
@@ -10504,7 +10505,7 @@ function rbFound(opp){const o=document.getElementById('mmOv');if(!o||!o.dataset.
 async function rbStart(){if(RB.on)return;if(!signed())return toast(L('Önce giriş yap','Sign in first'));
   if(window.SGEn&&!SGEn.has()){try{SGEn.paywall('live')}catch(e){}return}
   const first=onCh?rbCands():[];
-  RB.on=true;RB.tried=new Set();RB.n=0;RB.tot=first.length;RB.cur=null;rbBar();
+  RB.on=true;RB.acc=null;RB.tried=new Set();RB.n=0;RB.tot=first.length;RB.cur=null;rbBar();
   try{window.SGAn&&SGAn.ev('rb_start',{n:first.length})}catch(e){}
   clearTimeout(RB.cap);RB.cap=setTimeout(rbBot,first.length?6000:2600+Math.random()*2400);
   if(!first.length)return;
@@ -10521,7 +10522,7 @@ function rbBot(){if(!RB.on)return;let rec=[];try{rec=JSON.parse(localStorage.get
   try{rbFound(b)}catch(e){}rbStop(false,true);
   if(old){try{C.rpc('leave_live_room',{p_code:old}).catch(()=>{})}catch(e){}}
   try{SGPool.roomRB(b.id)}catch(e){}}
-function rbNext(){clearTimeout(RB.t);if(!RB.on)return;if(!ROOM||ROOM.opp)return;
+function rbNext(){clearTimeout(RB.t);if(!RB.on||RB.acc)return;if(!ROOM||ROOM.opp)return;
   const c=rbCands();RB.tot=Math.max(RB.tot,RB.n+c.length);
   if(!c.length){return;sgAlert(L('Şu an uygun rakip bulunamadı. Biraz sonra tekrar dene ya da SAVAŞ\'a bas.','No rival available right now. Try again soon or tap FIGHT.'),L('Rakip Bul','Find Opponent'));try{window.SGAn&&SGAn.ev('rb_none',{n:RB.n})}catch(e){}return}
   const p=c[0];RB.tried.add(p.id);RB.cur=p;RB.n++;
@@ -10530,6 +10531,8 @@ function rbNext(){clearTimeout(RB.t);if(!RB.on)return;if(!ROOM||ROOM.opp)return;
 function rbStop(user,ok){const was=RB.on;RB.on=false;clearTimeout(RB.cap);clearTimeout(RB.t);clearInterval(RB.iv);RB.cur=null;rbBar();
   if(was&&!ok&&RB.own&&ROOM&&!ROOM.opp){RB.own=false;try{leaveRoom()}catch(e){}}RB.own=false}
 /* davet edilen reddetti / maçta: hemen sıradakine geç */
+/* 1.2.7: davet kabul edildi: odaya girmesi için 9 sn beklenir, bu sırada ne yeni davet gider ne de rakip havuzdan doldurulur */
+function rbAcc(m){if(!RB.on||!ROOM||ROOM.role!=='host'||ROOM.opp||ROOM.bot||(m.code&&ROOM.code!==m.code))return;clearTimeout(RB.t);clearTimeout(RB.cap);RB.acc=m.from;RB.cap=setTimeout(()=>{RB.acc=null;rbBot()},9000);try{rbBar()}catch(e){}}
 function rbMsg(ev,m){if(!RB.on||!RB.cur)return false;if(m&&m.name&&RB.cur.name&&m.name!==RB.cur.name)return false;
   if(ev==='invno'||ev==='invbusy'){setTimeout(rbNext,600);return true}return false}
 window.SGRakip={start:rbStart,stop:rbStop,state:()=>({on:RB.on,n:RB.n,cur:RB.cur&&RB.cur.name,tried:[...RB.tried]}),_dev:{on:o=>{for(const k in o)online[k]=o[k]},msg:(ev,m)=>rbMsg(ev,m),room:()=>ROOM&&{code:ROOM.code,opp:ROOM.opp},join:o=>{if(ROOM)ROOM.opp=o},sendOk:()=>{if(onCh){onCh.send=(ev,m)=>{(window.__sent=window.__sent||[]).push(ev+':'+(m&&m.to));return true}}return !!onCh}}};
@@ -10546,8 +10549,9 @@ function showInvite(m){
   ov.innerHTML=`<div class="card"><h2 class="res-title" style="font-size:26px">${L('Canlı Düello','Live Duel')}</h2>
     <p class="reason"><b>${esc(m.name)}</b> ${L('seni canlı düelloya davet ediyor!','invites you to a live duel!')}</p>
     <div class="row"><button class="btn btn-dark" id="ivNo">${L('Reddet','Decline')}</button><button class="btn btn-gold" id="ivYes">${L('KATIL','JOIN')}</button></div></div>`;
-  $('ivNo').onclick=()=>{ov.hidden=true;onCh&&onCh.send('invno',{to:m.from,name:S.name})};
-  $('ivYes').onclick=()=>{ov.hidden=true;tab='live';render();window.__lvFrG=m.fr==null?null:!!m.fr;joinRoom(m.code)};
+  const ivB=$('ivYes'),ivT=setTimeout(()=>{if(ivB&&ivB.isConnected&&!ov.hidden){ov.hidden=true;try{onCh&&onCh.send('invno',{to:m.from,name:S.name})}catch(e){}try{toast(L('Davetin süresi doldu','The invite expired'))}catch(e){}}},8000);
+  $('ivNo').onclick=()=>{clearTimeout(ivT);ov.hidden=true;onCh&&onCh.send('invno',{to:m.from,name:S.name})};
+  $('ivYes').onclick=()=>{clearTimeout(ivT);ov.hidden=true;try{onCh&&onCh.send('invacc',{to:m.from,from:myId(),name:S.name,code:m.code})}catch(e){}tab='live';render();window.__lvFrG=m.fr==null?null:!!m.fr;window.__ivJoin=m.code;joinRoom(m.code)};
   snd(660,.1,'triangle',.06);setTimeout(()=>snd(880,.14,'triangle',.06),110);buzz(30);
 }
 
@@ -10718,7 +10722,7 @@ async function createRoom(){
 }
 async function joinRoom(code){
   try{const r=await C.rpc('join_live_room',{p_code:code});enterRoom({code:r.code,role:'guest',me:r.guest,opp:r.host,left:r.left})}
-  catch(e){sgAlert(errMsg(e))}
+  catch(e){const inv=window.__ivJoin===code;window.__ivJoin=null;if(inv&&/room_not_found|room_full|not.found|full/i.test(String(e&&e.message||e)))sgAlert(L('Bu davetin süresi doldu; davet eden oyuncu başka bir rakiple eşleşti.','This invite has expired; the player was matched with someone else.'));else sgAlert(errMsg(e))}
 }
 function enterRoom(r){
   if(ROOM)ROOM.ch.leave();
@@ -17925,7 +17929,7 @@ const myId=()=>{try{return CL().session.user.id}catch(e){return window.__baTestI
 let pres={},pCh=null;
 function ensurePres(){if(pCh||!window.SGRT||!(signed()||window.__baTestId))return;
   pCh=SGRT.channel(window.__baTest?'bigarena_t':'bigarena',{key:myId(),onJoin(){track()},onPresence(p){pres=p},onMsg(ev,m){if(!m||m.to!==myId())return;
-    if(ev==='binv')gotInvite(m);else if(ev==='bno'||ev==='bbusy')lobbyNo(m)}})}
+    if(ev==='binv')gotInvite(m);else if(ev==='bno'||ev==='bbusy')lobbyNo(m);else if(ev==='bacc'){/* 1.2.7: kabul eden oyuncunun koltuğu bağlanana kadar tutulur */if(LB&&LB.host){const st=LB.seats.find(x=>x.kind==='inv'&&x.human&&x.id===m.from);if(st){const n=Date.now();st.acc=1;st.invT=n;if(st.until)st.until=Math.max(st.until,n+10000)}}}}})}
 /* 1.2.7: maçtaki oyuncu "meşgul" sayılır (önceden window.M hep boş geliyordu; maç sırasında davet açılıyordu) */
 function inMatch(){try{if(typeof M!=='undefined'&&M)return true}catch(e){}const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.hidden&&e.offsetParent!==null)};
   return !!(window.SGBA_ON||vis('game')||vis('lvCd')||vis('mmOv')||(window.SGLive&&SGLive.room))}
@@ -17998,7 +18002,7 @@ function maybeStart(){if(!LB||!LB.host||LB.started)return;if(LB.seats.every(s=>(
   startMatch(mode,builds,0,net)}}
 function setReady(){if(!LB)return;if(LB.host){LB.seats[0].ready=!LB.seats[0].ready;if(LB.seats[0].ready&&!LB.searching&&emptySeats().length)search();paintLobby();bcast();maybeStart()}
   else{LB.meReady=!LB.meReady;LB.ch.send('rdy',{id:myId(),r:LB.meReady});paintLobby()}}
-function leaveLobby(){if(!LB)return;clearInterval(LB.sIv);clearTimeout(LB.autoT);try{if(!LB.host)LB.ch.send('bye',{id:myId()});else LB.ch&&LB.ch.send('close',{})}catch(e){}try{LB.ch&&LB.ch.leave()}catch(e){}LB=null;closeLobbyUI();track()}
+function leaveLobby(){if(!LB)return;clearInterval(LB.sIv);clearTimeout(LB.autoT);const ch0=LB.ch;try{if(!LB.host)ch0.send('bye',{id:myId()});else{ch0&&ch0.send('close',{});setTimeout(()=>{try{ch0&&ch0.send('close',{})}catch(e){}},250)}}catch(e){}setTimeout(()=>{try{ch0&&ch0.leave()}catch(e){}},LB.host?700:150);LB=null;closeLobbyUI();track()}
 
 /* ---------- misafir (davet edilen) ---------- */
 function gotInvite(m){try{if(window.SGMod&&SGMod.isBlocked(m.from))return}catch(e){}
@@ -18008,10 +18012,12 @@ function gotInvite(m){try{if(window.SGMod&&SGMod.isBlocked(m.from))return}catch(
   d.innerHTML=`<div class="card bainvc"><div class="ribbon">${L('Büyük Arena Daveti','Grand Arena Invite')}</div><div class="baim"><b>${L(md.t[0],md.t[1])}</b><span>${L(md.s[0],md.s[1])}</span><div class="badots">${icons}</div></div><p class="reason"><b>${esc(m.name)}</b> ${md.teams?L('seni takımına çağırıyor!','wants you on their team!'):L('seni Büyük Arena\'ya davet ediyor!','invites you to the Grand Arena!')}</p><div class="bainvt"><i></i></div><div class="row"><button class="btn btn-dark" data-n>${L('Reddet','Decline')}</button><button class="btn btn-gold" data-y>${L('KATIL','JOIN')}</button></div></div>`;
   (document.getElementById('app')||document.body).appendChild(d);const tm=setTimeout(()=>{if(d.isConnected){d.remove();pCh&&pCh.send('bno',{to:m.from,from:myId(),name:S.name,ev:'auto'})}},12000);
   d.querySelector('[data-n]').onclick=()=>{clearTimeout(tm);d.remove();pCh&&pCh.send('bno',{to:m.from,from:myId(),name:S.name})};
-  d.querySelector('[data-y]').onclick=()=>{clearTimeout(tm);d.remove();joinLobby(m)};
+  d.querySelector('[data-y]').onclick=()=>{clearTimeout(tm);d.remove();try{pCh&&pCh.send('bacc',{to:m.from,from:myId()})}catch(e){}joinLobby(m)};
   try{snd(660,.1,'triangle',.06);setTimeout(()=>snd(880,.14,'triangle',.06),110);buzz(30)}catch(e){}}
+/* 1.2.7: oyun kurucusu ayrılınca (ya da bağlantısı kopunca) misafirler bilgilendirilip menüye döner */
+function hostGone(){if(!LB||LB.host)return;try{toast(L('Oyun kurucusu odadan ayrıldı. Oda kapandı.','The host left the room. The room was closed.'))}catch(e){}leaveLobby();try{const o=document.getElementById('sgFight');if(o)o.hidden=true}catch(e){}}
 function joinLobby(m){LB={mode:m.mode,code:m.code,host:false,seats:[],meReady:false,hostId:m.from};
-  LB.ch=SGRT.channel((window.__baTest?'bat_':'ba_')+m.code,{key:myId(),onJoin(){LB&&LB.ch.send('join',{id:myId(),name:S.name,b:myBuild()})},onMsg:guestMsg});
+  LB.ch=SGRT.channel((window.__baTest?'bat_':'ba_')+m.code,{key:myId(),onJoin(){LB&&LB.ch.send('join',{id:myId(),name:S.name,b:myBuild()})},onMsg:guestMsg,onPresence(p){if(!LB||LB.host)return;LB.pres=p;if(p[LB.hostId]&&p[LB.hostId].length){LB.hSeen=Date.now();clearTimeout(LB.hGoneT);LB.hGoneT=null}else if(LB.hSeen&&!LB.hGoneT){LB.hGoneT=setTimeout(()=>{if(LB&&!LB.host&&!(LB.pres&&LB.pres[LB.hostId]&&LB.pres[LB.hostId].length))hostGone()},5000)}}});
   LB.joinT=setTimeout(()=>{if(LB&&!LB.host&&!LB.seats.length){try{toast(L('Odaya bağlanılamadı','Could not join the room'))}catch(e){}leaveLobby()}},9000);
   paintLobby();track()}
 function guestMsg(ev,m){
@@ -18019,7 +18025,7 @@ function guestMsg(ev,m){
   if(!LB||LB.host)return;
   if(ev==='st'){LB.mode=m.mode;LB.autoAt=m.at!=null?Date.now()+m.at:null;LB.seats=m.seats.map(s=>({kind:s.id===myId()?'me':s.k,id:s.id,name:s.name,ready:s.r,ch:s.ch,rsv:s.rv?Date.now()+s.rv:0,until:s.fu?Date.now()+s.fu:0,rsvBy:s.by,fr:s.fr}));if(!LB.seats.some(s=>s.kind==='me')&&Date.now()-(LB.jt||(LB.jt=Date.now()))>6000){}paintLobby()}
   else if(ev==='full'&&m.to===myId()){try{toast(L('Oda doldu','The room is full'))}catch(e){}leaveLobby()}
-  else if(ev==='close'){try{toast(L('Oda kapandı','The room was closed'))}catch(e){}leaveLobby()}
+  else if(ev==='close'){hostGone()}
   else if(ev==='start'){const idx=m.builds.findIndex(b=>b.id===myId());if(idx<0){leaveLobby();return}const ch=LB.ch,mode=m.mode;clearTimeout(LB.joinT);closeLobbyUI();LB=null;track();startMatch(mode,m.builds,idx,guestNet(ch))}}
 
 /* ---------- maç senkronu: ev sahibi simüle eder, misafir çizer ---------- */
@@ -18242,6 +18248,8 @@ function fitModes(){const o=document.getElementById('sgFight');if(!o||o.hidden)r
 function syncBody(){const o=document.getElementById('sgFight'),tb=document.getElementById('tabbody');if(!tb)return;const on=o&&!o.hidden;tb.style.visibility=on?'hidden':'';}
 addEventListener('resize',()=>{try{place();fitModes()}catch(e){}});setInterval(()=>{try{place();syncBody()}catch(e){}},300);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.bnav .nb');if(t&&!t.closest('#sgFight')){const o=document.getElementById('sgFight');if(o&&!o.hidden)o.hidden=true}},true);
+/* 1.2.7: SAVAŞ ekranı açıkken üstteki hediye/ayar butonlarına basılınca SAVAŞ ekranı kapanır (ödül sayfası arkada kalıp donmuş görünüyordu) */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#menu .hdr button,#menu .hdr .ibtn,#rwBtn');if(t&&!t.closest('#sgFight')){const o=document.getElementById('sgFight');if(o&&!o.hidden){o.hidden=true;try{syncBody()}catch(_){}}}},true);
 function ov(id){let o=document.getElementById(id);if(!o){o=document.createElement('div');o.id=id;(document.getElementById('app')||document.body).appendChild(o)}return o}
 function open(){if(typeof S!=='undefined'&&S.tut===1){try{goFightNow()}catch(e){}return}
   try{SEL=SGLevels.sel().id}catch(e){SEL=0}MODE=S.fMode||'1v1';TEAM=S.fTeam||'t2';SHEET=false;paint(true);ev('fight_open')}
