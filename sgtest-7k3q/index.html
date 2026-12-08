@@ -302,6 +302,9 @@ body.ba-on .bnav,body.ba-on #rbBar{visibility:hidden}
 #baGame .bftp canvas{width:100%;height:100%;display:block}
 #baGame .bftp.out::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff5a4a;font:400 22px var(--display);background:rgba(0,0,0,.45)}
 #baGame .bfvs{font:400 20px var(--display);color:#ffd56b;text-shadow:0 2px 0 #3a1404}
+
+/* 1.2.7: hedef dairesi (1v1 ile aynı) */
+#baGame .batgt{position:absolute;left:0;top:0;width:20px;height:20px;box-sizing:border-box;border:2px solid rgba(255,255,255,.7);border-radius:50%;pointer-events:none;will-change:transform;display:none}
 </style></head><body>
 <script>/* 1.2.1 SES: iOS ses bağlamını (AudioContext) arka plana geçince, telefon/Siri/paylaşım ekranından sonra "askıya" alıyor ve kendiliğinden geri açmıyordu → sesler bazen hiç çıkmıyordu.
    Oyundaki tüm ses bağlamları kaydedilir; ekrana dönünce ve her dokunuşta askıdaysa yeniden açılır. */
@@ -17781,6 +17784,8 @@ function hudUpdate(){const ov=document.getElementById('baGame'),h=ov.querySelect
   const t=Math.max(0,Math.ceil(G.timer)),tm=h.querySelector('.batime');if(tm){tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;tm.classList.toggle('low',t<=10&&G.phase==='fight')}
   G.fs.forEach(f=>{const c=h.querySelector(`.bachip[data-i="${f.idx}"]`);if(!c)return;c.classList.toggle('out',!!f.gone);const b=c.querySelector('.bahb b');b.style.width=clamp(f.hp/f.maxHp*100,0,100)+'%';
     const l=G.lbl&&G.lbl[f.idx];if(l){if(f.gone){l.style.display='none'}else{const p=proj(f.x,f.y,44);l.style.display=p.vis?'':'none';l.style.transform=`translate(${Math.round(p.x)}px,${Math.round(p.y)}px) translate(-50%,-100%)`;l.querySelector('em b').style.width=clamp(f.hp/f.maxHp*100,0,100)+'%'}}});
+  /* 1.2.7: 1v1'deki gibi gidilecek noktada küçük beyaz daire (dokunma ve joystick) */
+  {const lb=h.querySelector('.balbls');let tg=lb&&lb.querySelector('.batgt');if(lb&&!tg){tg=document.createElement('div');tg.className='batgt';lb.appendChild(tg)}const mm=G.fs.find(f=>f.isMe),c=mm&&mm.ctl,q=tg&&mm&&!mm.gone&&G.phase==='fight'&&c?(c.d?{x:c.x,y:c.y}:c.t):null;if(tg){if(q){const p=proj(q.x,q.y,.5);tg.style.display=p.vis?'block':'none';tg.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-50%)`}else tg.style.display='none'}}
   const me=G.fs.find(f=>f.isMe);if(me){const sb=h.querySelector('.baskb');if(sb)sb.style.visibility=(G.phase==='fight'&&!me.gone)?'':'hidden';h.querySelectorAll('.bask').forEach((b,i)=>{const k=me.sk[i];if(!k)return;const cool=k.cdT>0;b.classList.toggle('cool',cool);const c=b.querySelector('.cdn');if(c)c.textContent=cool?Math.ceil(k.cdT):'';b.style.setProperty('--cdp',cool?(k.cdT/(SKILLS[k.id].cd||15)*100)+'%':'0%');const act=(k.id==='leap'&&me.rushT>0)||(k.id==='wall'&&me.wallT>0)||(k.id==='rage'&&me.rageT>0)||(k.id==='whirl'&&me.whirlT>0)||(k.id==='dash'&&me.buff>0);b.classList.toggle('act',act)})}
   joyTick(h,me);aimHud(h);{const sf=h.querySelector('.basafe');if(sf){const left=G.phase==='fight'&&G.fightAt?SAFE_T-(nowS()-G.fightAt):0;sf.hidden=!(left>0);if(left>0){const t=L(`🛡️ Koruma ${Math.ceil(left)} sn · lava itilemez`,`🛡️ Shield ${Math.ceil(left)}s · no lava knockouts`);if(sf.textContent!==t)sf.textContent=t}}}
   /* hasar sayıları */
