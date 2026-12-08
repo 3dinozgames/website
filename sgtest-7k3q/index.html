@@ -305,6 +305,12 @@ body.ba-on .bnav,body.ba-on #rbBar{visibility:hidden}
 
 /* 1.2.7: hedef dairesi (1v1 ile aynı) */
 #baGame .batgt{position:absolute;left:0;top:0;width:20px;height:20px;box-sizing:border-box;border:2px solid rgba(255,255,255,.7);border-radius:50%;pointer-events:none;will-change:transform;display:none}
+
+/* koltuk isimleri: herkesin adı aynı boyutta (iOS metin büyütmesi kapalı) */
+#baMenu,#baMenu *{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+#baMenu .bas.cmp .bainf span{font:400 15px/1.15 var(--display)!important;max-width:100%}
+#baMenu .bam.t1 .bas.cmp .bainf span,#baMenu .bam.t2 .bas.cmp .bainf span{font-size:14px!important}
+#baMenu .bam.t3 .bas.cmp .bainf span{font-size:13px!important}
 </style></head><body>
 <script>/* 1.2.1 SES: iOS ses bağlamını (AudioContext) arka plana geçince, telefon/Siri/paylaşım ekranından sonra "askıya" alıyor ve kendiliğinden geri açmıyordu → sesler bazen hiç çıkmıyordu.
    Oyundaki tüm ses bağlamları kaydedilir; ekrana dönünce ve her dokunuşta askıdaysa yeniden açılır. */
@@ -18135,6 +18141,7 @@ function seatHTML(s,i,cmp){const m=MODES[LB.mode],team=m.teams?seatTeam(i):null,
     return {cls:'bas emp'+(cmp?' cmp':''),col,h:`<div class="baav">${canInv?'+':''}</div><div class="bainf"><span>${m.teams&&mine?L('Takım arkadaşı','Teammate'):L('Boş koltuk','Empty seat')}</span><small>${canInv?'':(m.teams&&!mine?L('Eşleşmeyle dolar','Fills by matchmaking'):L('Bekleniyor','Waiting'))}</small></div>${canInv?`<button class="btn btn-gold bainv" data-inv="${i}">${L('Davet','Invite')}</button>`:''}`}}
   if(s.kind==='inv')return {cls:'bas inv'+(cmp?' cmp':''),col,h:`<div class="baav"><i class="basp"></i></div><div class="bainf"><span>${esc(s.name||'')}</span><small>${L('davet edildi…','invited…')}${s.until?' '+rsvSec(s.until)+L(' sn','s'):''}</small></div>`};
   return {cls:'bas'+(s.kind==='me'?' me':'')+(cmp?' cmp':''),col,portrait:true,h:`<div class="baav"><canvas width="88" height="88"></canvas></div><div class="bainf"><span>${esc(s.name||'')}</span><small></small></div>`}}
+function full0(){return LB&&!LB.seats.some(s=>s.kind==='empty'||s.kind==='inv')}
 function paintLobby(){if(!LB)return;const d=menuEl();d.hidden=false;const m=MODES[LB.mode],cmp=true;
   const skel=LB.mode+'|'+(LB.host?1:0);
   if(d.__k!==skel||!d.querySelector('.bam.lob')){d.__k=skel;
@@ -18148,6 +18155,7 @@ function paintLobby(){if(!LB)return;const d=menuEl();d.hidden=false;const m=MODE
   LB.seats.forEach((s,i)=>{const el=d.querySelector(`[data-si="${i}"]`);if(!el)return;const key=s.kind+'|'+seatKey(s)+'|'+(LB.host?1:0)+'|'+(rsvOn(s)?'r'+rsvSec(s.rsv):'')+'|'+(s.until?rsvSec(s.until):'');
     if(el.__key!==key){el.__key=key;const H=seatHTML(s,i,cmp);el.className=H.cls;el.style.setProperty('--c',H.col);el.innerHTML=H.h;if(H.portrait){const c=el.querySelector('canvas');drawSeatPortrait(c,s)}}
     if(s.kind==='me'||s.kind==='human'||s.kind==='bot'){el.classList.toggle('rdy',!!s.ready);const sm=el.querySelector('small');const t=s.ready?'✓ '+L('Hazır','Ready'):L('Bekliyor','Waiting');if(sm&&sm.textContent!==t)sm.textContent=t}});
+  if(!window.__baFsLog&&full0()){window.__baFsLog=1;setTimeout(()=>{try{const a=[...d.querySelectorAll('.bas .bainf span')].map(x=>{const c=getComputedStyle(x);return (x.closest('.bas.me')?'me:':'')+c.fontSize+'/'+Math.round(x.getBoundingClientRect().height)});if(window.SGAn)SGAn.ev('ba_seatfs',{a:a.join(','),t:(d.querySelector('.bam')||{}).className||''})}catch(e){}},1500)}
   const meR=LB.host?(LB.seats[0]&&LB.seats[0].ready):LB.meReady,full=!LB.seats.some(s=>s.kind==='empty'||s.kind==='inv');
   const left=LB.autoAt?Math.max(0,Math.ceil((LB.autoAt-Date.now())/1000)):null;
   const rsS=LB.seats.find(x=>rsvOn(x)||(x.kind==='inv'&&x.fr&&x.until&&x.until>Date.now()));
