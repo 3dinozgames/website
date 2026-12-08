@@ -34,7 +34,7 @@ header h1 span{color:var(--bl2)}
 .tc em{font-style:normal;color:var(--tx2);font-size:13.5px;font-weight:600}
 .tc.on b{color:#7cf0b4}.tc.rev{border-color:#6d5a20;background:linear-gradient(180deg,#2a230e,#17140a)}.tc.rev b{color:var(--gd)}
 /* oyun şeridi */
-.gms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.9vw,14px);margin-bottom:clamp(10px,1vw,16px)}
+.gms{display:grid;grid-template-columns:minmax(120px,.62fr) repeat(4,minmax(0,1fr));gap:clamp(8px,.9vw,14px);margin-bottom:clamp(10px,1vw,16px)}
 .gm{display:flex;align-items:center;gap:12px;background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:8px 12px;cursor:pointer;color:inherit;font:inherit;text-align:left;min-width:0;transition:opacity .15s,border-color .15s}
 .gm img{width:78px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .gm .t{min-width:0;flex:1}
@@ -44,6 +44,10 @@ header h1 span{color:var(--bl2)}
 .gm .t span.off i{background:#8a90a8}
 .gm.sel{border-color:var(--bl2);box-shadow:0 0 0 2px rgba(92,155,255,.25) inset}
 .gms.filt .gm:not(.sel){opacity:.45}
+.gm.all{justify-content:center;gap:10px}
+.gm.all .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;background:rgba(92,155,255,.14)}
+.gm.all .ic i{border-radius:3px;background:var(--bl2)}.gm.all .ic i:nth-child(2){background:#e8b45a}.gm.all .ic i:nth-child(3){background:#a77be0}.gm.all .ic i:nth-child(4){background:#ff8a46}
+.gm.all .t{flex:none}
 .gm.sg{background:linear-gradient(90deg,rgba(150,95,30,.30),var(--sf) 70%)}
 .gm.tz{background:linear-gradient(90deg,rgba(47,123,255,.26),var(--sf) 70%)}
 .gm.kc{background:linear-gradient(90deg,rgba(110,70,170,.32),var(--sf) 70%)}
@@ -84,7 +88,7 @@ header h1 span{color:var(--bl2)}
 .gate input{width:100%;padding:8px 10px;border-radius:9px;border:1.5px solid var(--ln);background:#0a1024;color:#fff;font:600 15px "Barlow Condensed",sans-serif}
 .gate .ok{color:var(--gn);font-weight:700;font-size:13px}.gate .bad{color:#ff8a8a;font-weight:700;font-size:13px}
 .gate .acts{display:flex;gap:10px;margin-top:14px}
-@media (max-width:1100px){.tot{grid-template-columns:repeat(3,minmax(0,1fr))}.gms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.tot{grid-template-columns:repeat(3,minmax(0,1fr))}.gms{grid-template-columns:repeat(2,minmax(0,1fr))}.gm.all{grid-column:1/-1}}
 @media (max-width:700px){
   .tot{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gm img{width:56px;height:34px}
@@ -225,10 +229,10 @@ function build(){
     <div class="tc rev"><small>Bugün gelir</small><b id="t_rev">–</b><em id="t_rev2"></em></div>
     <div class="tc"><small>Toplam oyuncu</small><b id="t_tot">–</b><em id="t_tot2"></em></div>
   </section>
-  <section class="gms" id="gms">${ORDER.map(id=>`<button type="button" class="gm ${id}" data-g="${id}" title="Yalnızca ${GAMES[id].name} olaylarını göster (tekrar basınca hepsi)"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b><span id="gs_${id}" class="off"><i></i>…</span></div></button>`).join('')}</section>
+  <section class="gms" id="gms"><button type="button" class="gm all" data-g="" title="Bütün oyunların olaylarını göster"><span class="ic"><i></i><i></i><i></i><i></i></span><div class="t"><b>Hepsi</b><span id="gs_all"><i></i>…</span></div></button>${ORDER.map(id=>`<button type="button" class="gm ${id}" data-g="${id}" title="Yalnızca ${GAMES[id].name} olaylarını göster"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b><span id="gs_${id}" class="off"><i></i>…</span></div></button>`).join('')}</section>
   <section class="fp"><h2>Son olaylar <small id="fn"></small><label class="fopt"><input type="checkbox" id="fopen"> girişleri de göster</label></h2><ul class="feed" id="feed"></ul></section>`;
   $('#fopen').checked=SHOWOPEN;$('#fopen').onchange=e=>{SHOWOPEN=e.target.checked;LS.set('allp.open',SHOWOPEN?'1':'');renderFeed()};
-  document.querySelectorAll('.gm').forEach(b=>b.onclick=()=>{FILT=FILT===b.dataset.g?'':b.dataset.g;LS.set('allp.filt',FILT);renderFeed()});
+  document.querySelectorAll('.gm').forEach(b=>b.onclick=()=>{FILT=b.dataset.g||'';LS.set('allp.filt',FILT);renderFeed()});
   $('#bkeys').onclick=()=>gate();
   $('#bfs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};
   tick()}
@@ -248,6 +252,7 @@ function renderTop(){
     if(s.err&&!s.live){el.className='off';el.innerHTML='<i></i>'+ESC(s.err);continue}
     if(!s.live){el.className='off';el.innerHTML='<i></i>yükleniyor…';continue}
     el.className='';el.innerHTML=`<i></i>${fmt(s.live.online)} oyunda · ${fmt(s.live.dau)} bugün`+(s.rev?` · ${usd(s.rev.today)}`:'')}
+  {const a=$('#gs_all'),n=ORDER.filter(id=>ST[id].live).length;if(a){a.className=n?'':'off';a.innerHTML=`<i></i>${n} oyun · ${fmt(sum('online'))} oyunda`}}
   const bad=ORDER.filter(id=>KEYS[id]&&ST[id].err).map(id=>GAMES[id].name+': '+ST[id].err);
   $('#warn').textContent=bad.length?'Veri alınamayan oyun var — '+bad.join(' · '):''}
 
@@ -259,7 +264,7 @@ function line(f){const g=GAMES[f._g],X=GX[f._g]||{};let tx='';
   const nk=f.n?`<span class="nk" title="${ESC(f.n)}">${NKE(f.n)}${LVG[f._g]&&f.l&&f.k!=='lvl'?`<span class="lvp">Sv. ${+f.l|0}</span>`:''}</span>`:`<span class="nk gst">${f.k==='new'?'Yeni oyuncu':'Misafir'}</span>`;
   const nw=!FIRST&&!SEEN.has(f._id);SEEN.add(f._id);
   return `<li class="${f.k==='buy'?'buy ':''}${nw?'nw':''}"><img class="lg" src="${g.logo}" alt="${ESC(g.name)}" title="${ESC(g.name)}"><span title="${ESC(ct)}">${FLAG(f.cc)}</span><span class="cn" title="${ESC(ct)}">${ESC(ccShort(f.cc))}</span>${nk}<span class="tx">${tx}</span><time title="${new Date(f.at).toLocaleString('tr-TR')}">${ago(f.at)}</time></li>`}
-function renderFeed(){const el=$('#feed');if(!el)return;$('#gms').classList.toggle('filt',!!FILT);document.querySelectorAll('.gm').forEach(b=>b.classList.toggle('sel',b.dataset.g===FILT));
+function renderFeed(){const el=$('#feed');if(!el)return;$('#gms').classList.toggle('filt',!!FILT);document.querySelectorAll('.gm').forEach(b=>b.classList.toggle('sel',(b.dataset.g||'')===FILT));
   const L=[...HIST.values()].filter(f=>KEYS[f._g]&&(!FILT||f._g===FILT)&&(SHOWOPEN||f.k!=='open')).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,100);
   const st=el.parentElement.scrollTop;
   el.innerHTML=L.length?L.map(line).join(''):`<li><span class="tx muted" style="grid-column:1/-1">Henüz olay yok.</span></li>`;
