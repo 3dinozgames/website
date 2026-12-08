@@ -236,7 +236,7 @@ async function rpc(g,fn,key){const r=await fetch(g.sb+'/rest/v1/rpc/'+fn,{method
 
 /* ---------------- durum ---------------- */
 const ST={};ORDER.forEach(id=>ST[id]={live:null,rev:null,err:'',t:0});
-let SHOWOPEN=LS.get('allp.open')==='1';
+let SHOWOPEN=LS.get('allp.open')==='1',ONLYBUY=LS.get('allp.buy')==='1';
 /* listede görünecek oyunlar: kartlardaki tiklerle seçilir, birden fazla olabilir (varsayılan: hepsi) */
 let SEL=new Set(ORDER);try{const v=JSON.parse(LS.get('allp.sel')||'null');if(Array.isArray(v))SEL=new Set(v.filter(x=>ORDER.includes(x)))}catch(e){}
 const HIST=new Map();try{(JSON.parse(LS.get('allp.hist')||'[]')).forEach(f=>HIST.set(f._id,f))}catch(e){}
@@ -246,8 +246,9 @@ const fid=(g,f)=>g+'|'+f.at+'|'+f.k+'|'+(f.cc||'')+'|'+(f.n||'')+'|'+(f.l||'')+'
 function addEvents(id){const s=ST[id];const fd=[...((s.live&&s.live.feed)||[])];
   if(s.rev)for(const x of (s.rev.recent||[]))fd.push({at:x.at,k:'buy',n:x.nm||'',l:x.lv||'',cc:x.cc||'',_b:x});
   for(const f of fd){if(!f||!f.at)continue;const o={...f,_g:id};o._id=fid(id,f);if(!HIST.has(o._id))HIST.set(o._id,o)}}
-function trimHist(){const day=Date.now()-36*36e5;const a=[...HIST.values()].filter(f=>Date.parse(f.at)>day).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,400);
-  HIST.clear();a.forEach(f=>HIST.set(f._id,f));try{localStorage.setItem('allp.hist',JSON.stringify(a.slice(0,200)))}catch(e){}}
+function trimHist(){const day=Date.now()-36*36e5,wk=Date.now()-7*864e5,by=(a,b)=>Date.parse(b.at)-Date.parse(a.at),V=[...HIST.values()];
+  const a=V.filter(f=>f.k!=='buy'&&Date.parse(f.at)>day).sort(by).slice(0,400).concat(V.filter(f=>f.k==='buy'&&Date.parse(f.at)>wk).sort(by).slice(0,150)).sort(by);
+  HIST.clear();a.forEach(f=>HIST.set(f._id,f));try{localStorage.setItem('allp.hist',JSON.stringify(a.filter(f=>f.k!=='buy').slice(0,200).concat(a.filter(f=>f.k==='buy').slice(0,150))))}catch(e){}}
 
 /* ---------------- ekran ---------------- */
 function build(){
@@ -263,7 +264,8 @@ function build(){
     <div class="tc"><small>Toplam oyuncu</small><b id="t_tot">–</b><em id="t_tot2"></em></div>
   </section>
   <section class="gms" id="gms">${ORDER.map(id=>`<button type="button" class="gm ${id}" data-g="${id}" role="checkbox" title="${GAMES[id].name} olaylarını listede göster / gizle"><span class="ck">✓</span><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b><span id="gs_${id}" class="off"><i></i>…</span></div><div class="rv" id="gr_${id}"></div></button>`).join('')}</section>
-  <section class="fp"><h2>Son olaylar <small id="fn"></small><label class="fopt"><input type="checkbox" id="fopen"> girişleri de göster</label></h2><ul class="feed" id="feed"></ul></section>`;
+  <section class="fp"><h2>Son olaylar <small id="fn"></small><label class="fopt"><input type="checkbox" id="fbuy"> sadece satışları göster</label><label class="fopt" style="margin-left:14px"><input type="checkbox" id="fopen"> girişleri de göster</label></h2><ul class="feed" id="feed"></ul></section>`;
+  $('#fbuy').checked=ONLYBUY;$('#fbuy').onchange=e=>{ONLYBUY=e.target.checked;LS.set('allp.buy',ONLYBUY?'1':'');renderFeed()};
   $('#fopen').checked=SHOWOPEN;$('#fopen').onchange=e=>{SHOWOPEN=e.target.checked;LS.set('allp.open',SHOWOPEN?'1':'');renderFeed()};
   document.querySelectorAll('.gm').forEach(b=>b.onclick=()=>{const g=b.dataset.g;SEL.has(g)?SEL.delete(g):SEL.add(g);LS.set('allp.sel',JSON.stringify([...SEL]));renderFeed()});
   $('#bkeys').onclick=()=>gate();
@@ -300,11 +302,13 @@ function line(f){const g=GAMES[f._g],X=GX[f._g]||{};let tx='';
   const nw=!FIRST&&!SEEN.has(f._id);SEEN.add(f._id);
   return `<li class="${f.k==='buy'?'buy ':''}${nw?'nw':''}"><img class="lg" src="${g.logo}" alt="${ESC(g.name)}" title="${ESC(g.name)}"><span title="${ESC(ct)}">${FLAG(f.cc)}</span><span class="cn" title="${ESC(ct)}">${ESC(ccShort(f.cc))}</span>${nk}<span class="tx">${tx}</span><time title="${new Date(f.at).toLocaleString('tr-TR')}">${ago(f.at)}</time></li>`}
 function renderFeed(){const el=$('#feed');if(!el)return;document.querySelectorAll('.gm').forEach(b=>{const on=SEL.has(b.dataset.g);b.classList.toggle('sel',on);b.setAttribute('aria-checked',String(on))});
-  const L=[...HIST.values()].filter(f=>KEYS[f._g]&&SEL.has(f._g)&&(SHOWOPEN||f.k!=='open')).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,100);
+  const L=[...HIST.values()].filter(f=>KEYS[f._g]&&SEL.has(f._g)&&(ONLYBUY?f.k==='buy':((SHOWOPEN||f.k!=='open')&&!(f.k==='iap'&&ST[f._g].rev)))).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,100);
   const st=el.parentElement.scrollTop;
-  el.innerHTML=L.length?L.map(line).join(''):`<li><span class="tx muted" style="grid-column:1/-1">${SEL.size?'Henüz olay yok.':'Listede görmek istediğin oyunların kartına dokunup tik koy.'}</span></li>`;
+  el.innerHTML=L.length?L.map(line).join(''):`<li><span class="tx muted" style="grid-column:1/-1">${SEL.size?(ONLYBUY?'Seçili oyunlarda henüz satış yok.':'Henüz olay yok.'):'Listede görmek istediğin oyunların kartına dokunup tik koy.'}</span></li>`;
   const ng=new Set(L.map(f=>f._g)).size,nc=new Set(L.map(f=>f.cc||'')).size;
-  $('#fn').textContent=L.length?`son ${L.length} olay · ${ng} oyun · ${nc} ülke${SEL.size<ORDER.length?' · gösterilen: '+ORDER.filter(id=>SEL.has(id)).map(id=>GAMES[id].name).join(', '):''}`:'';
+  {const fo=$('#fopen');if(fo){fo.disabled=ONLYBUY;fo.parentElement.style.opacity=ONLYBUY?.4:1}}
+  const bsum=ONLYBUY?L.reduce((t,f)=>t+(f._b&&!f._b.refund?Number(f._b.usd)||0:0),0):0;
+  $('#fn').textContent=L.length?`son ${L.length} ${ONLYBUY?'satış · toplam '+usd(bsum,1):'olay'} · ${ng} oyun · ${nc} ülke${SEL.size<ORDER.length?' · gösterilen: '+ORDER.filter(id=>SEL.has(id)).map(id=>GAMES[id].name).join(', '):''}`:'';
   FIRST=false}
 
 /* ---------------- oyun değiştirici çekmecesi ----------------
