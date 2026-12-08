@@ -18100,7 +18100,7 @@ function paintLobby(){if(!LB)return;const d=menuEl();d.hidden=false;const m=MODE
       seats=`<div class="bats"><div class="batc" style="--c:${TEAM_COL[1-myT]}"><p class="batl">${L('Rakip takım','Rival team')}</p><div class="batr" style="--n:${per}">${idx(1-myT).map(slot).join('')}</div></div><b class="bavs">VS</b><div class="batc mine" style="--c:${TEAM_COL[myT]}"><p class="batl">${L('Senin takımın','Your team')}</p><div class="batr" style="--n:${per}">${idx(myT).map(slot).join('')}</div></div></div>`}
     else seats=`<div class="baffa" style="--n:${m.n===6?3:2}">${LB.seats.map((x,i)=>slot(i)).join('')}</div>`;
     d.innerHTML=`<div class="bam lob"><div class="bah"><button class="invback baback" data-l>‹</button><div class="ribbon">${L(m.t[0],m.t[1])} · ${L(m.s[0],m.s[1])}</div></div>${seats}<p class="bast"></p><div class="babtns"></div></div>`;
-    d.querySelector('[data-l]').onclick=()=>{leaveLobby();setTimeout(()=>{try{openMenu()}catch(e){}},0)};
+    d.querySelector('[data-l]').onclick=()=>{/* 1.2.7 hotfix: davet listesi açıkken geri → koltuklu lobiye dön */const fp=d.querySelector('.bafp');if(fp){try{fp.__close?fp.__close():fp.remove()}catch(e){fp.remove()}return}leaveLobby();setTimeout(()=>{try{openMenu()}catch(e){}},0)};
     d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-inv]');if(b&&LB){friendPick(+b.dataset.inv)}})}
   LB.seats.forEach((s,i)=>{const el=d.querySelector(`[data-si="${i}"]`);if(!el)return;const key=s.kind+'|'+seatKey(s)+'|'+(LB.host?1:0);
     if(el.__key!==key){el.__key=key;const H=seatHTML(s,i,cmp);el.className=H.cls;el.style.setProperty('--c',H.col);el.innerHTML=H.h;if(H.portrait){const c=el.querySelector('canvas');drawSeatPortrait(c,s)}}
