@@ -12805,8 +12805,15 @@ window.SGGfx={set,lo,check,bench,lamScene};
 (function(){
 /* 1.1.2 (Android) / 1.1.1 tekrar gönderim (iOS): ödül artışı + hediye notu. iOS'ta 1.1.1 notlarının başına eklenir. */
 const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'}catch(e){return false}})();
-const VER='1.2.5';
+const VER='1.2.6';
 const NOTES={
+  '1.2.6':[
+    ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
+    ["⚔️","<b>Daha net SAVAŞ ekranı:</b> her mod artık ayrı bir kart; 2v2 ve 3v3'ü tek dokunuşla seç. Kazançlar her kartta aynı boyutta görünür.","<b>A clearer FIGHT screen:</b> every mode now has its own card, so 2v2 and 3v3 are one tap away. Rewards show on every card at full size."],
+    ["🤝","<b>Arkadaş davetleri:</b> arkadaşını davet ederken takımındaki koltuk ona ayrılır ve herkes geri sayımı görür. Kabul ettiğin davet artık kaçmaz, cevapsız davet kendiliğinden kapanır, maç sırasında davet gelmez.","<b>Friend invites:</b> while you invite a friend, the seat on your team is held for them and everyone sees the countdown. Invites you accept no longer slip away, unanswered invites close on their own, and no invites pop up during a match."],
+    ["🎯","<b>Büyük Arena'da hedef dairesi:</b> dokunduğun ya da joystick'le gösterdiğin yere giden küçük beyaz daire artık burada da var.","<b>Target ring in the Grand Arena:</b> the small white ring showing where you're heading is now here too, for taps and the joystick."],
+    ["🔐","<b>Hesabına kolay dönüş:</b> oyunu yeniden yükleyince ilk ekranda Apple ya da Google ile girip gladyatörünle kaldığın yerden devam edebilirsin.","<b>Easy return to your account:</b> after reinstalling, sign in with Apple or Google on the first screen and pick up right where you left off with your gladiator."],
+    ["🛠️","<b>Düzeltmeler:</b> giriş takvimi artık tam açılır, oda kurucusu ayrılınca odadakiler bilgilendirilir, ekran geçişleri ve bazı yazıların sığması düzeltildi.","<b>Fixes:</b> the login calendar now always opens fully, players are told when the room host leaves, and screen transitions and some text fitting were fixed."] ],
   '1.2.5':[
     ["🏛️","<b>Yenilenen başlangıç:</b> gladyatörünü kaidede döndürerek seç, adını arenadaki mermer tablete yaz. Yeni gladyatörler için tanıtım artık çok daha kısa.","<b>A fresh start:</b> pick your gladiator as it turns on a pedestal and carve your name into the arena's marble tablet. The intro for new gladiators is now much shorter."],
     ["🤝","<b>Dostluk maçları ücretsiz:</b> Arkadaşlar sekmesinden oda kurup arkadaşınla oynadığın maçlar enerji harcamaz (kupa ve ödül yok). Yeni gladyatörlere ilk 3 gün enerji 30 dakikada bir dolar.","<b>Friendly matches are free:</b> rooms you create from Friends to play with a friend use no energy (no trophies or rewards). New gladiators refill energy every 30 minutes for their first 3 days."],
@@ -17236,7 +17243,16 @@ const arena=()=>{try{return curArena()}catch(e){return ARENAS[0]}};
 const lookClean=lk=>{try{return JSON.parse(JSON.stringify(lk))}catch(e){return lk}};
 function myBuild(){const ch=CH();return {name:S.name||ch.n,ch:ch.id,st:stats(),look:lookClean(myLook()),sk:ch.sk.slice(),sl:[S.skl[0]||1,S.skl[1]||1,S.skl[2]||1],tr:S.trophies|0,bot:false}}
 const usedNames=new Set();
-function botName(){const pool=(typeof BOTS!=='undefined'?BOTS:['Marcus']).filter(n=>!usedNames.has(n)&&n!==S.name);const n=pool.length?pick(pool):pick(BOTS);usedNames.add(n);return n}
+/* 1.2.7: odadaki rakip isimleri gerçek oyuncu isimleri gibi çeşitli olur (hepsi "-us" ile biten Roma isimleri değil) */
+const NM_FIRST=['Emre','Kaan','Mert','Burak','Yigit','Can','Ozan','Baris','Deniz','Zeynep','Ece','Selin','Arda','Efe','Kerem','Jake','Tyler','Mike','Nate','Brandon','Colton','Ashley','Liam','Harry','Ollie','Alfie','Jamie','Georgia','Lucas','Theo','Hugo','Leo','Mateo','Diego','Pablo','Sofia','Lucia','Marco','Luca','Giulia','Matteo','Jonas','Felix','Lena','Finn','Max','Yuki','Kenta','Haruto','Sora','Wei','Hao','Jun','Ivan','Nikola','Omar','Ali','Youssef','Rafa','Joao','Ana','Mia','Noah','Ethan','Aiden'];
+const NM_TAG=['Shadow','Wolf','Viper','Titan','Blaze','Storm','Ghost','Raven','Fury','Ace','Hunter','Rex','Nova','Spike','Frost','Bolt','Rogue','Kaiser','Sultan','Pasha'];
+const NM_ROME=['Flamma','Varro','Agron','Barca','Draco','Felix','Nero','Titan','Kaeso','Duro','Nasir','Ursa','Remus','Livia','Cassia','Severa','Hamilcar'];
+function nmGen(){const r=Math.random(),f=pick(NM_FIRST),t=pick(NM_TAG),d2=()=>String(Math.floor(Math.random()*90)+10),d1=()=>String(Math.floor(Math.random()*9)+1);
+  if(r<.12)return pick(NM_ROME)+(Math.random()<.5?d2():'');
+  if(r<.26)return f+d2();if(r<.36)return f.toLowerCase()+d2();if(r<.44)return f+'_'+t;if(r<.52)return t+f;
+  if(r<.6)return 'x'+f+'x';if(r<.68)return f.toLowerCase()+'.'+f[0].toLowerCase()+pick(['k','m','t','y','s']);if(r<.76)return t+d2();
+  if(r<.84)return f+pick(['GG','TR','YT','07','34','99','_x','Pro']);if(r<.92)return f.toLowerCase()+pick(['bey','zz','nn','__','tv','ix']);return t+'_'+d1()+d1()}
+function botName(){for(let k=0;k<30;k++){const n=nmGen().slice(0,14);if(!usedNames.has(n)&&n!==S.name&&!/us$/i.test(n)){usedNames.add(n);return n}}const n='Player'+Math.floor(Math.random()*900+100);usedNames.add(n);return n}
 let BTH=[],BTU=new Set();
 function nextTheme(){if(!BTH.length){let pool=[];try{pool=(window.SGCosPool?SGCosPool():[]).filter(v=>!BTU.has(v))}catch(e){}pool=pool.sort(()=>Math.random()-.5);
     BTH=[{k:'el',v:'fire'},{k:'el',v:'poison'},{k:'el',v:'lightning'},...pool.slice(0,3).map(v=>({k:'cos',v})),{k:'plain'},{k:'plain'}].sort(()=>Math.random()-.5)}
