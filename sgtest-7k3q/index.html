@@ -18214,7 +18214,9 @@ function place(){const o=document.getElementById('sgFight');if(!o||o.hidden)retu
   if(n&&n.offsetParent!==null){const nr=n.getBoundingClientRect();bot=Math.max(0,ar.bottom-nr.top);let mt=nr.top;n.querySelectorAll('*').forEach(c=>{const r=c.getBoundingClientRect();if(r.height&&r.top<mt)mt=r.top});pb=Math.max(0,nr.top-mt)}
   {const k=(ar.height/(app.offsetHeight||ar.height))||1;top/=k;bot/=k;pb/=k}/* büyütülmüş ekranda (tablet) ekran pikseli → uygulama birimi */o.style.top=top+'px';o.style.bottom=bot+'px';o.style.setProperty('--fpb',(pb+10)+'px');o.classList.toggle('emb',!!h)}
 function fitModes(){const o=document.getElementById('sgFight');if(!o||o.hidden)return;const cs=['c1','c2','c3'];cs.forEach(c=>o.classList.remove(c));
-  const over=()=>[...o.querySelectorAll('.fmd')].some(m=>m.scrollHeight>m.clientHeight+1);for(const c of cs){if(!over())break;o.classList.add(c)}}
+  /* 1.2.7: kartlar küçültülmez, kazanç satırı gizlenmez: her kart içeriği kadar yer alır; sığmazsa alan kayar */
+  o.querySelectorAll('.fmd').forEach(m=>{const st=getComputedStyle(m);let h=0,n=0;[...m.children].forEach(c=>{const cs2=getComputedStyle(c);if(cs2.display==='none'||cs2.position==='absolute')return;n++;h+=c.offsetHeight+(parseFloat(cs2.marginTop)||0)+(parseFloat(cs2.marginBottom)||0)});
+    h+=(parseFloat(st.paddingTop)||0)+(parseFloat(st.paddingBottom)||0)+(parseFloat(st.borderTopWidth)||0)+(parseFloat(st.borderBottomWidth)||0)+(parseFloat(st.rowGap)||0)*Math.max(0,n-1);m.style.minHeight=Math.ceil(h+2)+'px'})}
 function syncBody(){const o=document.getElementById('sgFight'),tb=document.getElementById('tabbody');if(!tb)return;const on=o&&!o.hidden;tb.style.visibility=on?'hidden':'';}
 addEventListener('resize',()=>{try{place();fitModes()}catch(e){}});setInterval(()=>{try{place();syncBody()}catch(e){}},300);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.bnav .nb');if(t&&!t.closest('#sgFight')){const o=document.getElementById('sgFight');if(o&&!o.hidden)o.hidden=true}},true);
@@ -18675,6 +18677,14 @@ const css=document.createElement('style');css.textContent=`
 (function(){if(!window.__baTest)return;const t=setInterval(()=>{try{if(typeof S==='undefined'||!S)return;clearInterval(t);
   Object.assign(S,{name:'Test '+window.__baTest,tut:9,lvl:Math.max(S.lvl|0,20),enGift:'got',baTip:1});S.en={n:5,t:Date.now(),u:Date.now()+864e5};
   try{save()}catch(e){}try{render()}catch(e){}document.title='TEST '+window.__baTest}catch(e){}},300)})();
+
+/* 1.2.7: mod kartlarında kazanç satırı her modda aynı boyutta görünür */
+(function(){const st=document.createElement('style');st.textContent=`#sgFight .fmds{grid-template-rows:repeat(2,minmax(auto,1fr))!important;min-height:auto!important}
+#sgFight .fmd.hasimg{justify-content:flex-end!important}
+#sgFight .fmd.hasimg>b,#sgFight .fmd.hasimg>.fms,#sgFight .fmd.hasimg>em{flex-shrink:0}
+#sgFight .fmd.hasimg b,#sgFight.c3 .fmd.hasimg b{font-size:17px!important}
+#sgFight .fmd.hasimg em,#sgFight.c3 .fmd.hasimg em{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap;font-size:11.5px!important}
+#sgFight .fbody{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}#sgFight .fbody::-webkit-scrollbar{display:none}`;(document.head||document.documentElement).appendChild(st)})();
 </script><script>/* Eğitim bitince bir kez: 3 kısa "ilk gün" kartı (enerji, lig, market) */
 (function(){
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
