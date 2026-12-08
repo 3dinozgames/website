@@ -42,12 +42,16 @@ header h1 span{color:var(--bl2)}
 .gm .t span{display:block;color:var(--tx2);font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gm .t span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gn);margin-right:5px;vertical-align:1px}
 .gm .t span.off i{background:#8a90a8}
+.gm .rv{flex:none;margin-left:auto;text-align:right;line-height:1.05}
+.gm .rv b{display:block;font:400 clamp(20px,1.7vw,28px) "Lilita One",Impact,sans-serif;color:#5ff09a;text-shadow:0 0 14px rgba(95,240,154,.25);white-space:nowrap}
+.gm .rv small{display:block;font-weight:700;font-size:12.5px;color:#9fe8bd;white-space:nowrap}
+.gm .rv:empty{display:none}
 .gm.sel{border-color:var(--bl2);box-shadow:0 0 0 2px rgba(92,155,255,.25) inset}
 .gms.filt .gm:not(.sel){opacity:.45}
 .gm.all{justify-content:center;gap:10px}
 .gm.all .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;background:rgba(92,155,255,.14)}
 .gm.all .ic i{border-radius:3px;background:var(--bl2)}.gm.all .ic i:nth-child(2){background:#e8b45a}.gm.all .ic i:nth-child(3){background:#a77be0}.gm.all .ic i:nth-child(4){background:#ff8a46}
-.gm.all .t{flex:none}
+.gm.all .t{flex:none}.gm.all .rv{margin-left:14px}
 .gm.sg{background:linear-gradient(90deg,rgba(150,95,30,.30),var(--sf) 70%)}
 .gm.tz{background:linear-gradient(90deg,rgba(47,123,255,.26),var(--sf) 70%)}
 .gm.kc{background:linear-gradient(90deg,rgba(110,70,170,.32),var(--sf) 70%)}
@@ -231,7 +235,7 @@ function build(){
     <div class="tc rev"><small>Bugün gelir</small><b id="t_rev">–</b><em id="t_rev2"></em></div>
     <div class="tc"><small>Toplam oyuncu</small><b id="t_tot">–</b><em id="t_tot2"></em></div>
   </section>
-  <section class="gms" id="gms"><button type="button" class="gm all" data-g="" title="Bütün oyunların olaylarını göster"><span class="ic"><i></i><i></i><i></i><i></i></span><div class="t"><b>Hepsi</b><span id="gs_all"><i></i>…</span></div></button>${ORDER.map(id=>`<button type="button" class="gm ${id}" data-g="${id}" title="Yalnızca ${GAMES[id].name} olaylarını göster"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b><span id="gs_${id}" class="off"><i></i>…</span></div></button>`).join('')}</section>
+  <section class="gms" id="gms"><button type="button" class="gm all" data-g="" title="Bütün oyunların olaylarını göster"><span class="ic"><i></i><i></i><i></i><i></i></span><div class="t"><b>Hepsi</b><span id="gs_all"><i></i>…</span></div><div class="rv" id="gr_all"></div></button>${ORDER.map(id=>`<button type="button" class="gm ${id}" data-g="${id}" title="Yalnızca ${GAMES[id].name} olaylarını göster"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b><span id="gs_${id}" class="off"><i></i>…</span></div><div class="rv" id="gr_${id}"></div></button>`).join('')}</section>
   <section class="fp"><h2>Son olaylar <small id="fn"></small><label class="fopt"><input type="checkbox" id="fopen"> girişleri de göster</label></h2><ul class="feed" id="feed"></ul></section>`;
   $('#fopen').checked=SHOWOPEN;$('#fopen').onchange=e=>{SHOWOPEN=e.target.checked;LS.set('allp.open',SHOWOPEN?'1':'');renderFeed()};
   document.querySelectorAll('.gm').forEach(b=>b.onclick=()=>{FILT=b.dataset.g||'';LS.set('allp.filt',FILT);renderFeed()});
@@ -253,7 +257,9 @@ function renderTop(){
     if(!KEYS[id]){el.className='off';el.innerHTML='<i></i>şifre girilmedi';continue}
     if(s.err&&!s.live){el.className='off';el.innerHTML='<i></i>'+ESC(s.err);continue}
     if(!s.live){el.className='off';el.innerHTML='<i></i>yükleniyor…';continue}
-    el.className='';el.innerHTML=`<i></i>${fmt(s.live.online)} oyunda · ${fmt(s.live.dau)} bugün`+(s.rev?` · ${usd(s.rev.today)}`:'')}
+    el.className='';el.innerHTML=`<i></i>${fmt(s.live.online)} oyunda · ${fmt(s.live.dau)} bugün`}
+  for(const id of ORDER){const r=$('#gr_'+id),v=KEYS[id]&&ST[id].rev;if(r)r.innerHTML=v?`<b>${usd(v.today,1)}</b><small>bugün · ${fmt(v.today_n||0)} satış</small>`:''}
+  {const r=$('#gr_all'),v=sum('today','rev');if(r)r.innerHTML=v==null?'':`<b>${usd(v,1)}</b><small>bugün · ${fmt(sum('today_n','rev')||0)} satış</small>`}
   {const a=$('#gs_all'),n=ORDER.filter(id=>ST[id].live).length;if(a){a.className=n?'':'off';a.innerHTML=`<i></i>${n} oyun · ${fmt(sum('online'))} oyunda`}}
   const bad=ORDER.filter(id=>KEYS[id]&&ST[id].err).map(id=>GAMES[id].name+': '+ST[id].err);
   $('#warn').textContent=bad.length?'Veri alınamayan oyun var — '+bad.join(' · '):''}
