@@ -19081,4 +19081,123 @@ window.SGAway={_show:show};
 window.snapLook=function(ch,snap,team){snap=snap||{};let lk=lookFrom(ch,snap.eq||{},team);
  try{const c=snap.cos;if(c&&typeof c==='object'&&Object.keys(c).length&&window.SGCosApply){const o=SGCosApply(lk,{__cos:c});if(o)return {...o,team:lk.team}}}catch(e){}
  try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?(x.vis===(o&&o.vis)?o:{...(o&&o.slot?{slot:o.slot}:{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}):o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
- return lk};</script></body></html>
+ return lk};</script><script>/* ===== Sezon Bileti (Battle Pass) — TASLAK: Ödüller sayfasındaki "Giriş" (30 günlük takvim) sekmesinin yerine geçer ===== */
+(function(){
+if(window.SGBP)return;
+const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;const $$=id=>document.getElementById(id);
+const TIERS=30,XPT=1000;
+/* ödüller: g=altın, e=enerji, c=sandık (miniChest türü), set=sezon seti */
+const FREE={1:{g:500},3:{c:1},4:{g:1000},5:{e:2},7:{g:1500},8:{c:2},10:{g:2000},11:{e:3},13:{c:1},14:{g:2500},15:{c:3},17:{e:3},18:{g:3000},20:{c:2},22:{g:4000},23:{e:4},25:{c:3},27:{g:5000},28:{e:5},30:{c:4}};
+const PREM={1:{g:1500},2:{c:2},3:{e:5},4:{g:2500},5:{c:3},6:{g:3000},7:{e:5},8:{c:2},9:{g:4000},10:{c:4},11:{g:4000},12:{e:8},13:{c:3},14:{g:5000},15:{c:6},16:{g:5000},17:{e:8},18:{c:3},19:{g:6000},20:{c:5},21:{g:6000},22:{e:10},23:{c:3},24:{g:8000},25:{c:7},26:{g:8000},27:{e:10},28:{c:8},29:{g:10000},30:{set:'anubis'}};
+const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
+function st(){S.bp=S.bp||{s:1,xp:6350,f:{},p:{},prem:false,end:Date.now()+27*864e5+14*36e5};return S.bp}
+function tier(){return Math.min(TIERS,Math.floor(st().xp/XPT)+1)}
+function fmt(n){return n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',','):n/1000)+'K':''+n}
+function ico(r,big){if(!r)return'';
+  if(r.g)return`<svg class="ico bpi"><use href="#i-coin"></use></svg><b>${fmt(r.g)}</b>`;
+  if(r.e)return`<img class="bpi" src="mk/en_icon.webp" alt=""><b>+${r.e}</b>`;
+  if(r.c!=null){let u='';try{u=miniChest(r.c)}catch(e){}return`<span class="bpch">${u}</span><b>${CHN()[r.c]}</b>`}
+  if(r.set)return`<img class="bpset" src="mk/xc_${r.set}.webp" alt=""><b>${L('Sezon Seti','Season Set')}</b>`;return''}
+function cell(n,r,prem){const s=st(),t=tier(),got=prem?s.p[n]:s.f[n],lock=prem&&!s.prem,can=!got&&!lock&&t>=n&&r;
+  if(!r)return`<div class="bpc emp"><i class="bpx">✦</i></div>`;
+  return`<div class="bpc ${prem?'pr':'fr'} ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${r.set?'big':''}" data-n="${n}" data-p="${prem?1:0}">${ico(r)}${got?'<i class="bpok">✓</i>':''}${lock?'<i class="bplk">🔒</i>':''}${can?`<span class="bpget">${L('AL','CLAIM')}</span>`:''}</div>`}
+function left(){const ms=st().end-Date.now(),d=Math.max(0,Math.floor(ms/864e5)),h=Math.max(0,Math.floor(ms%864e5/36e5));return L(`${d}g ${h}s`,`${d}d ${h}h`)}
+function claimable(){const s=st(),t=tier();for(let n=1;n<=t;n++){if(FREE[n]&&!s.f[n])return true;if(s.prem&&PREM[n]&&!s.p[n])return true}return false}
+function give(r){try{if(r.g){S.gold=(S.gold|0)+r.g}if(r.e&&S.en){S.en.n=(S.en.n|0)+r.e}save();typeof render==='function'&&render()}catch(e){}}
+function claim(n,p){const s=st(),r=p?PREM[n]:FREE[n];if(!r||(p?s.p[n]:s.f[n])||tier()<n||(p&&!s.prem))return;(p?s.p:s.f)[n]=1;give(r);try{snd(780,.08,'triangle')}catch(e){}save();draw(true)}
+function claimAll(){const s=st(),t=tier();let k=0;for(let n=1;n<=t;n++){if(FREE[n]&&!s.f[n]){s.f[n]=1;give(FREE[n]);k++}if(s.prem&&PREM[n]&&!s.p[n]){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.1,'triangle')}catch(e){}save();draw(true)}}
+let css=null;function addCss(){if(css)return;css=document.createElement('style');css.id='sgbp';css.textContent=`
+#chestOv .bpcard{display:flex;flex-direction:column;padding:10px 10px 0!important;overflow:hidden}
+.bpcard .rwbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.bphead{position:relative;flex:none;border-radius:14px;overflow:hidden;border:2px solid #c48a32;min-height:78px;background:#1a0f08 url(mk/xb_anubis.webp) 62% 30%/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.bphead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,4,.95) 0,rgba(20,10,4,.75) 46%,rgba(20,10,4,0) 75%)}
+.bphead>*{position:relative}
+.bphead .bps{display:inline-block;margin:9px 0 0 12px;padding:2px 9px;border-radius:8px;background:linear-gradient(#ffd56b,#e6a52a);color:#3a2208;font:400 12px var(--display);letter-spacing:.5px}
+.bphead h3{margin:3px 0 0 12px;font:400 22px/1 var(--display);color:#ffe9b0;text-shadow:0 2px 0 #5a2a06}
+.bphead .bpt{margin:5px 0 0 12px;font-size:13px;font-weight:800;color:#e9d6b4;display:flex;align-items:center;gap:5px}
+.bphead .bpt i{font-style:normal}
+.bplv{flex:none;display:flex;align-items:center;gap:10px;margin:8px 2px 7px}
+.bplv .bpb{flex:none;width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#ffe29a,#e6a52a 60%,#9a5a10);border:3px solid #fff3c8;box-shadow:0 3px 0 #5a2a06;color:#3a2208;font:400 22px/1 var(--display)}
+.bplv .bpb small{font:800 8px var(--body);letter-spacing:.5px;margin-bottom:-2px}
+.bplv .bpxp{flex:1;min-width:0}
+.bplv .bpxp p{margin:0 0 4px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#e9d6b4}
+.bplv .bpxp p b{color:#ffd56b;font-weight:800}
+.bplv .bar{height:12px;border-radius:7px;background:#120a06;border:1px solid #000;overflow:hidden}
+.bplv .bar i{display:block;height:100%;background:linear-gradient(#ffe08a,#e69a1a);border-radius:7px}
+.bplv .bpq{font-size:11px;font-weight:700;color:#bfa27a;margin-top:4px}
+.bpcols{flex:none;display:grid;grid-template-columns:1fr 46px 1fr;gap:6px;margin:0 2px 6px}
+.bpcols b{display:flex;align-items:center;justify-content:center;gap:5px;height:28px;border-radius:9px;font:400 14px var(--display);letter-spacing:.5px}
+.bpcols .f{background:rgba(0,0,0,.35);color:#d8c3a0;box-shadow:inset 0 0 0 1px #4a3424}
+.bpcols .p{background:linear-gradient(#ffd56b,#e6a52a);color:#3a2208}
+.bplist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 2px 10px;position:relative}
+.bprow{display:grid;grid-template-columns:1fr 46px 1fr;gap:6px;position:relative;margin-bottom:6px}
+.bprow .bpn{position:relative;display:flex;align-items:center;justify-content:center}
+.bprow .bpn::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:6px;margin-left:-3px;background:#2a1a10;box-shadow:inset 0 0 0 1px #000}
+.bprow.done .bpn::before{background:linear-gradient(#ffd56b,#e6a52a)}
+.bprow .bpn span{position:relative;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a1a10;border:2px solid #6b4f38;color:#bfa27a;font:400 15px var(--display);z-index:1}
+.bprow.done .bpn span{background:linear-gradient(#ffd56b,#e6a52a);border-color:#fff3c8;color:#3a2208}
+.bprow.cur .bpn span{width:38px;height:38px;font-size:18px;box-shadow:0 0 0 3px rgba(255,211,90,.35),0 0 16px rgba(255,190,60,.7)}
+.bpc{position:relative;height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(#2c1d13,#1a110b);border:2px solid #4a3424;box-sizing:border-box;overflow:hidden}
+.bpc.pr{background:linear-gradient(#3a2614,#22150b);border-color:#8a6420}
+.bpc b{font:400 14px var(--display);color:#f3e3c4;text-shadow:0 1px 2px #000}
+.bpc .bpi{width:28px;height:28px}.bpc .bpch .minichest{width:42px;height:34px;display:block}
+.bpc .ico.bpi{width:27px;height:27px}
+.bpc.emp{background:rgba(0,0,0,.18);border:2px dashed rgba(107,79,56,.45)}
+.bpc .bpx{font-style:normal;color:rgba(191,162,122,.3);font-size:18px}
+.bpc.fut{filter:saturate(.75) brightness(.82)}
+.bpc.got{filter:grayscale(.7) brightness(.55)}
+.bpc .bpok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font:400 34px var(--display);color:#7fe07a;text-shadow:0 2px 0 #0a3a10;filter:none}
+.bpc.lk::after{content:"";position:absolute;inset:0;background:rgba(10,6,4,.45)}
+.bpc .bplk{position:absolute;right:5px;top:4px;font-style:normal;font-size:14px;z-index:1}
+.bpc.can{border-color:#ffd35a;box-shadow:0 0 0 2px rgba(255,211,90,.35),0 0 18px rgba(255,190,60,.55);animation:bpPu 1s ease-in-out infinite alternate;cursor:pointer}
+.bpc .bpget{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);padding:1px 10px;border-radius:8px 8px 0 0;background:linear-gradient(#7fe07a,#2f9a3a);color:#fff;font:400 11px var(--display);text-shadow:0 1px 0 #0a3a10}
+.bpc.can b{margin-bottom:8px}
+@keyframes bpPu{to{transform:scale(1.04)}}
+.bprow.last .bpc{height:140px}
+.bpc.big .bpset{width:84px;height:112px;object-fit:cover;border-radius:8px;border:2px solid #ffd35a;box-shadow:0 0 14px rgba(255,190,60,.6)}
+.bpc.big{gap:4px}
+.bpfoot{flex:none;margin:0 -10px;padding:9px 10px 10px;background:linear-gradient(#2a1a10,#1a0f08);border-top:2px solid #6b4f38;display:flex;gap:8px;align-items:center}
+.bpfoot .bpbuy{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:14px;background:linear-gradient(135deg,#4a2a8a,#2a1450);border:2px solid #b48af0;box-shadow:0 0 16px rgba(150,100,255,.35)}
+.bpfoot .bpbuy div{flex:1;min-width:0;line-height:1.1}
+.bpfoot .bpbuy div b{display:block;font:400 16px var(--display);color:#ffe9b0;white-space:nowrap}
+.bpfoot .bpbuy div small{display:block;font-size:11.5px;font-weight:700;color:#d8c8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpfoot .btn{height:42px;padding:0 12px;font-size:16px;white-space:nowrap;flex:none}
+/* kısa ekranlar: başlık ince şerit, ipucu gizli */
+.bpcard.cmp .bphead{min-height:0;display:flex;align-items:center;gap:8px;padding:6px 10px}
+.bpcard.cmp .bphead .bps{margin:0}
+.bpcard.cmp .bphead h3{margin:0;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpcard.cmp .bphead .bpt{margin:0;font-size:12px;white-space:nowrap;flex:none}
+.bpcard.cmp .bphead::before{background:rgba(20,10,4,.82)}
+.bpcard.cmp .bpq{display:none}
+.bpcard.cmp .bplv{margin:6px 2px 5px}.bpcard.cmp .bplv .bpb{width:38px;height:38px;font-size:18px}
+.bpcard.cmp .bpcols{margin-bottom:4px}.bpcard.cmp .bpcols b{height:24px;font-size:12.5px}
+.bpfoot .bpall{flex:none}
+.bpfoot.own .bpall{flex:1}
+`;document.head.appendChild(css)}
+let keepScroll=0;
+function draw(keep){const ov=$$('chestOv');if(!ov)return;const card=ov.querySelector('.bpcard');if(!card)return;const li=card.querySelector('.bplist');if(li&&keep)keepScroll=li.scrollTop;
+  const s=st(),t=tier(),xp=s.xp%XPT,full=t>=TIERS;let rows='';
+  for(let n=1;n<=TIERS;n++)rows+=`<div class="bprow ${t>n?'done':''} ${t===n?'cur done':''} ${n===TIERS?'last':''}" data-row="${n}">${cell(n,FREE[n],0)}<div class="bpn"><span>${n}</span></div>${cell(n,PREM[n],1)}</div>`;
+  const anyC=claimable();
+  card.querySelector('.rwbody').innerHTML=`
+    <div class="bphead"><span class="bps">${L('1. SEZON','SEASON 1')}</span><h3>${L('Firavunun Gazabı','Wrath of the Pharaoh')}</h3><div class="bpt"><i>⏳</i>${L('Bitişe','Ends in')} ${left()}</div></div>
+    <div class="bplv"><div class="bpb"><small>${L('KADEME','TIER')}</small>${t}</div><div class="bpxp"><p><span>${full?L('Son kademe!','Final tier!'):L(`${t+1}. kademeye`,`To tier ${t+1}`)}</span><b>${full?'MAX':`${xp.toLocaleString('tr')} / ${XPT.toLocaleString('tr')} XP`}</b></p><div class="bar"><i style="width:${full?100:xp/XPT*100}%"></i></div><div class="bpq">${L('Galibiyet +120 XP · Yenilgi +50 XP · Görev +150 XP','Win +120 XP · Loss +50 XP · Quest +150 XP')}</div></div></div>
+    <div class="bpcols"><b class="f">${L('ÜCRETSİZ','FREE')}</b><span></span><b class="p">👑 PREMIUM</b></div>
+    <div class="bplist">${rows}</div>`;
+  let foot=document.createElement('div');card.querySelector('.rwbody').appendChild(foot);
+  foot.className='bpfoot'+(s.prem?' own':'');
+  foot.innerHTML=s.prem?`<button class="btn btn-gold bpall" ${anyC?'':'disabled style="filter:grayscale(1) brightness(.6)"'}>${L('TÜMÜNÜ AL','CLAIM ALL')}</button>`
+    :`<div class="bpbuy"><div><b>👑 Premium</b><small>${L('30 ödül + Sezon Seti','30 rewards + Season Set')}</small></div><button class="btn btn-gold bppay">₺249,99</button></div>${anyC?`<button class="btn btn-dark bpall">${L('TOPLA','CLAIM')}</button>`:''}`;
+  const all=foot.querySelector('.bpall');if(all)all.onclick=e=>{e.stopPropagation();claimAll()};
+  const pay=foot.querySelector('.bppay');if(pay)pay.onclick=e=>{e.stopPropagation();/* TASLAK: mağaza bağlı değil, Premium görünümünü göstermek için açılır */s.prem=true;save();try{snd(990,.12,'triangle')}catch(e){}draw(true)};
+  card.querySelectorAll('.bpc.can').forEach(c=>c.onclick=e=>{e.stopPropagation();claim(+c.dataset.n,c.dataset.p==='1')});
+  const L2=card.querySelector('.bplist');const cm=()=>card.classList.toggle('cmp',card.clientHeight<620);cm();if(keep)L2.scrollTop=keepScroll;else{const go=()=>{cm();const r=L2.querySelector('.bprow.cur');if(r)L2.scrollTop=Math.max(0,r.offsetTop-L2.clientHeight*.3)};go();setTimeout(go,60);setTimeout(go,300)}}
+function show(){addCss();const ov=$$('chestOv');if(!ov)return;ov.hidden=false;ov.innerHTML=`<div class="card daily rwcard bpcard"><button class="dx" id="dlyX" aria-label="${L('Kapat','Close')}">✕</button><div class="rwbody"></div></div>`;
+  $$('dlyX').onclick=e=>{e.stopPropagation();ov.hidden=true;ov.innerHTML=''};draw(false)}
+/* Ödüller sayfasının "Giriş" sekmesi artık Sezon Bileti */
+function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.__show0=SGDaily.show;SGDaily.show=show;SGDaily.canClaim=claimable;return true}
+if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
+setInterval(()=>{try{document.querySelectorAll('.rwtabs [data-rw="daily"]').forEach(b=>{const t=L('Sezon','Season');if(b.firstChild&&b.firstChild.nodeType===3&&b.firstChild.textContent!==t)b.firstChild.textContent=t})}catch(e){}},250);
+window.SGBP={show,st,tier,claimable,set:(xp,prem)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;save();draw(true)}};
+})();
+</script></body></html>
