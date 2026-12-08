@@ -11035,7 +11035,7 @@ window.SGpcLayout=function(ov,p,opt){const frm=!opt||opt.ctx!=='leaderboard';con
   function tick(){try{const top=menuTop();const rw=document.body.classList.contains('rwpg');
     const list=new Set(['chestOv','whOv','sezOv','wnOv','sgOffer','enPw','actOv'].map(i=>document.getElementById(i)).filter(Boolean));document.querySelectorAll('.overlay').forEach(o=>list.add(o));
     for(const o of list){if(!o||o.hidden||EXC.has(o.id))continue;if(o.id==='chestOv'&&o.querySelector('.settings')){/* Ayarlar tam ekran modal: küçültme/menü boşluğu yok */if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}const sc=o.querySelector('.settings');if(sc&&sc.style.zoom){sc.style.zoom='';sc.style.removeProperty('max-height');sc.style.removeProperty('overflow-y')}continue}const cs=getComputedStyle(o);if(cs.display==='none'||cs.visibility==='hidden')continue;
-      if(rw&&/^(chestOv|whOv|wkOv)$/.test(o.id))continue;if(o.id==='chestOv'&&o.querySelector('.plcard')){if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}continue}
+      if(rw&&/^(chestOv|whOv|wkOv)$/.test(o.id)){/* 1.2.7: ödül sayfasına geçince önceki sığdırmadan kalan alt boşluk/yükseklik sınırı temizlenir (takvim yarım açılıyordu) */if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}[...o.children].forEach(x=>{if(x.style.zoom||x.style.maxHeight){x.style.zoom='';x.style.removeProperty('max-height');x.style.removeProperty('overflow-y')}});continue}if(o.id==='chestOv'&&o.querySelector('.plcard')){if(o.__pb){o.__pb=0;o.style.removeProperty('padding-bottom')}continue}
       const r=o.getBoundingClientRect();if(r.height<200)continue;const k=r.height/(o.offsetHeight||r.height)||1;
       const pad=top>0&&top<r.bottom?Math.round((r.bottom-top)/k)+12:0;
       if(o.__pb!==pad){o.__pb=pad;if(pad)o.style.setProperty('padding-bottom',pad+'px','important');else o.style.removeProperty('padding-bottom')}
@@ -16155,6 +16155,9 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
     if(now<frozenUntil)return;
     clearTimeout(tm);tm=setTimeout(()=>{try{fitStage()}catch(e){}},120)}
   window.__fitQ=q})();
+
+/* 1.2.7: Sıralama — "Savunma kayıtları" butonu tek satırda, çerçevesine sığar */
+(function(){const st=document.createElement('style');st.textContent=`.rankp .lbfoot{align-items:center}.rankp .lbfoot>*{min-width:0}.rankp .lbfoot .mydl{flex:none!important;white-space:nowrap!important;height:auto!important;min-height:28px;padding:3px 10px!important;line-height:1.1}`;(document.head||document.documentElement).appendChild(st)})();
 /* 1.2.4 teşhis: (1) eğitim hunisi — her eğitim adımı cihaz başına bir kez kaydedilir (hangi adımda bırakılıyor);
    (2) ses durumu — oturum başına bir kez ses bağlamlarının durumu (ses gelmiyor şikâyetlerinde sebebi görmek için). Oyuna etkisi yok. */
 (function(){const ev=(n,p)=>{try{if(window.SGAn){SGAn.ev(n,p);return true}}catch(e){}return false};
