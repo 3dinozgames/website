@@ -9890,7 +9890,7 @@ async function signIn(provider){
       setSession(t,t.user);try{localStorage.setItem(GKEY,'1')}catch(e){}
       const sp=$('splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),480)}
       await sync();setTimeout(checkGifts,2000);try{if(!$('menu').hidden||!$('pick').hidden)render()}catch(e){}
-      toast(L('Giriş yapıldı','Signed in'));return true}
+      try{const so=$('chestOv'),sc=so&&!so.hidden&&so.querySelector('.settings');if(sc){const y=sc.scrollTop;showSettings();const s2=document.querySelector('#chestOv .settings');if(s2)s2.scrollTop=y}}catch(e){}toast(L('Giriş yapıldı','Signed in'));return true}
     catch(e){signIn._init=null;const m=String(e&&e.message||e);if(!/cancel/i.test(m))toast(L('Giriş yapılamadı: ','Sign-in failed: ')+m);return false}
   }
   // Web: Supabase'in Google/Apple sayfasına yönlendir, dönüşte #access_token gelir
