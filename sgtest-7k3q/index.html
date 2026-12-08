@@ -11054,6 +11054,7 @@ window.SGpcLayout=function(ov,p,opt){const frm=!opt||opt.ctx!=='leaderboard';con
       if(o.__pb!==pad){o.__pb=pad;if(pad)o.style.setProperty('padding-bottom',pad+'px','important');else o.style.removeProperty('padding-bottom')}
       const c=[...o.children].filter(x=>x.offsetHeight>60).sort((a,b)=>b.offsetHeight-a.offsetHeight)[0];if(!c)continue;
       const pt=parseFloat(cs.paddingTop)||0,pbx=parseFloat(getComputedStyle(o).paddingBottom)||0,av=o.clientHeight-pt-pbx;if(av<120)continue;
+      if(o.id==='wnOv'){/* Yenilikler: küçültülmez, liste kalan alana göre uzar/kısalır ve kayar */const ul=c.querySelector('ul');if(ul){if(c.style.zoom){c.style.zoom='';c.style.removeProperty('max-height');c.style.removeProperty('overflow-y')}const ex=c.offsetHeight-ul.offsetHeight,mh=Math.max(160,Math.min(620,Math.floor(av-ex-8)));if(ul.__mh!==mh){ul.__mh=mh;ul.style.setProperty('max-height',mh+'px','important');try{ul.dispatchEvent(new Event('scroll'))}catch(e){}}}continue}
       c.style.zoom='';c.style.setProperty('max-height','none','important');const nat=Math.max(c.offsetHeight,c.scrollHeight);let z=1;if(nat>av-4)z=Math.max(c.classList.contains('settings')?.95:.8,(av-4)/nat);/* Ayarlar küçülmesin: gerekirse kayar */
       c.style.zoom=z<1?String(Math.floor(z*1000)/1000):'';c.style.setProperty('max-height',Math.floor((av-4)/(z||1))+'px','important');if(nat*z>av-4){c.style.setProperty('overflow-y','auto','important');c.style.webkitOverflowScrolling='touch'}}
   }catch(e){}}
