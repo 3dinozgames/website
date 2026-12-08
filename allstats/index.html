@@ -186,6 +186,8 @@ const FTX=f=>{switch(f.k){
   default:return f.k}};
 return {FTX,PKN,PKID,BUYAMT}})();
 
+/* Spin panelinde adı olmayan yeni ürünler için okunur adlar */
+Object.assign(GX.sg.PKN,{sg_set_lightning:'Yıldırım Seti',sg_set_fire:'Alev Seti',sg_set_flame:'Alev Seti',sg_set_poison:'Zehir Seti',sg_chest12:'12 Sandık',sg_xset_anubis:'Anubis Seti',sg_xset_skeleton:'İskelet Savaşçı Seti',sg_xset_samurai:'Samuray Seti',sg_xset_orc:'Ork Savaşçı Seti'});
 /* ortak yardımcılar */
 const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'–':Number(n).toLocaleString('tr-TR');
