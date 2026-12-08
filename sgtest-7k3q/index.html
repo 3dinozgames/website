@@ -17921,7 +17921,12 @@ let pres={},pCh=null;
 function ensurePres(){if(pCh||!window.SGRT||!(signed()||window.__baTestId))return;
   pCh=SGRT.channel(window.__baTest?'bigarena_t':'bigarena',{key:myId(),onJoin(){track()},onPresence(p){pres=p},onMsg(ev,m){if(!m||m.to!==myId())return;
     if(ev==='binv')gotInvite(m);else if(ev==='bno'||ev==='bbusy')lobbyNo(m)}})}
-function track(){if(!pCh)return;pCh.trackMe({name:S.name||'',t:S.trophies|0,busy:!!(window.SGBA_ON||LB||window.M),v:1})}
+/* 1.2.7: maçtaki oyuncu "meşgul" sayılır (önceden window.M hep boş geliyordu; maç sırasında davet açılıyordu) */
+function inMatch(){try{if(typeof M!=='undefined'&&M)return true}catch(e){}const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.hidden&&e.offsetParent!==null)};
+  return !!(window.SGBA_ON||vis('game')||vis('lvCd')||vis('mmOv')||(window.SGLive&&SGLive.room))}
+window.SGInMatch=inMatch;
+let lastBusy=null;function track(){if(!pCh)return;const b=!!(LB||inMatch());lastBusy=b;pCh.trackMe({name:S.name||'',t:S.trophies|0,busy:b,v:1})}
+setInterval(()=>{try{if(pCh&&lastBusy!==null&&!!(LB||inMatch())!==lastBusy)track()}catch(e){}},1000);
 setInterval(()=>{try{ensurePres();track()}catch(e){}},4000);
 function cands(tried){const me=myId(),meT=S.trophies|0,out=[];for(const id in pres){if(id===me||tried.has(id))continue;try{if(window.SGMod&&SGMod.isBlocked&&SGMod.isBlocked(id))continue}catch(e){}
   const ps=pres[id]||[];if(ps.some(x=>x&&x.busy))continue;const tr=ps.find(x=>x&&x.name)||{};if(!tr.name)continue;out.push({id,name:tr.name,t:tr.t|0})}return out.sort((a,b)=>Math.abs(a.t-meT)-Math.abs(b.t-meT))}
@@ -17992,7 +17997,7 @@ function leaveLobby(){if(!LB)return;clearInterval(LB.sIv);clearTimeout(LB.autoT)
 
 /* ---------- misafir (davet edilen) ---------- */
 function gotInvite(m){try{if(window.SGMod&&SGMod.isBlocked(m.from))return}catch(e){}
-  if(window.SGBA_ON||LB||window.M||(window.SGLive&&SGLive.room)){pCh&&pCh.send('bbusy',{to:m.from,from:myId(),name:S.name});return}
+  if(LB||inMatch()){pCh&&pCh.send('bbusy',{to:m.from,from:myId(),name:S.name});return}
   const md=MODES[m.mode]||MODES.ffa4;let d=document.getElementById('baInv');if(d)d.remove();d=document.createElement('div');d.id='baInv';d.className='overlay';
   const icons=md.teams?`${shieldSvg('#e0473a').repeat(md.n/2)}<em>VS</em>${shieldSvg('#3a8fe0').repeat(md.n/2)}`:FFA_COL.slice(0,md.n).map(c=>shieldSvg(c)).join('');
   d.innerHTML=`<div class="card bainvc"><div class="ribbon">${L('Büyük Arena Daveti','Grand Arena Invite')}</div><div class="baim"><b>${L(md.t[0],md.t[1])}</b><span>${L(md.s[0],md.s[1])}</span><div class="badots">${icons}</div></div><p class="reason"><b>${esc(m.name)}</b> ${md.teams?L('seni takımına çağırıyor!','wants you on their team!'):L('seni Büyük Arena\'ya davet ediyor!','invites you to the Grand Arena!')}</p><div class="bainvt"><i></i></div><div class="row"><button class="btn btn-dark" data-n>${L('Reddet','Decline')}</button><button class="btn btn-gold" data-y>${L('KATIL','JOIN')}</button></div></div>`;
@@ -18363,7 +18368,7 @@ setTimeout(enMode,3000);setInterval(enMode,60000);
 function giftTick(){try{if(typeof S==='undefined'||!S)return;
   if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old)S.enNew=now();if(!old){const e=st();if(e){e.b=ECF.welcome;e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
   const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;if(window.SGtutBusy&&SGtutBusy())return;
-  if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.M)||document.getElementById('menu')?.hidden)return;
+  if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.SGInMatch&&SGInMatch())||document.getElementById('menu')?.hidden)return;
   /* açılış ekranındaki Start'a basıldıktan sonra (ekran kalktıktan 2 sn sonra) gösterilir */if(document.getElementById('splash')||document.getElementById('sgBoot')){giftTick.sp=0;return}if(!giftTick.sp){giftTick.sp=now();return}if(now()-giftTick.sp<2000)return;
   if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;
   const o=ov('enGift');o.className='engift';o.hidden=false;requestAnimationFrame(()=>{try{fitOv()}catch(e){}});
