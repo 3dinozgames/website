@@ -15,7 +15,31 @@ html,body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#14244f 0
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .wrap{max-width:1500px;margin:0 auto;padding:clamp(10px,1.4vw,24px)}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:clamp(10px,1.2vw,18px)}
-header .hlogo{height:clamp(40px,3.6vw,58px);width:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+/* sol üst oyun değiştirici (diğer panellerdeki çekmeceyle aynı) */
+.gsw{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:4px 12px 4px 6px;border-radius:14px;border:1.5px solid var(--ln);background:rgba(0,0,0,.28);cursor:pointer;color:inherit;font:inherit}
+.gsw:hover,.gsw.open{background:rgba(0,0,0,.45);border-color:var(--bl)}
+.gsw>img{height:clamp(40px,3.6vw,58px);width:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.gsw .gcar{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.gsw .gcar small{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:1px;color:var(--tx3);text-transform:uppercase}
+.gsw .gcar b{font:400 clamp(16px,1.3vw,21px) "Lilita One",Impact,sans-serif;color:#fff;white-space:nowrap}
+.gsw .gar{font-size:16px;color:var(--bl2);margin-left:2px;transition:transform .15s}.gsw.open .gar{transform:rotate(180deg)}
+.gmenu{position:absolute;top:calc(100% + 10px);left:0;width:min(360px,calc(100vw - 24px));z-index:9000;padding:10px;border-radius:16px;background:#0b1128;border:1.5px solid var(--ln);box-shadow:0 20px 50px rgba(0,0,0,.65);cursor:default;text-align:left}
+.gmenu h4{margin:2px 6px 8px;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:1.2px;color:#9aa6d8;text-transform:uppercase}
+.gmenu a.gi{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;margin-bottom:6px;border:1.5px solid transparent;text-decoration:none;color:inherit}
+.gmenu .gi img{width:84px;height:52px;object-fit:contain;flex:none}
+.gmenu .gi .t{min-width:0}
+.gmenu .gi .t b{display:block;font:400 19px "Lilita One",Impact,sans-serif;color:#fff}
+.gmenu .gi .t span{display:block;font:600 14px "Barlow Condensed",sans-serif;color:#d6dcf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmenu .gi .t span i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#43d18a;margin-right:5px;vertical-align:1px}
+.gmenu .gi .t span.off i{background:#8a90a8}
+.gmenu .gi.all{background:linear-gradient(90deg,rgba(30,70,190,.45),rgba(14,24,70,.35));border-color:rgba(110,160,255,.6)}
+.gmenu .gi.tz{background:linear-gradient(90deg,rgba(47,123,255,.28),rgba(20,40,110,.25));border-color:rgba(120,150,255,.55)}
+.gmenu .gi.sg{background:linear-gradient(90deg,rgba(150,95,30,.4),rgba(60,36,12,.3));border-color:rgba(232,180,90,.5)}
+.gmenu .gi.kc{background:linear-gradient(90deg,rgba(110,70,170,.38),rgba(24,32,74,.3));border-color:rgba(231,194,106,.55)}
+.gmenu .gi.deg{background:linear-gradient(90deg,rgba(214,92,28,.36),rgba(60,24,40,.32));border-color:rgba(255,150,70,.55)}
+.gmenu .gi .ck{margin-left:auto;color:#ffc531;font-size:20px;flex:none}
+.gmenu .gi .go{margin-left:auto;font:700 15px "Barlow Condensed",sans-serif;color:#ffd27a;flex:none;white-space:nowrap}
+.gmenu a.gi.oth:hover{filter:brightness(1.15)}
 header h1{margin:0;font:400 clamp(22px,2.2vw,36px) "Lilita One",Impact,sans-serif;letter-spacing:.3px}
 header h1 span{color:var(--bl2)}
 .st{display:inline-flex;align-items:center;gap:7px;color:var(--tx2);font-weight:600;font-size:14px}
@@ -227,7 +251,7 @@ function trimHist(){const day=Date.now()-36*36e5;const a=[...HIST.values()].filt
 
 /* ---------------- ekran ---------------- */
 function build(){
-  $('#app').innerHTML=`<header><img class="hlogo" src="${DINOZ}" alt="3Dinoz Games"><h1><span>Tüm Oyunlar</span></h1><span class="st"><i class="dot" id="dot"></i><span id="stt">bağlanıyor…</span></span><span class="sp"></span><span class="clock" id="clk"></span>
+  $('#app').innerHTML=`<header><button type="button" class="gsw" id="gsw" title="Panel değiştir"><img src="${DINOZ}" alt="3Dinoz Games"><span class="gcar"><small>Oyun</small><b>Hepsi</b></span><span class="gar">▾</span></button><h1><span>Tüm Oyunlar</span></h1><span class="st"><i class="dot" id="dot"></i><span id="stt">bağlanıyor…</span></span><span class="sp"></span><span class="clock" id="clk"></span>
     <button class="btn" id="bkeys" title="Oyun panel şifreleri">🔑 Şifreler</button><button class="btn" id="bfs" title="Tam ekran">⛶ Tam ekran</button></header>
   <div class="warn" id="warn"></div>
   <section class="tot">
@@ -243,6 +267,7 @@ function build(){
   $('#fopen').checked=SHOWOPEN;$('#fopen').onchange=e=>{SHOWOPEN=e.target.checked;LS.set('allp.open',SHOWOPEN?'1':'');renderFeed()};
   document.querySelectorAll('.gm').forEach(b=>b.onclick=()=>{const g=b.dataset.g;SEL.has(g)?SEL.delete(g):SEL.add(g);LS.set('allp.sel',JSON.stringify([...SEL]));renderFeed()});
   $('#bkeys').onclick=()=>gate();
+  $('#gsw').onclick=gswToggle;
   $('#bfs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};
   tick()}
 
@@ -281,6 +306,19 @@ function renderFeed(){const el=$('#feed');if(!el)return;document.querySelectorAl
   const ng=new Set(L.map(f=>f._g)).size,nc=new Set(L.map(f=>f.cc||'')).size;
   $('#fn').textContent=L.length?`son ${L.length} olay · ${ng} oyun · ${nc} ülke${SEL.size<ORDER.length?' · gösterilen: '+ORDER.filter(id=>SEL.has(id)).map(id=>GAMES[id].name).join(', '):''}`:'';
   FIRST=false}
+
+/* ---------------- oyun değiştirici çekmecesi ----------------
+   Oyunların panelleri aynı şifrelerle açılır (Spin, Tazzomania, SKC aynı adreste; DEG kendi şifresiyle). */
+const PURL={sg:'https://3dinozgames.github.io/spin-panel/',tz:'https://3dinozgames.github.io/tazzomania-legal/panel/',kc:'https://3dinozgames.github.io/surreal-knowledge-club/panel/',deg:'https://sziylan.github.io/deg-panel/?detay'};
+function gswClose(){document.querySelectorAll('.gmenu').forEach(m=>m.remove());const b=$('#gsw');if(b)b.classList.remove('open')}
+function gswLine(id){const s=ST[id];if(!KEYS[id])return '<span class="off"><i></i>şifre girilmedi</span>';if(!s.live)return '<span class="off"><i></i>'+(s.err?ESC(s.err):'yükleniyor…')+'</span>';
+  return `<span><i></i>${fmt(s.live.online)} oyunda`+(s.rev?` · bugün ${usd(s.rev.today)}`:'')+'</span>'}
+function gswToggle(ev){ev.stopPropagation();const b=$('#gsw');if(ev.target.closest('.gmenu'))return;if(b.classList.contains('open'))return gswClose();b.classList.add('open');
+  const m=document.createElement('div');m.className='gmenu';m.onclick=e=>e.stopPropagation();
+  m.innerHTML=`<h4>Panel değiştir</h4><a class="gi all"><img src="${DINOZ}" alt=""><div class="t"><b>Hepsi</b><span><i></i>${fmt(sum('online'))} oyunda · bugün ${usd(sum('today','rev')||0)}</span></div><span class="ck">✓</span></a>`+
+    ['tz','sg','kc','deg'].map(id=>`<a class="gi oth ${id}" href="${PURL[id]}"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b>${gswLine(id)}</div><span class="go">Geç →</span></a>`).join('');
+  b.appendChild(m)}
+document.addEventListener('click',gswClose);document.addEventListener('keydown',e=>{if(e.key==='Escape')gswClose()});
 
 /* ---------------- veri ---------------- */
 let BUSY=false,LAST_OK=0,REV_T=0;
