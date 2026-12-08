@@ -17928,7 +17928,7 @@ const isHere=id=>!!(pres[id]&&pres[id].length);
 let LB=null;
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const newCode=()=>{let c='';for(let i=0;i<6;i++)c+=AB[Math.floor(Math.random()*AB.length)];return c};
 function seatTeam(i){const m=MODES[LB.mode];return m.teams?(i<m.n/2?0:1):i}
-function lobbyTick(){if(!LB){return}const full=LB.seats.length&&!LB.seats.some(s=>s.kind==='empty'||s.kind==='inv');
+function lobbyTick(){if(!LB){return}try{rsvTick()}catch(e){}const full=LB.seats.length&&!LB.seats.some(s=>s.kind==='empty'||s.kind==='inv');
   if(LB.host){if(full&&!LB.autoAt&&!LB.started){LB.autoAt=Date.now()+10000;bcast()}if(!full&&LB.autoAt){LB.autoAt=null;bcast()}
     if(LB.autoAt&&Date.now()>=LB.autoAt&&!LB.started){LB.seats.forEach(s=>{if(s.kind!=='empty'&&s.kind!=='inv')s.ready=true});maybeStart();return}}
   paintLobby()}
@@ -17940,8 +17940,15 @@ function openLobby(mode,quick){closeMenu();if(window.SGBA_ON)return;
   if(signed()||window.__baTestId){ensurePres();LB.ch=SGRT.channel((window.__baTest?'bat_':'ba_')+LB.code,{key:myId(),onMsg:hostMsg,onPresence:p=>{LB&&(LB.pres=p);hostPresence()}})}
   paintLobby();if(!quick&&MODES[mode].teams)setTimeout(()=>{if(LB&&LB.host)friendPick(1)},350);if(quick)search();else LB.autoT=setTimeout(()=>{if(LB&&LB.host&&!LB.searching&&LB.seats.some(s=>s.kind==='empty'))search()},30000);
   track()}
-function bcast(){if(!LB||!LB.host||!LB.ch)return;LB.ch.send('st',{mode:LB.mode,code:LB.code,at:LB.autoAt?LB.autoAt-Date.now():null,seats:LB.seats.map((s,i)=>({k:s.kind==='me'?'human':s.kind,id:s.id,name:s.name,ch:s.b?s.b.ch:null,r:!!s.ready,inv:s.kind==='inv'}))})}
-function emptySeats(){return LB.seats.map((s,i)=>s.kind==='empty'?i:-1).filter(i=>i>=0)}
+function bcast(){if(!LB||!LB.host||!LB.ch)return;LB.ch.send('st',{mode:LB.mode,code:LB.code,at:LB.autoAt?LB.autoAt-Date.now():null,seats:LB.seats.map((s,i)=>({k:s.kind==='me'?'human':s.kind,id:s.id,name:s.name,ch:s.b?s.b.ch:null,r:!!s.ready,inv:s.kind==='inv',rv:rsvOn(s)?s.rsv-Date.now():0,fu:s.until?s.until-Date.now():0,by:s.rsvBy||null,fr:s.fr?1:0}))})}
+/* 1.2.7: arkadaş daveti sırasında koltuk ayırma — liste açıkken 10 sn (+5 sn ek), davetten sonra 20 sn, toplam en fazla 30 sn; botlar ayrılmış koltuğa oturmaz */
+const RSV={pick:10000,grace:5000,inv:20000,max:30000};
+function rsvOn(s,n){return !!(s&&s.kind==='empty'&&s.rsv&&s.rsv>(n||Date.now()))}
+function rsvSec(t){return Math.max(0,Math.ceil((t-Date.now())/1000))}
+function emptySeats(){const n=Date.now();return LB.seats.map((s,i)=>s.kind==='empty'&&!rsvOn(s,n)?i:-1).filter(i=>i>=0)}
+function rsvTick(){if(!LB||!LB.host)return;const n=Date.now(),fp=document.querySelector('#baMenu .bafp');let ch=false;
+  LB.seats.forEach((s,i)=>{if(s.kind==='inv'&&s.fr&&s.until&&n>s.until){LB.seats[i]={kind:'empty'};ch=true;return}if(s.kind==='empty'&&s.rsv&&s.rsv<=n){if(fp&&!s.gr){s.gr=1;s.rsv=Math.min(n+RSV.grace,(s.rsv0||n)+RSV.max)}else{delete s.rsv;delete s.rsv0;delete s.rsvBy;delete s.gr;if(LB.sIv)LB.searching=true}ch=true}});
+  if(ch){if(fp&&!LB.seats.some(x=>x.kind==='empty'&&x.rsv&&!x.gr)){try{fp.__close&&fp.__close(true)}catch(e){}}bcast()}}
 function search(){if(!LB||!LB.host||LB.searching)return;clearTimeout(LB.autoT);LB.searching=true;LB.stage=1;LB.plan=null;LB.sT=Date.now();paintLobby();
   /* 1) çevrimiçi oyunculara davet (yeni sürüm) */
   const c=cands(LB.tried),es=emptySeats();let k=0;
@@ -17949,13 +17956,13 @@ function search(){if(!LB||!LB.host||LB.searching)return;clearTimeout(LB.autoT);L
   paintLobby();bcast();
   clearInterval(LB.sIv);LB.sIv=setInterval(searchTick,500)}
 function searchTick(){if(!LB||!LB.host){return}const now=Date.now();
-  LB.seats.forEach((s,i)=>{if(s.kind==='inv'&&s.human&&now-s.invT>12500){LB.seats[i]={kind:'empty'}}});
+  LB.seats.forEach((s,i)=>{if(s.kind==='inv'&&s.human&&(s.until?now>s.until:now-s.invT>12500)){LB.seats[i]={kind:'empty'}}});
   const es=emptySeats();
   /* 2) 8 sn içinde gelen olmazsa boş koltuklara rakip davet edilir: her biri 1–2 sn sonra onaylar */
   /* koltuklar tek tek, birkaç saniye arayla dolar (hepsi aynı anda değil) */
   if(es.length&&!LB.plan&&now-LB.sT>(LB.tried.size?12500:5000)&&!LB.seats.some(s=>s.kind==='inv'&&s.human)){LB.stage=2;
     const ord=es.slice().sort(()=>Math.random()-.5);let t=R2(300,900);LB.plan=ord.map(i=>{const at=now+t;t+=R2(1600,3400);return{i,at}})}
-  if(LB.plan){LB.plan=LB.plan.filter(p=>{if(now<p.at)return true;if(LB.seats[p.i]&&LB.seats[p.i].kind==='empty'){const b=botBuild();LB.seats[p.i]={kind:'inv',bot:true,name:b.name,b,invT:now,acc:now+R2(1100,2300)}}return false});if(!LB.plan.length&&emptySeats().length)LB.plan=null}
+  if(LB.plan){LB.plan=LB.plan.filter(p=>{if(now<p.at)return true;if(LB.seats[p.i]&&LB.seats[p.i].kind==='empty'){if(rsvOn(LB.seats[p.i],now))return true;const b=botBuild();LB.seats[p.i]={kind:'inv',bot:true,name:b.name,b,invT:now,acc:now+R2(1100,2300)}}return false});if(!LB.plan.length&&emptySeats().length)LB.plan=null}
   LB.seats.forEach((s,i)=>{if(s.kind==='inv'&&s.bot&&now>=s.acc){LB.seats[i]={kind:'bot',name:s.name,b:s.b,ready:false,rdyAt:now+R2(400,1300)}}
     if(s.kind==='bot'&&!s.ready&&now>=s.rdyAt){s.ready=true}});
   if(!emptySeats().length&&!LB.seats.some(s=>s.kind==='inv')){LB.searching=false}
@@ -17964,7 +17971,7 @@ function lobbyNo(m){if(!LB||!LB.host)return;const i=LB.seats.findIndex(s=>s.kind
   if(LB.searching&&pCh){const c=cands(LB.tried)[0];if(c&&Date.now()-LB.sT<7000){LB.tried.add(c.id);LB.seats[i]={kind:'inv',id:c.id,name:c.name,human:true,invT:Date.now()};pCh.send('binv',{to:c.id,from:myId(),name:S.name,code:LB.code,mode:LB.mode})}}
   else if(!LB.searching&&m.ev!=='auto')try{toast(esc(m.name||'')+' '+L('daveti kabul edemedi','could not accept'))}catch(e){}}}
 function hostMsg(ev,m){if(G&&G.net&&G.net.host){G.net.onMsg(ev,m);return}if(!LB||!LB.host)return;
-  if(ev==='join'){let i=LB.seats.findIndex(s=>s.kind==='inv'&&s.id===m.id);if(i<0)i=LB.seats.findIndex(s=>s.kind==='empty');
+  if(ev==='join'){let i=LB.seats.findIndex(s=>s.kind==='inv'&&s.id===m.id);if(i<0)i=LB.seats.findIndex(s=>s.kind==='empty'&&!rsvOn(s));
     if(i<0||LB.started){LB.ch.send('full',{to:m.id});return}LB.seats[i]={kind:'human',id:m.id,name:m.name,b:m.b,ready:false};paintLobby();bcast();try{snd(660,.08,'triangle',.05)}catch(e){}}
   else if(ev==='rdy'){const s=LB.seats.find(s=>s.id===m.id&&s.kind==='human');if(s){s.ready=!!m.r;paintLobby();bcast();maybeStart()}}
   else if(ev==='bye'){const i=LB.seats.findIndex(s=>s.id===m.id&&s.kind==='human');if(i>=0){LB.seats[i]={kind:'empty'};paintLobby();bcast()}}}
@@ -17997,7 +18004,7 @@ function joinLobby(m){LB={mode:m.mode,code:m.code,host:false,seats:[],meReady:fa
 function guestMsg(ev,m){
   if(G&&G.net&&!G.net.host){G.net.onMsg(ev,m);return}
   if(!LB||LB.host)return;
-  if(ev==='st'){LB.mode=m.mode;LB.autoAt=m.at!=null?Date.now()+m.at:null;LB.seats=m.seats.map(s=>({kind:s.id===myId()?'me':s.k,id:s.id,name:s.name,ready:s.r,ch:s.ch}));if(!LB.seats.some(s=>s.kind==='me')&&Date.now()-(LB.jt||(LB.jt=Date.now()))>6000){}paintLobby()}
+  if(ev==='st'){LB.mode=m.mode;LB.autoAt=m.at!=null?Date.now()+m.at:null;LB.seats=m.seats.map(s=>({kind:s.id===myId()?'me':s.k,id:s.id,name:s.name,ready:s.r,ch:s.ch,rsv:s.rv?Date.now()+s.rv:0,until:s.fu?Date.now()+s.fu:0,rsvBy:s.by,fr:s.fr}));if(!LB.seats.some(s=>s.kind==='me')&&Date.now()-(LB.jt||(LB.jt=Date.now()))>6000){}paintLobby()}
   else if(ev==='full'&&m.to===myId()){try{toast(L('Oda doldu','The room is full'))}catch(e){}leaveLobby()}
   else if(ev==='close'){try{toast(L('Oda kapandı','The room was closed'))}catch(e){}leaveLobby()}
   else if(ev==='start'){const idx=m.builds.findIndex(b=>b.id===myId());if(idx<0){leaveLobby();return}const ch=LB.ch,mode=m.mode;clearTimeout(LB.joinT);closeLobbyUI();LB=null;track();startMatch(mode,m.builds,idx,guestNet(ch))}}
@@ -18088,9 +18095,10 @@ function drawSeatPortrait(c,s){const key=seatKey(s);if(PC[key]){const im=new Ima
   const tryDraw=n=>{if(!c.isConnected||PC[key])return;try{drawPortrait(c,lk)}catch(e){}setTimeout(()=>{try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let k=0;for(let q=3;q<d.length;q+=16)if(d[q]>0)k++;if(k>200){PC[key]=c.toDataURL();return}}catch(e){}if(n<6)tryDraw(n+1)},500+n*300)};tryDraw(0)}
 function myTeamSeat(i){const m=MODES[LB.mode];return !m.teams||seatTeam(i)===seatTeam(LB.seats.findIndex(x=>x.kind==='me'))}
 function seatHTML(s,i,cmp){const m=MODES[LB.mode],team=m.teams?seatTeam(i):null,col=m.teams?TEAM_COL[team]:FFA_COL[i];const mine=myTeamSeat(i);
+  if(s.kind==='empty'&&rsvOn(s)){const canInv=LB.host&&(!m.teams||mine);return {cls:'bas inv rsv'+(cmp?' cmp':''),col,h:`<div class="baav"><i class="basp"></i></div><div class="bainf"><span>${esc(s.rsvBy||'')}</span><small>${L('arkadaşını davet ediyor…','is inviting a friend…')} ${rsvSec(s.rsv)}${L(' sn','s')}</small></div>${canInv?`<button class="btn btn-gold bainv" data-inv="${i}">${L('Davet','Invite')}</button>`:''}`}}
   if(s.kind==='empty'){const canInv=LB.host&&(!m.teams||mine);
     return {cls:'bas emp'+(cmp?' cmp':''),col,h:`<div class="baav">${canInv?'+':''}</div><div class="bainf"><span>${m.teams&&mine?L('Takım arkadaşı','Teammate'):L('Boş koltuk','Empty seat')}</span><small>${canInv?'':(m.teams&&!mine?L('Eşleşmeyle dolar','Fills by matchmaking'):L('Bekleniyor','Waiting'))}</small></div>${canInv?`<button class="btn btn-gold bainv" data-inv="${i}">${L('Davet','Invite')}</button>`:''}`}}
-  if(s.kind==='inv')return {cls:'bas inv'+(cmp?' cmp':''),col,h:`<div class="baav"><i class="basp"></i></div><div class="bainf"><span>${esc(s.name||'')}</span><small>${L('davet edildi…','invited…')}</small></div>`};
+  if(s.kind==='inv')return {cls:'bas inv'+(cmp?' cmp':''),col,h:`<div class="baav"><i class="basp"></i></div><div class="bainf"><span>${esc(s.name||'')}</span><small>${L('davet edildi…','invited…')}${s.until?' '+rsvSec(s.until)+L(' sn','s'):''}</small></div>`};
   return {cls:'bas'+(s.kind==='me'?' me':'')+(cmp?' cmp':''),col,portrait:true,h:`<div class="baav"><canvas width="88" height="88"></canvas></div><div class="bainf"><span>${esc(s.name||'')}</span><small></small></div>`}}
 function paintLobby(){if(!LB)return;const d=menuEl();d.hidden=false;const m=MODES[LB.mode],cmp=true;
   const skel=LB.mode+'|'+(LB.host?1:0);
@@ -18102,17 +18110,18 @@ function paintLobby(){if(!LB)return;const d=menuEl();d.hidden=false;const m=MODE
     d.innerHTML=`<div class="bam lob"><div class="bah"><button class="invback baback" data-l>‹</button><div class="ribbon">${L(m.t[0],m.t[1])} · ${L(m.s[0],m.s[1])}</div></div>${seats}<p class="bast"></p><div class="babtns"></div></div>`;
     d.querySelector('[data-l]').onclick=()=>{/* 1.2.7 hotfix: davet listesi açıkken geri → koltuklu lobiye dön */const fp=d.querySelector('.bafp');if(fp){try{fp.__close?fp.__close():fp.remove()}catch(e){fp.remove()}return}leaveLobby();setTimeout(()=>{try{openMenu()}catch(e){}},0)};
     d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-inv]');if(b&&LB){friendPick(+b.dataset.inv)}})}
-  LB.seats.forEach((s,i)=>{const el=d.querySelector(`[data-si="${i}"]`);if(!el)return;const key=s.kind+'|'+seatKey(s)+'|'+(LB.host?1:0);
+  LB.seats.forEach((s,i)=>{const el=d.querySelector(`[data-si="${i}"]`);if(!el)return;const key=s.kind+'|'+seatKey(s)+'|'+(LB.host?1:0)+'|'+(rsvOn(s)?'r'+rsvSec(s.rsv):'')+'|'+(s.until?rsvSec(s.until):'');
     if(el.__key!==key){el.__key=key;const H=seatHTML(s,i,cmp);el.className=H.cls;el.style.setProperty('--c',H.col);el.innerHTML=H.h;if(H.portrait){const c=el.querySelector('canvas');drawSeatPortrait(c,s)}}
     if(s.kind==='me'||s.kind==='human'||s.kind==='bot'){el.classList.toggle('rdy',!!s.ready);const sm=el.querySelector('small');const t=s.ready?'✓ '+L('Hazır','Ready'):L('Bekliyor','Waiting');if(sm&&sm.textContent!==t)sm.textContent=t}});
   const meR=LB.host?(LB.seats[0]&&LB.seats[0].ready):LB.meReady,full=!LB.seats.some(s=>s.kind==='empty'||s.kind==='inv');
   const left=LB.autoAt?Math.max(0,Math.ceil((LB.autoAt-Date.now())/1000)):null;
-  const status=left!=null?`<b class="baauto">${left}</b>${L('Herkes geldi! Maç birazdan başlıyor.','Everyone is here! The match starts soon.')}`:LB.host?(full?L('Herkes geldi! HAZIRIM\'a bas.','Everyone is here! Tap READY.'):LB.searching?(LB.stage===1?L('Çevrimiçi oyunculara davet gönderildi…','Invites sent to online players…'):L('Rakipler aranıyor…','Finding players…')):(m.teams?L('Takım arkadaşlarını davet et. Kalan koltuklar 30 sn içinde eşleşmeyle dolar.','Invite your teammates. Remaining seats fill by matchmaking within 30s.'):L('Boş koltuklara arkadaşlarını davet et. 30 sn içinde dolmazsa eşleşme ile dolar.','Invite friends to the empty seats. If they stay empty for 30s they fill by matchmaking.'))):L('Ev sahibi maçı başlatacak.','The host will start the match.');
+  const rsS=LB.seats.find(x=>rsvOn(x)||(x.kind==='inv'&&x.fr&&x.until&&x.until>Date.now()));
+  const status=left==null&&rsS?`<b class="baauto">${rsvSec(rsS.kind==='inv'?rsS.until:rsS.rsv)}</b>${esc(rsS.rsvBy||'')} ${L('arkadaşını davet ediyor. Koltuk onun için ayrıldı.','is inviting a friend. The seat is held for them.')}`:left!=null?`<b class="baauto">${left}</b>${L('Herkes geldi! Maç birazdan başlıyor.','Everyone is here! The match starts soon.')}`:LB.host?(full?L('Herkes geldi! HAZIRIM\'a bas.','Everyone is here! Tap READY.'):LB.searching?(LB.stage===1?L('Çevrimiçi oyunculara davet gönderildi…','Invites sent to online players…'):L('Rakipler aranıyor…','Finding players…')):(m.teams?L('Takım arkadaşlarını davet et. Kalan koltuklar 30 sn içinde eşleşmeyle dolar.','Invite your teammates. Remaining seats fill by matchmaking within 30s.'):L('Boş koltuklara arkadaşlarını davet et. 30 sn içinde dolmazsa eşleşme ile dolar.','Invite friends to the empty seats. If they stay empty for 30s they fill by matchmaking.'))):L('Ev sahibi maçı başlatacak.','The host will start the match.');
   const st=d.querySelector('.bast'),sh=`${LB.searching&&!full?'<i class="basp"></i>':''}${status}`;if(st&&st.__h!==sh){st.__h=sh;st.innerHTML=sh}
   const bt=d.querySelector('.babtns'),bh=`${LB.host&&!LB.searching&&!full?`<button class="btn btn-dark" data-s>${L('BOŞLARI DOLDUR','FILL EMPTY SEATS')}</button>`:''}<button class="btn ${meR?'btn-dark':'btn-gold'}" data-r>${meR?L('HAZIR ✓','READY ✓'):L('HAZIRIM','READY')}</button>`;
   if(bt&&bt.__h!==bh){bt.__h=bh;bt.innerHTML=bh;bt.querySelector('[data-r]').onclick=setReady;const sb=bt.querySelector('[data-s]');if(sb)sb.onclick=search}}
 
-async function friendPick(i){if(!LB||!LB.host)return;const m=MODES[LB.mode];let list=[];try{list=await CL().rpc('my_friends')||[]}catch(e){}
+async function friendPick(i){if(!LB||!LB.host)return;const m=MODES[LB.mode];{const n0=Date.now();LB.seats.forEach((x,j)=>{if(x.kind==='empty'&&(m.teams?myTeamSeat(j):j===i)){x.rsv0=rsvOn(x,n0)&&x.rsv0?x.rsv0:n0;x.gr=0;x.rsv=Math.min(n0+RSV.pick,x.rsv0+RSV.max);x.rsvBy=S.name}});bcast()}let list=[];try{list=await CL().rpc('my_friends')||[]}catch(e){}
   const d=menuEl();let sh=d.querySelector('.bafp');if(sh)sh.remove();sh=document.createElement('div');sh.className='bafp';
   const st=f=>{const id=f.id||f.friend_id||f.user_id,here=isHere(id),busy=here&&(pres[id]||[]).some(x=>x&&x.busy),inLb=LB.seats.some(s=>s.id===id);return inLb?2:here&&!busy?0:busy?1:3};
   list.sort((a,b)=>st(a)-st(b));
@@ -18120,9 +18129,9 @@ async function friendPick(i){if(!LB||!LB.host)return;const m=MODES[LB.mode];let 
     return `<div class="bafr ${k===0?'on':''}"><i class="bado ${k===0?'g':''}"></i><span>${esc(nm)}</span>${k===2?`<em>${L('Lobide','In lobby')}</em>`:k===0?`<button class="btn btn-gold" data-fid="${esc(id)}" data-fn="${esc(nm)}">${L('Davet et','Invite')}</button>`:`<em>${k===1?L('Maçta','In a match'):L('Çevrimdışı','Offline')}</em>`}</div>`}).join('');
   const n=LB.seats.filter((s,j)=>s.kind==='empty'&&myTeamSeat(j)).length;
   sh.innerHTML=`<div class="bafpc panel"><div class="ribbon">${m.teams?L('Takım arkadaşı davet et','Invite teammates'):L('Arkadaşını davet et','Invite a friend')}</div><p>${m.teams?L(`Takımında ${n} boş yer var. Çevrimiçi arkadaşlar en üstte.`,`${n} open spots on your team. Online friends are on top.`):L('Çevrimiçi arkadaşlar en üstte.','Online friends are on top.')}</p><div class="bafl">${rows||`<p>${L('Arkadaş listen boş. Live Arena › Arkadaşlar\'dan arkadaş ekleyebilirsin.','Your friend list is empty. Add friends in Live Arena › Friends.')}</p>`}</div><button class="btn btn-dark" data-c>${L('Tamam','Done')}</button></div>`;
-  const host=d.querySelector('.bam.lob')||d;host.appendChild(sh);const bb=host.querySelector('.babtns');if(bb)bb.style.display='none';host.classList.add('fpo');const closeFp=()=>{sh.remove();host.classList.remove('fpo');const b2=d.querySelector('.babtns');if(b2)b2.style.display=''};sh.__close=closeFp;sh.querySelector('[data-c]').onclick=closeFp;
+  const host=d.querySelector('.bam.lob')||d;host.appendChild(sh);const bb=host.querySelector('.babtns');if(bb)bb.style.display='none';host.classList.add('fpo');const closeFp=(auto)=>{if(LB&&LB.host){const n1=Date.now();LB.seats.forEach(x=>{if(rsvOn(x,n1)&&!x.gr){x.gr=1;x.rsv=Math.min(n1+RSV.grace,(x.rsv0||n1)+RSV.max)}});bcast()}sh.remove();host.classList.remove('fpo');const b2=d.querySelector('.babtns');if(b2)b2.style.display=''};sh.__close=closeFp;sh.querySelector('[data-c]').onclick=closeFp;
   sh.querySelectorAll('[data-fid]').forEach(b=>b.onclick=()=>{if(!LB||!pCh)return;const id=b.dataset.fid;let k=i;if(!(LB.seats[k]&&LB.seats[k].kind==='empty'&&myTeamSeat(k))){k=LB.seats.findIndex((s,j)=>s.kind==='empty'&&myTeamSeat(j))}if(k<0){closeFp();return}
-    LB.seats[k]={kind:'inv',id,name:b.dataset.fn,human:true,invT:Date.now()+22000};pCh.send('binv',{to:id,from:myId(),name:S.name,code:LB.code,mode:LB.mode});
+    {const n2=Date.now(),r0=(LB.seats[k]&&LB.seats[k].rsv0)||n2;LB.seats[k]={kind:'inv',id,name:b.dataset.fn,human:true,fr:1,rsvBy:S.name,invT:n2,until:Math.min(n2+RSV.inv,r0+RSV.max)}}pCh.send('binv',{to:id,from:myId(),name:S.name,code:LB.code,mode:LB.mode});
     b.replaceWith(Object.assign(document.createElement('em'),{textContent:L('Davet edildi','Invited')}));paintLobby();bcast();
     if(!LB.seats.some((s,j)=>s.kind==='empty'&&myTeamSeat(j)))setTimeout(closeFp,600)})}
 
@@ -18232,8 +18241,8 @@ function paint(first){const o=ov('sgFight');o.hidden=false;o.className='sgfight'
     const rr=`<span>+${fmt(x.win)}${IC('coin')}</span><span>+${x.tro}${IC('cup')}</span>`,lq=x.lvp&&x.lvp<900?`${L('Sv.','Lv.')} ${x.lvq}–${x.lvp}`:`${L('Sv.','Lv.')} ${x.lvq}+`;
     const rw=`<span class="flq">${!op?IC('lock'):''}${lq}${!op?' '+L('gerekli','required'):pq?' · '+L('seviyeni geçtin','you outgrew it'):''}</span>${op&&!pq?rr:`<s class="flx">${rr}</s>`}`;
     return `<button class="flg lg-${em} ${x.id===l.id?'on':''} ${op?'':'lk'} ${pq?'pq':''}" data-flg="${x.id}" ${op?'':'data-flk="1" aria-disabled="true"'}><span class="flem"><img src="mk/lg_${em}.webp" alt=""></span><span class="flt">${tag}<b>${L(x.n[0],x.n[1])}${pq||(op&&x.id===0)?`<em class="fnoen">${L('Enerji tüketmez','No energy')}</em>`:''}</b><small class="flr">${rw}</small></span></button>`};
-  const mC=(k,t,sub)=>{const r=rew(l,k==='team'?'team':k);const txt=pr?L('Ödül yok','No rewards'):`${k==='ffa4'||k==='ffa6'?`<i>${L('1.','1st')}</i>`:''}<span>+${fmt(r.g)}${IC('coin')}</span><span>+${r.t}${IC('cup')}</span>`;const lk=mLk(k);
-    return `<button class="fmd hasimg ${MODE===k?'on':''} ${lk?'mlk':''}" data-fmd="${k}" ${lk?'disabled':''} style="--mi:url(mk/md_${k}.webp)"><span class="fmi">${MI[k]||''}</span><b>${t}</b><span class="fms">${sub}</span>${lk?`<em class="fmlk">${IC('lock')}${mLv(k)?L(`Sv. ${MLV[k]}${MLV[k]===10?"'da":"'te"} açılır`,`Unlocks at Lv. ${MLV[k]}`):L('Pratikte yalnızca 1v1','Practice: 1v1 only')}</em>`:pr?'':`<em>${txt}</em>`}</button>`};
+  const mC=(k,t,sub,xc,tm)=>{const r=rew(l,k==='team'?'team':k);const txt=pr?L('Ödül yok','No rewards'):`${k==='ffa4'||k==='ffa6'?`<i>${L('1.','1st')}</i>`:''}<span>+${fmt(r.g)}${IC('coin')}</span><span>+${r.t}${IC('cup')}</span>`;const lk=mLk(k);
+    return `<button class="fmd hasimg ${xc||''} ${MODE===k&&(!tm||TEAM===tm)?'on':''} ${lk?'mlk':''}" data-fmd="${k}" ${tm?`data-ftm2="${tm}"`:''} ${lk?'disabled':''} style="--mi:url(mk/md_${k}.webp)"><span class="fmi">${MI[k]||''}</span><b>${t}</b><span class="fms">${sub}</span>${lk?`<em class="fmlk">${IC('lock')}${mLv(k)?L(`Sv. ${MLV[k]}${MLV[k]===10?"'da":"'te"} açılır`,`Unlocks at Lv. ${MLV[k]}`):L('Pratikte yalnızca 1v1','Practice: 1v1 only')}</em>`:pr?'':`<em>${txt}</em>`}</button>`};
   const ba=MODE!=='1v1',bam=MODE==='team'?TEAM:MODE;
   o.innerHTML=`<div class="fwrap">
     <div class="fhd"><button class="fback" data-fx aria-label="${L('Geri','Back')}">‹</button><span class="fsp"></span><span data-enchip></span></div>
@@ -18241,8 +18250,7 @@ function paint(first){const o=ov('sgFight');o.hidden=false;o.className='sgfight'
     <p class="fsec">${L('LİG SEÇ','CHOOSE LEAGUE')}</p>
     <button class="flstrip ${SHEET?'open':''} lg-${emOf(l)} ${pr?'pq':''}" data-fls><img src="mk/lg_${emOf(l)}.webp" alt=""><span class="flsx"><small>${ctag(l)}</small><b>${L(l.n[0],l.n[1])}${noEn?`<span class="fnoen">${L('Enerji tüketmez','No energy')}</span>`:''}</b><em>${pr?L('Pratik · ödül yok','Practice · no rewards'):`${L('Galibiyet','Win')} +${fmt(l.win)}${IC('coin')} +${l.tro}${IC('cup')}`}</em></span><span class="flch">${SHEET?L('Kapat','Close')+' ▴':L('Değiştir','Change')+' ▾'}</span></button>
     <p class="fsec">${L('MOD SEÇ','CHOOSE MODE')}${pr?'':`<span class="fleg">${L('Kazanırsan','If you win')}: ${IC('coin')}${L('altın','gold')} · ${IC('cup')}${L('kupa','trophies')}</span>`}</p>
-    <div class="fmds">${mC('1v1','1v1',L('Düello','Duel'))}${mC('team','2v2 · 3v3',L('Takım savaşı','Team battle'))}${mC('ffa4',L('Herkes Tek','Free for All'),'<i class="fpc">'+L('4 KİŞİLİK','4 PLAYERS')+'</i>')}${mC('ffa6',L('Herkes Tek','Free for All'),'<i class="fpc">'+L('6 KİŞİLİK','6 PLAYERS')+'</i>')}</div>
-    ${MODE==='team'?`<div class="ftm"><button class="${TEAM==='t2'?'on':''}" data-ftm="t2">2v2</button><button class="${TEAM==='t3'?'on':''}" data-ftm="t3">3v3</button></div>`:''}
+    <div class="fmds c5">${mC('1v1','1v1 · '+L('Düello','Duel'),'','w')}${mC('team','2v2','','t2c','t2')}${mC('team','3v3','','t3c','t3')}${mC('ffa4',L('Herkes Tek · 4','Free for All · 4'),'')}${mC('ffa6',L('Herkes Tek · 6','Free for All · 6'),'')}</div>
     </div>
     <div class="fsum">${L(l.n[0],l.n[1])} · ${MODE==='1v1'?'1v1':MODE==='team'?(TEAM==='t3'?'3v3':'2v2'):MODE==='ffa4'?L('Herkes Tek · 4','FFA · 4'):L('Herkes Tek · 6','FFA · 6')} <span class="fsr">${pr?L('ödül yok','no rewards'):(()=>{const r=rew(l,MODE);return `${MODE.startsWith('ffa')?L('1. ','1st '):''}+${fmt(r.g)}${IC('coin')} +${r.t}${IC('cup')}`})()}</span></div>
     ${SHEET?`<div class="flsh" data-flsx><div class="flshc">${LV.map(lgC).join('')}<p class="flshn">${L('Seviyenin altındaki ligler pratik ligidir: enerji harcamaz, ödül vermez.','Leagues below your level are practice: no energy, no rewards.')}</p></div></div>`:''}
@@ -18253,7 +18261,7 @@ function paint(first){const o=ov('sgFight');o.hidden=false;o.className='sgfight'
   paintChips();
   o.querySelector('[data-fx]').onclick=close;
   o.querySelectorAll('[data-fls]').forEach(b=>b.onclick=()=>{SHEET=!SHEET;try{snd(480,.05,'triangle',.04)}catch(e){}paint()});o.querySelectorAll('[data-flsx]').forEach(b=>b.onclick=e=>{if(e.target===b){SHEET=false;paint()}});o.querySelectorAll('[data-flk],.fmd.mlk').forEach(b=>{const no=e=>{e.preventDefault();e.stopPropagation()};['pointerdown','pointerup','touchstart','touchend','click'].forEach(t=>b.addEventListener(t,no,{passive:false}))});o.querySelectorAll('[data-flg]:not([data-flk])').forEach(b=>b.onclick=()=>{SEL=+b.dataset.flg;SHEET=false;try{snd(520,.05,'triangle',.04)}catch(e){}paint()});
-  o.querySelectorAll('[data-fmd]').forEach(b=>b.onclick=()=>{if(b.disabled)return;MODE=b.dataset.fmd;S.fMode=MODE;try{snd(600,.05,'triangle',.04)}catch(e){}paint()});
+  o.querySelectorAll('[data-fmd]').forEach(b=>b.onclick=()=>{if(b.disabled)return;MODE=b.dataset.fmd;S.fMode=MODE;if(b.dataset.ftm2){TEAM=b.dataset.ftm2;S.fTeam=TEAM}try{snd(600,.05,'triangle',.04)}catch(e){}paint()});
   o.querySelectorAll('[data-ftm]').forEach(b=>b.onclick=()=>{TEAM=b.dataset.ftm;S.fTeam=TEAM;paint()});
   const fr=o.querySelector('[data-ffr]');if(fr)fr.onclick=()=>go(true);
   o.querySelector('[data-fgo]').onclick=()=>go(false);
@@ -18685,6 +18693,14 @@ const css=document.createElement('style');css.textContent=`
 #sgFight .fmd.hasimg b,#sgFight.c3 .fmd.hasimg b{font-size:17px!important}
 #sgFight .fmd.hasimg em,#sgFight.c3 .fmd.hasimg em{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap;font-size:11.5px!important}
 #sgFight .fbody{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}#sgFight .fbody::-webkit-scrollbar{display:none}`;(document.head||document.documentElement).appendChild(st)})();
+/* 1.2.7: mod seçimi — her mod ayrı kart (1v1 geniş şerit, 2v2 | 3v3, Herkes Tek 4 | 6), geniş 1v1 görseli */
+(function(){const st=document.createElement('style');st.textContent=`#sgFight .fmds.c5{grid-template-rows:minmax(auto,.85fr) minmax(auto,1fr) minmax(auto,1fr)!important}
+#sgFight .fmds.c5 .fmd.w{grid-column:1/-1;background:linear-gradient(90deg,#1a120c 0%,#1a120c 35%,rgba(26,18,12,.6) 43%,rgba(26,18,12,0) 57%),url(mk/md_1v1w.webp) 100% 14%/66% auto no-repeat,#1a120c!important;align-items:flex-start!important;justify-content:center!important;padding-left:16px!important}
+#sgFight .fmds.c5 .fmd.w:before{background:linear-gradient(90deg,rgba(10,5,2,.35),rgba(10,5,2,0) 60%)!important}
+#sgFight .fmds.c5 .fmd.w b{font-size:19px!important}
+#sgFight .fmds.c5 .fmd.t2c{background-position:20% 30%!important}#sgFight .fmds.c5 .fmd.t3c{background-position:80% 30%!important}
+#sgFight .fmds.c5 .fms:empty{display:none}
+@media (max-height:700px){#sgFight .fsum{display:none!important}}`;(document.head||document.documentElement).appendChild(st)})();
 </script><script>/* Eğitim bitince bir kez: 3 kısa "ilk gün" kartı (enerji, lig, market) */
 (function(){
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
