@@ -19325,6 +19325,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bptip span{display:flex;justify-content:space-between}.bptip span i{font-style:normal;color:#ffd56b;font-weight:800}
 /* görünüm hücresindeki DENE etiketi */
 .bpc .dn{position:absolute;right:4px;top:20px;z-index:3;padding:1px 6px;border-radius:7px;background:rgba(5,8,20,.75);border:1px solid rgba(255,255,255,.35);color:#fff;font:400 9.5px/14px var(--display)}
+.bypc .dn2{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;padding:2px 7px;border-radius:8px;background:rgba(5,8,20,.72);border:1px solid rgba(255,255,255,.45);color:#fff;font:400 10px/14px var(--display);font-style:normal;white-space:nowrap}
 .byhint{flex:none;text-align:center;margin:-4px 0 6px;font:700 11.5px var(--body);color:#9fb3da}
 .bypc{cursor:pointer}
 /* ===== DENEME ===== */
@@ -19348,6 +19349,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpTry .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}#bpTry .dots i.on{background:#ffd56b;width:20px;border-radius:4px}
 #bpTry .tft{position:relative;z-index:2;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px}
 #bpTry .tft .bpbtn{flex:1}
+#bpTry .tft .bpbtn.tryb{flex:none;width:34%;background:linear-gradient(#2c4f9e,#162a5e);color:#fff;border:2px solid #9fd0ff;box-shadow:0 4px 0 #0a1430,0 0 14px rgba(140,200,255,.35);font:400 19px var(--display)}
 /* ===== SATIN ALMA ===== */
 #bpBuy{z-index:9100;background:#06091a}
 #bpBuy .bh{position:relative;flex:1 1 0;min-height:200px;background:#0a1330 url(mk/bp_oly_hero.webp) 58% 35%/cover}
@@ -19441,7 +19443,7 @@ function info(){const pg=$$('bpPg');let d=pg.querySelector('.bptip');if(d){d.rem
 let OPT='e';
 function buy(){addCss();let b=$$('bpBuy');if(!b){b=document.createElement('div');b.id='bpBuy';document.body.appendChild(b)}b.hidden=false;drawBuy()}
 function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier();
-  const pcs=[['medusa',10],['poseidon',20],['hercules',25],['hades',35],['zeus',50]].map(([k,n])=>`<div class="bypc ${k==='hercules'?'fr':''}" data-try="${k}"><span class="fz">${L(`${n}. KADEME`,`TIER ${n}`)}</span><img src="mk/xc_${k}.webp" alt=""><b>${L(LK[k].tr,LK[k].en)}${k==='hercules'?`<small>${L('ÜCRETSİZ SIRA','FREE TRACK')}</small>`:''}</b></div>`).join('');
+  const pcs=[['medusa',10],['poseidon',20],['hercules',25],['hades',35],['zeus',50]].map(([k,n])=>`<div class="bypc ${k==='hercules'?'fr':''}" data-try="${k}"><span class="fz">${L(`${n}. KADEME`,`TIER ${n}`)}</span><img src="mk/xc_${k}.webp" alt=""><i class="dn2">👁 ${L('DENE','TRY')}</i><b>${L(LK[k].tr,LK[k].en)}${k==='hercules'?`<small>${L('ÜCRETSİZ SIRA','FREE TRACK')}</small>`:''}</b></div>`).join('');
   b.innerHTML=`<div class="bpsnow"></div>
   <div class="bh"><button class="bpbk byx" id="byX" aria-label="${L('Kapat','Close')}">✕</button>
     <div class="bt"><small>${L('1. SEZON · SADECE BU KIŞ','SEASON 1 · THIS WINTER ONLY')}</small><h2>${L('OLİMPOS BİLETİ','OLYMPUS PASS')}</h2><p>⏳ ${L(`Sezon bitince bu görünümler bir daha gelmez · ${left()}`,`These looks never return after the season · ${left()}`)}</p></div></div>
@@ -19477,10 +19479,14 @@ function drawTry(k){const o=$$('bpTry'),i=ORD.findIndex(x=>x[0]===k),[,n,pr]=ORD
   <div class="ttop"><button class="bpbk" id="trX" aria-label="${L('Geri','Back')}">‹</button><span class="bpchip s">${L('ÖNİZLEME','PREVIEW')}</span><span class="sp"></span></div>
   <div class="tst ${pr?'':'fr'}"><img src="mk/xc_${k}.webp" alt=""><button class="ar l" id="trP">‹</button><button class="ar r" id="trN">›</button></div>
   <div class="tin"><h3>${L(LK[k].tr,LK[k].en).toLocaleUpperCase(L('tr-TR','en-US'))}</h3><p>${where}${left}</p><div class="dots">${ORD.map((x,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div>
-  <div class="tft">${btn}</div>`;
+  <div class="tft"><button class="bpbtn tryb" id="trT">👁 ${L('DENE','TRY')}</button>${btn}</div>`;
   const go=d=>{try{snd(620,.04,'triangle')}catch(e){}drawTry(ORD[(i+d+ORD.length)%ORD.length][0])};
   o.querySelector('#trX').onclick=()=>{o.hidden=true};o.querySelector('#trP').onclick=()=>go(-1);o.querySelector('#trN').onclick=()=>go(1);
   let x0=null;const st0=o.querySelector('.tst');st0.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st0.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+  o.querySelector('#trT').onclick=()=>{try{snd(620,.05,'triangle')}catch(e){}
+    try{if(window.SGFB&&SGFB[k]&&window.SG12try){SG12try.open(k);return}}catch(e){}
+    /* TASLAK: 3D modeli henüz yok; model eklenince bu düğme gladyatörün üstünde 3D denemeyi açar */
+    toast(L('3D deneme, model eklenince burada açılacak','3D try-on opens here once the model is added'))};
   const B=o.querySelector('#trB');if(B)B.onclick=()=>{o.hidden=true;buy()};
   const C=o.querySelector('#trC');if(C)C.onclick=()=>{claim(n,!!pr,C);toast(L(`${LK[k].tr} kuşanıldı!`,`${LK[k].en} equipped!`));drawTry(k)};
   const W=o.querySelector('#trW');if(W)W.onclick=()=>{toast(L(`${LK[k].tr} kuşanıldı!`,`${LK[k].en} equipped!`))}}
