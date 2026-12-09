@@ -12833,7 +12833,7 @@ const NOTES={
     ["🔐","<b>Hesaba giriş:</b> Ayarlar'dan Apple ya da Google ile giriş yapınca Hesap bölümü hemen güncellenir.","<b>Signing in:</b> when you sign in with Apple or Google from Settings, the Account section updates right away."],
     ["🥷","<b>Efsane görünümler maçta:</b> Samuray, Anubis gibi görünümleri giyen rakipler artık maçta da kendi görünümleriyle çıkıyor.","<b>Legendary looks in battle:</b> opponents wearing looks like Samurai or Anubis now show up in them during matches too."],
     ["⚔️","<b>Canlı düello daveti:</b> daveti kabul edince hangi ekranda olursan ol, rakibinle kurulan oda hemen açılıyor.","<b>Live duel invites:</b> accept an invite from any screen and the room with your opponent opens right away."],
-    ["🛡️","<b>Haftalık görevlerden ekipman:</b> 25 maç oyna görevi 5. seviyeye geliştirilmiş Eşsiz miğfer, zırh ve pelerin; 15 maç kazan görevi aynı seviyede Eşsiz silah veriyor.","<b>Gear from weekly quests:</b> the Play 25 matches quest now gives an Epic helmet, armor and cape already upgraded to level 5; Win 15 matches gives an Epic weapon at the same level."],
+    ["🛡️","<b>Haftanın Seti:</b> haftalık görevlerden 5. seviyeye geliştirilmiş Eşsiz set! 25 maç oyna görevi miğfer, zırh ve pelerin; 15 maç kazan görevi silah veriyor. Set 7 gün senin; beğenirsen altınla kalıcı yapabilirsin. Her hafta yeni set: Lejyoner, Kafatası, Ejder.","<b>Set of the Week:</b> an Epic set already upgraded to level 5 from weekly quests! Play 25 matches gives the helmet, armor and cape; Win 15 matches gives the weapon. The set is yours for 7 days; keep it for good with gold if you like it. A new set every week: Legionnaire, Skull, Dragon."],
     ["🛠️","<b>Düzeltmeler:</b> Arkadaşlar listesi kaydırınca Sıralama'daki gibi yukarı uzuyor, Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the Friends list now expands upward as you scroll, like the Leaderboard; the What's New window makes better use of the screen; plus small visual fixes."] ],
   '1.2.6':[
     ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
@@ -13858,15 +13858,14 @@ function ev(type,n=1,extra){try{if(!S||!ready())return;const w=wk();let ch=false
   if(ch)save()}catch(e){}}
 const claimable=()=>{try{const w=wk();return w.q.filter(q=>!q.c&&q.p>=POOL[q.id].n).length+((!w.bonus&&w.q.every(q=>q.c))?1:0)}catch(e){return 0}};
 const WK_LV=5,WK_RAR=2;
-function wkItems(r){const c=(typeof CH==='function'&&CH())||CHARS[0],k=itK(WK_LV);return r.it.map(sl=>{const it=mkItem(S,sl,WK_RAR,2,sl==='silah'?{cls:c.cls,shv:c.shield}:{});it.st0={...it.st};it.p0=it.p;it.lv=WK_LV;for(const t in it.st0){const b=it.st0[t];it.st[t]=b>0?Math.round(b*k):b}it.p=Math.round(it.p0*k);it.isNew=true;it.src='week';S.inv.push(it);return it})}
 function wkGive(r){const items=wkItems(r);save();try{SGAn&&SGAn.ev('week_items',{n:items.length})}catch(e){}let i=0;const ov=document.getElementById('chestOv');
-  const nx=()=>{if(i>=items.length){try{render()}catch(e){}return}const it=items[i++];ov.hidden=false;showLoot(it);try{const t=ov.querySelector('.card>div');if(t){const b=document.createElement('div');b.className='wklvb';b.innerHTML=`⬆ ${L(`${WK_LV}. seviyeye geliştirilmiş`,`Upgraded to level ${WK_LV}`)} · ${L('Haftalık görev','Weekly quest')}`;t.after(b)}const li=ov.querySelector('.lootitem');if(li){li.style.position='relative';const v=document.createElement('span');v.className='wklvc';v.textContent=L('Sv.','Lv.')+WK_LV;li.appendChild(v)}}catch(e){}const w=setInterval(()=>{if(ov.hidden){clearInterval(w);setTimeout(nx,250)}},200)};nx()}
+  const nx=()=>{if(i>=items.length){try{render()}catch(e){}return}const it=items[i++];ov.hidden=false;showLoot(it);try{const t=ov.querySelector('.card>div');if(t){const b=document.createElement('div');b.className='wklvb';b.innerHTML=`⬆ ${L(`${WK_LV}. seviyeye geliştirilmiş`,`Upgraded to level ${WK_LV}`)} · ⏳ ${L(`${WK_DAYS} gün`,`${WK_DAYS} days`)}`;t.after(b)}const li=ov.querySelector('.lootitem');if(li){li.style.position='relative';const v=document.createElement('span');v.className='wklvc';v.textContent=L('Sv.','Lv.')+WK_LV;li.appendChild(v)}}catch(e){}const w=setInterval(()=>{if(ov.hidden){clearInterval(w);setTimeout(nx,250)}},200)};nx()}
 const WKI={kask:'🪖',zirh:'🛡️',aks:'🧣',silah:'⚔️'};
-function rwHTML(r){if(r.it)return `<small class="qit">${r.it.map(k=>WKI[k]).join('')}</small><small class="qlv">${L('Eşsiz','Epic')} · ${L('Sv.','Lv.')}${WK_LV}</small>`;if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
+function rwHTML(r){if(r.it)return `<small class="qit">${r.it.map(k=>WKI[k]).join('')}</small><small class="qlv">${L('Sv.','Lv.')}${WK_LV} · ⏳${L('7g','7d')}</small>`;if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
 function wleft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate());m.setDate(m.getDate()+7-((m.getDay()+6)%7));const s=Math.max(0,(m-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.floor(s%3600/60)}dk`,`${h}h ${Math.floor(s%3600/60)}m`)}
 function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.c);
   ov.innerHTML=`<div class="card gcard"><button class="gx" id="wkX">✕</button><h2 class="res-title" style="font-size:26px;margin:0">${L('Haftalık Görevler','Weekly Quests')}</h2>
-    <p class="gsub">${L('Yenilenmesine','Resets in')} <b>${wleft()}</b></p>
+    <p class="gsub">${L('Yenilenmesine','Resets in')} <b>${wleft()}</b></p><p class="gsub wkset">🛡️ ${L('Haftanın Seti','Set of the Week')}: <b>${L(wkSet().n[0],wkSet().n[1])}</b> · ${L('Sv.','Lv.')}${WK_LV} · ${L('7 gün','7 days')}</p>
     <div class="wkl">${w.q.map((q,i)=>{const P=POOL[q.id],ok=q.p>=P.n;return `<div class="wkq ${q.c?'got':ok?'done':''}"><div class="qi">${P.i}</div><div class="qb"><div class="qt">${P.t(P.n)}</div><div class="qp"><i style="width:${Math.round(q.p/P.n*100)}%"></i></div><div class="qn">${q.p}/${P.n}</div></div>
       <div class="qr">${q.c?'<small>✓</small>':ok?`<button class="btn btn-gold" data-wq="${i}">${L('AL','CLAIM')}</button>`:rwHTML(P.r)}</div></div>`}).join('')}</div>
     <div class="wkbonus">${miniChest(4)}<div><b>${L('Haftanın büyük ödülü','Weekly grand prize')}</b><small>${L('5 görevin hepsini bitir: Gümüş Sandık!','Finish all 5 quests: Silver Chest!')}</small></div>${w.bonus?'<small style="margin-left:auto;color:#7be35a;font:400 16px var(--display)">✓</small>':all?`<button class="btn btn-gold" id="wkB">${L('AL','CLAIM')}</button>`:''}</div>
@@ -13890,7 +13889,64 @@ function fitWk(){try{const b=document.getElementById('wkBtn');if(!b||!b.offsetPa
   sp.style.fontSize='';let f=parseFloat(getComputedStyle(sp).fontSize)||15;const dot=!!b.querySelector('.rdot'),room=()=>{const br=b.getBoundingClientRect(),r=sp.getBoundingClientRect();return r.right<=br.right-(dot?8:3)&&sp.scrollWidth<=sp.clientWidth+.5};
   while(!room()&&f>8){f-=.5;sp.style.fontSize=f+'px'}b.__fit=k}catch(e){}}
 setInterval(fitWk,300);window.SGfitWk=fitWk;
-window.SGWeek={ev,show:showWeek,state:wk,claimable,POOL};
+/* ===== 1.2.7: Haftalık görev seti — 7 günlük süreli eşyalar =====
+   Her hafta sıradaki set (Lejyoner → Kafatası → Ejder). Eşyalar Eşsiz, 5. seviye, alındığı andan 7 gün sonra silinir.
+   Süreli eşya geliştirilemez ve satılamaz; çöpe atılabilir; altınla kalıcı yapılabilir. Süre bitince eski eşyalar geri kuşanılır. */
+const WSETS=[
+  {id:'lej',n:['Lejyoner Seti','Legionnaire Set'],kask:'Galea',zirh:'Lorica Segmentata',aks:'Kızıl Pelerin',w:{sword_shield:'Pompeii Gladius',dual_axe:'Kartal Baltası',dual_blade:'Pugio'}},
+  {id:'kaf',n:['Kafatası Seti','Skull Set'],kask:'Kafatası Miğferi',zirh:'Zincir Zırh',aks:'Gece Pelerini',w:{sword_shield:'Kemik Kılıç',dual_axe:'Kemik Balta',dual_blade:'Akrep Bıçağı'}},
+  {id:'ejd',n:['Ejder Seti','Dragon Set'],kask:'Yüz Siperli Kask',zirh:'Ejder Plaka Zırhı',aks:'Ejder Pelerini',w:{sword_shield:'Ejder Kılıcı',dual_axe:'Mahmuzlu Balta',dual_blade:'Khopesh'}}];
+const WK_DAYS=7,WK_PERM=15000;
+function wkSet(){try{const k=wkey(),d=new Date(k+'T00:00:00'),b=new Date('2026-12-14T00:00:00');const n=Math.round((d-b)/(7*864e5));return WSETS[((n%3)+3)%3]}catch(e){return WSETS[0]}}
+function wkLeft(it){const ms=Math.max(0,(it.exp||0)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.max(1,Math.floor(ms%36e5/6e4))}dk`,`${h}h ${Math.max(1,Math.floor(ms%36e5/6e4))}m`)}
+function wkLeftShort(it){const ms=Math.max(0,(it.exp||0)-Date.now()),d=Math.floor(ms/864e5);return d>0?L(`${d}g`,`${d}d`):L(`${Math.max(1,Math.floor(ms/36e5))}s`,`${Math.max(1,Math.floor(ms/36e5))}h`)}
+function wkNotify(exp){try{const C=window.Capacitor,LN=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications;if(!LN||S.notif===false)return;const at=exp-864e5;if(at<Date.now()+6e4)return;
+  LN.schedule({notifications:[{id:9301,title:L('⏳ Haftalık setin yarın bitiyor','⏳ Your weekly set expires tomorrow'),body:L('Kalıcı yapmak ya da son maçlarını onunla oynamak için arenaya dön!','Come back to keep it for good or play your last matches with it!'),schedule:{at:new Date(at)}}]}).catch(()=>{})}catch(e){}}
+function wkItems(r){const c=(typeof CH==='function'&&CH())||CHARS[0],k=itK(WK_LV),W=wkSet(),exp=Date.now()+WK_DAYS*864e5;
+  const out=r.it.map(sl=>{const nm=sl==='silah'?W.w[c.cls]:W[sl];const it=mkItem(S,sl,WK_RAR,2,sl==='silah'?{cls:c.cls,name:nm}:{name:nm});it.st0={...it.st};it.p0=it.p;it.lv=WK_LV;for(const t in it.st0){const b=it.st0[t];it.st[t]=b>0?Math.round(b*k):b}it.p=Math.round(it.p0*k);it.isNew=true;it.src='week';it.exp=exp;it.wset=W.id;S.inv.push(it);return it});
+  wkNotify(exp);return out}
+/* geliştirme ve satış yasak; satma yerine çöpe at */
+{const _u2=window.upgradeItem;if(typeof _u2==='function')window.upgradeItem=upgradeItem=function(it){if(it&&it.exp){try{toast(L('Süreli eşya geliştirilemez','Timed items can’t be upgraded'))}catch(e){}return false}return _u2.apply(this,arguments)}}
+{const _cs=window.confirmSell;if(typeof _cs==='function')window.confirmSell=confirmSell=function(it){if(it&&it.exp)return wkDiscard(it);return _cs.apply(this,arguments)}}
+/* süreli eşya kuşanılırken yerine geçtiği kalıcı eşya hatırlanır */
+{const _eq=window.equip;if(typeof _eq==='function')window.equip=equip=function(it){try{if(it&&it.exp&&it.slot!=='set'){const cur=S.eq[it.slot],ci=cur!=null&&item(cur);if(ci&&!ci.exp){S.tmpPrev=S.tmpPrev||{};S.tmpPrev[it.slot]=cur}}}catch(e){}return _eq.apply(this,arguments)}}
+function wkRestore(slot){const p=S.tmpPrev&&S.tmpPrev[slot],pi=p!=null&&item(p);if(pi&&!pi.exp){S.eq[slot]=p;return}const best=S.inv.filter(i=>i.slot===slot&&!i.exp).sort((a,b)=>(b.p|0)-(a.p|0))[0];if(best)S.eq[slot]=best.id;else delete S.eq[slot]}
+function wkRemove(it){const wasEq=S.eq[it.slot]===it.id;S.inv=S.inv.filter(x=>x!==it);if(wasEq)wkRestore(it.slot);return wasEq}
+function wkDiscard(it){askOK({title:L('Çöpe atılsın mı?','Discard item?'),yes:L('Çöpe at','Discard'),yesCls:'btn-red',
+  body:`<p class="ugq">${L(`<b>${it.name}</b> haftalık setin parçası, ${wkLeft(it)} sonra zaten silinecek. Şimdi çöpe atarsan geri gelmez.`,`<b>${it.name}</b> is part of the weekly set and expires in ${wkLeft(it)}. If you discard it now, it won't come back.`)}</p>`,
+  onYes:()=>{wkRemove(it);save();try{selItem=null}catch(e){}try{toast(L('Eşya çöpe atıldı','Item discarded'))}catch(e){}try{render()}catch(e){}}})}
+function wkPerm(it){const g=S.gold|0;
+  if(g<WK_PERM){const need=WK_PERM-g;return askOK({title:L('Altının yetmiyor','Not enough gold'),yes:L('Altın Al','Get Gold'),
+    body:`<p class="ugq">${L(`<b>${it.name}</b> eşyasını kalıcı yapmak için <b>${need.toLocaleString('tr-TR')}</b> altın daha lazım. Market'ten altın alıp hemen kalıcı yapabilirsin.`,`You need <b>${need.toLocaleString('en-US')}</b> more gold to keep <b>${it.name}</b> for good. Get gold in the Market and keep it right away.`)}</p>`,
+    onYes:()=>{try{S.permAfter=it.id;save()}catch(e){}tab='shop';shopTab='gold';render()}})}
+  askOK({title:L('Kalıcı yap?','Keep it for good?'),yes:`${L('Kalıcı yap','Keep')} ${ico('coin')}${WK_PERM.toLocaleString(L('tr-TR','en-US'))}`,
+    body:`<p class="ugq">${L(`<b>${it.name}</b> artık silinmez; geliştirebilir ve satabilirsin.`,`<b>${it.name}</b> won't expire anymore; you can upgrade and sell it.`)}</p>`,
+    onYes:()=>{if((S.gold|0)<WK_PERM||!it.exp)return;S.gold-=WK_PERM;delete it.exp;delete it.wset;save();try{snd(880,.12,'triangle')}catch(e){}try{toast(L(`${it.name} artık senin! ♾️`,`${it.name} is yours for good! ♾️`))}catch(e){}try{render()}catch(e){}}})}
+/* süre bitişi */
+function wkExpire(){try{if(!S||!S.inv)return;const now=Date.now(),ex=S.inv.filter(i=>i&&i.exp&&i.exp<=now);if(!ex.length)return;let eq=false;ex.forEach(i=>{if(wkRemove(i))eq=true});save();
+  setTimeout(()=>{try{toast(eq?L('⏳ Haftalık setin süresi doldu, eski eşyaların kuşanıldı','⏳ Your weekly set expired, your previous gear is back on'):L('⏳ Haftalık setin süresi doldu','⏳ Your weekly set expired'))}catch(e){}},800);try{render()}catch(e){}}catch(e){}}
+function wkWarn(){try{const it=S.inv.find(i=>i&&i.exp&&i.exp-Date.now()<864e5&&i.exp>Date.now());if(!it)return;const k=it.wset+':'+Math.floor(it.exp/864e5);if(S.wkWarn===k)return;if(!idle())return;S.wkWarn=k;save();
+  toast(L('⏳ Haftalık setin yarın bitiyor! Ekipman\'dan kalıcı yapabilirsin','⏳ Your weekly set expires tomorrow! Keep it for good from Equipment'))}catch(e){}}
+setInterval(()=>{wkExpire();wkWarn()},15000);setTimeout(wkExpire,1500);
+/* görsel işaretler: süre rozeti, detayda Kalıcı Yap / Çöpe At, sandık kartında satış yok */
+{const css=document.createElement('style');css.textContent=`
+.tmpb{position:absolute;left:3px;bottom:3px;z-index:3;padding:1px 5px;border-radius:7px;background:rgba(20,10,4,.85);border:1px solid #ffd56b;color:#ffe39a;font:400 10.5px/13px var(--display);white-space:nowrap;pointer-events:none}
+.tmpnote{display:block;margin:6px 0 0;padding:5px 8px;border-radius:9px;background:rgba(255,200,90,.12);border:1px dashed #ffd56b;color:#ffe39a;font:600 12px/1.3 var(--body)}
+.btn.tmpperm{background:linear-gradient(#ffe08a,#e8a02a);color:#3a2208}.btn.tmpperm small{display:flex;align-items:center;gap:2px;justify-content:center}
+.btn.tmpdel{background:linear-gradient(#5a2a20,#2e120c);color:#ffd2c4}`;document.head.appendChild(css)}
+function wkDecor(){try{document.querySelectorAll('canvas[data-icon]').forEach(c=>{const it=item(+c.dataset.icon);const p=c.parentNode;if(!p)return;let b=p.querySelector(':scope>.tmpb');
+    if(it&&it.exp){const t='⏳'+wkLeftShort(it);if(!b){b=document.createElement('span');b.className='tmpb';if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(b)}if(b.textContent!==t)b.textContent=t}else if(b)b.remove()});
+  const sel=typeof selItem!=='undefined'&&selItem!=null&&item(selItem);
+  if(sel&&sel.exp){const up=document.getElementById('upIt');if(up&&!up.__wk){up.__wk=1;const n=document.createElement('button');n.className='btn tmpperm upb';n.id='tmpPerm';n.innerHTML=`<span>${L('Kalıcı Yap','Keep')}</span><small>${ico('coin')}${WK_PERM.toLocaleString(L('tr-TR','en-US'))}</small>`;n.onclick=e=>{e.stopPropagation();wkPerm(sel)};up.replaceWith(n)}
+    const se=document.getElementById('sell');if(se&&!se.__wk){se.__wk=1;const n=document.createElement('button');n.className='btn tmpdel';n.id='tmpDel';n.innerHTML=`<span>${L('Çöpe At','Discard')}</span>`;if(S.eq[sel.slot]===sel.id)n.disabled=true;n.onclick=e=>{e.stopPropagation();wkDiscard(sel)};se.replaceWith(n)}
+    const nm=document.querySelector('.detp .name,.invsheet .name');if(nm&&!nm.parentNode.querySelector('.tmpnote')){const d=document.createElement('span');d.className='tmpnote';d.dataset.id=sel.id;nm.after(d)}
+    document.querySelectorAll('.tmpnote').forEach(d=>{const t=`⏳ ${L('Haftalık set','Weekly set')} · ${wkLeft(sel)} ${L('kaldı','left')} · ${L('geliştirilemez ve satılamaz','can’t be upgraded or sold')}`;if(d.textContent!==t)d.textContent=t})}
+  if(typeof lootItem!=='undefined'&&lootItem&&lootItem.exp){const ls=document.getElementById('lSell');if(ls)ls.remove()}
+  /* altın alındıktan sonra kalıcı yapma hatırlatması */
+  if(S.permAfter!=null&&(S.gold|0)>=WK_PERM&&idle()){const it=item(S.permAfter);S.permAfter=null;save();if(it&&it.exp)wkPerm(it)}}catch(e){}}
+setInterval(wkDecor,350);
+
+window.SGWeek={ev,show:showWeek,state:wk,claimable,POOL,set:()=>wkSet(),expire:wkExpire};
 
 /* =====================================================================
    3) GERİ DÖNÜŞ ÖDÜLÜ
