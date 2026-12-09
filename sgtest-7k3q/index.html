@@ -19496,7 +19496,7 @@ function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden
 function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.show=show;SGDaily.canClaim=()=>false;return true}
 if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
 /* Karakter ekranı: Kazanma çipinin altında sezon bileti çipi */
-const ICON='mk/bp_icon_oly.webp'; /* temel ikon mk/bp_icon_base.webp, her sezon temasına göre süslenmiş hali */
+let ICON='mk/bp_ic_a_oly.webp'; /* temel ikon mk/bp_icon_base.webp, her sezon temasına göre süslenmiş hali */
 let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('style');ccss.textContent=`
 #menu .page.hero #bpChip{position:absolute;right:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 10px 0 40px;border-radius:14px;border:2px solid #c48a32;background:linear-gradient(#1c2a66,#0e1638);box-shadow:0 0 12px rgba(255,200,90,.25);z-index:4;cursor:pointer;box-sizing:border-box;min-width:118px}
 #bpChip img{position:absolute;left:-8px;top:50%;width:48px;height:48px;margin-top:-26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:bpIc 2.8s ease-in-out infinite}
@@ -19514,6 +19514,6 @@ function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(
   if(c.__h!==html){c.__h=html;c.innerHTML=html}
   const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
 setInterval(chip,500);
-window.SGBP={show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
+window.SGBP={icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
 </script></body></html>
