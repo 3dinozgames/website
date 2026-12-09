@@ -12825,8 +12825,13 @@ window.SGGfx={set,lo,check,bench,lamScene};
 (function(){
 /* 1.1.2 (Android) / 1.1.1 tekrar gönderim (iOS): ödül artışı + hediye notu. iOS'ta 1.1.1 notlarının başına eklenir. */
 const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'}catch(e){return false}})();
-const VER='1.2.6';
+const VER='1.2.7';
 const NOTES={
+  '1.2.7':[
+    ["🏆","<b>Profil resimleri anında:</b> sıralamada ve her yerde Ateş, Zehir, Yıldırım, Noel Baba, Buz ve Zencefil görünümlü gladyatörlerin resimleri artık beklemeden açılıyor.","<b>Instant portraits:</b> gladiators wearing Flame, Poison, Lightning, Santa, Ice and Gingerbread looks now show up right away in the rankings and everywhere else."],
+    ["🏟️","<b>Daha okunaklı arena lobisi:</b> Büyük Arena lobisinde tüm oyuncu isimleri aynı boyutta ve daha büyük.","<b>Clearer arena lobby:</b> every player name in the Grand Arena lobby is now the same size and easier to read."],
+    ["🔐","<b>Hesaba giriş:</b> Ayarlar'dan Apple ya da Google ile giriş yapınca Hesap bölümü hemen güncellenir.","<b>Signing in:</b> when you sign in with Apple or Google from Settings, the Account section updates right away."],
+    ["🛠️","<b>Düzeltmeler:</b> Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the What's New window makes better use of the screen, plus small visual fixes."] ],
   '1.2.6':[
     ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
     ["⚔️","<b>Daha net SAVAŞ ekranı:</b> her mod artık ayrı bir kart; 2v2 ve 3v3'ü tek dokunuşla seç. Kazançlar her kartta aynı boyutta görünür.","<b>A clearer FIGHT screen:</b> every mode now has its own card, so 2v2 and 3v3 are one tap away. Rewards show on every card at full size."],
