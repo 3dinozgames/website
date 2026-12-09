@@ -17299,7 +17299,7 @@ const CFG={
  poseidon:{n:26,col:['#bff4ff','#7fe0ff','#ffffff'],sz:1.9,kind:'bubble'},
  hercules:{n:30,col:['#ffd36a','#ffb347','#fff2c0'],sz:1.2,kind:'mote'},
  hades:{n:30,col:['#5fb8ff','#8a6bff','#bfe2ff'],sz:1.4,kind:'mote'},
- zeus:{n:24,col:['#fff6c0','#ffe066','#ffffff'],sz:1.1,kind:'ember',bolt:1}};
+ zeus:{n:0,col:['#fff6c0','#ffe066','#ffffff'],sz:1.1,kind:'ember',bolt:1}};
 const texC={};function dot(soft){const T=TT();const k=soft?'s':'h';if(texC[k])return texC[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(soft?.25:.45,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);const t=new T.CanvasTexture(c);texC[k]=t;return t}
 function bub(){const T=TT();if(texC.b)return texC.b;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.05)');gr.addColorStop(.62,'rgba(255,255,255,.12)');gr.addColorStop(.86,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(32,32,30,0,6.283);g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.ellipse(23,22,6,4,-.7,0,6.283);g.fill();const t=new T.CanvasTexture(c);texC.b=t;return t}
 function boltTex(k){const T=TT();const key='z'+k;if(texC[key])return texC[key];const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
