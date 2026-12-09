@@ -12831,6 +12831,7 @@ const NOTES={
     ["🏆","<b>Profil resimleri anında:</b> sıralamada ve her yerde Ateş, Zehir, Yıldırım, Noel Baba, Buz ve Zencefil görünümlü gladyatörlerin resimleri artık beklemeden açılıyor.","<b>Instant portraits:</b> gladiators wearing Flame, Poison, Lightning, Santa, Ice and Gingerbread looks now show up right away in the rankings and everywhere else."],
     ["🏟️","<b>Daha okunaklı arena lobisi:</b> Büyük Arena lobisinde tüm oyuncu isimleri aynı boyutta ve daha büyük.","<b>Clearer arena lobby:</b> every player name in the Grand Arena lobby is now the same size and easier to read."],
     ["🔐","<b>Hesaba giriş:</b> Ayarlar'dan Apple ya da Google ile giriş yapınca Hesap bölümü hemen güncellenir.","<b>Signing in:</b> when you sign in with Apple or Google from Settings, the Account section updates right away."],
+    ["🥷","<b>Efsane görünümler maçta:</b> Samuray, Anubis gibi görünümleri giyen rakipler artık maçta da kendi görünümleriyle çıkıyor.","<b>Legendary looks in battle:</b> opponents wearing looks like Samurai or Anubis now show up in them during matches too."],
     ["🛠️","<b>Düzeltmeler:</b> Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the What's New window makes better use of the screen, plus small visual fixes."] ],
   '1.2.6':[
     ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
@@ -16197,6 +16198,22 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
 
 /* 1.2.7: Sıralama — "Savunma kayıtları" butonu tek satırda, çerçevesine sığar */
 (function(){const st=document.createElement('style');st.textContent=`.rankp .lbfoot{align-items:center}.rankp .lbfoot>*{min-width:0}.rankp .lbfoot .mydl{flex:none!important;white-space:nowrap!important;height:auto!important;min-height:28px;padding:3px 10px!important;line-height:1.1}`;(document.head||document.documentElement).appendChild(st)})();
+
+/* 1.2.7: efsane görünümlü (Samuray, Anubis…) rakip/oyuncu maçta çıplak görünmesin.
+   Dövüş modeli henüz inmediyse model "bekliyor" işaretlenir, indirme sıraya alınır; inince maçtaki gladyatör yerinde yeniden kurulur. */
+(function(){
+  function fbId(L){try{return (L&&L.arm&&window.SGFB&&SGFB[L.arm.vis])?L.arm.vis+'_v_fight':null}catch(e){return null}}
+  function need(L){const id=fbId(L);return !!(id&&typeof MX!=='undefined'&&!MX.models[id]&&window.MX_LAZY&&MX_LAZY[id])}
+  function refit(){try{if(typeof M==='undefined'||!M||!M.f3||!M.fs)return;M.f3.forEach((o,i)=>{if(!o||!o.model||!o.model.userData||!o.model.userData.pending)return;const f=M.fs[i];if(!f||need(f.look))return;
+      const nm=makeGladiator3D(f.look);if(!nm||(nm.userData&&nm.userData.pending))return;
+      o.spinner.remove(o.model);if(o.trail)o.spinner.remove(o.trail);let tr;try{tr=(window.SGVitrin&&SGVitrin.tipTrail&&!window.OLDTRAIL)?SGVitrin.tipTrail(nm,f.look):makeTrail(f.look)}catch(e){tr=makeTrail(f.look)}
+      try{if(window.SGVitrin&&SGVitrin.shine&&!window.NOSHINE)SGVitrin.shine(nm,G3.r)}catch(e){}
+      o.spinner.add(nm);if(tr)o.spinner.add(tr);o.model=nm;o.trail=tr;o.cape=nm.userData&&nm.userData.cape})}catch(e){}}
+  window.SGRefit=refit;
+  const iv=setInterval(()=>{if(typeof makeGladiator3D!=='function'||typeof mxLoadLazy!=='function')return;clearInterval(iv);const orig=makeGladiator3D;
+    makeGladiator3D=function(L){const p=need(L),m=orig.apply(this,arguments);if(p&&m&&m.userData){m.userData.pending=true;try{mxLoadLazy(fbId(L),()=>{try{refit()}catch(e){}})}catch(e){}}return m};
+    /* güvenlik: indirme geri bildirimi kaçarsa saniyede bir kontrol */setInterval(refit,1000)},200);
+})();
 /* 1.2.4 teşhis: (1) eğitim hunisi — her eğitim adımı cihaz başına bir kez kaydedilir (hangi adımda bırakılıyor);
    (2) ses durumu — oturum başına bir kez ses bağlamlarının durumu (ses gelmiyor şikâyetlerinde sebebi görmek için). Oyuna etkisi yok. */
 (function(){const ev=(n,p)=>{try{if(window.SGAn){SGAn.ev(n,p);return true}}catch(e){}return false};
