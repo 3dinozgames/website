@@ -13900,18 +13900,23 @@ const WK_DAYS=7,WK_PERM=15000;
 function wkSet(){try{const k=wkey(),d=new Date(k+'T00:00:00'),b=new Date('2026-12-14T00:00:00');const n=Math.round((d-b)/(7*864e5));return WSETS[((n%3)+3)%3]}catch(e){return WSETS[0]}}
 function wkLeft(it){const ms=Math.max(0,(it.exp||0)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.max(1,Math.floor(ms%36e5/6e4))}dk`,`${h}h ${Math.max(1,Math.floor(ms%36e5/6e4))}m`)}
 function wkLeftShort(it){const ms=Math.max(0,(it.exp||0)-Date.now()),d=Math.floor(ms/864e5);return d>0?L(`${d}g`,`${d}d`):L(`${Math.max(1,Math.floor(ms/36e5))}s`,`${Math.max(1,Math.floor(ms/36e5))}h`)}
-function wkNotify(exp){try{const C=window.Capacitor,LN=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications;if(!LN||S.notif===false)return;const at=exp-864e5;if(at<Date.now()+6e4)return;
-  LN.schedule({notifications:[{id:9301,title:L('⏳ Haftalık setin yarın bitiyor','⏳ Your weekly set expires tomorrow'),body:L('Kalıcı yapmak ya da son maçlarını onunla oynamak için arenaya dön!','Come back to keep it for good or play your last matches with it!'),schedule:{at:new Date(at)}}]}).catch(()=>{})}catch(e){}}
+/* bildirim yalnızca süreli eşya GİYİLİYKEN kurulur; çantada duruyorsa bildirim yok, çıkarılınca iptal edilir */
+function wkEqExp(){try{let m=0;for(const k of ['kask','zirh','aks','silah']){const it=S.eq[k]!=null&&item(S.eq[k]);if(it&&it.exp&&it.exp>Date.now())m=m?Math.min(m,it.exp):it.exp}return m}catch(e){return 0}}
+function wkNotifSync(){try{const C=window.Capacitor,LN=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications;if(!LN)return;
+  const exp=S.notif===false?0:wkEqExp(),at=exp?exp-864e5:0,key=at>Date.now()+6e4?String(at):'0';if(S.wkNK===key)return;S.wkNK=key;save();
+  LN.cancel({notifications:[{id:9301}]}).catch(()=>{}).finally(()=>{if(key==='0')return;
+    LN.schedule({notifications:[{id:9301,title:L('⏳ Haftalık setin yarın bitiyor','⏳ Your weekly set expires tomorrow'),body:L('Kalıcı yapmak ya da son maçlarını onunla oynamak için arenaya dön!','Come back to keep it for good or play your last matches with it!'),schedule:{at:new Date(at)}}]}).catch(()=>{})})}catch(e){}}
 function wkItems(r){const c=(typeof CH==='function'&&CH())||CHARS[0],k=itK(WK_LV),W=wkSet(),exp=Date.now()+WK_DAYS*864e5;
   const out=r.it.map(sl=>{const nm=sl==='silah'?W.w[c.cls]:W[sl];const it=mkItem(S,sl,WK_RAR,2,sl==='silah'?{cls:c.cls,name:nm}:{name:nm});it.st0={...it.st};it.p0=it.p;it.lv=WK_LV;for(const t in it.st0){const b=it.st0[t];it.st[t]=b>0?Math.round(b*k):b}it.p=Math.round(it.p0*k);it.isNew=true;it.src='week';it.exp=exp;it.wset=W.id;S.inv.push(it);return it});
-  wkNotify(exp);return out}
+  return out}
 /* geliştirme ve satış yasak; satma yerine çöpe at */
 {const _u2=window.upgradeItem;if(typeof _u2==='function')window.upgradeItem=upgradeItem=function(it){if(it&&it.exp){try{toast(L('Süreli eşya geliştirilemez','Timed items can’t be upgraded'))}catch(e){}return false}return _u2.apply(this,arguments)}}
 {const _cs=window.confirmSell;if(typeof _cs==='function')window.confirmSell=confirmSell=function(it){if(it&&it.exp)return wkDiscard(it);return _cs.apply(this,arguments)}}
 /* süreli eşya kuşanılırken yerine geçtiği kalıcı eşya hatırlanır */
-{const _eq=window.equip;if(typeof _eq==='function')window.equip=equip=function(it){try{if(it&&it.exp&&it.slot!=='set'){const cur=S.eq[it.slot],ci=cur!=null&&item(cur);if(ci&&!ci.exp){S.tmpPrev=S.tmpPrev||{};S.tmpPrev[it.slot]=cur}}}catch(e){}return _eq.apply(this,arguments)}}
+{const _eq=window.equip;if(typeof _eq==='function')window.equip=equip=function(it){try{if(it&&it.exp&&it.slot!=='set'){const cur=S.eq[it.slot],ci=cur!=null&&item(cur);if(ci&&!ci.exp){S.tmpPrev=S.tmpPrev||{};S.tmpPrev[it.slot]=cur}}}catch(e){}const r=_eq.apply(this,arguments);setTimeout(wkNotifSync,300);return r}}
 function wkRestore(slot){const p=S.tmpPrev&&S.tmpPrev[slot],pi=p!=null&&item(p);if(pi&&!pi.exp){S.eq[slot]=p;return}const best=S.inv.filter(i=>i.slot===slot&&!i.exp).sort((a,b)=>(b.p|0)-(a.p|0))[0];if(best)S.eq[slot]=best.id;else delete S.eq[slot]}
-function wkRemove(it){const wasEq=S.eq[it.slot]===it.id;S.inv=S.inv.filter(x=>x!==it);if(wasEq)wkRestore(it.slot);return wasEq}
+function wkRemove(it){const wasEq=S.eq[it.slot]===it.id;S.inv=S.inv.filter(x=>x!==it);if(wasEq)wkRestore(it.slot);setTimeout(wkNotifSync,300);return wasEq}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#unEq,[data-ibest],[data-eqset]'))setTimeout(wkNotifSync,400)},true);
 function wkDiscard(it){askOK({title:L('Çöpe atılsın mı?','Discard item?'),yes:L('Çöpe at','Discard'),yesCls:'btn-red',
   body:`<p class="ugq">${L(`<b>${it.name}</b> haftalık setin parçası, ${wkLeft(it)} sonra zaten silinecek. Şimdi çöpe atarsan geri gelmez.`,`<b>${it.name}</b> is part of the weekly set and expires in ${wkLeft(it)}. If you discard it now, it won't come back.`)}</p>`,
   onYes:()=>{wkRemove(it);save();try{selItem=null}catch(e){}try{toast(L('Eşya çöpe atıldı','Item discarded'))}catch(e){}try{render()}catch(e){}}})}
@@ -13925,9 +13930,9 @@ function wkPerm(it){const g=S.gold|0;
 /* süre bitişi */
 function wkExpire(){try{if(!S||!S.inv)return;const now=Date.now(),ex=S.inv.filter(i=>i&&i.exp&&i.exp<=now);if(!ex.length)return;let eq=false;ex.forEach(i=>{if(wkRemove(i))eq=true});save();
   setTimeout(()=>{try{toast(eq?L('⏳ Haftalık setin süresi doldu, eski eşyaların kuşanıldı','⏳ Your weekly set expired, your previous gear is back on'):L('⏳ Haftalık setin süresi doldu','⏳ Your weekly set expired'))}catch(e){}},800);try{render()}catch(e){}}catch(e){}}
-function wkWarn(){try{const it=S.inv.find(i=>i&&i.exp&&i.exp-Date.now()<864e5&&i.exp>Date.now());if(!it)return;const k=it.wset+':'+Math.floor(it.exp/864e5);if(S.wkWarn===k)return;if(!idle())return;S.wkWarn=k;save();
+function wkWarn(){try{const it=['kask','zirh','aks','silah'].map(k=>S.eq[k]!=null&&item(S.eq[k])).find(i=>i&&i.exp&&i.exp-Date.now()<864e5&&i.exp>Date.now());if(!it)return;const k=it.wset+':'+Math.floor(it.exp/864e5);if(S.wkWarn===k)return;if(!idle())return;S.wkWarn=k;save();
   toast(L('⏳ Haftalık setin yarın bitiyor! Ekipman\'dan kalıcı yapabilirsin','⏳ Your weekly set expires tomorrow! Keep it for good from Equipment'))}catch(e){}}
-setInterval(()=>{wkExpire();wkWarn()},15000);setTimeout(wkExpire,1500);
+setInterval(()=>{wkExpire();wkWarn();wkNotifSync()},15000);setTimeout(()=>{wkExpire();wkNotifSync()},1500);
 /* görsel işaretler: süre rozeti, detayda Kalıcı Yap / Çöpe At, sandık kartında satış yok */
 {const css=document.createElement('style');css.textContent=`
 .tmpb{position:absolute;left:3px;bottom:3px;z-index:3;padding:1px 5px;border-radius:7px;background:rgba(20,10,4,.85);border:1px solid #ffd56b;color:#ffe39a;font:400 10.5px/13px var(--display);white-space:nowrap;pointer-events:none}
