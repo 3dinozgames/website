@@ -10570,7 +10570,7 @@ function showInvite(m){
     <div class="row"><button class="btn btn-dark" id="ivNo">${L('Reddet','Decline')}</button><button class="btn btn-gold" id="ivYes">${L('KATIL','JOIN')}</button></div></div>`;
   const ivB=$('ivYes'),ivT=setTimeout(()=>{if(ivB&&ivB.isConnected&&!ov.hidden){ov.hidden=true;try{onCh&&onCh.send('invno',{to:m.from,name:S.name})}catch(e){}try{toast(L('Davetin süresi doldu','The invite expired'))}catch(e){}}},8000);
   $('ivNo').onclick=()=>{clearTimeout(ivT);ov.hidden=true;onCh&&onCh.send('invno',{to:m.from,name:S.name})};
-  $('ivYes').onclick=()=>{clearTimeout(ivT);ov.hidden=true;try{onCh&&onCh.send('invacc',{to:m.from,from:myId(),name:S.name,code:m.code})}catch(e){}tab='live';render();window.__lvFrG=m.fr==null?null:!!m.fr;window.__ivJoin=m.code;joinRoom(m.code)};
+  $('ivYes').onclick=()=>{clearTimeout(ivT);ov.hidden=true;try{onCh&&onCh.send('invacc',{to:m.from,from:myId(),name:S.name,code:m.code})}catch(e){}try{window.__closeAllUI&&__closeAllUI()}catch(e){}tab='live';render();window.__lvFrG=m.fr==null?null:!!m.fr;window.__ivJoin=m.code;joinRoom(m.code)};
   snd(660,.1,'triangle',.06);setTimeout(()=>snd(880,.14,'triangle',.06),110);buzz(30);
 }
 
@@ -12832,7 +12832,8 @@ const NOTES={
     ["🏟️","<b>Daha okunaklı arena lobisi:</b> Büyük Arena lobisinde tüm oyuncu isimleri aynı boyutta ve daha büyük.","<b>Clearer arena lobby:</b> every player name in the Grand Arena lobby is now the same size and easier to read."],
     ["🔐","<b>Hesaba giriş:</b> Ayarlar'dan Apple ya da Google ile giriş yapınca Hesap bölümü hemen güncellenir.","<b>Signing in:</b> when you sign in with Apple or Google from Settings, the Account section updates right away."],
     ["🥷","<b>Efsane görünümler maçta:</b> Samuray, Anubis gibi görünümleri giyen rakipler artık maçta da kendi görünümleriyle çıkıyor.","<b>Legendary looks in battle:</b> opponents wearing looks like Samurai or Anubis now show up in them during matches too."],
-    ["🛠️","<b>Düzeltmeler:</b> Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the What's New window makes better use of the screen, plus small visual fixes."] ],
+    ["⚔️","<b>Canlı düello daveti:</b> daveti kabul edince hangi ekranda olursan ol, rakibinle kurulan oda hemen açılıyor.","<b>Live duel invites:</b> accept an invite from any screen and the room with your opponent opens right away."],
+    ["🛠️","<b>Düzeltmeler:</b> Arkadaşlar listesi kaydırınca Sıralama'daki gibi yukarı uzuyor, Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the Friends list now expands upward as you scroll, like the Leaderboard; the What's New window makes better use of the screen; plus small visual fixes."] ],
   '1.2.6':[
     ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
     ["⚔️","<b>Daha net SAVAŞ ekranı:</b> her mod artık ayrı bir kart; 2v2 ve 3v3'ü tek dokunuşla seç. Kazançlar her kartta aynı boyutta görünür.","<b>A clearer FIGHT screen:</b> every mode now has its own card, so 2v2 and 3v3 are one tap away. Rewards show on every card at full size."],
@@ -16214,6 +16215,32 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
     makeGladiator3D=function(L){const p=need(L),m=orig.apply(this,arguments);if(p&&m&&m.userData){m.userData.pending=true;try{mxLoadLazy(fbId(L),()=>{try{refit()}catch(e){}})}catch(e){}}return m};
     /* güvenlik: indirme geri bildirimi kaçarsa saniyede bir kontrol */setInterval(refit,1000)},200);
 })();
+
+/* 1.2.7: Arkadaşlar sayfası — liste yukarı kaydırılınca üstteki kod/davet kutuları kapanır, liste yukarı uzar (Sıralama ve envanterdeki gibi);
+   en üstte aşağı çekince geri açılır */
+(function(){
+  const st=document.createElement('style');st.textContent=`
+.frp .frtop,.frp .frinv{transition:max-height .22s ease,opacity .18s ease,padding .22s ease,margin .22s ease;max-height:320px;overflow:hidden}
+.frp.col .frtop,.frp.col .frinv{max-height:0!important;opacity:0;padding-top:0!important;padding-bottom:0!important;margin-top:-6px!important;border-width:0!important}`;
+  document.head.appendChild(st);
+  function bind(){const pg=document.querySelector('.page.frp');if(!pg)return;const l=pg.querySelector('.llist');if(!l||l.__frcol)return;l.__frcol=1;
+    const chk=()=>{if(l.scrollTop>16&&!pg.classList.contains('col')&&l.scrollHeight-l.clientHeight>60)pg.classList.add('col')};
+    l.addEventListener('scroll',chk,{passive:true});let ty=0;
+    l.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+    l.addEventListener('touchmove',e=>{const dy=e.touches[0].clientY-ty;if(pg.classList.contains('col')&&l.scrollTop<=0&&dy>18)pg.classList.remove('col')},{passive:true});
+    l.addEventListener('wheel',e=>{if(pg.classList.contains('col')&&l.scrollTop<=0&&e.deltaY<0)pg.classList.remove('col')},{passive:true})}
+  setInterval(()=>{try{bind()}catch(e){}},400);
+})();
+
+/* 1.2.7: canlı düello daveti kabul edilince hangi ekrandaysan kapanır, rakiple kurulan oda ekranı açılır */
+window.__closeAllUI=function(){
+  try{document.querySelectorAll('.overlay,[id$="Ov"]').forEach(o=>{if(!o.hidden)o.hidden=true})}catch(e){}
+  ['sgFight','enPw','sgOffer','sgShopX'].forEach(id=>{try{const e=document.getElementById(id);if(e&&!e.hidden)e.hidden=true}catch(_){}});
+  try{const ba=document.getElementById('baMenu');if(ba&&!ba.hidden&&!(window.SGBA&&SGBA.lobby))ba.hidden=true}catch(e){}
+  try{document.body.classList.remove('rwpg')}catch(e){}
+  try{const tb=document.getElementById('tabbody');if(tb)tb.style.visibility=''}catch(e){}
+  try{if(typeof showScreen==='function'&&typeof M!=='undefined'&&!M)showScreen('menu')}catch(e){}
+};
 /* 1.2.4 teşhis: (1) eğitim hunisi — her eğitim adımı cihaz başına bir kez kaydedilir (hangi adımda bırakılıyor);
    (2) ses durumu — oturum başına bir kez ses bağlamlarının durumu (ses gelmiyor şikâyetlerinde sebebi görmek için). Oyuna etkisi yok. */
 (function(){const ev=(n,p)=>{try{if(window.SGAn){SGAn.ev(n,p);return true}}catch(e){}return false};
