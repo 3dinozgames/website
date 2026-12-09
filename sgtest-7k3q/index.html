@@ -19173,9 +19173,54 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpcard.cmp .bpcols{margin-bottom:4px}.bpcard.cmp .bpcols b{height:24px;font-size:12.5px}
 .bpfoot .bpall{flex:none}
 .bpfoot.own .bpall{flex:1}
+
+/* ---- YATAY DÜZEN ---- */
+.bpcard.hz .bphead{min-height:0;display:flex;align-items:center;gap:8px;padding:7px 10px}
+.bpcard.hz .bphead .bps{margin:0}.bpcard.hz .bphead h3{margin:0;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpcard.hz .bphead .bpt{margin:0;font-size:12px;white-space:nowrap;flex:none}.bpcard.hz .bphead::before{background:linear-gradient(90deg,rgba(20,10,4,.9),rgba(20,10,4,.55))}
+.bpcard.hz .rwbody{gap:0}
+.bppv{flex:1 1 0;min-height:92px;display:flex;align-items:center;gap:12px;margin:8px 0 6px;padding:10px 12px;border-radius:14px;background:radial-gradient(circle at 28% 50%,rgba(255,190,70,.28),rgba(0,0,0,0) 60%),linear-gradient(#24170e,#140c07);border:2px solid #4a3424;position:relative;overflow:hidden}
+.bppv .pvi{flex:none;width:40%;height:100%;max-height:200px;min-height:0;display:flex;align-items:center;justify-content:center}
+.bppv .pvi .ico{width:min(96px,80%);height:auto;aspect-ratio:1;max-height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.bppv .pvi img.en{width:min(104px,85%);height:auto;max-height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.bppv .pvi .minichest{width:min(150px,100%);height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.bppv .pvi img.set{height:100%;max-height:190px;border-radius:10px;border:2px solid #ffd35a;box-shadow:0 0 22px rgba(255,190,60,.55)}
+.bppv .pvt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.bppv .pvtag{align-self:flex-start;padding:2px 8px;border-radius:6px;font:800 11px var(--body);letter-spacing:.6px;color:#fff;background:#3a6ad8}
+.bppv .pvtag.pr{background:linear-gradient(#ffd56b,#e6a52a);color:#3a2208}
+.bppv h4{margin:0;font:400 clamp(17px,5.6vw,24px)/1.05 var(--display);color:#fff3d6;text-shadow:0 2px 0 #3a1a06}
+.bppv p{margin:0;font-size:12.5px;font-weight:700;color:#cdb592;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bppv .btn{align-self:flex-start;height:40px;padding:0 18px;font-size:16px;margin-top:2px}
+.bppv .pvst{font:400 14px var(--display);color:#7fe07a}
+.bppv .pvst.lk{color:#d8b98c}
+.bptrack{flex:none;display:flex;gap:0;margin:0 0 8px;border-radius:12px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px #3a2618;overflow:hidden}
+.bptrack .lab{flex:none;width:58px;display:grid;grid-template-rows:26px 1fr 1fr;border-right:2px solid #3a2618;background:#1a110b;z-index:2}
+.bptrack .lab b{display:flex;align-items:center;justify-content:center;text-align:center;font:400 11.5px/1.05 var(--display);color:#d8c3a0;padding:0 4px}
+.bptrack .lab b.p{background:linear-gradient(160deg,#5a3a10,#2a1a08);color:#ffd56b}
+.bptrack .sc{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.bptrack .sc::-webkit-scrollbar{display:none}
+.bptrack .cols{display:grid;grid-auto-flow:column;grid-auto-columns:76px;grid-template-rows:26px 74px 74px;position:relative;padding-right:8px}
+.bptrack .tn{display:flex;align-items:center;justify-content:center;position:relative}
+.bptrack .tn::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#2a1a10}
+.bptrack .tn.done::before{background:linear-gradient(#ffd56b,#e6a52a)}
+.bptrack .tn.half::before{background:linear-gradient(90deg,#e6a52a 50%,#2a1a10 50%)}
+.bptrack .tn span{position:relative;min-width:24px;height:20px;padding:0 5px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#2a1a10;border:2px solid #6b4f38;color:#bfa27a;font:400 12px var(--display)}
+.bptrack .tn.done span{background:linear-gradient(#ffd56b,#e6a52a);border-color:#fff3c8;color:#3a2208}
+.bptrack .tn.cur span{transform:scale(1.25);box-shadow:0 0 12px rgba(255,190,60,.8)}
+.bptrack .cols>.bpc{height:auto;margin:4px 3px;border-radius:11px}
+.bptrack .bpc.sel{outline:3px solid #fff3c8;outline-offset:-1px}
+.bptrack .bpc.big .bpset{width:46px;height:62px}
+.bptrack .bpc.big b{font-size:11px}
+.bpcard.hz .bplv{margin:0 2px 8px}
+.bpcard.hz.cmp .bppv{min-height:58px;margin:6px 0 5px;padding:6px 10px;gap:10px}
+.bpcard.hz.cmp .bppv p{display:none}.bpcard.hz.cmp .bppv h4{font-size:17px}.bpcard.hz.cmp .bppv .btn{height:32px;font-size:14px}
+.bpcard.hz.cmp .bplv{margin:0 2px 5px}.bpcard.hz.cmp .bplv .bpb{width:36px;height:36px;font-size:17px}.bpcard.hz.cmp .bplv .bpb small{font-size:7px}
+.bpcard.hz.cmp .bptrack{margin-bottom:5px}.bpcard.hz.cmp .bptrack .cols{grid-template-rows:22px 58px 58px}.bpcard.hz.cmp .bptrack .lab{grid-template-rows:22px 1fr 1fr!important}.bpcard.hz.cmp .bpc .bpget{font-size:9px;padding:0 6px}.bpcard.hz.cmp .bpc.can b{margin-bottom:6px}.bpcard.hz.cmp .bpfoot .bpbuy{padding:4px 6px 4px 8px}.bpcard.hz.cmp .bptrack .lab{grid-template-rows:24px 1fr 1fr}
+.bpcard.hz.cmp .bptrack .bpc .bpch .minichest{width:34px;height:28px}.bpcard.hz.cmp .bptrack .bpc b{font-size:12px}
+.bpcard.hz.cmp .bpfoot{padding:7px 10px 8px}.bpcard.hz.cmp .bpfoot .btn{height:38px}
 `;document.head.appendChild(css)}
 let keepScroll=0;
-function draw(keep){const ov=$$('chestOv');if(!ov)return;const card=ov.querySelector('.bpcard');if(!card)return;const li=card.querySelector('.bplist');if(li&&keep)keepScroll=li.scrollTop;
+function draw(keep){if(MODE==='h')return drawH(keep);const ov=$$('chestOv');if(!ov)return;const card=ov.querySelector('.bpcard');if(!card)return;const li=card.querySelector('.bplist');if(li&&keep)keepScroll=li.scrollTop;
   const s=st(),t=tier(),xp=s.xp%XPT,full=t>=TIERS;let rows='';
   for(let n=1;n<=TIERS;n++)rows+=`<div class="bprow ${t>n?'done':''} ${t===n?'cur done':''} ${n===TIERS?'last':''}" data-row="${n}">${cell(n,FREE[n],0)}<div class="bpn"><span>${n}</span></div>${cell(n,PREM[n],1)}</div>`;
   const anyC=claimable();
@@ -19192,12 +19237,38 @@ function draw(keep){const ov=$$('chestOv');if(!ov)return;const card=ov.querySele
   const pay=foot.querySelector('.bppay');if(pay)pay.onclick=e=>{e.stopPropagation();/* TASLAK: mağaza bağlı değil, Premium görünümünü göstermek için açılır */s.prem=true;save();try{snd(990,.12,'triangle')}catch(e){}draw(true)};
   card.querySelectorAll('.bpc.can').forEach(c=>c.onclick=e=>{e.stopPropagation();claim(+c.dataset.n,c.dataset.p==='1')});
   const L2=card.querySelector('.bplist');const cm=()=>card.classList.toggle('cmp',card.clientHeight<620);cm();if(keep)L2.scrollTop=keepScroll;else{const go=()=>{cm();const r=L2.querySelector('.bprow.cur');if(r)L2.scrollTop=Math.max(0,r.offsetTop-L2.clientHeight*.3)};go();setTimeout(go,60);setTimeout(go,300)}}
+let MODE='h',SEL=null;
+function rname(r){if(!r)return'';if(r.g)return`${r.g.toLocaleString('tr')} ${L('Altın','Gold')}`;if(r.e)return`+${r.e} ${L('Enerji','Energy')}`;if(r.c!=null)return`${CHN()[r.c]} ${L('Sandık','Chest')}`;if(r.set)return L('Anubis Sezon Seti','Anubis Season Set');return''}
+function rdesc(r){if(r.g)return L('Gladyatörünü güçlendirmek ve sandık almak için.','Upgrade your gladiator and buy chests.');if(r.e)return L('Daha fazla maç oyna.','Play more matches.');if(r.c!=null)return L('İçinden eşya, altın ve yetenek çıkar.','Contains gear, gold and skill upgrades.');return L('Sadece bu sezona özel görünüm · tüm özellikler +%2.','Exclusive to this season · all stats +2%.')}
+function big(r){if(r.g)return'<svg class="ico"><use href="#i-coin"></use></svg>';if(r.e)return'<img class="en" src="mk/en_icon.webp" alt="">';if(r.c!=null){try{return miniChest(r.c)}catch(e){return''}}if(r.set)return`<img class="set" src="mk/xc_${r.set}.webp" alt="">`;return''}
+function drawH(keep){const ov=$$('chestOv');const card=ov&&ov.querySelector('.bpcard');if(!card)return;const sc0=card.querySelector('.bptrack .sc'),sx=keep&&sc0?sc0.scrollLeft:null;
+  const s=st(),t=tier(),xp=s.xp%XPT,full=t>=TIERS;if(!SEL)SEL={n:TIERS,p:1};
+  const r=(SEL.p?PREM:FREE)[SEL.n]||{},got=SEL.p?s.p[SEL.n]:s.f[SEL.n],lock=SEL.p&&!s.prem,can=!got&&!lock&&t>=SEL.n;
+  let tn='',fr='',pr='';for(let n=1;n<=TIERS;n++){tn+=`<div class="tn ${t>n?'done':''} ${t===n?'cur half':''}" style="grid-column:${n};grid-row:1"><span>${n}</span></div>`}
+  let cells='';for(let n=1;n<=TIERS;n++){cells+=cell(n,FREE[n],0).replace('class="bpc','style="grid-column:'+n+';grid-row:2" class="bpc'+(SEL.n===n&&!SEL.p?' sel':''));cells+=cell(n,PREM[n],1).replace('class="bpc','style="grid-column:'+n+';grid-row:3" class="bpc'+(SEL.n===n&&SEL.p?' sel':''))}
+  card.classList.add('hz');
+  card.querySelector('.rwbody').innerHTML=`
+    <div class="bphead"><span class="bps">${L('1. SEZON','SEASON 1')}</span><h3>${L('Firavunun Gazabı','Wrath of the Pharaoh')}</h3><div class="bpt"><i>⏳</i>${left()}</div></div>
+    <div class="bppv"><div class="pvi">${big(r)}</div><div class="pvt"><span class="pvtag ${SEL.p?'pr':''}">${SEL.p?'👑 PREMIUM':L('ÜCRETSİZ','FREE')} · ${L('KADEME','TIER')} ${SEL.n}</span><h4>${rname(r)}</h4><p>${rdesc(r)}</p>${can?`<button class="btn btn-gold pvc">${L('AL','CLAIM')}</button>`:got?`<span class="pvst">✓ ${L('Alındı','Claimed')}</span>`:lock?`<span class="pvst lk">🔒 ${L('Premium ile açılır','Unlocks with Premium')}</span>`:`<span class="pvst lk">${L(`${SEL.n}. kademede açılır`,`Unlocks at tier ${SEL.n}`)}</span>`}</div></div>
+    <div class="bplv"><div class="bpb"><small>${L('KADEME','TIER')}</small>${t}</div><div class="bpxp"><p><span>${full?L('Son kademe!','Final tier!'):L(`${t+1}. kademeye`,`To tier ${t+1}`)}</span><b>${full?'MAX':`${xp.toLocaleString('tr')} / ${XPT.toLocaleString('tr')} XP`}</b></p><div class="bar"><i style="width:${full?100:xp/XPT*100}%"></i></div></div></div>
+    <div class="bptrack"><div class="lab"><span></span><b>${L('ÜCRETSİZ','FREE')}</b><b class="p">👑 PREMIUM</b></div><div class="sc"><div class="cols">${tn}${cells.replace(/<div class="bpc emp"/g,'<div class="bpc emp"')}</div></div></div>`;
+  /* boş hücrelerin de sütunu olsun */
+  card.querySelectorAll('.bptrack .bpc.emp').forEach((e,i)=>{});
+  const foot=document.createElement('div');card.querySelector('.rwbody').appendChild(foot);const anyC=claimable();
+  foot.className='bpfoot'+(s.prem?' own':'');
+  foot.innerHTML=s.prem?`<button class="btn btn-gold bpall" ${anyC?'':'disabled style="filter:grayscale(1) brightness(.6)"'}>${L('TÜMÜNÜ AL','CLAIM ALL')}</button>`
+    :`<div class="bpbuy"><div><b>👑 Premium</b><small>${L('30 ödül + Sezon Seti','30 rewards + Season Set')}</small></div><button class="btn btn-gold bppay">₺249,99</button></div>${anyC?`<button class="btn btn-dark bpall">${L('TOPLA','CLAIM')}</button>`:''}`;
+  const all=foot.querySelector('.bpall');if(all)all.onclick=e=>{e.stopPropagation();claimAll()};
+  const pay=foot.querySelector('.bppay');if(pay)pay.onclick=e=>{e.stopPropagation();s.prem=true;save();try{snd(990,.12,'triangle')}catch(e){}draw(true)};
+  const pc=card.querySelector('.pvc');if(pc)pc.onclick=e=>{e.stopPropagation();claim(SEL.n,!!SEL.p)};
+  card.querySelectorAll('.bptrack .bpc[data-n]').forEach(c=>c.onclick=e=>{e.stopPropagation();const n=+c.dataset.n,p=c.dataset.p==='1';if(c.classList.contains('can')&&SEL&&SEL.n===n&&!!SEL.p===p){claim(n,p);return}SEL={n,p:p?1:0};try{snd(620,.04,'triangle')}catch(e){}drawH(true)});
+  const cm=()=>card.classList.toggle('cmp',card.clientHeight<600);cm();setTimeout(cm,60);const sc=card.querySelector('.bptrack .sc');if(sx!=null)sc.scrollLeft=sx;else{const go=()=>{sc.scrollLeft=Math.max(0,(t-2)*76)};go();setTimeout(go,60)}}
 function show(){addCss();const ov=$$('chestOv');if(!ov)return;ov.hidden=false;ov.innerHTML=`<div class="card daily rwcard bpcard"><button class="dx" id="dlyX" aria-label="${L('Kapat','Close')}">✕</button><div class="rwbody"></div></div>`;
   $$('dlyX').onclick=e=>{e.stopPropagation();ov.hidden=true;ov.innerHTML=''};draw(false)}
 /* Ödüller sayfasının "Giriş" sekmesi artık Sezon Bileti */
 function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.__show0=SGDaily.show;SGDaily.show=show;SGDaily.canClaim=claimable;return true}
 if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
 setInterval(()=>{try{document.querySelectorAll('.rwtabs [data-rw="daily"]').forEach(b=>{const t=L('Sezon','Season');if(b.firstChild&&b.firstChild.nodeType===3&&b.firstChild.textContent!==t)b.firstChild.textContent=t})}catch(e){}},250);
-window.SGBP={show,st,tier,claimable,set:(xp,prem)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;save();draw(true)}};
+window.SGBP={mode:m=>{MODE=m;draw(false)},show,st,tier,claimable,set:(xp,prem)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;save();draw(true)}};
 })();
 </script></body></html>
