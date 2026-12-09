@@ -5127,7 +5127,7 @@ function trNode(n){if(LANG==='tr')return;if(n.nodeType===3){const pe=n.parentNod
   if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder){const t=tr(n.placeholder);if(t!==n.placeholder){n.__ph0=n.placeholder;n.__phE=t;n.placeholder=t}}for(const c of n.childNodes)trNode(c)}}
 /* 1.1.0: element adları Türkçede Türkçe: Flame→Alev, Poison→Zehir, Lightning→Yıldırım.
    Kayıtlardaki eşya adları ve iç anahtarlar İngilizce kalır (İngilizce çeviri ve eski kayıtlar bozulmasın); yalnızca Türkçe ekranda görünen yazı çevrilir. */
-const EL_TR=[[/\bFlame\b/g,'Alev'],[/\bPoison\b/g,'Zehir'],[/\bLightning\b/g,'Yıldırım']],EL_RX=/\b(Flame|Poison|Lightning)\b/;
+const EL_TR=[[/\bFlame\b/g,'Alev'],[/\bPoison\b/g,'Zehir'],[/\bLightning\b/g,'Yıldırım'],[/\bIce\b/g,'Buz']],EL_RX=/\b(Flame|Poison|Lightning|Ice)\b/;
 function elTR(v){if(LANG!=='tr'||!v||!EL_RX.test(v))return v;for(const[a,b]of EL_TR)v=v.replace(a,b);return v}
 function elTRnode(n){if(LANG!=='tr'||!n)return;if(n.nodeType===3){const v=n.nodeValue,t=elTR(v);if(t!==v)n.nodeValue=t;return}
   if(n.nodeType!==1||!EL_RX.test(n.textContent||''))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode())){const v=x.nodeValue,t=elTR(v);if(t!==v)x.nodeValue=t}}
@@ -12833,6 +12833,7 @@ const NOTES={
     ["🔐","<b>Hesaba giriş:</b> Ayarlar'dan Apple ya da Google ile giriş yapınca Hesap bölümü hemen güncellenir.","<b>Signing in:</b> when you sign in with Apple or Google from Settings, the Account section updates right away."],
     ["🥷","<b>Efsane görünümler maçta:</b> Samuray, Anubis gibi görünümleri giyen rakipler artık maçta da kendi görünümleriyle çıkıyor.","<b>Legendary looks in battle:</b> opponents wearing looks like Samurai or Anubis now show up in them during matches too."],
     ["⚔️","<b>Canlı düello daveti:</b> daveti kabul edince hangi ekranda olursan ol, rakibinle kurulan oda hemen açılıyor.","<b>Live duel invites:</b> accept an invite from any screen and the room with your opponent opens right away."],
+    ["🛡️","<b>Haftalık görevlerden ekipman:</b> 25 maç oyna görevi 5. seviyeye geliştirilmiş Eşsiz miğfer, zırh ve pelerin; 15 maç kazan görevi aynı seviyede Eşsiz silah veriyor.","<b>Gear from weekly quests:</b> the Play 25 matches quest now gives an Epic helmet, armor and cape already upgraded to level 5; Win 15 matches gives an Epic weapon at the same level."],
     ["🛠️","<b>Düzeltmeler:</b> Arkadaşlar listesi kaydırınca Sıralama'daki gibi yukarı uzuyor, Yenilikler penceresi ekranı daha iyi kullanıyor, küçük görsel düzeltmeler.","<b>Fixes:</b> the Friends list now expands upward as you scroll, like the Leaderboard; the What's New window makes better use of the screen; plus small visual fixes."] ],
   '1.2.6':[
     ["🏟️","<b>Büyük Arena ödülleri düzeltildi:</b> Savaşçı ve Şampiyon liglerinde arena maçlarının altın ve kupaları artık doğru veriliyor. Bu yüzden ödülünü alamayanlara kaybettikleri altın ve kupa hediye olarak gönderildi.","<b>Grand Arena rewards fixed:</b> arena matches in the Warrior and Champion leagues now give the right gold and trophies. Everyone who missed rewards has received the lost gold and trophies as a gift."],
@@ -13756,6 +13757,9 @@ function ovEl(id){let ov=document.getElementById(id);if(!ov){ov=document.createE
 .wkq .qr img{height:26px}.wkq .qr .ico{width:20px;height:20px}
 .wkq .qr small{font:400 11px/1 var(--display);color:#ffe08a}
 .wkq .qr button{font:400 13px/1 var(--display);padding:6px 9px;border-radius:9px}
+.wkq .qr .qit{font-size:17px;letter-spacing:1px;line-height:1.1}.wkq .qr .qlv{color:#d9a6ff}
+.wklvc{position:absolute;right:-6px;top:-6px;z-index:2;padding:3px 7px;border-radius:9px;background:linear-gradient(#ffe39a,#e2a52c);border:2px solid #3a2208;color:#3a2208;font:400 14px/1 var(--display);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.wklvb{align-self:center;margin:2px auto 4px;padding:3px 10px;border-radius:999px;background:linear-gradient(#ffe39a,#e2a52c);color:#3a2208;font:400 12.5px/1.2 var(--display);white-space:nowrap}
 .wkbonus{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:12px;background:linear-gradient(90deg,#3a404a,#1c2026);border:1.5px solid #c9d3dd}
 .wkbonus img{height:40px}.wkbonus b{display:block;font:400 15px/1.1 var(--display);color:#eef3f8}.wkbonus small{font:600 11.5px/1.25 var(--body);color:#c9d3dd}
 .wkbonus button{margin-left:auto;font:400 14px/1 var(--display);padding:8px 10px;border-radius:10px}
@@ -13830,8 +13834,8 @@ window.SGImp={got,show:showColl,title,decorate,aura:()=>{try{return done('g')}ca
    2) HAFTALIK GÖREVLER
    ===================================================================== */
 const POOL={
-  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{g:4000,e:5}},
-  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{g:5000,e:5}},
+  play:{i:'⚔️',t:n=>L(`${n} maç oyna`,`Play ${n} matches`),n:25,r:{it:['kask','zirh','aks'],e:5}},
+  win:{i:'🏆',t:n=>L(`${n} maç kazan`,`Win ${n} matches`),n:15,r:{it:['silah'],e:5}},
   login:{i:'📅',t:n=>L(`${n} farklı gün oyuna gir`,`Log in on ${n} different days`),n:5,r:{c:3,e:5}},
   chest:{i:'🎁',t:n=>L(`${n} sandık aç`,`Open ${n} chests`),n:10,r:{c:2}},
   wheel:{i:'🎡',t:n=>L(`Şanslı Çark'ı ${n} kez çevir`,`Spin the Lucky Wheel ${n} times`),n:10,r:{g:4000,e:5}},
@@ -13853,7 +13857,12 @@ function ev(type,n=1,extra){try{if(!S||!ready())return;const w=wk();let ch=false
     if(v!=null&&v!==q.p){const before=q.p<P.n;q.p=Math.min(P.n,v);ch=true;if(before&&q.p>=P.n)setTimeout(()=>{try{toast('📜 '+L('Haftalık görev tamamlandı!','Weekly quest complete!'))}catch(e){}},2400)}}
   if(ch)save()}catch(e){}}
 const claimable=()=>{try{const w=wk();return w.q.filter(q=>!q.c&&q.p>=POOL[q.id].n).length+((!w.bonus&&w.q.every(q=>q.c))?1:0)}catch(e){return 0}};
-function rwHTML(r){if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
+const WK_LV=5,WK_RAR=2;
+function wkItems(r){const c=(typeof CH==='function'&&CH())||CHARS[0],k=itK(WK_LV);return r.it.map(sl=>{const it=mkItem(S,sl,WK_RAR,2,sl==='silah'?{cls:c.cls,shv:c.shield}:{});it.st0={...it.st};it.p0=it.p;it.lv=WK_LV;for(const t in it.st0){const b=it.st0[t];it.st[t]=b>0?Math.round(b*k):b}it.p=Math.round(it.p0*k);it.isNew=true;it.src='week';S.inv.push(it);return it})}
+function wkGive(r){const items=wkItems(r);save();try{SGAn&&SGAn.ev('week_items',{n:items.length})}catch(e){}let i=0;const ov=document.getElementById('chestOv');
+  const nx=()=>{if(i>=items.length){try{render()}catch(e){}return}const it=items[i++];ov.hidden=false;showLoot(it);try{const t=ov.querySelector('.card>div');if(t){const b=document.createElement('div');b.className='wklvb';b.innerHTML=`⬆ ${L(`${WK_LV}. seviyeye geliştirilmiş`,`Upgraded to level ${WK_LV}`)} · ${L('Haftalık görev','Weekly quest')}`;t.after(b)}const li=ov.querySelector('.lootitem');if(li){li.style.position='relative';const v=document.createElement('span');v.className='wklvc';v.textContent=L('Sv.','Lv.')+WK_LV;li.appendChild(v)}}catch(e){}const w=setInterval(()=>{if(ov.hidden){clearInterval(w);setTimeout(nx,250)}},200)};nx()}
+const WKI={kask:'🪖',zirh:'🛡️',aks:'🧣',silah:'⚔️'};
+function rwHTML(r){if(r.it)return `<small class="qit">${r.it.map(k=>WKI[k]).join('')}</small><small class="qlv">${L('Eşsiz','Epic')} · ${L('Sv.','Lv.')}${WK_LV}</small>`;if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
 function wleft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate());m.setDate(m.getDate()+7-((m.getDay()+6)%7));const s=Math.max(0,(m-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.floor(s%3600/60)}dk`,`${h}h ${Math.floor(s%3600/60)}m`)}
 function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.c);
   ov.innerHTML=`<div class="card gcard"><button class="gx" id="wkX">✕</button><h2 class="res-title" style="font-size:26px;margin:0">${L('Haftalık Görevler','Weekly Quests')}</h2>
@@ -13865,7 +13874,7 @@ function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.
   ov.hidden=false;const close=()=>{ov.hidden=true;try{render()}catch(e){}};$('wkX').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
   ov.querySelectorAll('[data-wq]').forEach(b=>b.onclick=()=>{const q=w.q[+b.dataset.wq];if(!q||q.c||q.p<POOL[q.id].n)return;q.c=1;const r=POOL[q.id].r;try{SGAn&&SGAn.ev('week_q',{q:q.id})}catch(e){}
     if(r.e){try{window.SGEn&&SGEn.addGift(r.e,'quest');setTimeout(()=>{try{toast('⚡ +'+r.e+L(' savaş enerjisi',' battle energy'))}catch(e){}},1300)}catch(e){}}
-    if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast('+'+fmt(r.g)+L(' altın',' gold'))}catch(e){}try{snd(880,.1,'triangle')}catch(e){}showWeek()}else{save();ov.hidden=true;giveChest(r.c)}});
+    if(r.it){save();ov.hidden=true;wkGive(r)}else if(r.g){S.gold=(S.gold|0)+r.g;save();try{toast('+'+fmt(r.g)+L(' altın',' gold'))}catch(e){}try{snd(880,.1,'triangle')}catch(e){}showWeek()}else{save();ov.hidden=true;giveChest(r.c)}});
   const bb=$('wkB');if(bb)bb.onclick=()=>{if(w.bonus||!w.q.every(q=>q.c))return;w.bonus=1;save();try{SGAn&&SGAn.ev('week_all',{})}catch(e){}ov.hidden=true;giveChest(4)};
 }
 /* olay kancaları */
