@@ -15254,11 +15254,11 @@ function closeSv(){document.querySelectorAll('.svpop,.svscrim').forEach(e=>e.rem
 window.SG12sv={open:()=>{const h=document.querySelector('#menu .bnav [data-tab="hero"]');if(h)openSv(h)},close:closeSv};
 
 /* ---------- Ödüller: tek buton, üç sekme ---------- */
-const RW=['daily','wheel','quest'];
+const RW=['wheel','quest'];
 function rwState(){const o={daily:0,wheel:0,quest:0};try{o.daily=window.SGDaily&&SGDaily.canClaim()?1:0}catch(e){}try{o.wheel=window.SGWheel&&SGWheel.avail()>0?1:0}catch(e){}try{o.quest=window.SGWeek&&SGWeek.claimable()?1:0}catch(e){}return o}
 const GIFT='<span class="rwe">🎁</span>';
 function rwBtn(){const hdr=document.querySelector('#menu .hdr'),gear=$$('helpBtn');if(!hdr||!gear)return;let b=$$('rwBtn');
-  if(!b){b=document.createElement('button');b.id='rwBtn';b.className='hgear hcal';b.setAttribute('aria-label',L('Ödüller','Rewards'));gear.parentNode.insertBefore(b,gear);b.onclick=e=>{e.stopPropagation();if(S.cbPend&&window.SGBack){SGBack.show();return}openRw('daily')}}
+  if(!b){b=document.createElement('button');b.id='rwBtn';b.className='hgear hcal';b.setAttribute('aria-label',L('Ödüller','Rewards'));gear.parentNode.insertBefore(b,gear);b.onclick=e=>{e.stopPropagation();if(S.cbPend&&window.SGBack){SGBack.show();return}openRw('wheel')}}
   const s=rwState(),n=s.daily+s.wheel+s.quest+(S.cbPend?1:0),k=GIFT+(n?`<span class="rwn">!</span>`:'');/* 1.2.4: bekleyen ödül sayı yerine ünlemle */if(b.__k!==k){b.__k=k;b.innerHTML=k}}
 let rwCur=null;
 function ovFor(k){return $$(k==='daily'?'chestOv':k==='wheel'?'whOv':'wkOv')}
@@ -19491,10 +19491,29 @@ function drawTry(k){const o=$$('bpTry'),i=ORD.findIndex(x=>x[0]===k),[,n,pr]=ORD
 /* ---- aç / kapat ---- */
 function show(){addCss();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg)}pg.hidden=false;draw(false)}
 function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true})}
-/* Ödüller > "Giriş" sekmesi artık Sezon Bileti sayfasını açar */
-function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.__show0=SGDaily.show;SGDaily.show=show;SGDaily.canClaim=claimable;return true}
+/* Giriş ödülleri kaldırıldı: hediye paketi artık yalnızca Çark + Haftalık Görevler (RW listesi derlemede değişir).
+   Eski SGDaily çağrıları sezon biletini açar; hediye paketine ünlem koymaz. */
+function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.show=show;SGDaily.canClaim=()=>false;return true}
 if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
-setInterval(()=>{try{document.querySelectorAll('.rwtabs [data-rw="daily"]').forEach(b=>{const t=L('Sezon','Season');if(b.firstChild&&b.firstChild.nodeType===3&&b.firstChild.textContent!==t)b.firstChild.textContent=t})}catch(e){}},250);
+/* Karakter ekranı: Kazanma çipinin altında sezon bileti çipi */
+const ICON='mk/bp_icon_oly.webp'; /* temel ikon mk/bp_icon_base.webp, her sezon temasına göre süslenmiş hali */
+let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('style');ccss.textContent=`
+#menu .page.hero #bpChip{position:absolute;right:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 10px 0 40px;border-radius:14px;border:2px solid #c48a32;background:linear-gradient(#1c2a66,#0e1638);box-shadow:0 0 12px rgba(255,200,90,.25);z-index:4;cursor:pointer;box-sizing:border-box;min-width:118px}
+#bpChip img{position:absolute;left:-8px;top:50%;width:48px;height:48px;margin-top:-26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:bpIc 2.8s ease-in-out infinite}
+@keyframes bpIc{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
+#bpChip .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+#bpChip .t small{font:800 9px/1 var(--body);letter-spacing:1px;color:#9fc6ff;white-space:nowrap}
+#bpChip .t b{font:400 14px/1 var(--display);color:#ffe39a;white-space:nowrap}
+#bpChip .bar{display:block;width:62px;height:5px;border-radius:3px;background:#050916;overflow:hidden}
+#bpChip .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd56b,#e8a02a)}
+#bpChip .dot{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:9px;background:#e8392a;border:2px solid #fff;color:#fff;font:700 11px/14px Rubik,sans-serif;text-align:center;box-sizing:border-box}`;document.head.appendChild(ccss)}
+function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(!h)return;const wr=h.querySelector(':scope>.wrchip');if(!wr)return;chipCss();
+  let c=h.querySelector(':scope>#bpChip');if(!c){c=document.createElement('span');c.id='bpChip';c.onclick=e=>{e.stopPropagation();try{snd(700,.05,'triangle')}catch(_){}show()};h.appendChild(c)}
+  const t=tier(),s=st(),a=XPAT(t),b=t>=TIERS?a+1:XPAT(t+1),pc=t>=TIERS?100:Math.round((s.xp-a)/(b-a)*100),n=claimable();
+  const html=`<img src="${ICON}" alt=""><span class="t"><small>${L('SEZON','SEASON')}</small><b>${L('Kademe','Tier')} ${t}</b><span class="bar"><i style="width:${pc}%"></i></span></span>${n?'<i class="dot">!</i>':''}`;
+  if(c.__h!==html){c.__h=html;c.innerHTML=html}
+  const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
+setInterval(chip,500);
 window.SGBP={show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
 </script></body></html>
