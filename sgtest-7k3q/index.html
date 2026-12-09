@@ -19453,7 +19453,13 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpTry{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;background:#05070f;font-family:var(--body);color:#fff;overflow:hidden}
 #bpTry[hidden]{display:none}
 #bpPg,#bpBuy{left:var(--bpl,0px);right:var(--bpr,0px)}
-#bpPg.emb{top:var(--bpt,0px);bottom:var(--bpb,0px);z-index:40}body.bpemb #menu .bnav,body.bpemb #menu .playwrap{position:relative;z-index:45}#bpPg.emb .bptop{padding-top:8px}#bpPg.emb .bpft{padding-bottom:10px}
+#bpPg.emb{top:var(--bpt,0px);bottom:var(--bpb,0px);z-index:40}body.bpemb #menu .bnav,body.bpemb #menu .playwrap{position:relative;z-index:45}#bpPg.emb .bptop{padding-top:8px}#bpPg.emb .bpft{padding-bottom:calc(var(--bpfp,0px) + 10px)!important}
+#bpPg.emb.hole{-webkit-mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%)}
+#bpPg .bph{transition:height .3s cubic-bezier(.2,.8,.2,1)}
+#bpPg .bph>.bptitle,#bpPg .bph>.bpsee,#bpPg .bph>.bpacts{transition:opacity .2s}
+#bpPg.bpcol .bph{height:52px!important}
+#bpPg .bph::before{content:"";position:absolute;inset:0;background:#070c1c;opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}#bpPg.bpcol .bph::before{opacity:.82}
+#bpPg.bpcol .bph>.bptitle,#bpPg.bpcol .bph>.bpsee,#bpPg.bpcol .bph>.bpacts{opacity:0;pointer-events:none}
 #xtryOv{z-index:9300!important}
 #bpTry .tbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2);transform:scale(1.1)}
 #bpTry .ttop{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 6px}
@@ -19617,10 +19623,11 @@ function drawTry(k){const o=$$('bpTry'),i=ORD.findIndex(x=>x[0]===k),[,n,pr]=ORD
 /* menüdeki üst bilgi çubuğu ve alt menü açık kalsın: sayfa ikisinin arasına yerleşir */
 function col(){try{const m=document.querySelector('#menu');const r=m&&m.offsetParent!==null?m.getBoundingClientRect():(document.querySelector('#app')||document.body).getBoundingClientRect();const R=document.documentElement.style;if(r.width>0&&r.width<innerWidth-2){R.setProperty('--bpl',Math.max(0,Math.round(r.left))+'px');R.setProperty('--bpr',Math.max(0,Math.round(innerWidth-r.right))+'px')}else{R.setProperty('--bpl','0px');R.setProperty('--bpr','0px')}}catch(e){}}
 function fit(){col();const pg=$$('bpPg');if(!pg||pg.hidden)return;const h=document.querySelector('#menu .hdr'),n=document.querySelector('#menu .bnav');const vis=e=>e&&e.offsetParent!==null;
-  if(vis(h)&&vis(n)){pg.classList.add('emb');document.body.classList.add('bpemb');pg.style.setProperty('--bpt',Math.round(h.getBoundingClientRect().bottom)+'px');pg.style.setProperty('--bpb',Math.round(innerHeight-n.getBoundingClientRect().top)+'px')}else{pg.classList.remove('emb');document.body.classList.remove('bpemb')}}
+  if(vis(h)&&vis(n)){pg.classList.add('emb');document.body.classList.add('bpemb');pg.style.setProperty('--bpt',Math.round(h.getBoundingClientRect().bottom)+'px');const nt=n.getBoundingClientRect().top,bot=Math.round(nt-9);pg.style.setProperty('--bpb',Math.round(innerHeight-bot)+'px');
+    const pb=document.querySelector('#menu .bnav .playbtn');if(pb&&pb.offsetParent!==null){const r=pb.getBoundingClientRect(),pr=pg.getBoundingClientRect(),rad=Math.round(r.width/2+9);pg.classList.add('hole');pg.style.setProperty('--hr',rad+'px');pg.style.setProperty('--hx',Math.round(r.left+r.width/2-pr.left)+'px');pg.style.setProperty('--hy',Math.round(r.top+r.height/2-pr.top)+'px');pg.style.setProperty('--bpfp',Math.max(0,Math.round(bot-(r.top-6)))+'px')}else{pg.classList.remove('hole');pg.style.setProperty('--bpfp','0px')}}else{pg.classList.remove('emb','hole');document.body.classList.remove('bpemb')}}
 addEventListener('resize',()=>{try{fit()}catch(e){}});
 document.addEventListener('click',e=>{try{const pg=$$('bpPg');if(!pg||pg.hidden||!pg.classList.contains('emb'))return;const t=e.target.closest&&e.target.closest('#menu .bnav button, #menu .hdr button');if(t)hide()}catch(_){}},true);
-function show(){addCss();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg)}pg.hidden=false;fit();draw(false);requestAnimationFrame(fit)}
+function show(){addCss();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg);const U=()=>{pg.__u=1};['touchstart','pointerdown','wheel'].forEach(ev=>pg.addEventListener(ev,U,{capture:true,passive:true}));pg.addEventListener('scroll',e=>{const l=e.target;if(!l.classList||!l.classList.contains('bplist'))return;if(l.scrollTop>36&&pg.__u)pg.classList.add('bpcol');else if(l.scrollTop<4)pg.classList.remove('bpcol')},{capture:true,passive:true})}pg.classList.remove('bpcol');pg.__u=0;pg.hidden=false;fit();draw(false);requestAnimationFrame(fit)}
 function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});document.body.classList.remove('bpemb')}
 /* Giriş ödülleri kaldırıldı: hediye paketi artık yalnızca Çark + Haftalık Görevler (RW listesi derlemede değişir).
    Eski SGDaily çağrıları sezon biletini açar; hediye paketine ünlem koymaz. */
