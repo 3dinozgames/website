@@ -19143,29 +19143,33 @@ window.SGAway={_show:show};
 window.snapLook=function(ch,snap,team){snap=snap||{};let lk=lookFrom(ch,snap.eq||{},team);
  try{const c=snap.cos;if(c&&typeof c==='object'&&Object.keys(c).length&&window.SGCosApply){const o=SGCosApply(lk,{__cos:c});if(o)return {...o,team:lk.team}}}catch(e){}
  try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?(x.vis===(o&&o.vis)?o:{...(o&&o.slot?{slot:o.slot}:{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}):o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
- return lk};</script><script>/* ===== Sezon Bileti (Battle Pass) v2 — "Gece Yarısı" — TASLAK (yalnızca test sitesi) =====
+ return lk};</script><script>/* ===== Sezon Bileti (Battle Pass) v3 — "Olimpos'a Yükseliş" — TASLAK (yalnızca test sitesi) =====
    Tam ekran sayfa: Ödüller > Sezon sekmesinden açılır. Satın alma ayrı ekranda. Mağaza bağlı değil. */
 (function(){
 if(window.SGBP)return;
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;const $$=id=>document.getElementById(id);
-const TIERS=40;
-const XPN=n=>n<=5?300:1000;                       /* kademe başına gereken XP */
-const XPAT=n=>{let s=0;for(let i=1;i<n;i++)s+=XPN(i);return s}; /* n. kademeye ulaşmak için toplam XP */
-const SEA={n:1,tr:'Gece Yarısı',en:'Midnight',start:Date.parse('2026-12-14T00:00:00+03:00'),end:Date.parse('2027-01-31T23:59:00+03:00'),
-  acts:[{tr:'Saturnalia',en:'Saturnalia',d:L('14–24 Ara','Dec 14–24'),ic:'🎁',from:'2026-12-14'},{tr:'Geri Sayım',en:'Countdown',d:L('25 Ara – 1 Oca','Dec 25 – Jan 1'),ic:'🎆',from:'2026-12-25'},{tr:'Janus',en:'Janus',d:L('2–31 Oca','Jan 2–31'),ic:'🌙',from:'2027-01-02'}]};
-const PRICE={p:L('₺249,99','$4.99'),e:L('₺499,99','$9.99')};
-/* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · k Gece Yarısı Sandığı · pc set parçası · fx zafer efekti · set tam set */
-const PC={silah:{tr:'Saat Kalkanı ve Kılıç',en:'Clock Shield & Sword',img:'mk/bp_i_silah.webp'},kask:{tr:'Gece Yarısı Kaskı',en:'Midnight Helmet',img:'mk/bp_i_kask.webp'},aks:{tr:'Yıldızlı Pelerin',en:'Starry Cape',img:'mk/bp_i_aks.webp'},zirh:{tr:'Gece Yarısı Zırhı',en:'Midnight Armor',img:'mk/bp_i_zirh.webp'}};
-const FREE={1:{g:500},2:{e:2},3:{c:0},4:{g:750},5:{c:1},6:{g:1000},7:{e:3},8:{c:0},9:{g:1250},10:{c:1},11:{g:1500},12:{e:3},13:{c:1},14:{g:1750},15:{c:2},16:{g:2000},17:{e:4},18:{c:1},19:{g:2500},20:{k:1},
-  21:{g:2500},22:{e:4},23:{c:2},24:{g:3000},25:{pc:'aks'},26:{g:3000},27:{e:5},28:{c:2},29:{g:3500},30:{c:3},31:{g:3500},32:{e:5},33:{c:2},34:{g:4000},35:{c:4},36:{g:4000},37:{e:6},38:{c:3},39:{g:5000},40:{c:5}};
-const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{c:1,n:2}],5:[{e:8}],6:[{g:3000}],7:[{c:2}],8:[{g:3500}],9:[{e:8}],10:[{pc:'silah'}],
-  11:[{g:4000}],12:[{c:3}],13:[{e:10}],14:[{g:4500}],15:[{k:1},{g:5000}],16:[{g:5000}],17:[{c:3}],18:[{e:10}],19:[{g:6000}],20:[{pc:'kask'}],
-  21:[{g:6000}],22:[{c:6}],23:[{e:12}],24:[{g:7000}],25:[{k:1},{c:3}],26:[{g:7000}],27:[{c:8}],28:[{e:12}],29:[{g:8000}],30:[{fx:1}],
-  31:[{g:8000}],32:[{c:7}],33:[{e:15}],34:[{g:9000}],35:[{k:2}],36:[{g:10000}],37:[{c:3}],38:[{e:15}],39:[{g:12000}],40:[{pc:'zirh',set:1}]};
+const TIERS=50;
+const XPN=n=>n<=10?500:1100;                      /* kademe başına gereken XP · toplam 49.000 */
+const XPAT=n=>{let s=0;for(let i=1;i<n;i++)s+=XPN(i);return s};
+const SEA={n:1,tr:"Olimpos'a Yükseliş",en:'Rise to Olympus',start:Date.parse('2026-12-14T00:00:00+03:00'),end:Date.parse('2027-01-31T23:59:00+03:00'),
+  acts:[{tr:"Herkül'ün Sınavı",en:'Trial of Hercules',ic:'🦁',from:'2026-12-14'},{tr:'Geri Sayım',en:'Countdown',ic:'🎆',from:'2026-12-25'},{tr:"Zeus'un Tahtı",en:"Zeus's Throne",ic:'⚡',from:'2027-01-02'}]};
+const PRICE={p:L('₺249,99','$4.99'),e:L('₺499,99','$9.99')},SKIP=20;
+/* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · k Olimpos Sandığı · lk görünüm */
+const LK={medusa:{tr:'Medusa',en:'Medusa'},poseidon:{tr:'Poseidon',en:'Poseidon'},hercules:{tr:'Herkül',en:'Hercules'},hades:{tr:'Hades',en:'Hades'},zeus:{tr:'Zeus',en:'Zeus'}};
+const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{g:1250},9:{c:0},10:{k:1},
+ 11:{g:1500},12:{e:3},13:{g:1750},14:{c:1},15:{c:2},16:{g:2000},17:{e:4},18:{g:2250},19:{c:1},20:{k:1},
+ 21:{g:2500},22:{e:4},23:{g:2750},24:{c:2},25:{lk:'hercules'},26:{g:3000},27:{e:5},28:{g:3250},29:{c:2},30:{c:3},
+ 31:{g:3500},32:{e:5},33:{g:3750},34:{c:2},35:{c:4},36:{g:4000},37:{e:6},38:{g:4250},39:{c:2},40:{k:2},
+ 41:{g:4500},42:{e:6},43:{g:4750},44:{c:3},45:{c:4},46:{g:5000},47:{e:8},48:{g:5500},49:{c:3},50:{c:5}};
+const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:3000}],7:[{c:2}],8:[{e:8}],9:[{g:3500}],10:[{lk:'medusa'}],
+ 11:[{g:4000}],12:[{c:3}],13:[{e:8}],14:[{g:4500}],15:[{k:1},{g:5000}],16:[{c:3}],17:[{e:10}],18:[{g:5000}],19:[{c:6}],20:[{lk:'poseidon'}],
+ 21:[{g:5500}],22:[{e:10}],23:[{c:3}],24:[{g:6000}],25:[{k:2}],26:[{c:8}],27:[{e:12}],28:[{g:6500}],29:[{c:3}],30:[{c:5},{g:7500}],
+ 31:[{g:7000}],32:[{e:12}],33:[{c:7}],34:[{g:7500}],35:[{lk:'hades'}],36:[{e:14}],37:[{g:8000}],38:[{c:3}],39:[{e:14}],40:[{k:2},{g:10000}],
+ 41:[{g:8500}],42:[{c:5}],43:[{e:15}],44:[{g:9000}],45:[{k:3}],46:[{e:15}],47:[{g:10000}],48:[{c:5}],49:[{g:12000}],50:[{lk:'zeus'}]};
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
-const MILE=new Set([10,20,25,30,40]);
+const MILE=new Set([10,20,25,35,50]);
 const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
-function st(){S.bp=S.bp||{s:1,xp:XPAT(12)+640,f:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;return S.bp}
+function st(){S.bp=S.bp||{s:1,xp:XPAT(14)+640,f:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;return S.bp}
 function tier(){const x=st().xp;let n=1;while(n<TIERS&&x>=XPAT(n+1))n++;return n}
 const fmt=n=>n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',L(',','.')):n/1000)+'K':''+n;
 const nf=n=>n.toLocaleString(L('tr-TR','en-US'));
@@ -19175,12 +19179,11 @@ function icon(r){
   if(r.g)return`<svg class="ico bi"><use href="#i-coin"></use></svg>`;
   if(r.e)return`<img class="bi" src="mk/en_icon.webp" alt="">`;
   if(r.c!=null)return`<span class="bch">${chestImg(r.c)}</span>`;
-  if(r.k)return`<img class="bi art" src="mk/bp_i_chest.webp" alt="">`;
-  if(r.pc)return`<img class="bi art" src="${PC[r.pc].img}" alt="">`;
-  if(r.fx)return`<img class="bi art" src="mk/bp_i_fx.webp" alt="">`;return''}
+  if(r.k)return`<img class="bi art" src="mk/bp_oly_chest.webp" alt="">`;
+  if(r.lk)return`<img class="bcard" src="mk/xc_${r.lk}.webp" alt="">`;return''}
 function amt(r){if(r.g)return fmt(r.g);if(r.e)return'+'+r.e;if(r.c!=null)return r.n>1?'x'+r.n:CHN()[r.c];if(r.k)return r.k>1?'x'+r.k:'';return''}
 function rname(r){if(r.g)return`${nf(r.g)} ${L('Altın','Gold')}`;if(r.e)return`+${r.e} ${L('Enerji','Energy')}`;if(r.c!=null)return`${r.n>1?r.n+' × ':''}${CHN()[r.c]} ${L('Sandık','Chest')}`;
-  if(r.k)return`${r.k>1?r.k+' × ':''}${L('Gece Yarısı Sandığı','Midnight Chest')}`;if(r.pc)return L(PC[r.pc].tr,PC[r.pc].en);if(r.fx)return L('Havai Fişek Zafer Efekti','Fireworks Victory Effect');return''}
+  if(r.k)return`${r.k>1?r.k+' × ':''}${L('Olimpos Sandığı','Olympus Chest')}`;if(r.lk)return L(LK[r.lk].tr,LK[r.lk].en);return''}
 /* ---- durum ---- */
 function has(n,p){const s=st();return p?!!s.p[n]:!!s.f[n]}
 function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PREM[n]:FREE[n])}
@@ -19189,7 +19192,7 @@ function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0))k++;if(canC(
 function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e});save();typeof render==='function'&&render()}catch(e){}}
 function claim(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
 function claimAll(){const s=st();let k=0;for(let n=1;n<=tier();n++){if(canC(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}toast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
-function totals(){const t={g:0,e:0,c:0,pc:0};for(let n=1;n<=TIERS;n++)PREM[n].forEach(r=>{if(r.g)t.g+=r.g;if(r.e)t.e+=r.e;if(r.c!=null)t.c+=(r.n||1);if(r.k)t.c+=r.k;if(r.pc)t.pc++});return t}
+function totals(){const t={g:0,e:0,c:0,lk:0};for(let n=1;n<=TIERS;n++)PREM[n].forEach(r=>{if(r.g)t.g+=r.g;if(r.e)t.e+=r.e;if(r.c!=null)t.c+=(r.n||1);if(r.k)t.c+=r.k;if(r.lk)t.lk++});return t}
 function lockedNow(){const s=st();if(s.prem)return null;let k=0;for(let n=1;n<=tier();n++)k+=PREM[n].length;return k}
 function now(){return Math.max(Date.now(),SEA.start+8*864e5)} /* TASLAK: sezon başlamadan önce de "akan sezon" gibi gösterilir */
 function left(){const ms=SEA.end-now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return L(`${d}g ${h}s`,`${d}d ${h}h`)}
@@ -19202,7 +19205,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpsnow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 110px,#cfe6ff,transparent),radial-gradient(2px 2px at 140px 50px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff,transparent),radial-gradient(2.5px 2.5px at 260px 70px,#fff,transparent),radial-gradient(1.5px 1.5px at 330px 135px,#cfe6ff,transparent);background-size:360px 200px;animation:bpSnow 9s linear infinite;opacity:.55}
 @keyframes bpSnow{from{background-position:0 -200px}to{background-position:-50px 200px}}
 /* hero */
-.bph{position:relative;flex:none;height:clamp(205px,31vh,290px);background:#0a1330 url(mk/bp_hero.webp) 78% 47%/max(125%,330px) auto no-repeat;overflow:hidden}
+.bph{position:relative;flex:none;height:clamp(205px,31vh,290px);background:#0a1330 url(mk/bp_oly_hero.webp) 88% 22%/auto 150% no-repeat;overflow:hidden}
 .bph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,28,.55) 0,rgba(7,12,28,0) 26%,rgba(7,12,28,0) 52%,rgba(7,12,28,.92) 88%,#070c1c 100%),linear-gradient(90deg,rgba(7,12,28,.75) 0,rgba(7,12,28,0) 58%)}
 .bph>*{position:absolute;z-index:2}
 .bptop{left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0;display:flex;align-items:center;gap:8px}
@@ -19210,9 +19213,9 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpchip{height:28px;padding:0 10px;border-radius:14px;display:flex;align-items:center;gap:5px;font:800 13px var(--body);letter-spacing:.3px;background:rgba(7,12,28,.6);border:1px solid rgba(160,200,255,.35);backdrop-filter:blur(4px);white-space:nowrap}
 .bpchip.s{background:linear-gradient(#ffe39a,#e2a52c);color:#3a2208;border-color:#fff1c4;font-family:var(--display);font-weight:400;font-size:12.5px}
 .bptop .sp{flex:1}
-.bptitle{left:14px;bottom:44px;right:40%}
+.bptitle{left:14px;bottom:44px;right:44%}
 .bptitle small{display:block;font:800 12px var(--body);letter-spacing:2.5px;color:#9fc6ff;text-shadow:0 1px 3px #000}
-.bptitle h2{margin:0;font:400 clamp(34px,10.5vw,46px)/.95 var(--display);letter-spacing:.5px;background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #1a0f3a) drop-shadow(0 0 14px rgba(255,200,90,.35))}
+.bptitle h2{margin:0;font:400 clamp(30px,9.2vw,40px)/.95 var(--display);letter-spacing:.5px;background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #1a0f3a) drop-shadow(0 0 14px rgba(255,200,90,.35))}
 .bpacts{left:12px;right:12px;bottom:8px;display:flex;gap:6px}
 .bpact{flex:1;min-width:0;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;background:rgba(10,18,44,.75);border:1px solid rgba(110,150,220,.35);font:800 12px/1 var(--body);color:#8aa3cf;white-space:nowrap;overflow:hidden}
 .bpact b{font-weight:800;overflow:hidden;text-overflow:ellipsis}
@@ -19242,7 +19245,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bplist::-webkit-scrollbar{display:none}
 .bpin{position:relative;padding-bottom:16px}
 .bpin::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc((100% - 46px)/2.32);background:#0c1530;border-left:1px solid #23345e;border-right:1px solid #23345e}
-.bpin::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc((100% - 46px)*1.32/2.32);background:linear-gradient(90deg,#20164a,#2a1b5c 50%,#20164a);border-left:1px solid #6a52c8;border-right:1px solid #6a52c8;box-shadow:inset 0 0 30px rgba(140,100,255,.18)}
+.bpin::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc((100% - 46px)*1.32/2.32);background:linear-gradient(90deg,#16224f,#1d2d66 50%,#16224f);border-left:1px solid #c9a14e;border-right:1px solid #c9a14e;box-shadow:inset 0 0 30px rgba(255,200,90,.10)}
 .bpr{position:relative;z-index:1;display:grid;grid-template-columns:1fr 46px 1.32fr;min-height:76px}
 .bpr.mile{min-height:128px}
 .bpr .sp{position:relative;display:flex;align-items:center;justify-content:center}
@@ -19256,7 +19259,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpr.mile .sp span em{transform:rotate(-45deg);font-style:normal}
 .bpcl{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px}
 .bpc{position:relative;flex:1;max-width:96px;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#1a2850,#111b3a);border:2px solid #2e4478;box-sizing:border-box;overflow:hidden;cursor:pointer}
-.pr .bpc{background:linear-gradient(#3c2a7c,#241750);border-color:#7a62d8}
+.pr .bpc{background:linear-gradient(#2a3f8e,#18265c);border-color:#c9a14e}
 .bpc .bi{width:30px;height:30px;display:block}.bpc .ico.bi{width:30px;height:30px}
 .bpc .bch .minichest{width:44px;height:36px;display:block}
 .bpc .bi.art{width:46px;height:46px;object-fit:cover;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
@@ -19271,16 +19274,20 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpc.can::before{content:attr(data-al);position:absolute;left:0;right:0;bottom:0;height:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#7fe07a,#2f9a3a);color:#fff;font:400 10.5px var(--display);text-shadow:0 1px 0 #0a3a10;z-index:2}
 .bpc.can b{margin-bottom:12px}
 @keyframes bpPu{to{transform:scale(1.05)}}
-.bpr.mile .bpc{max-width:none;height:112px;border-width:2.5px}
-.bpr.mile .bpc .bi.art{width:84px;height:84px}
-.bpr.mile .bpc b{font-size:12px;white-space:normal;text-align:center;line-height:1.05;padding:0 4px}
-.bpr.mile .pr .bpc{background:radial-gradient(circle at 50% 38%,#6a52d8 0,#2c1c66 62%);border-color:#ffd56b;box-shadow:0 0 18px rgba(255,200,90,.35)}
+.bpr.mile{min-height:150px!important}.bpc.look{flex:none;width:104px;max-width:112px;height:138px!important;border-width:2.5px}
+
+
+.bpc.look{padding:0;justify-content:flex-end;border-color:#ffd56b;box-shadow:0 0 18px rgba(255,200,90,.4)}
+.fr .bpc.look{border-color:#9fd0ff;box-shadow:0 0 16px rgba(140,200,255,.4)}
+.bpc .bcard{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.bpc.look b{position:relative;z-index:1;width:100%;text-align:center;box-sizing:border-box;padding:14px 4px 5px;font-size:15px;background:linear-gradient(rgba(5,8,20,0),rgba(5,8,20,.92) 55%)}
+.bpc.look.lk::after{z-index:3;font-size:15px;left:6px;top:20px}
 .bpr.mile .fr .bpc.big{background:radial-gradient(circle at 50% 38%,#3a64c0 0,#14244e 62%);border-color:#9fd0ff;box-shadow:0 0 16px rgba(140,200,255,.35)}
 .bpc .rib{position:absolute;top:0;left:0;right:0;height:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#e2a52c,#ffe39a,#e2a52c);color:#3a2208;font:400 9.5px var(--display);letter-spacing:.6px;z-index:2}
-.bpr.mile .bpc .bi.art{margin-top:8px}
+
 .bpemp{flex:1;max-width:96px;height:60px}
 /* etkinlik kartı */
-.bpev{position:relative;z-index:1;margin:8px 0 6px;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(110deg,#4a1d6a,#1c2a6a 60%,#0f1d48);border:1.5px solid #c39bff;box-shadow:0 0 18px rgba(170,120,255,.3);overflow:hidden}
+.bpev{position:relative;z-index:1;margin:8px 0 6px;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(110deg,#5a3a0e,#1c2a6a 60%,#0f1d48);border:1.5px solid #ffd56b;box-shadow:0 0 18px rgba(255,200,90,.25);overflow:hidden}
 .bpev::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 30%,rgba(255,210,120,.45) 0,transparent 30%),radial-gradient(circle at 70% 85%,rgba(120,200,255,.35) 0,transparent 25%)}
 .bpev>*{position:relative}
 .bpev .ei{flex:none;width:46px;height:46px;object-fit:cover;border-radius:10px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
@@ -19294,7 +19301,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bpbon b{color:#fff;font:400 14px var(--display);display:block}
 /* alt çubuk */
 .bpft{position:relative;flex:none;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(rgba(7,12,28,0),#070c1c 26%);display:flex;flex-direction:column;gap:6px}
-.bpval{display:flex;align-items:center;justify-content:center;gap:6px;font:700 12.5px var(--body);color:#c9b6ff}
+.bpval{display:flex;align-items:center;justify-content:center;gap:6px;font:700 12.5px var(--body);color:#bcd0ff}
 .bpval b{color:#ffd56b;font-weight:800}
 .bpbtns{display:flex;gap:8px}
 .bpbtn{height:54px;border:0;border-radius:16px;font:400 18px/1 var(--display);letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;position:relative;overflow:hidden}
@@ -19315,17 +19322,18 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .bptip span{display:flex;justify-content:space-between}.bptip span i{font-style:normal;color:#ffd56b;font-weight:800}
 /* ===== SATIN ALMA ===== */
 #bpBuy{z-index:9100;background:#06091a}
-#bpBuy .bh{position:relative;flex:1 1 0;min-height:200px;background:#0a1330 url(mk/bp_hero.webp) 50% 40%/cover}
+#bpBuy .bh{position:relative;flex:1 1 0;min-height:200px;background:#0a1330 url(mk/bp_oly_hero.webp) 58% 35%/cover}
 #bpBuy .bh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,26,.5) 0,rgba(6,9,26,0) 22%,rgba(6,9,26,0) 55%,#06091a 98%)}
 #bpBuy .bh>*{position:absolute;z-index:2}
 #bpBuy .bt{left:16px;right:16px;bottom:8px;text-align:center}
 #bpBuy .bt small{display:block;font:800 12px var(--body);letter-spacing:3px;color:#9fc6ff}
 #bpBuy .bt h2{margin:2px 0 0;font:400 clamp(30px,9.5vw,40px)/1 var(--display);background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #1a0f3a)}
 #bpBuy .bt p{margin:4px 0 0;font:700 13px var(--body);color:#ffcf9a}
-.bypcs{flex:none;display:flex;justify-content:center;gap:6px;margin:4px 12px 8px}
-.bypc{flex:1;max-width:84px;border-radius:12px;padding:4px 2px 5px;background:radial-gradient(circle at 50% 40%,#4a3aa8,#1e1650 70%);border:1.5px solid #ffd56b;text-align:center}
-.bypc img{width:54px;height:54px;object-fit:cover;display:block;margin:0 auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
-.bypc b{display:block;font:400 10.5px/1.05 var(--display);color:#fff3d0;padding:0 2px}
+.bypcs{flex:none;display:flex;justify-content:center;gap:6px;margin:6px 12px 8px}
+.bypc{position:relative;flex:1;max-width:84px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:2px solid #ffd56b;box-shadow:0 0 10px rgba(255,200,90,.3)}
+.bypc.fr{border-color:#9fd0ff}.bypc .fz{position:absolute;top:0;left:0;right:0;background:#2c5fb8;color:#fff;font:400 9px/15px var(--display);text-align:center;letter-spacing:.4px}
+.bypc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.bypc b{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;font:400 11px/1 var(--display);color:#fff3d0;text-align:center;background:linear-gradient(rgba(5,8,20,0),rgba(5,8,20,.9) 60%)}
 .byset{flex:none;margin:0 12px 8px;padding:7px 10px;border-radius:12px;background:#0e1a3a;border:1px solid #2e4478;font:700 12.5px/1.3 var(--body);color:#b9c9ea;text-align:center}
 .byset b{color:#7fe07a}
 .byopts{flex:none;display:flex;gap:8px;margin:0 12px 8px}
@@ -19333,7 +19341,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .byo.on{border-color:#ffd56b;box-shadow:0 0 0 2px rgba(255,211,90,.25),0 0 18px rgba(255,190,60,.35)}
 .byo.el{background:linear-gradient(#3c2a7c,#1c1250)}
 .byo .tg{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:8px;background:linear-gradient(#ff7a5a,#d8402a);color:#fff;font:400 11px var(--display);white-space:nowrap}
-.byo h4{margin:0;font:400 17px/1 var(--display);color:#fff3d0;display:flex;align-items:center;gap:5px}
+.byo h4{margin:0;padding-right:22px;font:400 15.5px/1.05 var(--display);color:#fff3d0;display:flex;align-items:center;gap:5px}
 .byo ul{margin:0;padding:0;list-style:none;font:700 12px/1.3 var(--body);color:#cbd8ff;flex:1}
 .byo li{display:flex;gap:4px}.byo li::before{content:"✓";color:#7fe07a;font-weight:800}
 .byo li.x{color:#ffe39a}.byo li.x::before{content:"★";color:#ffd56b}
@@ -19344,19 +19352,18 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 .byft .go{height:58px;border-radius:16px;border:2px solid #fff3c8;background:linear-gradient(#ffe8a0,#f0b23a 55%,#d4861c);color:#3a2208;font:400 21px var(--display);box-shadow:0 4px 0 #8a4f10,0 0 22px rgba(255,190,60,.45);position:relative;overflow:hidden}
 .byft p{margin:0;text-align:center;font:700 11.5px var(--body);color:#7f93c0}
 .byx{right:12px;top:calc(env(safe-area-inset-top,0px) + 8px)}
-@media (max-height:700px){.bph{height:184px}.bptitle{bottom:42px}.bpr{min-height:70px}.bpc{height:58px}.bpr.mile{min-height:112px}.bpr.mile .bpc{height:98px}.bpr.mile .bpc .bi.art{width:70px;height:70px}.bpbtn{height:50px}.byo ul{font-size:11.5px}.bypc img{width:44px;height:44px}#bpBuy .bh{min-height:150px}}
+@media (max-height:700px){.bph{height:184px}.bptitle{bottom:42px}.bpr{min-height:70px}.bpc{height:58px}.bpc.look{height:124px!important;width:94px}.bpr.mile{min-height:134px!important}.bpbtn{height:50px}.byo ul{font-size:11.5px}#bpBuy .bh{min-height:150px}}
 `;document.head.appendChild(css)}
 /* ---- efektler ---- */
 function toast(t){const d=document.createElement('div');d.className='bptoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
 function fly(el,r){if(!el)return;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='bpfly';d.textContent=r.g?'+'+nf(r.g)+' 🪙':r.e?'+'+r.e+' ⚡':'+1 🎁';d.style.left=(b.left+b.width/2-30)+'px';d.style.top=(b.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 /* ---- hücre ---- */
 function cell(n,r,p){const s=st(),t=tier(),got=has(n,p),lock=p&&!s.prem,can=canC(n,p);
-  const big=r.pc||r.fx||r.set;
-  return`<div class="bpc ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${big?'big':''}" data-n="${n}" data-p="${p?1:0}" data-al="${L('AL','CLAIM')}">${big&&MILE.has(n)?`<span class="rib">${r.set?L('TAM SET','FULL SET'):L('SET PARÇASI','SET PIECE')}</span>`:''}${icon(r)}<b>${MILE.has(n)&&big?rname(r):amt(r)}</b></div>`}
-function row(n){const t=tier(),s=st(),fr=FREE[n],pr=PREM[n],mile=MILE.has(n);let h='';
+  return`<div class="bpc ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${r.lk?'look':''}" data-n="${n}" data-p="${p?1:0}" data-al="${L('AL','CLAIM')}">${r.lk?`<span class="rib">${L('GÖRÜNÜM','LOOK')}</span>`:''}${icon(r)}<b>${r.lk?rname(r):amt(r)}</b></div>`}
+function row(n){const t=tier(),s=st(),fr=FREE[n],pr=PREM[n],mile=!!(fr.lk||pr[0].lk);let h='';
   if(t===n&&n<TIERS){const a=XPAT(n),b=XPAT(n+1);h=`style="--h:${Math.round((s.xp-a)/(b-a)*100)}%"`}
   return`<div class="bpr ${t>n||(t===n&&n===TIERS)?'done':''} ${t===n?'cur':''} ${mile?'mile':''}" data-row="${n}" ${h}>
-    <div class="bpcl fr">${fr?cell(n,fr,0):'<div class="bpemp"></div>'}</div>
+    <div class="bpcl fr">${cell(n,fr,0)}</div>
     <div class="sp"><span><em>${n}</em></span></div>
     <div class="bpcl pr">${pr.map(r=>cell(n,r,1)).join('')}</div></div>`}
 /* ---- sayfa ---- */
@@ -19368,22 +19375,22 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
   <div class="bpsnow"></div>
   <div class="bph">
     <div class="bptop"><button class="bpbk" id="bpBack" aria-label="${L('Geri','Back')}">‹</button><span class="bpchip s">${L('1. SEZON','SEASON 1')}</span><span class="sp"></span><span class="bpchip">⏳ ${left()}</span></div>
-    <div class="bptitle"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><h2>${L('GECE<br>YARISI','MID-<br>NIGHT')}</h2></div>
-    ${s.prem?`<span class="bpsee" style="border-color:#7fe07a;color:#b8ffb0">👑 ${s.elite?'ELITE':'PREMIUM'}</span>`:`<button class="bpsee" id="bpSee">👁 ${L('Seti Gör','View Set')}</button>`}
+    <div class="bptitle"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><h2>${L("OLİMPOS'A<br>YÜKSELİŞ",'RISE TO<br>OLYMPUS')}</h2></div>
+    ${s.prem?`<span class="bpsee" style="border-color:#7fe07a;color:#b8ffb0">👑 ${L('BİLET SENDE','PASS OWNED')}</span>`:`<button class="bpsee" id="bpSee">⚡ ${L('Tanrıları Gör','See the Gods')}</button>`}
     <div class="bpacts">${SEA.acts.map((x,i)=>`<div class="bpact ${i===A?'on':i<A?'done':''}">${x.ic}<b>${L(x.tr,x.en)}</b></div>`).join('')}</div>
   </div>
   <div class="bplv"><div class="bpsh"><small>${L('KADEME','TIER')}</small>${t}</div>
-    <div class="bpxp"><p><span>${full?L('Bilet tamamlandı!','Pass complete!'):L(`${t+1}. kademeye`,`To tier ${t+1}`)}</span><b>${full?'MAX':`${nf(cur)} / ${nf(need)} XP`}</b></p><div class="bpbar"><i style="width:${full?100:cur/need*100}%"></i></div></div>
+    <div class="bpxp"><p><span>${full?L('Olimpos\'a ulaştın!','You reached Olympus!'):L(`${t+1}. kademeye`,`To tier ${t+1}`)}</span><b>${full?'MAX':`${nf(cur)} / ${nf(need)} XP`}</b></p><div class="bpbar"><i style="width:${full?100:cur/need*100}%"></i></div></div>
     <button class="bpinfo" id="bpInfo">?</button></div>
-  <div class="bpcols"><b class="f">🎁 ${L('ÜCRETSİZ','FREE')}</b><span></span><b class="p">👑 ${L('GECE BİLETİ','MIDNIGHT PASS')}</b></div>
+  <div class="bpcols"><b class="f">🎁 ${L('ÜCRETSİZ','FREE')}</b><span></span><b class="p">⚡ ${L('OLİMPOS BİLETİ','OLYMPUS PASS')}</b></div>
   <div class="bplist"><div class="bpin">
-    <div class="bpev"><img class="ei" src="mk/bp_i_chest.webp" alt=""><div><b>${A<1?L('31 Aralık gecesi: 2027 Sandığı!','New Year\'s Eve: the 2027 Chest!'):A===1?L('Geri sayım başladı: 2027 Sandığı!','Countdown on: the 2027 Chest!'):L('Janus haftaları: son düzlük','Janus weeks: final stretch')}</b><small>${A<2?L('31 Ara – 1 Oca giren herkese hediye, maçlarda çift XP','Free for everyone on Dec 31 – Jan 1, plus double XP'):L('Son 10 günde Gece Bileti %30 indirimli','Midnight Pass 30% off in the last 10 days')}</small></div><span class="x2">${A<2?'2x XP':'-%30'}</span></div>
+    <div class="bpev"><img class="ei" src="mk/bp_oly_chest.webp" alt=""><div><b>${A<2?L('31 Aralık gecesi: 2027 Sandığı!','New Year\'s Eve: the 2027 Chest!'):L("Zeus'un Tahtı: son düzlük",'Zeus\'s Throne: final stretch')}</b><small>${A<2?L('31 Ara – 1 Oca giren herkese hediye, maçlarda çift XP','Free for everyone on Dec 31 – Jan 1, plus double XP'):L('Son 10 günde Olimpos Bileti %30 indirimli','Olympus Pass 30% off in the last 10 days')}</small></div><span class="x2">${A<2?'2x XP':'-%30'}</span></div>
     ${rows}
-    <div class="bpbon"><img src="mk/bp_i_chest.webp" alt=""><div><b>${L('40. kademeden sonra','After tier 40')}</b>${L('Her 2.000 XP için bir Kış Sandığı kazanmaya devam et.','Keep earning a Winter Chest every 2,000 XP.')}</div></div>
+    <div class="bpbon"><img src="mk/bp_oly_chest.webp" alt=""><div><b>${L('50. kademeden sonra','After tier 50')}</b>${L('Her 2.000 XP için bir Olimpos Sandığı kazanmaya devam et.','Keep earning an Olympus Chest every 2,000 XP.')}</div></div>
   </div></div>
   <div class="bpft">${s.prem?'':`<div class="bpval">🔒 ${L(`Şu an kilitli <b>${lk} ödül</b> seni bekliyor · biletle hepsi anında açılır`,`<b>${lk} rewards</b> are waiting locked · unlock them instantly`)}</div>`}
     <div class="bpbtns">${nC?`<button class="bpbtn all ${s.prem?'wide':''}" id="bpAll">${L('TOPLA','CLAIM')} <span class="n">${nC}</span></button>`:s.prem?`<button class="bpbtn all wide" disabled>${L('TÜMÜ ALINDI','ALL CLAIMED')}</button>`:''}
-    ${s.prem?'':`<button class="bpbtn buy" id="bpBuyB">👑 ${L('GECE BİLETİNİ AÇ','UNLOCK MIDNIGHT PASS')}<small>${PRICE.p} · ${L(`Gece Yarısı Seti + ${NPR} ödül`,`Midnight Set + ${NPR} rewards`)}</small></button>`}</div></div>`;
+    ${s.prem?'':`<button class="bpbtn buy" id="bpBuyB">⚡ ${L('OLİMPOS BİLETİNİ AÇ','UNLOCK OLYMPUS PASS')}<small>${PRICE.p} · ${L(`4 tanrı görünümü + ${NPR-4} ödül`,`4 god looks + ${NPR-4} rewards`)}</small></button>`}</div></div>`;
   pg.querySelector('#bpBack').onclick=hide;
   const see=pg.querySelector('#bpSee');if(see)see.onclick=buy;
   const bb=pg.querySelector('#bpBuyB');if(bb)bb.onclick=buy;
@@ -19401,26 +19408,26 @@ function info(){const pg=$$('bpPg');let d=pg.querySelector('.bptip');if(d){d.rem
   <span>${L('Galibiyet','Win')}<i>+120 XP</i></span><span>${L('Yenilgi','Loss')}<i>+50 XP</i></span><span>${L('Günün ilk galibiyeti','First win of the day')}<i>+300 XP</i></span><span>${L('Günlük görev','Daily quest')}<i>+150 XP</i></span><span>${L('31 Ara – 1 Oca','Dec 31 – Jan 1')}<i>2x XP</i></span>`;
   pg.appendChild(d);setTimeout(()=>document.addEventListener('click',function f(){d.remove();document.removeEventListener('click',f)}),0)}
 /* ---- satın alma ekranı ---- */
-let OPT='p';
+let OPT='e';
 function buy(){addCss();let b=$$('bpBuy');if(!b){b=document.createElement('div');b.id='bpBuy';document.body.appendChild(b)}b.hidden=false;drawBuy()}
 function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier();
-  const pcs=['silah','kask','aks','zirh'].map(k=>`<div class="bypc"><img src="${PC[k].img}" alt=""><b>${L(PC[k].tr,PC[k].en)}</b></div>`).join('')+`<div class="bypc"><img src="mk/bp_i_fx.webp" alt=""><b>${L('Zafer Efekti','Victory FX')}</b></div>`;
+  const pcs=[['medusa',10],['poseidon',20],['hercules',25],['hades',35],['zeus',50]].map(([k,n])=>`<div class="bypc ${k==='hercules'?'fr':''}">${k==='hercules'?`<span class="fz">${L('ÜCRETSİZ','FREE')}</span>`:''}<img src="mk/xc_${k}.webp" alt=""><b>${L(LK[k].tr,LK[k].en)}</b></div>`).join('');
   b.innerHTML=`<div class="bpsnow"></div>
   <div class="bh"><button class="bpbk byx" id="byX" aria-label="${L('Kapat','Close')}">✕</button>
-    <div class="bt"><small>${L('1. SEZON · SADECE BU KIŞ','SEASON 1 · THIS WINTER ONLY')}</small><h2>${L('GECE BİLETİ','MIDNIGHT PASS')}</h2><p>⏳ ${L(`Sezon bitince Gece Yarısı Seti bir daha gelmez · ${left()}`,`The Midnight Set never returns · ${left()}`)}</p></div></div>
+    <div class="bt"><small>${L('1. SEZON · SADECE BU KIŞ','SEASON 1 · THIS WINTER ONLY')}</small><h2>${L('OLİMPOS BİLETİ','OLYMPUS PASS')}</h2><p>⏳ ${L(`Sezon bitince bu görünümler bir daha gelmez · ${left()}`,`These looks never return after the season · ${left()}`)}</p></div></div>
   <div class="bypcs">${pcs}</div>
-  <div class="byset">${L('4 parçanın hepsi kuşanılınca <b>tüm özellikler +%2</b> · Pelerin ücretsiz sırada','Wear all 4 pieces: <b>+2% all stats</b> · Cape is on the free track')}</div>
+  <div class="byset">${L(`Mağazada her görünüm ${PRICE.p} · bilette <b>4 tanrı görünümü</b> tek fiyata`,`Each look is ${PRICE.p} in the shop · <b>4 god looks</b> in one pass`)}</div>
   <div class="byopts">
-    <div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>👑 Premium</h4><ul>
-      <li>${L('Gece Yarısı Seti (3 parça + efekt)','Midnight Set (3 pieces + FX)')}</li><li>${nf(T.g)} ${L('altın','gold')}</li><li>${T.c} ${L('sandık','chests')} · ${T.e} ${L('enerji','energy')}</li><li>${L(`Kazandığın ${t} kademe anında açılır`,`Your ${t} earned tiers unlock now`)}</li></ul><div class="pp">${PRICE.p}</div></div>
-    <div class="byo el ${OPT==='e'?'on':''}" data-o="e"><span class="tg">${L('EN İYİ DEĞER','BEST VALUE')}</span><span class="rd"></span><h4>💎 Elite</h4><ul>
-      <li>${L('Premium\'daki her şey','Everything in Premium')}</li><li class="x">${L('+10 kademe hemen','+10 tiers now')}</li><li class="x">${L('2027 Elite çerçevesi','2027 Elite frame')}</li><li class="x">${L('+3 Gece Yarısı Sandığı','+3 Midnight Chests')}</li></ul><div class="pp">${PRICE.e}</div></div>
+    <div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>⚡ ${L('Olimpos Bileti','Olympus Pass')}</h4><ul>
+      <li>${L('Medusa, Poseidon, Hades, Zeus','Medusa, Poseidon, Hades, Zeus')}</li><li>${nf(T.g)} ${L('altın','gold')}</li><li>${T.c} ${L('sandık','chests')} · ${T.e} ${L('enerji','energy')}</li><li>${L(`Ulaştığın ${t} kademe anında açılır`,`Your ${t} earned tiers unlock now`)}</li></ul><div class="pp">${PRICE.p}</div></div>
+    <div class="byo el ${OPT==='e'?'on':''}" data-o="e"><span class="tg">${L('EN İYİ DEĞER','BEST VALUE')}</span><span class="rd"></span><h4>🏛️ ${L('Yükseliş Paketi','Ascension Pack')}</h4><ul>
+      <li>${L('Olimpos Bileti\'ndeki her şey','Everything in the Olympus Pass')}</li><li class="x">${L(`+${SKIP} kademe hemen`,`+${SKIP} tiers instantly`)}</li><li class="x">${L('Medusa ve Poseidon hemen senin','Medusa and Poseidon right away')}</li><li class="x">${L(`${SKIP} kademenin tüm ödülleri`,`All rewards of ${SKIP} tiers`)}</li></ul><div class="pp">${PRICE.e}</div></div>
   </div>
-  <div class="byft"><button class="go" id="byGo">${OPT==='e'?L(`ELITE AL · ${PRICE.e}`,`GET ELITE · ${PRICE.e}`):L(`PREMIUM AL · ${PRICE.p}`,`GET PREMIUM · ${PRICE.p}`)}</button>
+  <div class="byft"><button class="go" id="byGo">${OPT==='e'?L(`YÜKSELİŞ PAKETİ · ${PRICE.e}`,`ASCENSION PACK · ${PRICE.e}`):L(`OLİMPOS BİLETİ · ${PRICE.p}`,`OLYMPUS PASS · ${PRICE.p}`)}</button>
     <p>${L('Tek seferlik satın alma · abonelik değil · bu sezon için geçerli','One-time purchase · not a subscription · valid this season')}</p></div>`;
   b.querySelector('#byX').onclick=()=>{b.hidden=true};
   b.querySelectorAll('.byo').forEach(o=>o.onclick=()=>{OPT=o.dataset.o;try{snd(620,.04,'triangle')}catch(e){}drawBuy()});
-  b.querySelector('#byGo').onclick=()=>{/* TASLAK: mağaza bağlı değil */const s=st();s.prem=true;if(OPT==='e'){s.elite=true;const t=tier();s.xp=Math.max(s.xp,XPAT(Math.min(TIERS,t+10))+1)}save();try{snd(990,.15,'triangle')}catch(e){}b.hidden=true;toast(L('Gece Bileti açıldı! 👑','Midnight Pass unlocked! 👑'));draw(true)}}
+  b.querySelector('#byGo').onclick=()=>{/* TASLAK: mağaza bağlı değil */const s=st();s.prem=true;if(OPT==='e'){s.elite=true;const t=tier();s.xp=Math.max(s.xp,XPAT(Math.min(TIERS,t+SKIP))+1)}save();try{snd(990,.15,'triangle')}catch(e){}b.hidden=true;toast(L('Olimpos Bileti açıldı! ⚡','Olympus Pass unlocked! ⚡'));draw(true)}}
 /* ---- aç / kapat ---- */
 function show(){addCss();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg)}pg.hidden=false;draw(false)}
 function hide(){const pg=$$('bpPg');if(pg)pg.hidden=true;const b=$$('bpBuy');if(b)b.hidden=true}
