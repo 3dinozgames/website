@@ -19394,7 +19394,7 @@ const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
 const MILE=new Set([10,20,25,35,50]);
 const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
-function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;try{if(S.bp.boss){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};Object.keys(S.bp.boss).forEach(k=>{S.cos.own['set_'+k]=1})}}catch(e){}/* TEST: bilet açık ve tüm kademeler açık (satın almadan denemek için) */if(window.BP_TEST_OPEN!==false&&!S.bp.tOpen){S.bp.tOpen=1;S.bp.prem=true;S.bp.xp=Math.max(S.bp.xp|0,XPAT(TIERS));try{save()}catch(e){}}return S.bp}
+function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;try{if(S.bp.boss){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};Object.keys(S.bp.boss).forEach(k=>{S.cos.own['set_'+k]=1})}}catch(e){}return S.bp}
 function tier(){const x=st().xp;let n=1;while(n<TIERS&&x>=XPAT(n+1))n++;return n}
 const fmt=n=>n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',L(',','.')):n/1000)+'K':''+n;
 const nf=n=>n.toLocaleString(L('tr-TR','en-US'));
@@ -19830,7 +19830,12 @@ setInterval(()=>{try{const tg=$$('bossTag');if(tg&&!tg.hidden&&(typeof M==='unde
   if(win){$$('bbOk').onclick=()=>{const b=BOSS;BOSS=null;const s=st();s.boss=s.boss||{};s.boss[b.k]=1;try{S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+b.k]=1}catch(e){}save();o.hidden=true;back();setTimeout(()=>{show();setTimeout(()=>{claim0(b.n,b.p,null);toast(L(`${bn(b.k)} görünümü kazanıldı!`,`${bn(b.k)} look unlocked!`))},250)},350)}}
   else{$$('bbRe').onclick=()=>{o.hidden=true;back();setTimeout(startBoss,450)};$$('bbNo').onclick=()=>{BOSS=null;o.hidden=true;back();setTimeout(show,350)}}}catch(e){}},250);
 
-window.SGBP={bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
+const OLY5=['medusa','poseidon','hercules','hades','zeus'];
+const T_={free:()=>{const s=st();s.prem=false;s.elite=false},cheap:()=>{const s=st();s.prem=true;s.elite=false},
+  elite:()=>{const s=st();s.prem=true;s.elite=true;const t=tier();s.xp=Math.max(s.xp,XPAT(Math.min(TIERS,t+SKIP))+1)},
+  all:()=>{const s=st();s.xp=Math.max(s.xp,XPAT(TIERS)+1)},
+  reset:()=>{const s=st();s.xp=0;s.f={};s.p={};delete s.boss;try{OLY5.forEach(k=>{if(S.cos&&S.cos.own)delete S.cos.own['set_'+k];if(S.cos&&S.cos.wear&&S.cos.wear.set===k)S.cos.wear={}})}catch(e){}}};
+window.SGBP={test:k=>{T_[k]();save();try{draw(true);chip()}catch(e){}try{render()}catch(e){}},bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
 </script><script>/* GEÇİCİ TEST ARACI — yalnızca test sitesi (game_bp). Test bitince bu dosya ve mkbp.py'deki ekleme silinecek. */
 (function(){
@@ -19861,8 +19866,19 @@ window.showSettings=function(){_ss.apply(this,arguments);try{
   b.innerHTML=`<div style="font:400 15px var(--display);color:#ffb347;text-align:center;margin-bottom:6px">🧪 TEST (geçici)</div>
    <div style="display:flex;gap:8px"><button class="btn btn-green" id="tcNew" style="flex:1;font-size:14px">Yeni oyuncu<br><small>sıfırdan başla</small></button>
    <button class="btn btn-dark" id="tcPro" style="flex:1;font-size:14px">İleri seviye<br><small>Sv. 40</small></button></div>
+   <div style="font:400 13px var(--display);color:#ffd56b;text-align:center;margin:10px 0 6px">Sezon Bileti</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <button class="btn btn-dark" data-tbp="free" style="font-size:12.5px">Ücretsiz devam et</button>
+    <button class="btn btn-dark" data-tbp="cheap" style="font-size:12.5px">Ucuz paketi al<br><small>Olimpos Bileti</small></button>
+    <button class="btn btn-dark" data-tbp="elite" style="font-size:12.5px">Pahalı paketi al<br><small>+20 kademe</small></button>
+    <button class="btn btn-dark" data-tbp="all" style="font-size:12.5px">Tüm seviyeleri aç</button>
+    <button class="btn btn-dark" data-tbp="reset" style="font-size:12.5px;grid-column:1/3;background:linear-gradient(#a33,#611)">Tüm seviyeleri sil</button></div>
+   <p class="dnote" id="tcBp" style="margin-top:6px"></p>
    <p class="dnote" style="margin-top:6px">Şu an: ${(S.name||'-')} · Sv. ${S.lvl||1}</p>`;
   const close=card.querySelector('#setClose');card.insertBefore(b,close||null);
+  const info=()=>{try{const x=SGBP.st();b.querySelector('#tcBp').textContent=`Bilet: ${x.elite?'Pahalı paket':x.prem?'Ucuz paket':'Ücretsiz'} · Kademe ${SGBP.tier()} · Boss: ${Object.keys(x.boss||{}).join(', ')||'-'}`}catch(e){}};info();
+  const MSG={free:'Bilet ücretsize döndü',cheap:'Ucuz paket alındı (test)',elite:'Pahalı paket alındı, +20 kademe (test)',all:'Tüm kademeler açıldı',reset:'Bilet ilerlemesi, ödüller ve kazanılan Olimpos görünümleri silindi'};
+  b.querySelectorAll('[data-tbp]').forEach(x=>x.onclick=()=>{const k=x.dataset.tbp;if(k==='reset'&&!confirm('Tüm sezon bileti ilerlemesi silinsin mi?'))return;try{SGBP.test(k);toast(MSG[k])}catch(e){alert('Hata: '+e.message)}info()});
   b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}catch(e){}};
 try{showSettings=window.showSettings}catch(e){}
 })();
