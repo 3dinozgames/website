@@ -19338,6 +19338,7 @@ setInterval(()=>{try{const el=document.getElementById('result');if(!el||el.hidde
   const row=card.querySelector('.row');card.insertBefore(box,row||null);
   const ra=document.getElementById('rAgain'),rc=document.getElementById('rCont');
   if(n<5&&ra&&rc&&!ra.disabled){ra.textContent=LX(T.next)+' ▶';ra.classList.remove('btn-dark');ra.classList.add('btn-green','nbgo');rc.textContent=LX(T.menu);rc.classList.remove('btn-green');rc.classList.add('btn-dark');row&&row.insertBefore(ra,row.firstChild);row&&row.appendChild(rc)}
+  if(n<5&&!(ra&&rc&&!ra.disabled))window.__nbChain=Date.now();
   try{snd(988,.12,'triangle',.05)}catch(e){}}catch(e){}},200);
 /* ---- menüye dönüşte bekleyen sandıklar + ertesi gün hediyesi ---- */
 const menuFree=()=>{const m=document.getElementById('menu');if(!m||m.hidden)return false;try{if(typeof M!=='undefined'&&M)return false}catch(e){}
@@ -19351,6 +19352,37 @@ setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0
   if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){window.__nbHold=Date.now()+5000;s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
       try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{giveC(1)},900);return}
     if(d>3){s.nbD2g=2;try{save()}catch(e){}}}}catch(e){}},700);
+
+/* 1.2.8b: sonuç ekranında sandık çıkınca "SIRADAKİ MAÇ" düğmesi yoktu → sandık açılıp menüye dönülünce sıradaki maç sorulur (ilk 5 maç arka arkaya) */
+let chainCalm=0;
+setInterval(()=>{try{if(!window.__nbChain)return;const s=st();if(!s||!on()){window.__nbChain=0;return}
+  if(Date.now()-window.__nbChain>10*60e3){window.__nbChain=0;return}
+  if(!menuFree()||s.pendChest!=null||(s.chq&&s.chq.length)){chainCalm=0;return}
+  if(++chainCalm<2)return;chainCalm=0;window.__nbChain=0;showNext()}catch(e){}},400);
+function showNext(){const s=st(),n=s.nbN|0;if(n>=5)return;let o=document.getElementById('nbNext');if(o)o.remove();
+  o=document.createElement('div');o.id='nbNext';o.className='overlay';
+  o.innerHTML=`<div class="nbnc"><div class="nbt">${LX(T.title)} · ${n}/5</div>
+    <div class="nbrow">${RW.map((x,j)=>`<div class="nbn ${j<n?'on':''} ${j===n?'now':''}"><span class="nbi">${ic(x)}</span><b>${j+1}</b></div>`).join('')}</div>
+    <div class="nbnx">${LX(T.nextR)}: <b>${lab(RW[n])}</b></div>
+    <button class="btn btn-green wide nbgo" id="nbNGo">${LX(T.next)} ▶</button>
+    <button class="btn btn-dark wide" id="nbNMenu">${LX(T.menu)}</button></div>`;
+  document.body.appendChild(o);ev('nb_chain',{n});
+  o.querySelector('#nbNGo').onclick=()=>{o.remove();ev('nb_chain_go',{n});try{goFightNow()}catch(e){try{document.querySelector('.playbtn').click()}catch(_){}}};
+  o.querySelector('#nbNMenu').onclick=()=>{o.remove()};
+  try{snd(988,.12,'triangle',.05)}catch(e){}}
+const css2=document.createElement('style');css2.textContent=`
+#nbNext{position:fixed;inset:0;z-index:440;display:flex;align-items:center;justify-content:center;background:rgba(5,3,1,.6);padding:20px}
+#nbNext .nbnc{width:min(100%,360px);box-sizing:border-box;padding:14px 14px 12px;border-radius:18px;border:2px solid #120a06;background:linear-gradient(#3a2a1c,#22170e);box-shadow:inset 0 0 0 2px #c48a32,0 10px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;animation:nbIn .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes nbIn{from{transform:scale(.85);opacity:0}}
+#nbNext .nbt{font:400 17px var(--display);color:#ffd56b;text-align:center;letter-spacing:.5px}
+#nbNext .nbrow{display:flex;gap:4px}
+#nbNext .nbn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;background:rgba(0,0,0,.25);opacity:.55}
+#nbNext .nbn.on{opacity:1;background:rgba(255,213,107,.14)}#nbNext .nbn.now{opacity:1;box-shadow:0 0 0 2px #ffd56b,0 0 14px rgba(255,213,107,.55)}
+#nbNext .nbn b{font:700 11px var(--body,sans-serif);color:#e8d6b6}
+#nbNext .nbi{height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}#nbNext .nbi>*{max-height:30px;max-width:40px}#nbNext .nbi svg{width:24px;height:24px}
+#nbNext .nbnx{text-align:center;font:600 13.5px var(--body,sans-serif);color:#f3e2c2}#nbNext .nbnx b{color:#7dff8a}
+#nbNext .btn.wide{width:100%;height:50px;font-size:19px}#nbNext #nbNMenu{height:40px;font-size:15px}
+#nbNext .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css2);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
