@@ -19312,7 +19312,7 @@ function st(){if(typeof S==='undefined'||!S)return null;
   if(S.nbV==null){S.nbV=1;const old=(S.tut===9)&&((S.wins|0)+(S.losses|0))>=6;if(old){S.nbN=5;S.nbOld=1}else S.nbN=S.nbN|0;try{save()}catch(e){}}
   return S}
 const on=()=>{const s=st();return !!s&&s.tut===9&&!s.nbOld&&(s.nbN|0)<5};
-const quiet=()=>{if(on())return true;try{return typeof M!=='undefined'&&!!M&&!!M.__nb}catch(e){return false}};
+const quiet=()=>{if(on())return true;if(Date.now()<(window.__nbHold||0))return true;try{const c=document.getElementById('chestOv');if(c&&!c.hidden&&c.getClientRects().length)return true}catch(e){}try{return typeof M!=='undefined'&&!!M&&!!M.__nb}catch(e){return false}};
 const fresh=()=>{const s=st();return !!s&&!s.nbOld};
 /* ---- maç sayımı ---- */
 let seen=null,shown=null;
@@ -19343,7 +19343,7 @@ setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0
   if(s.nbQ&&s.nbQ.length&&s.pendChest!=null){s.chq=(s.chq||[]).concat(s.nbQ);s.nbQ=[];try{save();render()}catch(e){}return}
   if(s.pendChest!=null)return;
   if(s.nbQ&&s.nbQ.length){const t=s.nbQ.shift();try{save()}catch(e){}calm=0;giveC(t);return}
-  if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
+  if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){window.__nbHold=Date.now()+5000;s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
       try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{giveC(1)},900);return}
     if(d>3){s.nbD2g=2;try{save()}catch(e){}}}}catch(e){}},700);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
