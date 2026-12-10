@@ -20213,6 +20213,20 @@ function zBolt(x0,y1,w){let x=x0,y=-10,d=`M${x} ${y}`,br='';const n=9+Math.floor
   for(let i=0;i<n;i++){x+=(Math.random()-.5)*w;y+=(y1+10)/n;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;
     if(i>1&&i<n-2&&Math.random()<.4){let bx=x,by=y,bd=`M${bx} ${by}`;const m=2+Math.floor(Math.random()*3),dir=Math.random()<.5?-1:1;for(let j=0;j<m;j++){bx+=dir*(6+Math.random()*w*.5);by+=y1/n*.8;bd+=` L${bx.toFixed(1)} ${by.toFixed(1)}`}br+=`<path d="${bd}" class="zb2"/>`}}
   return `<path d="${d}" class="zbg"/><path d="${d}" class="zb1"/>${br}`}
+
+/* gök gürültüsü: çatırtı (yüksek frekanslı gürültü) + uzun gümbürtü (alçak geçiren kahverengi gürültü) */
+let THB=null;
+function thunder(big){try{if(typeof S!=='undefined'&&S&&(S.sfx===0||S.sfx===false))return;
+  if(!AC||AC.state==='closed')AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const sr=AC.sampleRate;if(!THB){const n=Math.floor(sr*3),w=AC.createBuffer(1,n,sr),b=AC.createBuffer(1,n,sr),wd=w.getChannelData(0),bd=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const r=Math.random()*2-1;wd[i]=r;l=(l+.02*r)/1.02;bd[i]=l*3.5}THB={w,b}}
+  const t=AC.currentTime,out=AC.createGain();out.gain.value=big?1:.7;
+  const comp=AC.createDynamicsCompressor();out.connect(comp).connect(AC.destination);
+  /* çatırtı */const c=AC.createBufferSource();c.buffer=THB.w;c.playbackRate.value=.8+Math.random()*.4;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const cg=AC.createGain();
+  cg.gain.setValueAtTime(0,t);cg.gain.linearRampToValueAtTime(big?.55:.4,t+.008);cg.gain.exponentialRampToValueAtTime(.12,t+.07);cg.gain.linearRampToValueAtTime(big?.35:.22,t+.11);cg.gain.exponentialRampToValueAtTime(.001,t+(big?.5:.32));
+  c.connect(hp).connect(cg).connect(out);c.start(t,Math.random()*1.5);c.stop(t+.6);
+  /* gümbürtü */const r=AC.createBufferSource();r.buffer=THB.b;r.playbackRate.value=.6+Math.random()*.25;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(big?420:320,t);lp.frequency.exponentialRampToValueAtTime(90,t+(big?2.2:1.4));const rg=AC.createGain();const D=big?2.6:1.6,V=big?.9:.55;
+  rg.gain.setValueAtTime(0,t);rg.gain.linearRampToValueAtTime(V,t+.06);rg.gain.linearRampToValueAtTime(V*.55,t+.35);rg.gain.linearRampToValueAtTime(V*.8,t+.55);rg.gain.linearRampToValueAtTime(V*.4,t+.9);rg.gain.linearRampToValueAtTime(V*.5,t+1.15);rg.gain.exponentialRampToValueAtTime(.001,t+D);
+  r.connect(lp).connect(rg).connect(out);r.start(t,Math.random()*.5);r.stop(t+D+.1)}catch(e){}}
 function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{done()}catch(e){}setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),420)},60)};
   zPre();if(!$$('zOvCss')){const c=document.createElement('style');c.id='zOvCss';c.textContent=`
 #zOv{position:fixed;inset:0;z-index:99980;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#1c2c66 0,#0a1028 55%,#03050d 100%);animation:zIn .12s ease-out both;touch-action:none}
@@ -20246,7 +20260,7 @@ function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{
   document.body.appendChild(o);const sv=[...o.querySelectorAll('svg')],fl=o.querySelector('.zf');
   const strike=(i,big)=>{if(fin)return;const s2=sv[i];if(s2){s2.classList.remove('on');void s2.getBoundingClientRect();s2.classList.add('on')}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
     if(big){o.classList.remove('sh');void o.offsetWidth;o.classList.add('sh')}
-    try{buzz(big?40:20)}catch(e){}try{snd(big?55:80,big?.5:.25,'sawtooth',big?.09:.06)}catch(e){}};
+    try{buzz(big?40:20)}catch(e){}thunder(big)};
   setTimeout(()=>strike(0),60);setTimeout(()=>strike(1),330);setTimeout(()=>strike(2,true),700);setTimeout(()=>strike(3),900);
   setTimeout(end,1350);o.addEventListener('pointerdown',()=>{if(!fin)end()})}
 /* ---- BOSS SAVAŞI: görünüm kademeleri o görünümü giyen 2x boyutlu bir boss'u yenince açılır ---- */
