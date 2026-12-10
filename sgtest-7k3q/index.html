@@ -19338,6 +19338,7 @@ setInterval(()=>{try{const el=document.getElementById('result');if(!el||el.hidde
   const row=card.querySelector('.row');card.insertBefore(box,row||null);
   const ra=document.getElementById('rAgain'),rc=document.getElementById('rCont');
   if(n<5&&ra&&rc&&!ra.disabled){ra.textContent=LX(T.next)+' ▶';ra.classList.remove('btn-dark');ra.classList.add('btn-green','nbgo');rc.textContent=LX(T.menu);rc.classList.remove('btn-green');rc.classList.add('btn-dark');row&&row.insertBefore(ra,row.firstChild);row&&row.appendChild(rc)}
+  if(n<5&&ra&&!ra.disabled){ra.onclick=()=>{ra.disabled=true;try{window.__nextBot=null}catch(e){}try{goFightNow(el)}catch(e){}};if(s.nbF&&rc)rc.hidden=true}
   if(n<5&&!(ra&&rc&&!ra.disabled))window.__nbChain=Date.now();
   try{snd(988,.12,'triangle',.05)}catch(e){}}catch(e){}},200);
 /* ---- menüye dönüşte bekleyen sandıklar + ertesi gün hediyesi ---- */
@@ -19365,10 +19366,10 @@ function showNext(){const s=st(),n=s.nbN|0;if(n>=5)return;let o=document.getElem
     <div class="nbrow">${RW.map((x,j)=>`<div class="nbn ${j<n?'on':''} ${j===n?'now':''}"><span class="nbi">${ic(x)}</span><b>${j+1}</b></div>`).join('')}</div>
     <div class="nbnx">${LX(T.nextR)}: <b>${lab(RW[n])}</b></div>
     <button class="btn btn-green wide nbgo" id="nbNGo">${LX(T.next)} ▶</button>
-    <button class="btn btn-dark wide" id="nbNMenu">${LX(T.menu)}</button></div>`;
+    ${s.nbF?'':`<button class="btn btn-dark wide" id="nbNMenu">${LX(T.menu)}</button>`}</div>`;
   document.body.appendChild(o);ev('nb_chain',{n});
   o.querySelector('#nbNGo').onclick=()=>{o.remove();ev('nb_chain_go',{n});try{goFightNow()}catch(e){try{document.querySelector('.playbtn').click()}catch(_){}}};
-  o.querySelector('#nbNMenu').onclick=()=>{o.remove()};
+  {const mb=o.querySelector('#nbNMenu');if(mb)mb.onclick=()=>{o.remove()}}
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 const css2=document.createElement('style');css2.textContent=`
 #nbNext{position:fixed;inset:0;z-index:440;display:flex;align-items:center;justify-content:center;background:rgba(5,3,1,.6);padding:20px}
@@ -19383,6 +19384,45 @@ const css2=document.createElement('style');css2.textContent=`
 #nbNext .nbnx{text-align:center;font:600 13.5px var(--body,sans-serif);color:#f3e2c2}#nbNext .nbnx b{color:#7dff8a}
 #nbNext .btn.wide{width:100%;height:50px;font-size:19px}#nbNext #nbNMenu{height:40px;font-size:15px}
 #nbNext .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css2);
+
+/* 1.2.8c: eğitim bitince (ya da geçilince) oyuncu hiçbir şeye basmadan 5 maçlık seriye başlar; seri bitene kadar menüye dönülmez */
+const TS={tr:['5 maçı tamamla, her maçta ödül kazan!','SAVAŞ'],en:['Finish 5 matches and win a reward each time!','FIGHT'],de:['Beende 5 Kämpfe – jedes Mal eine Belohnung!','KÄMPFEN'],fr:['Termine 5 combats, une récompense à chaque fois !','COMBATTRE'],es:['¡Completa 5 combates y gana un premio en cada uno!','LUCHAR'],it:['Completa 5 scontri e vinci un premio ogni volta!','COMBATTI'],ja:['5試合をクリアして毎回報酬をゲット！','バトル'],zh:['完成5場比賽，每場都有獎勵！','戰鬥']};
+let fCalm=0;
+setInterval(()=>{try{const s=st();if(!s||s.tut!==9||s.nbOld||(s.nbN|0)>=5)return;
+  if(!s.nbF){if((s.nbN|0)===0&&((s.wins|0)+(s.losses|0))<=2){s.nbF=1;try{save()}catch(e){}ev('nb_force',{})}else return}
+  if(document.getElementById('nbStart')||document.getElementById('nbNext')||window.__nbChain)return;
+  if(!menuFree()||s.pendChest!=null||(s.chq&&s.chq.length)){fCalm=0;return}
+  if(++fCalm<2)return;fCalm=0;showStart()}catch(e){}},400);
+function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.createElement('div');o.id='nbStart';o.className='overlay';
+  o.innerHTML=`<div class="nbnc"><div class="nbt">${LX(T.title)}${n?` · ${n}/5`:''}</div><p class="nbsub">${t[0]}</p>
+    <div class="nbrow">${RW.map((x,j)=>`<div class="nbn ${j<n?'on':''} ${j===n?'now':''}"><span class="nbi">${ic(x)}</span><b>${j+1}</b></div>`).join('')}</div>
+    ${n?`<div class="nbnx">${LX(T.nextR)}: <b>${lab(RW[n])}</b></div>`:''}
+    <button class="btn btn-green wide nbgo" id="nbSGo">⚔️ ${n?LX(T.next):t[1]} ▶</button></div>`;
+  document.body.appendChild(o);ev('nb_start',{n});
+  o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
+  try{snd(988,.12,'triangle',.05)}catch(e){}}
+/* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.47+Math.random()*.06)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
+halfWrap();setInterval(halfWrap,2000);
+(function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.6);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
+/* eğitim sırasında yönlendirme yazısı arenayı kapatmasın: maç içindeyken hep aşağıda, kontrollerin hemen üstünde */
+(function(){const _c=window.coach;if(typeof _c!=='function'||_c.__nbd)return;const w=function(target,key){const r=_c.apply(this,arguments);try{
+  if(!key||typeof M==='undefined'||!M)return r;const g=document.getElementById('game'),rs=document.getElementById('result');if(!g||g.hidden||(rs&&!rs.hidden))return r;
+  let c=null;try{c=coachEl().querySelector('.bub')}catch(e){}if(!c)return r;
+  let top=innerHeight-8;['skbar','dwrap','pwrap','launchUI'].forEach(id=>{const e=document.getElementById(id);if(e&&!e.hidden&&e.offsetParent){const q=e.getBoundingClientRect();if(q.height&&q.top>innerHeight*.6&&q.top<top)top=q.top}});
+  const el=typeof target==='string'?document.querySelector(target):target;if(el&&el.offsetParent){const q=el.getBoundingClientRect();if(q.height&&q.top>innerHeight*.7&&q.top-44<top)top=q.top-44}
+  c.style.top='';c.style.bottom=Math.round(innerHeight-top+8)+'px'}catch(e){}return r};w.__nbd=1;window.coach=w;try{coach=w}catch(e){}})();
+const css3=document.createElement('style');css3.textContent=`#nbStart{position:fixed;inset:0;z-index:440;display:flex;align-items:center;justify-content:center;background:rgba(5,3,1,.72);padding:20px}
+#nbStart .nbnc{width:min(100%,360px);box-sizing:border-box;padding:16px 14px 14px;border-radius:18px;border:2px solid #120a06;background:linear-gradient(#3a2a1c,#22170e);box-shadow:inset 0 0 0 2px #c48a32,0 10px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:9px;animation:nbIn .3s cubic-bezier(.2,1.4,.4,1)}
+#nbStart .nbt{font:400 19px var(--display);color:#ffd56b;text-align:center;letter-spacing:.5px}
+#nbStart .nbsub{margin:0;text-align:center;font:600 14px var(--body,sans-serif);color:#f3e2c2}
+#nbStart .nbrow{display:flex;gap:4px}
+#nbStart .nbn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;background:rgba(0,0,0,.25);opacity:.6}
+#nbStart .nbn.on{opacity:1;background:rgba(255,213,107,.14)}#nbStart .nbn.now{opacity:1;box-shadow:0 0 0 2px #ffd56b,0 0 14px rgba(255,213,107,.55)}
+#nbStart .nbn b{font:700 11px var(--body,sans-serif);color:#e8d6b6}
+#nbStart .nbi{height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}#nbStart .nbi>*{max-height:30px;max-width:40px}#nbStart .nbi svg{width:24px;height:24px}
+#nbStart .nbnx{text-align:center;font:600 13.5px var(--body,sans-serif);color:#f3e2c2}#nbStart .nbnx b{color:#7dff8a}
+#nbStart .btn.wide{width:100%;height:54px;font-size:21px}#nbStart .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css3);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
