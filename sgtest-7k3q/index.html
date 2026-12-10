@@ -6369,9 +6369,9 @@ function tutTick(){
   if(S.tut===3){
     if(!menu||ch||res||gameOn)return coach(null);
     if(tab!=='hero')return coach('.tab[data-tab="hero"]','hero','');
-    {/* Savaşçı ekranı turu: statlar, ekipman, pasif, yetenekler */const tt=S.tutTour|0;if(tt<4){const T=[['.stats4','tStats'],['.bnav [data-tab="hero"]','tGear'],['.passive2','tPass'],['.skp3','tSkills']][tt];return coach(T[0],T[1],(tt+1)+' / 5',.62,()=>{S.tutTour=tt+1;save()})}}
+    {/* Savaşçı ekranı turu: statlar, ekipman, pasif, yetenekler */const tt=Math.max(4,S.tutTour|0);if(tt<4){const T=[['.stats4','tStats'],['.bnav [data-tab="hero"]','tGear'],['.passive2','tPass'],['.skp3','tSkills']][tt];return coach(T[0],T[1],(tt+1)+' / 5',.62,()=>{S.tutTour=tt+1;save()})}}
     const c=skCost(S.skl[0]||1);if(S.gold<c){S.gold=c;save();render()}
-    const b=document.querySelector('[data-skup]:not([disabled])');return coach(b,'up','5 / 5')}
+    const b=document.querySelector('[data-skup]:not([disabled])');return coach(b,'up','')}
 }
 setInterval(tutTick,120);
 let toastT;
@@ -11379,6 +11379,7 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
       /* yılbaşı: 31 Aralık 23:59 (telefonun yerel saati), herkese */
       /* 1.2.2: Mutlu Yıllar bildirimi yılbaşı gecesi tam 00:00'da (önceden 23:59'da, bir dakika erken geliyordu) */const nyA=new Date(now.getFullYear()+(now.getMonth()===0&&now.getDate()===1&&now.getHours()<1?0:1),0,1,0,0,0);if(nyA-now>60e3){const Y=String(nyA.getFullYear());list.push({id:NY_ID,title:M.ny[0].replace('{Y}',Y),body:M.ny[1].replace('{Y}',Y),schedule:{at:nyA,allowWhileIdle:true}})}
       try{const f=window.SGEn&&SGEn.fullIn?SGEn.fullIn():0;if(f>5*60e3&&!(SGEn.unl&&SGEn.unl())){const tr=nLang()==='tr';const EMS={tr:[['⚡ Enerjin doldu!','Gladyatörün dinlendi, 5 savaş hakkın hazır. Arena seni bekliyor!'],['⚡ Enerjin tamamen doldu!','Rakiplerin seni bekliyor, gladyatör. Hadi arenaya!'],['🔋 5 savaş enerjin hazır!','Gladyatörün yerinde duramıyor, kılıcı kınından çıkmak istiyor!'],['⚡ Enerji depon dolu!','Şimdi sıralamada yükselme zamanı. Kupalar seni bekliyor!'],['🛡️ Dinlenme bitti!','Gladyatörün tam güçte. 5 maçlık enerjin hazır, boşa gitmesin!'],['⚡ Enerji full, arena açık!','Bir maç at, bir sandık kap. Enerjin seni bekliyor!']],en:[['⚡ Energy full!','Your gladiator is rested — 5 battles ready. The arena awaits!'],['⚡ Energy fully charged!','Your rivals are waiting, gladiator. To the arena!'],['🔋 5 battle energy ready!','Your gladiator is restless and the blade wants out!'],['⚡ Energy tank full!','Time to climb the leaderboard. Trophies are waiting!'],['🛡️ Rest is over!','Your gladiator is at full strength. Make those 5 fights count!'],['⚡ Energy full, arena open!','Play a match, grab a chest. Your energy is waiting!']],de:[['⚡ Deine Energie ist voll!','Dein Gladiator hat sich erholt, 5 Kämpfe sind bereit. Die Arena wartet!'],['⚡ Energie komplett aufgeladen!','Deine Rivalen warten, Gladiator. Ab in die Arena!'],['🔋 5 Kampfenergie bereit!','Dein Gladiator kann es kaum erwarten, das Schwert will aus der Scheide!'],['⚡ Dein Energiespeicher ist voll!','Zeit, in der Rangliste aufzusteigen. Trophäen warten!'],['🛡️ Die Pause ist vorbei!','Dein Gladiator ist bei voller Kraft. Nutze deine 5 Kämpfe!'],['⚡ Energie voll, Arena offen!','Ein Kampf, eine Truhe. Deine Energie wartet!']],fr:[['⚡ Ton énergie est pleine !','Ton gladiateur s’est reposé, 5 combats sont prêts. L’arène t’attend !'],['⚡ Énergie entièrement rechargée !','Tes rivaux t’attendent, gladiateur. En avant vers l’arène !'],['🔋 5 énergies de combat prêtes !','Ton gladiateur ne tient plus en place, son épée veut sortir du fourreau !'],['⚡ Ta réserve d’énergie est pleine !','C’est le moment de grimper au classement. Les trophées t’attendent !'],['🛡️ Le repos est terminé !','Ton gladiateur est au maximum. Profite de tes 5 combats !'],['⚡ Énergie pleine, arène ouverte !','Un combat, un coffre. Ton énergie t’attend !']],es:[['⚡ ¡Tu energía está llena!','Tu gladiador ha descansado, 5 combates listos. ¡La arena te espera!'],['⚡ ¡Energía totalmente cargada!','Tus rivales te esperan, gladiador. ¡A la arena!'],['🔋 ¡5 de energía de combate listas!','Tu gladiador no puede quedarse quieto, ¡la espada quiere salir de la vaina!'],['⚡ ¡Tu depósito de energía está lleno!','Es hora de subir en la clasificación. ¡Los trofeos te esperan!'],['🛡️ ¡Se acabó el descanso!','Tu gladiador está a plena potencia. ¡Aprovecha tus 5 combates!'],['⚡ ¡Energía llena, arena abierta!','Un combate, un cofre. ¡Tu energía te espera!']],it:[['⚡ La tua energia è piena!','Il tuo gladiatore si è riposato, 5 combattimenti pronti. L’arena ti aspetta!'],['⚡ Energia completamente carica!','I tuoi rivali ti aspettano, gladiatore. Verso l’arena!'],['🔋 5 energie da combattimento pronte!','Il tuo gladiatore non sta più fermo, la spada vuole uscire dal fodero!'],['⚡ La tua riserva di energia è piena!','È ora di scalare la classifica. I trofei ti aspettano!'],['🛡️ Il riposo è finito!','Il tuo gladiatore è al massimo. Sfrutta i tuoi 5 combattimenti!'],['⚡ Energia piena, arena aperta!','Un combattimento, un forziere. La tua energia ti aspetta!']],ja:[['⚡ エネルギーが満タン！','グラディエーターは休息完了、5回バトルできます。アリーナが待っています！'],['⚡ エネルギーフルチャージ！','ライバルが待っています、グラディエーター。アリーナへ！'],['🔋 バトルエネルギー5つ準備完了！','グラディエーターはじっとしていられない、剣が抜かれたがっています！'],['⚡ エネルギータンク満タン！','ランキングを駆け上がるチャンス。トロフィーが待っています！'],['🛡️ 休息は終わり！','グラディエーターは絶好調。5回のバトルを無駄にしないで！'],['⚡ エネルギー満タン、アリーナ開放！','1バトルで1宝箱。エネルギーが待っています！']],zh:[['⚡ 你的能量已滿！','你的角鬥士已休息完畢，5場戰鬥準備就緒。競技場在等你！'],['⚡ 能量完全充滿！','對手正在等你，角鬥士。前往競技場！'],['🔋 5點戰鬥能量就緒！','你的角鬥士躍躍欲試，劍已迫不及待要出鞘！'],['⚡ 能量槽已滿！','是時候衝上排行榜了。獎盃在等你！'],['🛡️ 休息結束！','你的角鬥士狀態滿滿。別浪費這5場戰鬥！'],['⚡ 能量全滿，競技場開放！','打一場，拿一箱。你的能量在等你！']]};const EM=EMS[nLang()]||EMS.en;const em=EM[(Math.floor(Date.now()/36e5))%EM.length];list.push({id:7711,title:em[0],body:em[1],schedule:{at:new Date(Date.now()+f),allowWhileIdle:true}})}}catch(e){}
+      try{const d2=window.SGNB&&SGNB.d2n&&SGNB.d2n(nLang());if(d2){const td=new Date();td.setHours(23,59,59,999);const t=list.filter(x=>x.id>=9101&&x.id<=9130&&x.schedule.at>td).sort((a,b)=>a.schedule.at-b.schedule.at)[0];if(t){t.title=d2[0];t.body=d2[1]}}}catch(e){}
       if(!window.__sgAway)return;/* 1.2.4: oyun açıkken bildirim kurulmaz (oynarken ekrana düşmesin) */
       await P.cancel({notifications:ALL}).catch(()=>{});
       if(list.length)await P.schedule({notifications:list});if(!window.__sgAway)await P.cancel({notifications:IDS.concat([7711]).map(id=>({id}))}).catch(()=>{});window.__NOTIF=list.map(x=>[x.id,x.schedule.at.toString(),x.title]);
@@ -13720,6 +13721,7 @@ function busy(){/* başka pencere / maç / açılış varken gösterme */
   const menu=document.getElementById('menu');if(!menu||menu.hidden)return true;
   if([...document.querySelectorAll('.overlay')].some(o=>!o.hidden))return true;
   try{if(S.tut===1)return true}catch(e){}
+  try{if(window.SGNB&&SGNB.on())return true}catch(e){}
   return false}
 function spot(key,el,title,text){if(cur||!el)return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>innerHeight)return;
   mark(key);const pad=8,ov=document.createElement('div');ov.className='sgTip';
@@ -14073,7 +14075,7 @@ function place(j){try{const g=document.getElementById('game'),sk=document.getEle
   const v=`calc(${Math.round(b)}px + env(safe-area-inset-bottom,0px))`;if(j.__b!==v){j.__b=v;j.style.bottom=b===base?'':`${Math.round(b)}px`}}catch(e){}}
 
 /* ilk normal maçtan sonra memnuniyet sorusu */
-function ask(){if(S.joyAsk||!on())return;S.joyAsk=1;save();
+function ask(){if(S.joyAsk||!on()||(window.SGNB&&SGNB.quiet()))return;S.joyAsk=1;save();
   let ov=document.getElementById('joyOv');if(!ov){ov=document.createElement('div');ov.id='joyOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   ov.innerHTML=`<div class="card gcard joyask" style="max-width:340px"><h2 class="res-title" style="font-size:26px;margin:0">${L('Joystick nasıldı?','How was the joystick?')}</h2>
     <div class="jprev"><i></i></div>
@@ -16265,7 +16267,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o)}catch(e){}};
   /* teklif, bekleyen bir ödülün (geri dönüş, günlük takvim) önüne geçmez */
   const rewardWaiting=()=>{try{return !!S.cbPend||!!(window.SGDaily&&SGDaily.canClaim()&&!window.__dlyShown)}catch(e){return false}};
-  function take(k){if(inM())return false;if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
+  function take(k){if(inM())return false;if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;/* 1.2.8: yeni oyuncu ilk 5 maç yolundayken otomatik pencere yok */try{if(window.SGNB&&SGNB.quiet()){if(!skip['nb'+k]){skip['nb'+k]=1;ev('pop_wait',{k,nb:1})}return false}}catch(e){}if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
   function mark(k){n++}
   window.SGPop={take,mark,state:()=>({n,cap})}})();
 /* 1.2.4: DÜŞÜK grafik modunda ek hafifletmeler (iPhone 12 gibi ısınıp yavaşlayan telefonlar). Yüksek modda hiçbir şey değişmez.
@@ -18962,7 +18964,7 @@ function show(){const c=CARDS(),x=c[k];let o=document.getElementById('fdOv');if(
     <button class="btn btn-gold fdb">${k<c.length-1?L('İleri','Next'):LX({tr:'Arenaya!',en:'To the arena!',de:'Ab in die Arena!',fr:'À l’arène !',es:'¡A la arena!',it:'All’arena!',ja:'アリーナへ！',zh:'前往競技場！'})}</button></div>`;
   o.querySelector('.fdb').onclick=()=>{try{snd(660,.06,'triangle',.05)}catch(e){}if(k<c.length-1){k++;show()}else{o.remove();try{if(S.enGift==='new'){S.enGift='gotN';save();window.SGEn&&SGEn.chipHTML&&document.querySelectorAll('[data-enchip]').forEach(x=>x.innerHTML=SGEn.chipHTML())}}catch(e){}try{window.SGAn&&SGAn.ev('fd_cards_done',{})}catch(e){}}}}
 function busy(){return [...document.querySelectorAll('.overlay,#chestOv,#gpOv,#wnOv,#sgOffer,#enPw,#sgFight,#ccOv,.sgmkov,#coach:not([hidden])')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}
-let ready=0;setInterval(()=>{try{if(S.fdc||S.tut!==9||!S.name||!S.tour12||document.querySelector('.t12'))return;const m=document.getElementById('menu');if(!m||m.hidden||busy()){ready=0;return}if(++ready<4)return;S.fdc=1;save();k=0;show();try{window.SGAn&&SGAn.ev('fd_cards',{})}catch(e){}}catch(e){}},700);
+let ready=0;setInterval(()=>{try{if(S.fdc||S.tut!==9||!S.name||!S.tour12||document.querySelector('.t12')||(window.SGNB&&SGNB.on()))return;const m=document.getElementById('menu');if(!m||m.hidden||busy()){ready=0;return}if(++ready<4)return;S.fdc=1;save();k=0;show();try{window.SGAn&&SGAn.ev('fd_cards',{})}catch(e){}}catch(e){}},700);
 /* eski oyuncular görmesin: eğitimi çoktan bitirip en az 5 maç oynamış olanlar */
 try{setTimeout(()=>{try{if(!S.fdc&&S.tut===9&&((S.wins|0)+(S.losses|0))>=5){S.fdc=1;save()}}catch(e){}},500)}catch(e){}
 const css=document.createElement('style');css.textContent=`#fdOv{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,5,2,.72)}
@@ -19274,7 +19276,105 @@ window.SGAway={_show:show};
 window.snapLook=function(ch,snap,team){snap=snap||{};let lk=lookFrom(ch,snap.eq||{},team);
  try{const c=snap.cos;if(c&&typeof c==='object'&&Object.keys(c).length&&window.SGCosApply){const o=SGCosApply(lk,{__cos:c});if(o)return {...o,team:lk.team}}}catch(e){}
  try{const L=snap.look;if(L&&(L.kask||L.zirh)){const ov=(o,x)=>x&&x.vis?(x.vis===(o&&o.vis)?o:{...(o&&o.slot?{slot:o.slot}:{}),vis:x.vis,rar:x.rar|0,...(x.fx?{fx:x.fx}:{})}):o;lk={...lk,__mech:lk.__mech||lk,helm:ov(lk.helm,L.kask),arm:ov(lk.arm,L.zirh)}}}catch(e){}
- return lk};</script><script>/* ===== Sezon Bileti (Battle Pass) v3 — "Olimpos'a Yükseliş" — TASLAK (yalnızca test sitesi) =====
+ return lk};</script><script>/* 1.2.8: YENİ OYUNCU · İLK 5 MAÇ ÖDÜL YOLU + ERTESİ GÜN HEDİYESİ
+   - Öğretici bittikten sonraki ilk 5 gerçek maçın (pratik ve öğretici hariç) her birinden sonra somut ödül.
+   - Yol bitene kadar otomatik pencereler (teklif, giriş ödülü, ilk gün kartları, joystick sorusu, ipuçları) açılmaz.
+   - Sonuç ekranında "SIRADAKİ MAÇ" öne çıkar; menüde SAVAŞ'ın üstünde ilerleme etiketi durur.
+   - İlk gün en az bir maç oynayan yeni oyuncuya ertesi gün Nadir Sandık + 3 enerji (bildirim metni de buna döner).
+   Eski oyuncular (öğreticiden sonra 5+ maç oynamış) hiçbirini görmez. */
+(function(){
+const LG=()=>{try{return (typeof LANG!=='undefined'&&LANG)||'en'}catch(e){return 'en'}};
+const LX=o=>o[LG()]||o.en;
+const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o||{})}catch(e){}};
+const RW=[{g:500},{e:3},{c:1},{g:1000},{c:2}];
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const dayN=s=>{try{const [y,m,d]=s.split('-').map(Number);return Math.floor(new Date(y,m-1,d).getTime()/864e5)}catch(e){return 0}};
+const T={
+ title:{tr:'İLK 5 MAÇ ÖDÜLLERİ',en:'FIRST 5 MATCHES',de:'ERSTE 5 KÄMPFE',fr:'5 PREMIERS COMBATS',es:'PRIMEROS 5 COMBATES',it:'PRIMI 5 SCONTRI',ja:'最初の5試合',zh:'前5場獎勵'},
+ next:{tr:'SIRADAKİ MAÇ',en:'NEXT MATCH',de:'NÄCHSTER KAMPF',fr:'COMBAT SUIVANT',es:'SIGUIENTE COMBATE',it:'PROSSIMO SCONTRO',ja:'次の試合',zh:'下一場'},
+ menu:{tr:'MENÜ',en:'MENU',de:'MENÜ',fr:'MENU',es:'MENÚ',it:'MENU',ja:'メニュー',zh:'選單'},
+ gold:{tr:'altın',en:'gold',de:'Gold',fr:'or',es:'oro',it:'oro',ja:'ゴールド',zh:'金幣'},
+ en:{tr:'enerji',en:'energy',de:'Energie',fr:'énergie',es:'energía',it:'energia',ja:'エナジー',zh:'能量'},
+ c1:{tr:'Nadir Sandık',en:'Rare Chest',de:'Seltene Truhe',fr:'Coffre rare',es:'Cofre raro',it:'Forziere raro',ja:'レア宝箱',zh:'稀有寶箱'},
+ c2:{tr:'Epik Sandık',en:'Epic Chest',de:'Epische Truhe',fr:'Coffre épique',es:'Cofre épico',it:'Forziere epico',ja:'エピック宝箱',zh:'史詩寶箱'},
+ got:{tr:'Kazandın',en:'You won',de:'Gewonnen',fr:'Gagné',es:'Ganaste',it:'Hai vinto',ja:'獲得',zh:'獲得'},
+ chestLater:{tr:'sandık menüde açılacak',en:'chest opens in the menu',de:'Truhe öffnet im Menü',fr:'le coffre s\'ouvre au menu',es:'el cofre se abre en el menú',it:'il forziere si apre nel menu',ja:'宝箱はメニューで開きます',zh:'寶箱將在選單開啟'},
+ nextR:{tr:'Sıradaki',en:'Next',de:'Als Nächstes',fr:'Ensuite',es:'Siguiente',it:'Prossimo',ja:'次',zh:'下一個'},
+ done:{tr:'Tüm ödüller senin! Yarın gel: Nadir Sandık + 3 enerji seni bekliyor.',en:'All rewards are yours! Come back tomorrow: a Rare Chest + 3 energy await.',de:'Alle Belohnungen gehören dir! Komm morgen wieder: Seltene Truhe + 3 Energie warten.',fr:'Toutes les récompenses sont à toi ! Reviens demain : un coffre rare + 3 énergies t\'attendent.',es:'¡Todas las recompensas son tuyas! Vuelve mañana: te esperan un cofre raro y 3 de energía.',it:'Tutte le ricompense sono tue! Torna domani: ti aspettano un forziere raro e 3 energia.',ja:'報酬をすべて獲得！明日また来てね：レア宝箱＋エナジー3が待っています。',zh:'獎勵全部到手！明天再來：稀有寶箱＋3能量等著你。'},
+ tmr:{tr:'Yarın gel: Nadir Sandık + 3 ⚡',en:'Come back tomorrow: Rare Chest + 3 ⚡',de:'Komm morgen: Seltene Truhe + 3 ⚡',fr:'Reviens demain : coffre rare + 3 ⚡',es:'Vuelve mañana: cofre raro + 3 ⚡',it:'Torna domani: forziere raro + 3 ⚡',ja:'明日来てね：レア宝箱＋3 ⚡',zh:'明天再來：稀有寶箱＋3 ⚡'},
+ d2:{tr:'🎁 Hoş geldin! Dünkü sözümüz: Nadir Sandık + 3 enerji',en:'🎁 Welcome back! As promised: Rare Chest + 3 energy',de:'🎁 Willkommen zurück! Wie versprochen: Seltene Truhe + 3 Energie',fr:'🎁 Bon retour ! Comme promis : coffre rare + 3 énergies',es:'🎁 ¡Bienvenido! Lo prometido: cofre raro + 3 de energía',it:'🎁 Bentornato! Come promesso: forziere raro + 3 energia',ja:'🎁 おかえり！約束どおり：レア宝箱＋エナジー3',zh:'🎁 歡迎回來！說好的：稀有寶箱＋3能量'},
+ n1:{tr:['🎁 Nadir Sandığın hazır!','Dün söz verdiğimiz sandık ve 3 enerji seni bekliyor. Hadi arenaya!'],en:['🎁 Your Rare Chest is ready!','The chest we promised and 3 energy are waiting. Back to the arena!'],de:['🎁 Deine Seltene Truhe ist bereit!','Die versprochene Truhe und 3 Energie warten. Ab in die Arena!'],fr:['🎁 Ton coffre rare est prêt !','Le coffre promis et 3 énergies t\'attendent. Retour à l\'arène !'],es:['🎁 ¡Tu cofre raro está listo!','El cofre prometido y 3 de energía te esperan. ¡A la arena!'],it:['🎁 Il tuo forziere raro è pronto!','Il forziere promesso e 3 energia ti aspettano. Torna nell\'arena!'],ja:['🎁 レア宝箱の準備ができたよ！','約束の宝箱とエナジー3が待っています。アリーナへ！'],zh:['🎁 你的稀有寶箱準備好了！','說好的寶箱和3能量等著你。回到競技場吧！']}
+};
+const lab=r=>r.g?`+${r.g.toLocaleString(LG()==='tr'?'tr-TR':'en-US')} ${LX(T.gold)}`:r.e?`+${r.e} ${LX(T.en)}`:LX(r.c===2?T.c2:T.c1);
+const ic=r=>{try{if(r.c!=null&&typeof miniChest==='function')return miniChest(r.c);if(r.g&&typeof ico==='function')return ico('coin');}catch(e){}return r.e?'⚡':'🎁'};
+function st(){if(typeof S==='undefined'||!S)return null;
+  if(S.nbV==null){S.nbV=1;const old=(S.tut===9)&&((S.wins|0)+(S.losses|0))>=6;if(old){S.nbN=5;S.nbOld=1}else S.nbN=S.nbN|0;try{save()}catch(e){}}
+  return S}
+const on=()=>{const s=st();return !!s&&s.tut===9&&!s.nbOld&&(s.nbN|0)<5};
+const quiet=()=>{if(on())return true;try{return typeof M!=='undefined'&&!!M&&!!M.__nb}catch(e){return false}};
+const fresh=()=>{const s=st();return !!s&&!s.nbOld};
+/* ---- maç sayımı ---- */
+let seen=null,shown=null;
+setInterval(()=>{try{const s=st();if(!s||typeof M==='undefined'||!M||M.replay)return;
+  if(seen===M||M.phase!=='end'||!M.result)return;seen=M;
+  if(!on()||M.tut||M.gl||(M.arena&&M.arena.practice))return;
+  if(M.duel&&window.SGArena&&SGArena.isRound&&SGArena.isRound(M.duel.id))return;
+  const i=s.nbN|0,r=RW[i];s.nbN=i+1;if(!s.nbD2)s.nbD2=day();
+  if(r.g)s.gold=(s.gold|0)+r.g;if(r.e){try{window.SGEn&&SGEn.addGift(r.e,'nb5')}catch(e){}}if(r.c!=null)s.nbQ=(s.nbQ||[]).concat([r.c]);
+  try{save()}catch(e){}ev('nb_rw',{n:i+1});M.__nb={i,r}}catch(e){}},300);
+/* ---- sonuç ekranı şeridi ---- */
+setInterval(()=>{try{const el=document.getElementById('result');if(!el||el.hidden||typeof M==='undefined'||!M||!M.__nb||shown===M)return;
+  const card=el.querySelector('.card');if(!card)return;shown=M;const {i,r}=M.__nb,s=st(),n=s.nbN|0;
+  const box=document.createElement('div');box.className='nbbox';
+  box.innerHTML=`<div class="nbt">${LX(T.title)} · ${n}/5</div><div class="nbrow">${RW.map((x,j)=>`<div class="nbn ${j<n?'on':''} ${j===i?'now':''}"><span class="nbi">${ic(x)}</span><b>${j+1}</b></div>`).join('')}</div>
+    <div class="nbg">${LX(T.got)}: <b>${lab(r)}</b>${r.c!=null?` <small>· ${LX(T.chestLater)}</small>`:''}</div>
+    ${n<5?`<div class="nbnx">${LX(T.nextR)}: ${lab(RW[n])}</div>`:`<div class="nbnx nbdone">${LX(T.done)}</div>`}`;
+  const row=card.querySelector('.row');card.insertBefore(box,row||null);
+  const ra=document.getElementById('rAgain'),rc=document.getElementById('rCont');
+  if(n<5&&ra&&rc&&!ra.disabled){ra.textContent=LX(T.next)+' ▶';ra.classList.remove('btn-dark');ra.classList.add('btn-green','nbgo');rc.textContent=LX(T.menu);rc.classList.remove('btn-green');rc.classList.add('btn-dark');row&&row.insertBefore(ra,row.firstChild);row&&row.appendChild(rc)}
+  try{snd(988,.12,'triangle',.05)}catch(e){}}catch(e){}},200);
+/* ---- menüye dönüşte bekleyen sandıklar + ertesi gün hediyesi ---- */
+const menuFree=()=>{const m=document.getElementById('menu');if(!m||m.hidden)return false;try{if(typeof M!=='undefined'&&M)return false}catch(e){}
+  if([...document.querySelectorAll('.overlay,#sgOffer,#enPw,#fdOv,#gpOv,#chestOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length))return false;
+  return true};
+let calm=0;
+setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0;return}if(++calm<3)return;
+  if(s.nbQ&&s.nbQ.length&&s.pendChest!=null){s.chq=(s.chq||[]).concat(s.nbQ);s.nbQ=[];try{save();render()}catch(e){}return}
+  if(s.pendChest!=null)return;
+  if(s.nbQ&&s.nbQ.length){const t=s.nbQ.shift();try{save()}catch(e){}calm=0;try{giveChest(t)}catch(e){}return}
+  if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
+      try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{try{giveChest(1)}catch(e){}},900);return}
+    if(d>3){s.nbD2g=2;try{save()}catch(e){}}}}catch(e){}},700);
+/* ---- menüde SAVAŞ üstü etiket ---- */
+let pill=null;
+setInterval(()=>{try{const s=st();let txt='';
+  if(s&&s.tut===9&&!s.nbOld){if(on())txt=`🎁 ${n2(s)}/5 · ${LX(T.nextR)}: ${lab(RW[s.nbN|0])}`;else if(s.nbD2&&!s.nbD2g&&s.nbD2===day())txt='🎁 '+LX(T.tmr)}
+  const pb=document.querySelector('#menu .bnav .playbtn');
+  if(!txt||!pb||!menuFree()||!pb.getClientRects().length){if(pill)pill.hidden=true;return}
+  if(!pill){pill=document.createElement('div');pill.id='nbPill';document.body.appendChild(pill);pill.onclick=()=>{try{pb.click()}catch(e){}}}
+  if(pill.textContent!==txt)pill.textContent=txt;const r=pb.getBoundingClientRect();pill.style.bottom=Math.round(innerHeight-r.top+12)+'px';pill.hidden=false}catch(e){}},400);
+function n2(s){return s.nbN|0}
+const css=document.createElement('style');css.textContent=`
+#result .nbbox{margin:6px 0 10px;padding:8px 10px 9px;border-radius:14px;border:2px solid #120a06;background:linear-gradient(#3a2a1c,#22170e);box-shadow:inset 0 0 0 2px #c48a32}
+#result .nbt{font:400 15px var(--display);color:#ffd56b;letter-spacing:.5px;text-align:center;margin-bottom:6px}
+#result .nbrow{display:flex;justify-content:space-between;gap:4px}
+#result .nbn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border-radius:10px;background:rgba(0,0,0,.25);opacity:.55}
+#result .nbn.on{opacity:1;background:rgba(255,213,107,.14)}#result .nbn.now{box-shadow:0 0 0 2px #ffd56b,0 0 14px rgba(255,213,107,.55);animation:nbp 1s ease 2}
+#result .nbn b{font:700 11px var(--body,sans-serif);color:#e8d6b6}
+#result .nbi{height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}#result .nbi>*{max-height:30px;max-width:40px}#result .nbi svg{width:24px;height:24px}
+#result .nbg{margin-top:7px;text-align:center;font:600 13.5px var(--body,sans-serif);color:#f3e2c2}#result .nbg b{color:#7dff8a}#result .nbg small{color:#c9a97a;font-size:11.5px}
+#result .nbnx{margin-top:3px;text-align:center;font:600 12px var(--body,sans-serif);color:#c9a97a}#result .nbnx.nbdone{color:#ffd56b}
+#result .btn.nbgo{animation:nbgo 1.4s ease-in-out infinite}
+@keyframes nbp{50%{transform:scale(1.08)}}@keyframes nbgo{50%{transform:scale(1.05)}}
+#nbPill{position:fixed;left:50%;transform:translateX(-50%);z-index:30;max-width:min(330px,88vw);padding:6px 14px;border-radius:999px;border:2px solid #120a06;background:linear-gradient(#ffe08a,#f2b23a);color:#2b1606;font:700 13px var(--body,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:pointer;animation:nbgo 2s ease-in-out infinite}
+@keyframes nbgo{50%{transform:translateX(-50%) scale(1.04)}}
+#result .btn.nbgo{animation:nbgo2 1.4s ease-in-out infinite}@keyframes nbgo2{50%{transform:scale(1.05)}}`;
+document.head.appendChild(css);
+window.SGNB={on,quiet,fresh,
+  d2n:l=>{try{const s=st();if(!s||!s.nbD2||s.nbD2g||!fresh())return null;return T.n1[l]||T.n1.en}catch(e){return null}},
+  _rw:RW};
+})();
+</script><script>/* ===== Sezon Bileti (Battle Pass) v3 — "Olimpos'a Yükseliş" — TASLAK (yalnızca test sitesi) =====
    Tam ekran sayfa: Ödüller > Sezon sekmesinden açılır. Satın alma ayrı ekranda. Mağaza bağlı değil. */
 (function(){
 if(window.SGBP)return;
