@@ -19404,8 +19404,8 @@ function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.c
   o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 /* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
-function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)===0){['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(o[x]*.85))});try{Object.defineProperty(o,'__ac',{value:1,enumerable:false})}catch(e){}}
-      if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.78+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)===0){{const p0=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p0[x]*(.84+Math.random()*.02)))})}try{Object.defineProperty(o,'__ac',{value:1,enumerable:false})}catch(e){}}
+      if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.63+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
 halfWrap();setInterval(halfWrap,2000);
 (function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.5);F.hp=F.maxHp}else if(st0&&st0.__ac&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.85);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
 /* eğitim sırasında yönlendirme yazısı arenayı kapatmasın: maç içindeyken hep aşağıda, kontrollerin hemen üstünde */
@@ -19428,7 +19428,7 @@ const css3=document.createElement('style');css3.textContent=`#nbStart{position:f
 #nbStart .btn.wide{width:100%;height:54px;font-size:21px}#nbStart .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css3);
 
 /* seri maçı işareti: oyuncu çukura düşmez, canı/dönüşü tabanın altına inmez, süre biterse kazanır */
-setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1;/* seri maçı en çok 12 sn: süre bitince oyuncu kazanır */if(M.timer>12)M.timer=12}catch(e){}},150);
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1}catch(e){}},150);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
@@ -19469,7 +19469,7 @@ const D={
   hasar:{n:['Hasar Efsunu','Damage Enchant'],s:['Hasar','Damage'],e:['+%10 hasar','+10% damage'],c:'#ff3b3b'},
   donus:{n:['Dönüş Efsunu','Spin Enchant'],s:['Dönüş','Spin'],e:['+%10 dönüş gücü','+10% spin power'],c:'#3cd26e'}};
 const tx=(k,f)=>L(D[k][f][0],D[k][f][1]);
-const USD='$2.99',GOLD=150000,PCT=.10,CRITX=1.5;
+const USD='$2.99',GOLD=150000,PCT=.10,CRITX=2,BASECRIT=.12;
 const nf=n=>(n|0).toLocaleString(L('tr-TR','en-US'));
 function st(){if(!S.ef||typeof S.ef!=='object')S.ef={own:{},eq:null,gm:null};S.ef.own=S.ef.own||{};return S.ef}
 const owned=()=>K.filter(k=>st().own[k]),left=()=>K.filter(k=>!st().own[k]),full=()=>!left().length;
@@ -19488,17 +19488,19 @@ const tagBot=f=>function(){const s=f.apply(this,arguments);try{Object.defineProp
 if(typeof window.botStats==='function'){window.botStats=botStats=tagBot(window.botStats)}
 if(typeof window.botStatsLv==='function'){window.botStatsLv=botStatsLv=tagBot(window.botStatsLv)}
 const _mk=window.mkFighter;
-if(typeof _mk==='function'){window.mkFighter=mkFighter=function(st0){const F=_mk.apply(this,arguments);try{const k=eqk();if(!k)return F;
+if(typeof _mk==='function'){window.mkFighter=mkFighter=function(st0){const F=_mk.apply(this,arguments);try{const k=eqk();
+  /* 1.2.8: oyuncu ara ara kritik vurur (%12; Kritik efsunuyla +%10); kritik vuruş normalin 2 katı can götürür. Canlı maçlarda yalnızca efsun payı. */
+  if(st0&&st0.__me){let b=F.dmgOut*(k==='hasar'?1+PCT:1);Object.defineProperty(F,'dmgOut',{configurable:true,get(){let ch=(k==='kritik'?PCT:0);try{if(!(typeof M!=='undefined'&&M&&M.live))ch+=BASECRIT}catch(e){}
+      if(Math.random()<ch){try{if(typeof M!=='undefined'&&M&&M.P===F&&M.B&&M.floats){M.floats.push({x:M.B.x,y:M.B.y-40,t:L(k==='kritik'?'💎 KRİTİK!':'💥 KRİTİK!',k==='kritik'?'💎 CRIT!':'💥 CRIT!'),c:k==='kritik'?'#d49bff':'#ffcf3a',w:24,life:1,max:1});M.shake=Math.max(M.shake||0,5)}}catch(e){}return b*CRITX}return b},set(v){b=v}})}
+  if(!k)return F;
   if(st0&&st0.__me){
     if(k==='can'){F.maxHp=Math.round(F.maxHp*(1+PCT));F.hp=F.maxHp}
-    else if(k==='hasar')F.dmgOut*=1+PCT;
-    else if(k==='kritik'){let b=F.dmgOut;Object.defineProperty(F,'dmgOut',{configurable:true,get(){if(Math.random()<PCT){try{if(typeof M!=='undefined'&&M&&M.P===F&&M.B&&M.floats){M.floats.push({x:M.B.x,y:M.B.y-40,t:L('💎 KRİTİK!','💎 CRIT!'),c:'#d49bff',w:24,life:1,max:1})}}catch(e){}return b*CRITX}return b},set(v){b=v}})}
     F.__ef=k}
   else if(st0&&st0.__bot){
     const h=PCT/2;
     if(k==='can'){F.maxHp=Math.round(F.maxHp*(1+h));F.hp=F.maxHp}
     else if(k==='hasar')F.dmgOut*=1+h;
-    else if(k==='kritik')F.dmgOut*=1+h*(CRITX-1)*2;   /* ortalama kritik katkısının yarısı */
+    else if(k==='kritik')F.dmgOut*=1+h*(CRITX-1);   /* ortalama kritik katkısının yarısı */
     else if(k==='donus'){F.decay/=1+h*.5}
   }}catch(e){}return F}}
 /* altın ve XP: sonuç ekranı hesabına (game_bp yaması) bu iki fonksiyon eklenir */
