@@ -13295,7 +13295,7 @@ function draw(){
     /* iç parlaklık */
     g.save();g.clip();g.beginPath();g.arc(0,0,R*.98,a0,a0+sl);g.arc(0,0,R*.86,a0+sl,a0,true);g.closePath();g.fillStyle='rgba(255,255,255,.08)';g.fill();g.restore();
     g.save();g.beginPath();g.moveTo(0,0);g.arc(0,0,R-3,a0+.03,a0+sl-.03);g.closePath();g.clip();g.rotate(a0+sl/2+Math.PI/2);
-    if(p.k==='ef'){const im=window.SGEF?SGEF.chestIm():null,z=R*.36,k=.5+.5*Math.sin(now/180);g.beginPath();g.arc(0,-R*.57,R*.2,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.2);gl.addColorStop(0,`rgba(212,155,255,${.35+.35*k})`);gl.addColorStop(1,'rgba(212,155,255,0)');g.fillStyle=gl;g.fill();if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.57-z/2,z,z);label(g,PR===PRB?L('%2','2%'):L('%1','1%'),-R*.83,Math.round(R*.11),'#e2b8ff')}
+    if(p.k==='ef'){const im=window.SGEF?SGEF.chestIm():null,z=R*.36,k=.5+.5*Math.sin(now/180);g.beginPath();g.arc(0,-R*.57,R*.2,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.2);gl.addColorStop(0,`rgba(212,155,255,${.35+.35*k})`);gl.addColorStop(1,'rgba(212,155,255,0)');g.fillStyle=gl;g.fill();if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.57-z/2,z,z);0}
     else if(p.k==='c'){const im=chestImg(p.v);const w=R*.33,h=w*.81;
       g.beginPath();g.arc(0,-R*.57,R*.17,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.17);gl.addColorStop(0,'rgba(255,240,200,.45)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fill();
       if(im.complete&&im.naturalWidth)g.drawImage(im,-w/2,-R*.57-h/2,w,h)}
@@ -19467,7 +19467,7 @@ const css=document.createElement('style');css.textContent=`
 #efOv .ch{width:200px;height:200px;object-fit:contain;margin:6px auto 0;display:block}
 #efOv .ch.sh{animation:efSh .9s ease-in-out}
 @keyframes efSh{0%,100%{transform:rotate(0)}15%{transform:rotate(-6deg) scale(1.03)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg) scale(1.06)}60%{transform:rotate(5deg)}80%{transform:scale(1.12)}}
-#efOv .st{width:170px;height:170px;object-fit:contain;margin:4px auto 0;display:block;animation:efIn .6s cubic-bezier(.2,1.6,.4,1)}
+#efOv .efst{width:170px;height:170px;object-fit:contain;margin:4px auto 0;display:block;animation:efIn .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes efIn{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
 #efOv .gl{position:absolute;left:50%;top:150px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(var(--c),transparent 65%);opacity:.5;pointer-events:none;animation:efGl 2s ease-in-out infinite}
 @keyframes efGl{50%{opacity:.25;transform:scale(1.1)}}
@@ -19502,7 +19502,7 @@ function grant(src){const k=roll(src);if(!k){/* hepsi sende: yerine Efsane Sand�
   setTimeout(()=>{try{snd(880,.2,'triangle',.07);setTimeout(()=>snd(1320,.25,'triangle',.06),120);buzz&&buzz(40)}catch(e){}
     const isEq=eqk()===k;
     o.innerHTML=`<div class="efc" style="--c:${D[k].c}"><div class="gl"></div><h2>${L('Yeni Efsun!','New Enchant!')}</h2>
-      <img class="st" src="${IM[k]||''}" alt=""><div class="nm" style="color:${D[k].c}">${tx(k,'n')}</div><div class="ee">${tx(k,'e')}</div>
+      <img class="efst" src="${IM[k]||''}" alt=""><div class="nm" style="color:${D[k].c}">${tx(k,'n')}</div><div class="ee">${tx(k,'e')}</div>
       <div class="row">${rowHTML(1)}</div><p class="nt" style="margin-top:0">${L(`Koleksiyon ${owned().length}/6`,`Collection ${owned().length}/6`)}</p>
       <div class="bts">${isEq?`<button class="bb" data-efx>${L('Takıldı ✓','Equipped ✓')}</button>`:`<button class="bb p" data-efeq="${k}">${L('KUŞAN','EQUIP')}</button><button class="bb n" data-efx>${L('Sonra','Later')}</button>`}</div>
       <p class="nt">${isEq?L('Efsun kutun boştu, hemen takıldı.','Your enchant slot was empty, so it was equipped.'):L('Ekipman › Efsun kutusundan istediğin zaman değiştirebilirsin.','Swap it any time from Gear › Enchant slot.')}</p></div>`;o.__busy=0;rr()},950);
@@ -19572,7 +19572,7 @@ const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{ef
 const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:3000}],7:[{c:2}],8:[{e:8}],9:[{g:3500}],10:[{lk:'medusa'}],
  11:[{g:4000}],12:[{c:3}],13:[{e:8}],14:[{g:4500}],15:[{k:1},{g:5000}],16:[{c:3}],17:[{e:10}],18:[{g:5000}],19:[{c:6}],20:[{lk:'poseidon'}],
  21:[{g:5500}],22:[{e:10}],23:[{c:3}],24:[{g:6000}],25:[{k:2}],26:[{c:8}],27:[{e:12}],28:[{g:6500}],29:[{c:3}],30:[{c:5},{g:7500}],
- 31:[{g:7000}],32:[{e:12}],33:[{c:7}],34:[{g:7500}],35:[{lk:'hades'}],36:[{e:14}],37:[{g:8000}],38:[{c:3}],39:[{e:14}],40:[{k:2},{g:10000}],
+ 31:[{g:7000}],32:[{e:12}],33:[{c:7}],34:[{g:7500}],35:[{lk:'hades'}],36:[{e:14}],37:[{g:8000}],38:[{c:3}],39:[{e:14}],40:[{k:2},{efc:1}],
  41:[{g:8500}],42:[{c:5}],43:[{e:15}],44:[{g:9000}],45:[{k:3}],46:[{e:15}],47:[{g:10000}],48:[{c:5}],49:[{g:12000}],50:[{lk:'zeus'}]};
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
 const MILE=new Set([10,20,25,35,50]);
@@ -19591,17 +19591,18 @@ function icon(r){
   if(r.e)return`<img class="bi" src="mk/en_icon.webp" alt="">`;
   if(r.c!=null)return`<span class="bch">${chestImg(r.c)}</span>`;
   if(r.k)return`<img class="bi art" src="mk/bp_oly_chest.webp" alt="">`;
+  if(r.efc)return`<img class="bi art" src="${(window.EFIMG||{}).chest||''}" alt="">`;
   if(r.ef)return`<img class="bi" src="${(window.EFIMG||{})[r.ef]||''}" alt="">`;
   if(r.lk)return`<img class="bcard" src="mk/xc_${r.lk}.webp" alt="">`;return''}
-function amt(r){if(r.g)return fmt(r.g);if(r.e)return'+'+r.e;if(r.c!=null)return r.n>1?'x'+r.n:CHN()[r.c];if(r.k)return r.k>1?'x'+r.k:'';if(r.ef)return L('Efsun','Enchant');return''}
+function amt(r){if(r.g)return fmt(r.g);if(r.e)return'+'+r.e;if(r.c!=null)return r.n>1?'x'+r.n:CHN()[r.c];if(r.k)return r.k>1?'x'+r.k:'';if(r.ef)return L('Efsun','Enchant');if(r.efc)return L('Efsun Sandığı','Ench. Chest');return''}
 function rname(r){if(r.g)return`${nf(r.g)} ${L('Altın','Gold')}`;if(r.e)return`+${r.e} ${L('Enerji','Energy')}`;if(r.c!=null)return`${r.n>1?r.n+' × ':''}${CHN()[r.c]} ${L('Sandık','Chest')}`;
-  if(r.k)return`${r.k>1?r.k+' × ':''}${L('Olimpos Sandığı','Olympus Chest')}`;if(r.lk)return L(LK[r.lk].tr,LK[r.lk].en);if(r.ef)return L('Altın Efsunu (+%10 altın)','Gold Enchant (+10% gold)');return''}
+  if(r.k)return`${r.k>1?r.k+' × ':''}${L('Olimpos Sandığı','Olympus Chest')}`;if(r.lk)return L(LK[r.lk].tr,LK[r.lk].en);if(r.ef)return L('Altın Efsunu (+%10 altın)','Gold Enchant (+10% gold)');if(r.efc)return L('Efsun Sandığı','Enchant Chest');return''}
 /* ---- durum ---- */
 function has(n,p){const s=st();return p?!!s.p[n]:!!s.f[n]}
 function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PREM[n]:FREE[n])}
 function claimable(){for(let n=1;n<=tier();n++){if(canC(n,0)||canC(n,1))return true}return false}
 function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0))k++;if(canC(n,1))k++}return k}
-function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.ef){try{const E=window.SGEF;if(E){const s=E.st();if(s.own[r.ef])S.gold=(S.gold|0)+1250;else{s.own[r.ef]=1;if(!E.eq())s.eq=r.ef;setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L('💎 Altın Efsunu kazandın! Ekipman › Efsun kutusunda','💎 Gold Enchant unlocked! See Gear › Enchant slot'))}catch(e){}},600)}}}catch(e){}}if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
+function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.efc){setTimeout(()=>{try{window.SGEF&&SGEF.grant('pass')}catch(e){}},500)}if(r.ef){try{const E=window.SGEF;if(E){const s=E.st();if(s.own[r.ef])S.gold=(S.gold|0)+1250;else{s.own[r.ef]=1;if(!E.eq())s.eq=r.ef;setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L('💎 Altın Efsunu kazandın! Ekipman › Efsun kutusunda','💎 Gold Enchant unlocked! See Gear › Enchant slot'))}catch(e){}},600)}}}catch(e){}}if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
 function claim(n,p,el){if(!canC(n,p))return;const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);if(lr&&!bossBeat(lr.lk)){bossIntro(lr.lk,n,p);return}claim0(n,p,el)}
 function claim0(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
 function claimAll(){const s=st();let k=0;const bl=(n,p)=>{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return lr&&!bossBeat(lr.lk)};for(let n=1;n<=tier();n++){if(canC(n,0)&&!bl(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)&&!bl(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}bpToast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
