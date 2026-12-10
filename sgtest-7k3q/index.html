@@ -19350,7 +19350,9 @@ let pill=null;
 setInterval(()=>{try{const s=st();let txt='';
   if(s&&s.tut===9&&!s.nbOld){if(on())txt=`🎁 ${n2(s)}/5 · ${LX(T.nextR)}: ${lab(RW[s.nbN|0])}`;else if(s.nbD2&&!s.nbD2g&&s.nbD2===day())txt='🎁 '+LX(T.tmr)}
   const pb=document.querySelector('#menu .bnav .playbtn');
-  if(!txt||!pb||!menuFree()||!pb.getClientRects().length){if(pill)pill.hidden=true;return}
+  let top=false;if(pb&&pb.getClientRects().length){const r0=pb.getBoundingClientRect();if(pill)pill.style.visibility='hidden';const el=document.elementFromPoint(r0.left+r0.width/2,r0.top+r0.height/2);if(pill)pill.style.visibility='';top=!!el&&(pb.contains(el)||(el.closest&&!!el.closest('#menu')))}
+  const cover=['splash','sgBoot','pick','sgLogin'].some(id=>{const e=document.getElementById(id);return e&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).display!=='none'});
+  if(!txt||!pb||!top||cover||!menuFree()){if(pill)pill.hidden=true;return}
   if(!pill){pill=document.createElement('div');pill.id='nbPill';document.body.appendChild(pill);pill.onclick=()=>{try{pb.click()}catch(e){}}}
   if(pill.textContent!==txt)pill.textContent=txt;const r=pb.getBoundingClientRect();pill.style.bottom=Math.round(innerHeight-r.top+12)+'px';pill.hidden=false}catch(e){}},400);
 function n2(s){return s.nbN|0}
