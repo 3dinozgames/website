@@ -19404,9 +19404,10 @@ function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.c
   o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 /* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
-function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.78+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)===0){['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(o[x]*.85))});try{Object.defineProperty(o,'__ac',{value:1,enumerable:false})}catch(e){}}
+      if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.78+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
 halfWrap();setInterval(halfWrap,2000);
-(function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.84);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
+(function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.5);F.hp=F.maxHp}else if(st0&&st0.__ac&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.85);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
 /* eğitim sırasında yönlendirme yazısı arenayı kapatmasın: maç içindeyken hep aşağıda, kontrollerin hemen üstünde */
 (function(){const _c=window.coach;if(typeof _c!=='function'||_c.__nbd)return;const w=function(target,key){const r=_c.apply(this,arguments);try{
   if(!key||typeof M==='undefined'||!M)return r;const g=document.getElementById('game'),rs=document.getElementById('result');if(!g||g.hidden||(rs&&!rs.hidden))return r;
@@ -19427,7 +19428,7 @@ const css3=document.createElement('style');css3.textContent=`#nbStart{position:f
 #nbStart .btn.wide{width:100%;height:54px;font-size:21px}#nbStart .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css3);
 
 /* seri maçı işareti: oyuncu çukura düşmez, canı/dönüşü tabanın altına inmez, süre biterse kazanır */
-setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1}catch(e){}},150);
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1;/* seri maçı en çok 12 sn: süre bitince oyuncu kazanır */if(M.timer>12)M.timer=12}catch(e){}},150);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
@@ -19842,6 +19843,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpTry{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;background:#05070f;font-family:var(--body);color:#fff;overflow:hidden}
 #bpTry[hidden]{display:none}
 #bpPg,#bpBuy{left:var(--bpl,0px);right:var(--bpr,0px)}
+body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}
 #bpPg.emb{top:var(--bpt,0px);bottom:var(--bpb,0px);z-index:40}body.bpemb #menu .bnav,body.bpemb #menu .playwrap{position:relative;z-index:45}#bpPg.emb .bptop{padding-top:8px}#bpPg.emb .bpft{padding-bottom:calc(var(--bpfp,0px) + 10px)!important}
 #bpPg.emb.hole{-webkit-mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%)}
 #bpPg .bph{transition:height .3s cubic-bezier(.2,.8,.2,1)}
