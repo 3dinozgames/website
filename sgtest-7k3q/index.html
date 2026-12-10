@@ -11544,7 +11544,7 @@ let Q=[];try{Q=JSON.parse(localStorage.getItem(QK)||'[]')||[]}catch(e){Q=[]}
 const keep=()=>{try{localStorage.setItem(QK,JSON.stringify(Q.slice(-300)))}catch(e){}};
 function ev(n,p){try{Q.push({n,p:p||{}});if(Q.length>300)Q=Q.slice(-300);keep();if(Q.length>=20)flush()}catch(e){}}
 let busy=false;
-async function flush(){if(busy||!Q.length)return;busy=true;const batch=Q.slice(0,60);
+async function flush(){Q=[];keep();return;busy=true;const batch=Q.slice(0,60);
   try{const signed=!!(C.session&&C.session.user),args={p_did:did,p_ver:VER,p_events:batch};
     if(signed){try{await C.rpc('log_events',args)}catch(e){if(/not_signed_in/.test(e.message||''))await C.rpcPublic('log_events',args);else throw e}}
     else await C.rpcPublic('log_events',args);
@@ -11561,7 +11561,7 @@ window.addEventListener('pagehide',()=>{fgEnd();flush()});
 let pingAt=0,pingM=null;
 const inMatch=()=>{try{return typeof M!=='undefined'&&!!M&&!M.replay&&!M.gl&&!(M.duel&&window.SGArena&&SGArena.isRound&&SGArena.isRound(M.duel.id))&&(M.phase==='fight'||M.phase==='go'||M.phase==='pick')}catch(e){return false}};
 let noPing=false;
-async function ping(force){if(document.hidden||noPing)return;const now=Date.now(),m=inMatch();if(!force&&now-pingAt<20e3&&!(m!==pingM&&now-pingAt>8e3))return;pingAt=now;pingM=m;
+async function ping(force){return;const now=Date.now(),m=inMatch();if(!force&&now-pingAt<20e3&&!(m!==pingM&&now-pingAt>8e3))return;pingAt=now;pingM=m;
   try{await C.rpcPublic('an_ping',{p_did:did,p_m:m})}catch(e){if(/404|PGRST202|an_ping/.test(String(e&&e.message||e)))noPing=true;/* v25 SQL yoksa durur; çevrimdışıysa sonra tekrar dener */}}
 setInterval(()=>ping(0),5000);
 
@@ -19831,5 +19831,39 @@ setInterval(()=>{try{const tg=$$('bossTag');if(tg&&!tg.hidden&&(typeof M==='unde
   else{$$('bbRe').onclick=()=>{o.hidden=true;back();setTimeout(startBoss,450)};$$('bbNo').onclick=()=>{BOSS=null;o.hidden=true;back();setTimeout(show,350)}}}catch(e){}},250);
 
 window.SGBP={bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
+})();
+</script><script>/* GEÇİCİ TEST ARACI — yalnızca test sitesi (game_bp). Test bitince bu dosya ve mkbp.py'deki ekleme silinecek. */
+(function(){
+const L=(a,b)=>{try{return (typeof LANG!=='undefined'&&LANG==='tr')||!window.LANG?a:b}catch(e){return a}};
+function freshStart(){if(!confirm('Yeni oyuncu: bu tarayıcıdaki karakter silinip sıfırdan başlanacak. Devam?'))return;
+  let lang=null;try{lang=localStorage.getItem('sg.lang')}catch(e){}
+  try{window.save=function(){};save=window.save}catch(e){}
+  try{localStorage.clear();sessionStorage.clear()}catch(e){}
+  try{if(lang)localStorage.setItem('sg.lang',lang)}catch(e){}
+  try{const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='sg.lang')return _set.call(this,k,v)}}catch(e){}
+  try{indexedDB&&indexedDB.databases&&indexedDB.databases().then(ds=>ds.forEach(d=>{try{indexedDB.deleteDatabase(d.name)}catch(e){}}))}catch(e){}
+  setTimeout(()=>location.replace(location.pathname+'?fresh='+Date.now()),300)}
+function proChar(){if(!confirm('İleri seviye: Sv. 40, tüm ilerleme hazır bir karaktere geçilecek. Devam?'))return;
+  try{
+    const keep={sfx:S.sfx,mus:S.mus,vib:S.vib,gfx:S.gfx};
+    ['nbV','nbN','nbOld','nbD2','nbD2g','nbQ','bp','pendChest','chq','mPend','tutTour'].forEach(k=>{delete S[k]});
+    Object.assign(S,keep,{name:'Test Pro',char:S.char||'brutus',tut:9,tour12:1,fdc:1,joyAsk:1,lvl:40,xp:0,gold:500000,trophies:6000,wins:640,losses:210,skl:[40,40,40],nbV:1,nbN:5,nbOld:1});
+    try{S.en=S.en||{};S.en.n=5;S.en.b=Math.max(S.en.b|0,10)}catch(e){}
+    S.inv=(S.inv||[]).filter(it=>!S.eq||!Object.values(S.eq).includes(it.id));S.eq=S.eq||{};
+    for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,'lightning');S.inv.push(it);S.eq[sl]=it.id}
+    S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};['samurai','skeleton','anubis','orc'].forEach(v=>{S.cos.own['set_'+v]=1});
+    save()}catch(e){alert('Hata: '+e.message);return}
+  setTimeout(()=>location.reload(),200)}
+const _ss=window.showSettings;if(typeof _ss!=='function')return;
+window.showSettings=function(){_ss.apply(this,arguments);try{
+  const card=document.querySelector('#chestOv .settings');if(!card||card.querySelector('.tcBox'))return;
+  const b=document.createElement('div');b.className='legalbox tcBox';b.style.cssText='border:2px dashed #ffb347;margin-top:8px';
+  b.innerHTML=`<div style="font:400 15px var(--display);color:#ffb347;text-align:center;margin-bottom:6px">🧪 TEST (geçici)</div>
+   <div style="display:flex;gap:8px"><button class="btn btn-green" id="tcNew" style="flex:1;font-size:14px">Yeni oyuncu<br><small>sıfırdan başla</small></button>
+   <button class="btn btn-dark" id="tcPro" style="flex:1;font-size:14px">İleri seviye<br><small>Sv. 40</small></button></div>
+   <p class="dnote" style="margin-top:6px">Şu an: ${(S.name||'-')} · Sv. ${S.lvl||1}</p>`;
+  const close=card.querySelector('#setClose');card.insertBefore(b,close||null);
+  b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}catch(e){}};
+try{showSettings=window.showSettings}catch(e){}
 })();
 </script></body></html>
