@@ -19406,7 +19406,7 @@ function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.c
   o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 /* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
-function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)<=2){/* 1.2.8: lig zorluğu — Acemi neredeyse kaybedilmez, Savaşçı ~5'te 1 yenilgi, Şampiyon yakın rakip (3 galibiyetten sonra biraz zorlaşır), Efsane değişmez */
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{if(window.__bossMk&&o){/* sezon bileti boss'u: oyuncudan %10–15 güçsüz */const p0=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p0[x]*(.85+Math.random()*.05)))});return o}}catch(e){}try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)<=2){/* 1.2.8: lig zorluğu — Acemi neredeyse kaybedilmez, Savaşçı ~5'te 1 yenilgi, Şampiyon yakın rakip (3 galibiyetten sonra biraz zorlaşır), Efsane değişmez */
         const lv=arguments[0]|0,p0=stats(null,1),k=(s.bStk|0);let r;
         if(lv===0)r=.70+Math.random()*.04;
         else if(lv===1)r=.84+Math.random()*.04+(k>=3?.03:k<=-2?-.05:0);
@@ -19987,6 +19987,8 @@ body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}
 #bpPg .bpc .rib{border-radius:15px 15px 0 0;height:18px;font-size:10px}
 #bpPg .bpc.look>b{left:0;right:0;bottom:0;text-align:center;padding:16px 4px 6px;font-size:15px;border-radius:0 0 15px 15px;background:linear-gradient(rgba(5,8,20,0),rgba(5,8,20,.92) 55%)}
 #bpPg .bpc.look.can{height:138px!important}
+#bpPg .bpc.look.can::before{top:auto!important;bottom:-27px!important;z-index:6}
+#bpPg .bpr.mile .bpcl{padding-bottom:32px}
 #bpPg .bpemp{max-width:108px}
 @media (max-height:700px){#bpPg .bpr{min-height:96px}#bpPg .bpc,#bpPg .bpc.can{height:74px}#bpPg .bpc .bi,#bpPg .bpc .ico.bi{width:38px;height:38px}#bpPg .bpr.mile{min-height:150px!important}#bpPg .bpc.look{height:126px!important;width:96px}}
 `;document.head.appendChild(css)}
@@ -20324,11 +20326,11 @@ function startBoss(){if(!BOSS||!canC(BOSS.n,BOSS.p)){BOSS=null;return}const k=BO
   let g={};try{g=botGearUnlike(bch,(curArena()||{}).tier|0,0)||{}}catch(e){}
   window.__nextBot={ch:bch,name:bn(k).toUpperCase(),gear:{...g,__cos:k}};
   const g0=S.gold,en0=S.en?JSON.parse(JSON.stringify(S.en)):null;if(S.en&&(S.en.n|0)<1)S.en.n=1;
-  try{startMatch()}catch(e){console.error(e)}
+  window.__bossMk=k;try{startMatch()}catch(e){console.error(e)}window.__bossMk=null;
   if(en0)S.en=en0;S.gold=g0;S.mPend=null;try{save()}catch(e){}
   if(typeof M==='undefined'||!M){window.__nextBot=null;return}
-  M.arena={...M.arena,practice:true};M.__boss=k;const P=M.P,B=M.B;
-  /* boss oyuncudan güçlü olmaz: tüm statlar %90, canı oyuncunun %90'ı, vuruşu %80 */{const st={};for(const x in P.st)st[x]=typeof P.st[x]==='number'?Math.max(1,Math.round(P.st[x]*.9)):P.st[x];B.st=st}B.maxHp=B.hp=Math.round(P.maxHp*.9);B.dmgOut=(B.dmgOut||1)*.8;B.r=20;B.mass=P.mass*1.15;B.reach*=1.6;
+  M.arena={...M.arena,practice:true,skill:Math.max(+(M.arena&&M.arena.skill)||0,.68),lv:Math.max(1,(M.arena&&M.arena.lv)|0)};M.__boss=k;const P=M.P,B=M.B;
+  /* boss oyuncudan %10–15 güçsüz: statlar oluşturulurken (botStats) ayarlanır; can oyuncunun ~%88'i, vuruş %92 */B.maxHp=B.hp=Math.round(P.maxHp*(.85+Math.random()*.05));B.dmgOut=(B.dmgOut||1)*.92;B.r=20;B.mass=P.mass*1.15;B.reach*=1.6;
   B.sk=(B.sk||[]).map((x,i)=>({...x,l:(P.sk[i]||P.sk[0]||{l:1}).l}));
   try{$('hbName').textContent=bn(k).toUpperCase()}catch(e){}
   const mm=M;const iv=setInterval(()=>{if(M!==mm){clearInterval(iv);return}if(M.f3&&M.f3[1]){const f=M.f3[1];f.root.scale.setScalar(2.6);if(f.ring)f.ring.scale.setScalar(1.8);clearInterval(iv)}},60);
