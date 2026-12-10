@@ -17027,7 +17027,7 @@ function html(){const c=C(),w=c.wear;
   const pieces=PK_IDS.filter(owned).map(k=>{const P=PCS[k],on=!w.set&&w[P.slot]===k;return `<div class="cosc ${on?'on':''}"><span class="st">${on?L('GİYİLİ','ON'):SLN(P.slot)}</span><canvas width="120" height="120" data-cosic="${P.slot}:${P.vis}"></canvas><span>${L(P.n[0],P.n[1])}</span><button class="wbtn" data-cwp="${k}">${on?L('Çıkar','Remove'):L('Giy','Wear')}</button></div>`}).join('');
   const any=Object.keys(w).length;
   /* 1.2b: envanter gibi: yalnızca sahip olunan görünümler, yoksa boş hücreler */
-  const tiles=[...(COSF==='pcs'?[]:XLIST.filter(v=>owned('set_'+v))).map(v=>{const on=w.set===v;return `<button class="ct set ${XCLS[v]} ${on?'on':''}" data-cwset="${v}" aria-label="${L(SETS[v].n[0],SETS[v].n[1])}"><img alt="" src="mk/xc_${v}.webp" onerror="this.onerror=null;this.src='${pvSrc(v)}'">${on?'<i class="ok">✓</i>':''}<span class="tg">SET</span></button>`}),
+  const tiles=[...(COSF==='pcs'?[]:[...new Set(['medusa','poseidon','hercules','hades','zeus',...XLIST])].filter(v=>owned('set_'+v))).map(v=>{const on=w.set===v;return `<button class="ct set ${XCLS[v]} ${on?'on':''}" data-cwset="${v}" aria-label="${L(SETS[v].n[0],SETS[v].n[1])}"><img alt="" src="mk/xc_${v}.webp" onerror="this.onerror=null;this.src='${pvSrc(v)}'">${on?'<i class="ok">✓</i>':''}<span class="tg">SET</span></button>`}),
     ...(COSF==='sets'?[]:PK_IDS.filter(owned)).map(k=>{const P=PCS[k],on=!w.set&&w[P.slot]===k;return `<button class="ct pc ${on?'on':''}" data-cwp="${k}" aria-label="${L(P.n[0],P.n[1])}"><canvas width="120" height="120" data-cosic="${P.slot}:${P.vis}"></canvas>${on?'<i class="ok">✓</i>':''}</button>`})];
   const fill=Math.max(0,30-tiles.length),emp=Array.from({length:fill},()=>'<span class="ct emp"></span>').join('');
   return `${doll}<section class="drawer"><div class="cosbar cosf"><div class="cfchips">${[['all',L('Hepsi','All')],['sets',L('Setler','Sets')],['pcs',L('Parçalar','Pieces')]].map(([k,t])=>`<button data-cosf="${k}" class="${COSF===k?'on':''}">${t}</button>`).join('')}</div>${any?`<button class="cfoff" data-coff>${L('Görünümü kapat','Show gear')}</button>`:''}</div><div class="cosgrid">${tiles.join('')}${emp}</div></section>`}
@@ -19393,7 +19393,7 @@ const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
 const MILE=new Set([10,20,25,35,50]);
 const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
-function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;/* TEST: bilet açık ve tüm kademeler açık (satın almadan denemek için) */if(window.BP_TEST_OPEN!==false&&!S.bp.tOpen){S.bp.tOpen=1;S.bp.prem=true;S.bp.xp=Math.max(S.bp.xp|0,XPAT(TIERS));try{save()}catch(e){}}return S.bp}
+function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;try{if(S.bp.boss){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};Object.keys(S.bp.boss).forEach(k=>{S.cos.own['set_'+k]=1})}}catch(e){}/* TEST: bilet açık ve tüm kademeler açık (satın almadan denemek için) */if(window.BP_TEST_OPEN!==false&&!S.bp.tOpen){S.bp.tOpen=1;S.bp.prem=true;S.bp.xp=Math.max(S.bp.xp|0,XPAT(TIERS));try{save()}catch(e){}}return S.bp}
 function tier(){const x=st().xp;let n=1;while(n<TIERS&&x>=XPAT(n+1))n++;return n}
 const fmt=n=>n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',L(',','.')):n/1000)+'K':''+n;
 const nf=n=>n.toLocaleString(L('tr-TR','en-US'));
@@ -19416,7 +19416,7 @@ function has(n,p){const s=st();return p?!!s.p[n]:!!s.f[n]}
 function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PREM[n]:FREE[n])}
 function claimable(){for(let n=1;n<=tier();n++){if(canC(n,0)||canC(n,1))return true}return false}
 function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0))k++;if(canC(n,1))k++}return k}
-function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e});save();typeof render==='function'&&render()}catch(e){}}
+function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
 function claim(n,p,el){if(!canC(n,p))return;const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);if(lr&&!bossBeat(lr.lk)){bossIntro(lr.lk,n,p);return}claim0(n,p,el)}
 function claim0(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
 function claimAll(){const s=st();let k=0;const bl=(n,p)=>{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return lr&&!bossBeat(lr.lk)};for(let n=1;n<=tier();n++){if(canC(n,0)&&!bl(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)&&!bl(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}toast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
@@ -19826,7 +19826,7 @@ setInterval(()=>{try{const tg=$$('bossTag');if(tg&&!tg.hidden&&(typeof M==='unde
   <div class="bbtns">${win?`<button class="bb win" id="bbOk">${L('GÖRÜNÜMÜ AL','CLAIM LOOK')}</button>`:`<button class="bb no" id="bbNo">${L('VAZGEÇ','LEAVE')}</button><button class="bb go" id="bbRe">${L('TEKRAR DENE','TRY AGAIN')}</button>`}</div>
   ${win?'':`<div class="bfree">⚡ ${L('Enerji harcamaz','Uses no energy')} · ${L('Deneme','Try')} ${BOSS.tries}</div>`}</div>`;
   try{snd(win?880:220,.25,win?'triangle':'sawtooth',.06)}catch(e){}
-  if(win){$$('bbOk').onclick=()=>{const b=BOSS;BOSS=null;const s=st();s.boss=s.boss||{};s.boss[b.k]=1;save();o.hidden=true;back();setTimeout(()=>{show();setTimeout(()=>{claim0(b.n,b.p,null);toast(L(`${bn(b.k)} görünümü kazanıldı!`,`${bn(b.k)} look unlocked!`))},250)},350)}}
+  if(win){$$('bbOk').onclick=()=>{const b=BOSS;BOSS=null;const s=st();s.boss=s.boss||{};s.boss[b.k]=1;try{S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+b.k]=1}catch(e){}save();o.hidden=true;back();setTimeout(()=>{show();setTimeout(()=>{claim0(b.n,b.p,null);toast(L(`${bn(b.k)} görünümü kazanıldı!`,`${bn(b.k)} look unlocked!`))},250)},350)}}
   else{$$('bbRe').onclick=()=>{o.hidden=true;back();setTimeout(startBoss,450)};$$('bbNo').onclick=()=>{BOSS=null;o.hidden=true;back();setTimeout(show,350)}}}catch(e){}},250);
 
 window.SGBP={bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
