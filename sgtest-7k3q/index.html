@@ -19752,6 +19752,18 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpPg.emb.hole{-webkit-mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%)}
 #bpPg .bph{transition:height .3s cubic-bezier(.2,.8,.2,1)}
 #bpPg .bph>.bptitle,#bpPg .bph>.bpsee,#bpPg .bph>.bpacts{transition:opacity .2s}
+/* uzun liste: üst alan kısaltıldı */
+#bpPg .bph{height:clamp(150px,21vh,200px)}
+#bpPg .bptitle{bottom:10px}
+#bpPg .bptitle small{font-size:10.5px;letter-spacing:2px}
+#bpPg .bptitle h2{font-size:clamp(21px,6.2vw,27px)}
+#bpPg .bpsee{bottom:12px;height:30px;font-size:12px}
+#bpPg .bplv{margin:0 12px 6px}
+#bpPg .bpsh{width:44px;height:50px;font-size:21px}
+#bpPg .bpcols b{height:30px}
+#bpPg .bpft{padding-top:6px}
+#bpPg .bpbtn{height:50px}
+#bpPg .bpbtn.buy{font-size:17px}
 #bpPg.bpcol .bph{height:52px!important}
 #bpPg .bph::before{content:"";position:absolute;inset:0;background:#070c1c;opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}#bpPg.bpcol .bph::before{opacity:.82}
 #bpPg.bpcol .bph>.bptitle,#bpPg.bpcol .bph>.bpsee,#bpPg.bpcol .bph>.bpacts{opacity:0;pointer-events:none}
@@ -19843,9 +19855,9 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
     ${rows}
     <div class="bpbon"><img src="mk/bp_oly_chest.webp" alt=""><div><b>${L('50. kademeden sonra','After tier 50')}</b>${L('Her 2.000 XP için bir Olimpos Sandığı kazanmaya devam et.','Keep earning an Olympus Chest every 2,000 XP.')}</div></div>
   </div></div>
-  <div class="bpft">${s.prem?'':`<div class="bpval">🔒 ${L(`Şu an kilitli <b>${lk} ödül</b> seni bekliyor · biletle hepsi anında açılır`,`<b>${lk} rewards</b> are waiting locked · unlock them instantly`)}</div>`}
+  <div class="bpft">
     <div class="bpbtns">${nC?`<button class="bpbtn all ${s.prem?'wide':''}" id="bpAll">${L('TOPLA','CLAIM')} <span class="n">${nC}</span></button>`:s.prem?`<button class="bpbtn all wide" disabled>${L('TÜMÜ ALINDI','ALL CLAIMED')}</button>`:''}
-    ${s.prem?'':`<button class="bpbtn buy" id="bpBuyB"><span>⚡ ${L('OLİMPOS BİLETİNİ AÇ','UNLOCK OLYMPUS PASS')}</span><small>${PRICE.p} · ${L(`5 görünüm + iki sıranın ${NPR+TIERS-5} ödülü`,`5 looks + ${NPR+TIERS-5} rewards on both tracks`)}</small></button>`}</div></div>`;
+    ${s.prem?'':`<button class="bpbtn buy" id="bpBuyB"><span>⚡ ${L('OLİMPOS BİLETİNİ AÇ','UNLOCK OLYMPUS PASS')}</span><small>${PRICE.p} · 🔒 ${L(`${lk} kilitli ödül anında açılır`,`${lk} locked rewards unlock instantly`)}</small></button>`}</div></div>`;
   pg.querySelector('#bpBack').onclick=hide;
   const see=pg.querySelector('#bpSee');if(see)see.onclick=()=>tryLook('medusa',1);
   const bb=pg.querySelector('#bpBuyB');if(bb)bb.onclick=buy;
