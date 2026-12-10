@@ -239,13 +239,18 @@ const ST={};ORDER.forEach(id=>ST[id]={live:null,rev:null,err:'',t:0});
 let SHOWOPEN=LS.get('allp.open')==='1',ONLYBUY=LS.get('allp.buy')==='1';
 /* listede görünecek oyunlar: kartlardaki tiklerle seçilir, birden fazla olabilir (varsayılan: hepsi) */
 let SEL=new Set(ORDER);try{const v=JSON.parse(LS.get('allp.sel')||'null');if(Array.isArray(v))SEL=new Set(v.filter(x=>ORDER.includes(x)))}catch(e){}
-const HIST=new Map();try{(JSON.parse(LS.get('allp.hist')||'[]')).forEach(f=>HIST.set(f._id,f))}catch(e){}
-const SEEN=new Set(HIST.keys());let FIRST=true;
-const fid=(g,f)=>g+'|'+f.at+'|'+f.k+'|'+(f.cc||'')+'|'+(f.n||'')+'|'+(f.l||'')+'|'+(f.t||'')+'|'+(f.m||f.md||'');
+const HIST=new Map();
+let FIRST=true;
+/* satın almanın kimliği yalnızca değişmeyen alanlardan: zaman + ürün.
+   (oyuncunun adı/seviyesi sonradan değişebiliyor; eskiden bu yüzden aynı satış iki kez listeleniyordu) */
+const bid=(g,b)=>g+'|buy|'+Date.parse(b.at)+'|'+(b.p||'');
+const fid=(g,f)=>f.k==='buy'&&f._b?bid(g,f._b):g+'|'+f.at+'|'+f.k+'|'+(f.cc||'')+'|'+(f.n||'')+'|'+(f.l||'')+'|'+(f.t||'')+'|'+(f.m||f.md||'');
+try{(JSON.parse(LS.get('allp.hist')||'[]')).forEach(f=>{if(!f||!f._g)return;f._id=fid(f._g,f);HIST.set(f._id,f)})}catch(e){}
+const SEEN=new Set(HIST.keys());
 
 function addEvents(id){const s=ST[id];const fd=[...((s.live&&s.live.feed)||[])];
   if(s.rev)for(const x of (s.rev.recent||[]))fd.push({at:x.at,k:'buy',n:x.nm||'',l:x.lv||'',cc:x.cc||'',_b:x});
-  for(const f of fd){if(!f||!f.at)continue;const o={...f,_g:id};o._id=fid(id,f);if(!HIST.has(o._id))HIST.set(o._id,o)}}
+  for(const f of fd){if(!f||!f.at)continue;const o={...f,_g:id};o._id=fid(id,o);if(!HIST.has(o._id)||o.k==='buy')HIST.set(o._id,o)}}
 function trimHist(){const day=Date.now()-36*36e5,wk=Date.now()-7*864e5,by=(a,b)=>Date.parse(b.at)-Date.parse(a.at),V=[...HIST.values()];
   const a=V.filter(f=>f.k!=='buy'&&Date.parse(f.at)>day).sort(by).slice(0,400).concat(V.filter(f=>f.k==='buy'&&Date.parse(f.at)>wk).sort(by).slice(0,150)).sort(by);
   HIST.clear();a.forEach(f=>HIST.set(f._id,f));try{localStorage.setItem('allp.hist',JSON.stringify(a.filter(f=>f.k!=='buy').slice(0,200).concat(a.filter(f=>f.k==='buy').slice(0,150))))}catch(e){}}
