@@ -8690,7 +8690,7 @@ function step(dt){
         if(B.bot&&!M.live){/* 1.1: bot kenardayken dışarı doğru fırlaması seviyeye göre azalır */const bd=Math.hypot(B.x,B.y);if(bd>R*.5){const ux=B.x/bd,uy=B.y/bd,vr=B.vx*ux+B.vy*uy;if(vr>0){const t=Math.min(1,(bd-R*.5)/(R*.42)),kk=(1-botEdge().kr)*t;B.vx-=vr*kk*ux;B.vy-=vr*kk*uy}}
           /* 1.1: oyuncu da kenara yaklaştıkça kademeli olarak daha az fırlar */const pd=Math.hypot(P.x,P.y);if(pd>R*.5){const ux=P.x/pd,uy=P.y/pd,vr=P.vx*ux+P.vy*uy;if(vr>0){const t=Math.min(1,(pd-R*.5)/(R*.42)),kk=(1-P_EDGE_KR)*t;P.vx-=vr*kk*ux;P.vy-=vr*kk*uy}}}
         const imp=Math.abs(vn);
-        let dB=Math.round(.55*(3+imp*.085)*(P.st.atk/18)*(P.buff?P.buffK+.1:1)*(.6+.4*P.spin/100)*P.dmgOut*B.dmgIn*RG(P)*WL(B));
+        let dB=Math.round(.55*(3+imp*.085)*(P.st.atk/18)*(P.buff?P.buffK+.1:1)*(.6+.4*P.spin/100)*P.dmgOut*(M.__pdk||1)*B.dmgIn*RG(P)*WL(B));
         let dP=Math.round(.55*(3+imp*.085)*(B.st.atk/18)*(B.buff?B.buffK+.1:1)*(.6+.4*B.spin/100)*B.dmgOut*P.dmgIn*RG(B)*WL(P));
         if(P.rushT>0){if(M.tut&&M.tutK===2)tutLaunch(B,nx,ny);dB+=P.rushD;P.rushT=0;P.vx*=.3;P.vy*=.3;M.shake=Math.max(M.shake,6);roar(.07)}if(B.rushT>0){dP+=B.rushD;B.rushT=0;B.vx*=.3;B.vy*=.3;M.shake=Math.max(M.shake,6)}
         if(!M.live&&!M.tut&&M.fT<MIN_T){/* 1.1.4: bot maçında ilk 8 sn tek çarpışma hasarı maks. canın %9'unu geçemez */const cB=Math.max(1,Math.round(B.maxHp*.09)),cP=Math.max(1,Math.round(P.maxHp*.09));if(dB>cB)dB=cB;if(dP>cP)dP=cP}
@@ -8715,7 +8715,7 @@ function step(dt){
     if(!M.live&&!M.tut&&M.fT<MIN_T){const fl=Math.ceil(f.maxHp*.1);if(f.hp<fl)f.hp=fl;/* 1.2u: ilk 10 sn dönüş hızı başlangıcın %40'ının altına inmez; tek seferde en fazla %8 düşer */if(f._s0==null&&f.spin>0)f._s0=f.spin;const s0=f._s0||0;if(s0>0){if(f._ps!=null&&f._ps-f.spin>s0*.08)f.spin=f._ps-s0*.08;if(f.spin<s0*.4)f.spin=s0*.4}if(f.spin<3)f.spin=3;f._ps=f.spin}   /* 1.1.4: bot maçı ilk 8 sn'de bitmez; can barı %10'un altına inmez */
     if(f.hp<=0){f.hp=0;return finish(o,'hp')}
     if(f.spin<=0){f.spin=0;f.dead=true;return finish(o,'spin')}}
-  if(M.timer<=0){M.timer=0;const sp=P.hp/P.maxHp+P.spin/100,sb=B.hp/B.maxHp+B.spin/100;finish((M.__nbg||sp>=sb)?P:B,'time')}
+  if(M.timer<=0){M.timer=0;const sp=P.hp/P.maxHp+P.spin/100,sb=B.hp/B.maxHp+B.spin/100;finish((M.__nbs||sp>=sb)?P:B,'time')}
 }
 function finish(winner,reason){
   if(M.phase==='end')return;M.phase='end';M.result={win:winner===M.P,reason,winner};
@@ -19439,7 +19439,8 @@ const css3=document.createElement('style');css3.textContent=`#nbStart{position:f
 /* 1.2.8: bot maçları kısa sürsün (ortalama ≤20 sn): iki tarafın canı da %55 */
 const HPK=.55;
 setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__hpk||!M.P||!M.B)return;M.__hpk=1;if(M.live||M.tut||M.replay||M.duel&&M.duel.real)return;[M.P,M.B].forEach(f=>{if(f&&f.maxHp){const r=f.hp/f.maxHp;f.maxHp=Math.max(20,Math.round(f.maxHp*HPK));f.hp=Math.round(f.maxHp*r)}})}catch(e){}},60);
-setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;if(on()){M.__nbg=1;return}/* Acemi ligi: oyuncu çukura düşmez, canı tabanın altına inmez, süre biterse kazanır */try{if(M.arena&&M.arena.lv===0&&S.tut===9)M.__nbg=1}catch(e){}}catch(e){}},150);
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;const fast=()=>{M.__pdk=1.5;try{if(M.B){M.B.spinLoss=(M.B.spinLoss||1)*1.8;M.B.decay=(M.B.decay||0)*1.15}}catch(e){}};
+  if(on()){M.__nbg=1;M.__nbs=1;fast();return}/* Acemi ligi: oyuncu çukura düşmez, canı tabanın altına inmez (süre bitince otomatik galibiyet yok) */try{if(M.arena&&M.arena.lv===0&&S.tut===9){M.__nbg=1;fast()}}catch(e){}}catch(e){}},150);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
