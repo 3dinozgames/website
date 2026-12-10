@@ -20211,7 +20211,9 @@ function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{
 @keyframes zIn{from{opacity:0}}@keyframes zOut{to{opacity:0;transform:scale(1.06)}}
 #zOv .zcl{position:absolute;inset:-10%;background:radial-gradient(40% 18% at 20% 12%,rgba(140,160,220,.35),transparent 70%),radial-gradient(45% 20% at 80% 8%,rgba(120,140,210,.3),transparent 70%),radial-gradient(60% 25% at 50% 100%,rgba(60,80,150,.35),transparent 70%);animation:zCl 1.4s ease-in-out infinite alternate}
 @keyframes zCl{to{transform:translateX(3%)}}
-#zOv .zz{position:absolute;left:50%;top:50%;width:min(86vw,420px);aspect-ratio:420/557;transform:translate(-50%,-52%) scale(.55);opacity:0;background:url(mk/xc_zeus.webp) center/cover;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,#000 55%,transparent 100%);filter:drop-shadow(0 0 30px rgba(140,190,255,.8)) brightness(1.15);animation:zZ .55s .22s cubic-bezier(.15,1.35,.35,1) forwards}
+#zOv .zbk{position:absolute;inset:-40px;background:url(mk/xc_zeus.webp) center 40%/cover;filter:blur(28px) brightness(.5) saturate(1.1);opacity:0;animation:zBk .6s .2s ease-out forwards}
+@keyframes zBk{to{opacity:.85}}
+#zOv .zz{position:absolute;left:50%;top:50%;width:min(86vw,420px);aspect-ratio:420/557;transform:translate(-50%,-52%) scale(.55);opacity:0;background:url(mk/xc_zeus.webp) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 34%,rgba(0,0,0,.88) 48%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.22) 83%,transparent 100%);mask-image:radial-gradient(closest-side,#000 34%,rgba(0,0,0,.88) 48%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.22) 83%,transparent 100%);filter:drop-shadow(0 0 30px rgba(140,190,255,.8)) brightness(1.15);animation:zZ .55s .22s cubic-bezier(.15,1.35,.35,1) forwards}
 @keyframes zZ{60%{opacity:1}to{opacity:1;transform:translate(-50%,-52%) scale(1)}}
 #zOv .zt{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16%);text-align:center;font:900 clamp(24px,7vw,34px)/1.05 'SGCinzel',Georgia,serif;letter-spacing:2px;background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 0 14px rgba(0,0,0,.9));opacity:0;transform:translateY(14px);animation:zT .4s .55s ease-out forwards}
 #zOv .zt small{display:block;font-size:.42em;letter-spacing:5px;margin-bottom:6px}
@@ -20230,7 +20232,7 @@ function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{
 #zOv .zsk{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);font:700 12px var(--body);color:rgba(255,255,255,.55)}`;document.head.appendChild(c)}
   const W=innerWidth,H=innerHeight,o=document.createElement('div');o.id='zOv';
   const bolts=[[W*.18,H*.62,70],[W*.82,H*.55,70],[W*.5,H*.9,90],[W*.3,H*.75,60]];
-  o.innerHTML=`<div class="zcl"></div><div class="zz"></div>${bolts.map(b=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zBolt(b[0],b[1],b[2])}</svg>`).join('')}<div class="zf"></div>
+  o.innerHTML=`<div class="zbk"></div><div class="zcl"></div><div class="zz"></div>${bolts.map(b=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zBolt(b[0],b[1],b[2])}</svg>`).join('')}<div class="zf"></div>
     <div class="zt"><small>${L('SEZON BİLETİ','SEASON PASS')}</small>${L("OLİMPOS'A YÜKSELİŞ",'RISE TO OLYMPUS')}</div>`;
   document.body.appendChild(o);const sv=[...o.querySelectorAll('svg')],fl=o.querySelector('.zf');
   const strike=(i,big)=>{if(fin)return;const s2=sv[i];if(s2){s2.classList.remove('on');void s2.getBoundingClientRect();s2.classList.add('on')}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
