@@ -19402,7 +19402,7 @@ const PREM={1:[{g:1500},{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
 const MILE=new Set([10,20,25,35,50]);
 const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
-function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;return S.bp}
+function st(){S.bp=S.bp||{s:1,xp:0,f:{},p:{},prem:false,elite:false};if(S.bp.xp<0)S.bp.xp=0;/* TEST: bilet açık ve tüm kademeler açık (satın almadan denemek için) */if(window.BP_TEST_OPEN!==false&&!S.bp.tOpen){S.bp.tOpen=1;S.bp.prem=true;S.bp.xp=Math.max(S.bp.xp|0,XPAT(TIERS));try{save()}catch(e){}}return S.bp}
 function tier(){const x=st().xp;let n=1;while(n<TIERS&&x>=XPAT(n+1))n++;return n}
 const fmt=n=>n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',L(',','.')):n/1000)+'K':''+n;
 const nf=n=>n.toLocaleString(L('tr-TR','en-US'));
