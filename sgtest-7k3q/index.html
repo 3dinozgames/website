@@ -20070,7 +20070,7 @@ let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('sty
 #bpChip .t b{font:400 14px/1 var(--display);color:#ffe39a;white-space:nowrap}
 #bpChip .bar{display:block;width:62px;height:5px;border-radius:3px;background:#050916;overflow:hidden}
 #bpChip .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd56b,#e8a02a)}
-#menu .page.hero #bpChip{padding-left:48px;border:2.5px solid #ffd56b;background:linear-gradient(135deg,#3560d8,#1a2c80 55%,#111c52);box-shadow:0 0 0 1.5px #6a3d08,0 0 16px rgba(255,205,90,.55);overflow:visible}
+#menu .page.hero #bpChip{padding-left:44px;padding-right:8px;border:2.5px solid #ffd56b;background:linear-gradient(135deg,#3560d8,#1a2c80 55%,#111c52);box-shadow:0 0 0 1.5px #6a3d08,0 0 16px rgba(255,205,90,.55);overflow:visible}
 #bpChip::before{content:"";position:absolute;left:-20px;top:50%;width:72px;height:72px;margin-top:-37px;border-radius:50%;background:radial-gradient(circle,#3a66e0 0,#16246a 50%,#ffd56b 51.5%,#c48a32 55%,rgba(255,200,80,.55) 57%,rgba(255,200,80,0) 71%);animation:bpChG 2s ease-in-out infinite alternate;pointer-events:none;z-index:0}
 @keyframes bpChG{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
 #bpChip::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:bpSh 3.2s linear infinite;pointer-events:none}
@@ -20078,19 +20078,19 @@ let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('sty
 #bpChip .t{position:relative;z-index:1}#bpChip .t small{color:#d6e6ff}#bpChip .t b{color:#fff1b8;text-shadow:0 2px 0 #3a2208}
 #bpChip .bar{background:#0a1030;box-shadow:inset 0 0 0 1px rgba(255,214,110,.4)}
 #bpChip .dot{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:9px;background:#e8392a;border:2px solid #fff;color:#fff;font:700 11px/14px Rubik,sans-serif;text-align:center;box-sizing:border-box}
-#bpChip .t small{font:900 10.5px/1 'SGCinzel',Georgia,serif!important;letter-spacing:.6px!important;color:#ffe9a8!important;text-shadow:0 1px 0 #3a2208}
+#bpChip .t small{font:900 8.8px/1 'SGCinzel',Georgia,serif!important;letter-spacing:.2px!important;color:#ffe9a8!important;text-shadow:0 1px 0 #3a2208}
 #bpChip .t b{font-size:15px!important}
 #bpChip .ar{position:relative;z-index:1;margin-left:2px;font:400 22px/1 var(--display);color:#ffe39a;text-shadow:0 2px 0 #3a2208;animation:bpAr 1.2s ease-in-out infinite}
 @keyframes bpAr{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 #menu .page.hero #bpChip.hasr{animation:bpWg 5s ease-in-out infinite}
 @keyframes bpWg{0%,86%,100%{transform:rotate(0) scale(1)}89%{transform:rotate(-3deg) scale(1.06)}92%{transform:rotate(3deg) scale(1.06)}95%{transform:rotate(-2deg) scale(1.03)}}
-#bpChip .dot{min-width:20px;width:auto!important;height:20px!important;padding:0 4px;border-radius:10px!important;font:400 12px/16px var(--display)!important;z-index:2;animation:bpDt 1s ease-in-out infinite alternate}
+#bpChip .dot{top:-14px!important;right:-11px!important;min-width:20px;width:auto!important;height:20px!important;padding:0 4px;border-radius:10px!important;font:400 12px/16px var(--display)!important;z-index:2;animation:bpDt 1s ease-in-out infinite alternate}
 @keyframes bpDt{to{transform:scale(1.15)}}
 `;document.head.appendChild(ccss)}
 function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(!h)return;const wr=h.querySelector(':scope>.wrchip');if(!wr)return;chipCss();
   let c=h.querySelector(':scope>#bpChip');if(!c){c=document.createElement('span');c.id='bpChip';c.onclick=e=>{e.stopPropagation();try{snd(700,.05,'triangle')}catch(_){}openPass()};h.appendChild(c)}
   const t=tier(),s=st(),a=XPAT(t),b=t>=TIERS?a+1:XPAT(t+1),pc=t>=TIERS?100:Math.round((s.xp-a)/(b-a)*100),n=claimable()?(cntClaim()||1):0;
-  const html=`<img src="${ICON}" alt=""><span class="t"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><b>${L('Kademe','Tier')} ${t}</b><span class="bar"><i style="width:${pc}%"></i></span></span><span class="ar">›</span>${n?`<i class="dot">${n>9?'9+':n}</i>`:''}`;
+  const html=`<img src="${ICON}" alt=""><span class="t"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><b>${L('Kademe','Tier')} ${t}</b><span class="bar"><i style="width:${pc}%"></i></span></span>${n?`<i class="dot">${n>9?'9+':n}</i>`:''}`;
   c.classList.toggle('hasr',!!n);
   if(c.__h!==html){c.__h=html;c.innerHTML=html}
   const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
