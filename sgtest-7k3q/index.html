@@ -19305,6 +19305,7 @@ const T={
  d2:{tr:'🎁 Hoş geldin! Dünkü sözümüz: Nadir Sandık + 3 enerji',en:'🎁 Welcome back! As promised: Rare Chest + 3 energy',de:'🎁 Willkommen zurück! Wie versprochen: Seltene Truhe + 3 Energie',fr:'🎁 Bon retour ! Comme promis : coffre rare + 3 énergies',es:'🎁 ¡Bienvenido! Lo prometido: cofre raro + 3 de energía',it:'🎁 Bentornato! Come promesso: forziere raro + 3 energia',ja:'🎁 おかえり！約束どおり：レア宝箱＋エナジー3',zh:'🎁 歡迎回來！說好的：稀有寶箱＋3能量'},
  n1:{tr:['🎁 Nadir Sandığın hazır!','Dün söz verdiğimiz sandık ve 3 enerji seni bekliyor. Hadi arenaya!'],en:['🎁 Your Rare Chest is ready!','The chest we promised and 3 energy are waiting. Back to the arena!'],de:['🎁 Deine Seltene Truhe ist bereit!','Die versprochene Truhe und 3 Energie warten. Ab in die Arena!'],fr:['🎁 Ton coffre rare est prêt !','Le coffre promis et 3 énergies t\'attendent. Retour à l\'arène !'],es:['🎁 ¡Tu cofre raro está listo!','El cofre prometido y 3 de energía te esperan. ¡A la arena!'],it:['🎁 Il tuo forziere raro è pronto!','Il forziere promesso e 3 energia ti aspettano. Torna nell\'arena!'],ja:['🎁 レア宝箱の準備ができたよ！','約束の宝箱とエナジー3が待っています。アリーナへ！'],zh:['🎁 你的稀有寶箱準備好了！','說好的寶箱和3能量等著你。回到競技場吧！']}
 };
+const giveC=t=>{try{if(S.pendChest==null){S.pendChest=t;save();try{render()}catch(e){}try{openChest(t)}catch(e){}}else{S.chq=(S.chq||[]).concat([t]);save()}}catch(e){}};
 const lab=r=>r.g?`+${r.g.toLocaleString(LG()==='tr'?'tr-TR':'en-US')} ${LX(T.gold)}`:r.e?`+${r.e} ${LX(T.en)}`:LX(r.c===2?T.c2:T.c1);
 const ic=r=>{try{if(r.c!=null&&typeof miniChest==='function')return miniChest(r.c);if(r.g&&typeof ico==='function')return ico('coin');}catch(e){}return r.e?'⚡':'🎁'};
 function st(){if(typeof S==='undefined'||!S)return null;
@@ -19341,9 +19342,9 @@ let calm=0;
 setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0;return}if(++calm<3)return;
   if(s.nbQ&&s.nbQ.length&&s.pendChest!=null){s.chq=(s.chq||[]).concat(s.nbQ);s.nbQ=[];try{save();render()}catch(e){}return}
   if(s.pendChest!=null)return;
-  if(s.nbQ&&s.nbQ.length){const t=s.nbQ.shift();try{save()}catch(e){}calm=0;try{giveChest(t)}catch(e){}return}
+  if(s.nbQ&&s.nbQ.length){const t=s.nbQ.shift();try{save()}catch(e){}calm=0;giveC(t);return}
   if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
-      try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{try{giveChest(1)}catch(e){}},900);return}
+      try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{giveC(1)},900);return}
     if(d>3){s.nbD2g=2;try{save()}catch(e){}}}}catch(e){}},700);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
