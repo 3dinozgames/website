@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>/* 1.2.5: tam vücut görünüm setleri (Fındıkkıran gibi): set giyilince gladyatörün tüm görünüşü bu modele döner.
+<!doctype html><html><head><script>window.SGTEST=(function(){try{return /github\.io$/.test(location.hostname)||localStorage.getItem('sg.testmode')==='1'}catch(e){return false}})();</script><script>/* 1.2.5: tam vücut görünüm setleri (Fındıkkıran gibi): set giyilince gladyatörün tüm görünüşü bu modele döner.
    Karakter ekranında A pozlu <v>_vS.glb, maçta T pozlu <v>_f.glb kullanılır; silah elle tutulur. */
 window.SGFB={nutcracker:{h:'nuthat',w:'nutsabre',ph:[-.3,21.7,1.15],pv:-2.45,pd:1.38},
  samurai:{h:'samkabuto',w:'katana',ph:[-.3,22.3,1.07],pv:-.3,pd:1.5,fx:'sakura'},
@@ -9914,7 +9914,7 @@ async function token(){
   try{const t=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:sess.refresh_token}});setSession(t,t.user);return sess.access_token}
   catch(e){if(e.status===400||e.status===401){sess=null;keep();toast(L('Oturumun sona erdi, tekrar giriş yap','Session expired, please sign in again'))}return null}
 }
-async function rpc(fn,args){const tk=await token();if(!tk)throw new Error('not_signed_in');return api('/rest/v1/rpc/'+fn,{method:'POST',body:args||{},token:tk})}
+async function rpc(fn,args){if(window.SGTEST&&!/^(load_game|get_leaderboard|my_status|live_status|shield_status|player_stats|player_last_season|my_friends)$/.test(fn))throw new Error('test_mode');const tk=await token();if(!tk)throw new Error('not_signed_in');return api('/rest/v1/rpc/'+fn,{method:'POST',body:args||{},token:tk})}
 
 /* ---------- GİRİŞ ---------- */
 const redirectURL=()=>CFG.redirectTo||(location.origin+location.pathname);
@@ -9984,7 +9984,7 @@ const fresh0=()=>fresh_();
    Kayıt yolda iken (busy) dokunma: upload dönüşü zaten uzlaştırır. */
 window.SGsetTro=function(srv,auth){srv=srv|0;if(busy)return;/* 1.1.1: sunucudan okunan (yetkisiz) değer, son kayıttan sonraki 20 sn içinde kayıtlı değerden düşükse eskidir: yok sayılır. Maç sonucu (auth) her zaman geçerli. */if(!auth&&S._troSync!=null&&srv<(S._troSync|0)&&performance.now()-(window.__troUpT||0)<20000)return;const base=S._troSync==null?(S.trophies|0):S._troSync,pend=(S.trophies|0)-base;S._troSync=srv;S.trophies=Math.max(0,srv+pend);if(pend)save()};
 async function upload(force){
-  if(!ON||!sess||!S.char)return;
+  if(window.SGTEST)return;if(!ON||!sess||!S.char)return;
   if(busy){if(!upT)upT=setTimeout(()=>{upT=null;upload(force)},1500);return}
   clearTimeout(upT);upT=null;busy=true;const my=seq;
   try{
@@ -11544,7 +11544,7 @@ let Q=[];try{Q=JSON.parse(localStorage.getItem(QK)||'[]')||[]}catch(e){Q=[]}
 const keep=()=>{try{localStorage.setItem(QK,JSON.stringify(Q.slice(-300)))}catch(e){}};
 function ev(n,p){try{Q.push({n,p:p||{}});if(Q.length>300)Q=Q.slice(-300);keep();if(Q.length>=20)flush()}catch(e){}}
 let busy=false;
-async function flush(){Q=[];keep();return;busy=true;const batch=Q.slice(0,60);
+async function flush(){if(window.SGTEST){Q=[];keep();return}if(busy||!Q.length)return;busy=true;const batch=Q.slice(0,60);
   try{const signed=!!(C.session&&C.session.user),args={p_did:did,p_ver:VER,p_events:batch};
     if(signed){try{await C.rpc('log_events',args)}catch(e){if(/not_signed_in/.test(e.message||''))await C.rpcPublic('log_events',args);else throw e}}
     else await C.rpcPublic('log_events',args);
@@ -11561,7 +11561,7 @@ window.addEventListener('pagehide',()=>{fgEnd();flush()});
 let pingAt=0,pingM=null;
 const inMatch=()=>{try{return typeof M!=='undefined'&&!!M&&!M.replay&&!M.gl&&!(M.duel&&window.SGArena&&SGArena.isRound&&SGArena.isRound(M.duel.id))&&(M.phase==='fight'||M.phase==='go'||M.phase==='pick')}catch(e){return false}};
 let noPing=false;
-async function ping(force){return;const now=Date.now(),m=inMatch();if(!force&&now-pingAt<20e3&&!(m!==pingM&&now-pingAt>8e3))return;pingAt=now;pingM=m;
+async function ping(force){if(window.SGTEST)return;if(document.hidden||noPing)return;const now=Date.now(),m=inMatch();if(!force&&now-pingAt<20e3&&!(m!==pingM&&now-pingAt>8e3))return;pingAt=now;pingM=m;
   try{await C.rpcPublic('an_ping',{p_did:did,p_m:m})}catch(e){if(/404|PGRST202|an_ping/.test(String(e&&e.message||e)))noPing=true;/* v25 SQL yoksa durur; çevrimdışıysa sonra tekrar dener */}}
 setInterval(()=>ping(0),5000);
 
@@ -13295,7 +13295,7 @@ function draw(){
     /* iç parlaklık */
     g.save();g.clip();g.beginPath();g.arc(0,0,R*.98,a0,a0+sl);g.arc(0,0,R*.86,a0+sl,a0,true);g.closePath();g.fillStyle='rgba(255,255,255,.08)';g.fill();g.restore();
     g.save();g.beginPath();g.moveTo(0,0);g.arc(0,0,R-3,a0+.03,a0+sl-.03);g.closePath();g.clip();g.rotate(a0+sl/2+Math.PI/2);
-    if(p.k==='ef'){const im=window.SGEF?SGEF.chestIm():null,z=R*.36,k=.5+.5*Math.sin(now/180);g.beginPath();g.arc(0,-R*.57,R*.2,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.2);gl.addColorStop(0,`rgba(212,155,255,${.35+.35*k})`);gl.addColorStop(1,'rgba(212,155,255,0)');g.fillStyle=gl;g.fill();if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.57-z/2,z,z);0}
+    if(p.k==='ef'){const im=window.SGEF?SGEF.chestIm():null,z=R*.36,k=.5+.5*Math.sin(now/180);g.beginPath();g.arc(0,-R*.57,R*.2,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.2);gl.addColorStop(0,`rgba(212,155,255,${.35+.35*k})`);gl.addColorStop(1,'rgba(212,155,255,0)');g.fillStyle=gl;g.fill();if(im&&im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-R*.57-z/2,z,z)}
     else if(p.k==='c'){const im=chestImg(p.v);const w=R*.33,h=w*.81;
       g.beginPath();g.arc(0,-R*.57,R*.17,0,Math.PI*2);const gl=g.createRadialGradient(0,-R*.57,2,0,-R*.57,R*.17);gl.addColorStop(0,'rgba(255,240,200,.45)');gl.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gl;g.fill();
       if(im.complete&&im.naturalWidth)g.drawImage(im,-w/2,-R*.57-h/2,w,h)}
@@ -20073,15 +20073,20 @@ let __own=0;function bpToast(m){__own=1;try{toast(m)}catch(e){}__own=0}
   setInterval(()=>{window.__bpOpen=bpOn()},250)})();
 window.SGBP={openPass,intro,test:k=>{T_[k]();save();try{draw(true);chip()}catch(e){}try{render()}catch(e){}},bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
-</script><script>/* GEÇİCİ TEST ARACI — yalnızca test sitesi (game_bp). Test bitince bu dosya ve mkbp.py'deki ekleme silinecek. */
+</script><script>/* GEÇİCİ TEST ARACI — yeni sürüm testleri için (Xcode + test sitesi). MAĞAZAYA YÜKLEMEDEN ÖNCE mkapp.py'de TESTCHAR=False yapılıp yeniden derlenecek.
+   Test araçlarından biri kullanılınca TEST MODU açılır: buluta kayıt, sunucuya yazma ve analitik durur. 'Test modundan çık' gerçek hesaba döndürür. */
 (function(){
+function tmOn(){try{localStorage.setItem('sg.testmode','1')}catch(e){}window.SGTEST=true;badge()}
+function badge(){try{if(!window.SGTEST||/github\.io$/.test(location.hostname)||document.getElementById('tmBadge'))return;const d=document.createElement('div');d.id='tmBadge';d.textContent='🧪 TEST MODU';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 2px);z-index:99999;pointer-events:none;font:700 10px Rubik,sans-serif;color:#fff;background:#d0352a;padding:2px 8px;border-radius:8px;opacity:.85';document.body.appendChild(d)}catch(e){}}
+setTimeout(badge,1500);
+function tmExit(){if(!confirm('Test modundan çıkılsın mı? Bu cihazdaki test karakteri silinir. Sonra Apple/Google ile giriş yapınca gerçek hesabın buluttan geri gelir.'))return;let lang=null;try{lang=localStorage.getItem('sg.lang')}catch(e){}try{window.save=function(){};save=window.save}catch(e){}try{localStorage.clear();sessionStorage.clear();if(lang)localStorage.setItem('sg.lang',lang)}catch(e){}try{const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='sg.lang')return _set.call(this,k,v)}}catch(e){}setTimeout(()=>location.replace(location.pathname+'?real='+Date.now()),300)}
 const L=(a,b)=>{try{return (typeof LANG!=='undefined'&&LANG==='tr')||!window.LANG?a:b}catch(e){return a}};
 function freshStart(){if(!confirm('Yeni oyuncu: bu tarayıcıdaki karakter silinip sıfırdan başlanacak. Devam?'))return;
   let lang=null;try{lang=localStorage.getItem('sg.lang')}catch(e){}
   try{window.save=function(){};save=window.save}catch(e){}
   try{localStorage.clear();sessionStorage.clear()}catch(e){}
-  try{if(lang)localStorage.setItem('sg.lang',lang)}catch(e){}
-  try{const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='sg.lang')return _set.call(this,k,v)}}catch(e){}
+  try{if(lang)localStorage.setItem('sg.lang',lang);localStorage.setItem('sg.testmode','1')}catch(e){}
+  try{const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='sg.lang'||k==='sg.testmode')return _set.call(this,k,v)}}catch(e){}
   try{indexedDB&&indexedDB.databases&&indexedDB.databases().then(ds=>ds.forEach(d=>{try{indexedDB.deleteDatabase(d.name)}catch(e){}}))}catch(e){}
   setTimeout(()=>location.replace(location.pathname+'?fresh='+Date.now()),300)}
 function proChar(){if(!confirm('İleri seviye: Sv. 40, tüm ilerleme hazır bir karaktere geçilecek. Devam?'))return;
@@ -20124,11 +20129,15 @@ function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=doc
     <button class="btn btn-dark" data-tef="all" style="font-size:12.5px">Tüm efsunları ver</button>
     <button class="btn btn-dark" data-tef="gold" style="font-size:12.5px">Altınla alma hakkı<br><small>bu ay yeniden</small></button>
     <button class="btn btn-dark" data-tef="reset" style="font-size:12.5px;grid-column:1/3;background:linear-gradient(#6a24b0,#3a1260)">Efsunları sıfırla</button></div>
+   <button class="btn" id="tcExit" style="width:100%;margin-top:10px;font-size:13px;background:linear-gradient(#d0352a,#8a1a12);color:#fff">Test modundan çık · gerçek hesaba dön</button>
+   <p class="dnote" style="margin-top:4px;font-size:11px">Test araçlarından birine basınca TEST MODU açılır: buluta kayıt, sıralama ve analitik bu cihazda durur.</p>
    <p class="dnote" style="margin-top:6px">Şu an: ${(S.name||'-')} · Sv. ${S.lvl||1}</p></div>`;
   b.querySelector('#tcX').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
   const info=()=>{try{const x=SGBP.st();b.querySelector('#tcBp').textContent=`Bilet: ${x.elite?'Pahalı paket':x.prem?'Ucuz paket':'Ücretsiz'} · Kademe ${SGBP.tier()} · Boss: ${Object.keys(x.boss||{}).join(', ')||'-'}`}catch(e){}};info();
   const MSG={free:'Bilet ücretsize döndü',cheap:'Ucuz paket alındı (test)',elite:'Pahalı paket alındı, +20 kademe (test)',all:'Tüm kademeler açıldı',reset:'Bilet ilerlemesi, ödüller ve kazanılan Olimpos görünümleri silindi'};
   b.querySelectorAll('[data-tbp]').forEach(x=>x.onclick=()=>{const k=x.dataset.tbp;if(k==='reset'&&!confirm('Tüm sezon bileti ilerlemesi silinsin mi?'))return;try{SGBP.test(k);toast(MSG[k])}catch(e){alert('Hata: '+e.message)}info()});
+  b.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.id!=='tcX'&&t.id!=='tcExit')tmOn()},true);
+  const ex=b.querySelector('#tcExit');if(ex)ex.onclick=tmExit;
   b.querySelectorAll('[data-tlv]').forEach(x=>x.onclick=()=>{try{const n=+x.dataset.tlv,t=Math.min(50,SGBP.tier()+n);SGBP.set(SGBP.XPAT(t));try{const e=b.querySelector('#tcBp');if(e)e.textContent='Sezon bileti: Kademe '+SGBP.tier()+' / 50'}catch(_){}toast('Sezon bileti: Kademe '+SGBP.tier())}catch(e){toast('Hata: '+e.message)}});
   b.querySelectorAll('[data-tef]').forEach(x=>x.onclick=()=>{try{const k=x.dataset.tef,E=window.SGEF;if(!E)return;if(k==='all'){E.test.all();toast('6 efsun verildi')}else if(k==='reset'){E.test.reset();toast('Efsunlar sıfırlandı')}else{E.st().gm=null;save();toast('Altınla alma hakkı yenilendi')}}catch(e){}});
   b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}
