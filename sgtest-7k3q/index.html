@@ -20149,7 +20149,7 @@ let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('sty
 @keyframes bpDt{to{transform:scale(1.15)}}
 `;document.head.appendChild(ccss)}
 function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(!h)return;const wr=h.querySelector(':scope>.wrchip');if(!wr)return;chipCss();
-  let c=h.querySelector(':scope>#bpChip');if(!c){c=document.createElement('span');c.id='bpChip';c.onclick=e=>{e.stopPropagation();if(c.__tp)return;c.__tp=1;try{snd(700,.05,'triangle')}catch(_){}try{buzz(18);setTimeout(()=>buzz(12),120)}catch(_){}c.classList.remove('tap');void c.offsetWidth;c.classList.add('tap');setTimeout(()=>{c.__tp=0;c.classList.remove('tap');openPass()},300)};h.appendChild(c)}
+  let c=h.querySelector(':scope>#bpChip');if(!c){c=document.createElement('span');c.id='bpChip';c.onclick=e=>{e.stopPropagation();if(c.__tp)return;c.__tp=1;try{snd(700,.05,'triangle')}catch(_){}try{buzz(18);setTimeout(()=>buzz(12),120)}catch(_){}c.classList.remove('tap');void c.offsetWidth;c.classList.add('tap');setTimeout(()=>{c.__tp=0;c.classList.remove('tap');zeusOpen(openPass)},220)};h.appendChild(c);zPre()}
   const t=tier(),s=st(),a=XPAT(t),b=t>=TIERS?a+1:XPAT(t+1),pc=t>=TIERS?100:Math.round((s.xp-a)/(b-a)*100),n=claimable()?(cntClaim()||1):0;
   const html=`<img src="${ICON}" alt=""><span class="t"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><b>${L('Kademe','Tier')} ${t}</b><span class="bar"><i style="width:${pc}%"></i></span></span>${n?`<i class="dot">${n>9?'9+':n}</i>`:''}`;
   c.classList.toggle('hasr',!!n);
@@ -20157,6 +20157,47 @@ function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(
   const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
 setInterval(chip,500);
 
+
+/* ---- bilet açılışı: şimşekler çakar, Zeus görünür, sonra bilet ekranı açılır ---- */
+let ZIM=null;function zPre(){if(!ZIM){ZIM=new Image();ZIM.src='mk/xc_zeus.webp'}}
+function zBolt(x0,y1,w){let x=x0,y=-10,d=`M${x} ${y}`,br='';const n=9+Math.floor(Math.random()*4);
+  for(let i=0;i<n;i++){x+=(Math.random()-.5)*w;y+=(y1+10)/n;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    if(i>1&&i<n-2&&Math.random()<.4){let bx=x,by=y,bd=`M${bx} ${by}`;const m=2+Math.floor(Math.random()*3),dir=Math.random()<.5?-1:1;for(let j=0;j<m;j++){bx+=dir*(6+Math.random()*w*.5);by+=y1/n*.8;bd+=` L${bx.toFixed(1)} ${by.toFixed(1)}`}br+=`<path d="${bd}" class="zb2"/>`}}
+  return `<path d="${d}" class="zbg"/><path d="${d}" class="zb1"/>${br}`}
+function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{done()}catch(e){}setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),420)},60)};
+  zPre();if(!$$('zOvCss')){const c=document.createElement('style');c.id='zOvCss';c.textContent=`
+#zOv{position:fixed;inset:0;z-index:99980;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#1c2c66 0,#0a1028 55%,#03050d 100%);animation:zIn .12s ease-out both;touch-action:none}
+#zOv.out{animation:zOut .4s ease-in forwards}
+@keyframes zIn{from{opacity:0}}@keyframes zOut{to{opacity:0;transform:scale(1.06)}}
+#zOv .zcl{position:absolute;inset:-10%;background:radial-gradient(40% 18% at 20% 12%,rgba(140,160,220,.35),transparent 70%),radial-gradient(45% 20% at 80% 8%,rgba(120,140,210,.3),transparent 70%),radial-gradient(60% 25% at 50% 100%,rgba(60,80,150,.35),transparent 70%);animation:zCl 1.4s ease-in-out infinite alternate}
+@keyframes zCl{to{transform:translateX(3%)}}
+#zOv .zz{position:absolute;left:50%;top:50%;width:min(86vw,420px);aspect-ratio:420/557;transform:translate(-50%,-52%) scale(.55);opacity:0;background:url(mk/xc_zeus.webp) center/cover;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,#000 55%,transparent 100%);filter:drop-shadow(0 0 30px rgba(140,190,255,.8)) brightness(1.15);animation:zZ .55s .22s cubic-bezier(.15,1.35,.35,1) forwards}
+@keyframes zZ{60%{opacity:1}to{opacity:1;transform:translate(-50%,-52%) scale(1)}}
+#zOv .zt{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16%);text-align:center;font:900 clamp(24px,7vw,34px)/1.05 'SGCinzel',Georgia,serif;letter-spacing:2px;background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 0 14px rgba(0,0,0,.9));opacity:0;transform:translateY(14px);animation:zT .4s .55s ease-out forwards}
+#zOv .zt small{display:block;font-size:.42em;letter-spacing:5px;margin-bottom:6px}
+@keyframes zT{to{opacity:1;transform:none}}
+#zOv svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#zOv svg .zbg{fill:none;stroke:rgba(140,190,255,.55);stroke-width:12;stroke-linejoin:round;filter:blur(6px)}
+#zOv svg .zb1{fill:none;stroke:#fff;stroke-width:3.2;stroke-linejoin:round}
+#zOv svg .zb2{fill:none;stroke:#e8f2ff;stroke-width:1.6;stroke-linejoin:round;opacity:.85}
+#zOv svg.on{animation:zB .38s linear forwards}
+@keyframes zB{0%{opacity:1}12%{opacity:.25}22%{opacity:1}45%{opacity:.9}100%{opacity:0}}
+#zOv .zf{position:absolute;inset:0;background:#dfeaff;opacity:0;pointer-events:none}
+#zOv .zf.on{animation:zF .3s ease-out forwards}
+@keyframes zF{0%{opacity:.85}100%{opacity:0}}
+#zOv.sh{animation:zSh .3s linear}
+@keyframes zSh{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+#zOv .zsk{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);font:700 12px var(--body);color:rgba(255,255,255,.55)}`;document.head.appendChild(c)}
+  const W=innerWidth,H=innerHeight,o=document.createElement('div');o.id='zOv';
+  const bolts=[[W*.18,H*.62,70],[W*.82,H*.55,70],[W*.5,H*.9,90],[W*.3,H*.75,60]];
+  o.innerHTML=`<div class="zcl"></div><div class="zz"></div>${bolts.map(b=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zBolt(b[0],b[1],b[2])}</svg>`).join('')}<div class="zf"></div>
+    <div class="zt"><small>${L('SEZON BİLETİ','SEASON PASS')}</small>${L("OLİMPOS'A YÜKSELİŞ",'RISE TO OLYMPUS')}</div>`;
+  document.body.appendChild(o);const sv=[...o.querySelectorAll('svg')],fl=o.querySelector('.zf');
+  const strike=(i,big)=>{if(fin)return;const s2=sv[i];if(s2){s2.classList.remove('on');void s2.getBoundingClientRect();s2.classList.add('on')}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
+    if(big){o.classList.remove('sh');void o.offsetWidth;o.classList.add('sh')}
+    try{buzz(big?40:20)}catch(e){}try{snd(big?55:80,big?.5:.25,'sawtooth',big?.09:.06)}catch(e){}};
+  setTimeout(()=>strike(0),60);setTimeout(()=>strike(1),330);setTimeout(()=>strike(2,true),700);setTimeout(()=>strike(3),900);
+  setTimeout(end,1350);o.addEventListener('pointerdown',()=>{if(!fin)end()})}
 /* ---- BOSS SAVAŞI: görünüm kademeleri o görünümü giyen 2x boyutlu bir boss'u yenince açılır ---- */
 const BN={medusa:['Medusa','Medusa'],poseidon:['Poseidon','Poseidon'],hercules:['Herkül','Hercules'],hades:['Hades','Hades'],zeus:['Zeus','Zeus']};
 const bn=k=>(BN[k]||[k,k])[L(0,1)];
