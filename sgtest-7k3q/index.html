@@ -19345,16 +19345,7 @@ setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0
   if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
       try{toast(LX(T.d2))}catch(e){}calm=0;setTimeout(()=>{try{giveChest(1)}catch(e){}},900);return}
     if(d>3){s.nbD2g=2;try{save()}catch(e){}}}}catch(e){}},700);
-/* ---- menüde SAVAŞ üstü etiket ---- */
-let pill=null;
-setInterval(()=>{try{const s=st();let txt='';
-  if(s&&s.tut===9&&!s.nbOld){if(on())txt=`🎁 ${n2(s)}/5 · ${LX(T.nextR)}: ${lab(RW[s.nbN|0])}`;else if(s.nbD2&&!s.nbD2g&&s.nbD2===day())txt='🎁 '+LX(T.tmr)}
-  const pb=document.querySelector('#menu .bnav .playbtn');
-  let top=false;if(pb&&pb.getClientRects().length){const r0=pb.getBoundingClientRect();if(pill)pill.style.visibility='hidden';const el=document.elementFromPoint(r0.left+r0.width/2,r0.top+r0.height/2);if(pill)pill.style.visibility='';top=!!el&&(pb.contains(el)||(el.closest&&!!el.closest('#menu')))}
-  const cover=['splash','sgBoot','pick','sgLogin'].some(id=>{const e=document.getElementById(id);return e&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).display!=='none'});
-  if(!txt||!pb||!top||cover||!menuFree()){if(pill)pill.hidden=true;return}
-  if(!pill){pill=document.createElement('div');pill.id='nbPill';document.body.appendChild(pill);pill.onclick=()=>{try{pb.click()}catch(e){}}}
-  if(pill.textContent!==txt)pill.textContent=txt;const r=pb.getBoundingClientRect();pill.style.bottom=Math.round(innerHeight-r.top+12)+'px';pill.hidden=false}catch(e){}},400);
+/* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
 #result .nbbox{margin:6px 0 10px;padding:8px 10px 9px;border-radius:14px;border:2px solid #120a06;background:linear-gradient(#3a2a1c,#22170e);box-shadow:inset 0 0 0 2px #c48a32}
