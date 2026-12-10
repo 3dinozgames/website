@@ -8669,6 +8669,7 @@ function step(dt){
             M.shake=Math.max(M.shake,imp/32);if(imp>45){M.hype=Math.max(M.hype||0,.9);roar(.03)}snd(85,.12,'triangle',.07);snd(260,.04,'square',.02);if(f===P)buzz(15)}}}}
     if(M.tut||M.fT<(M.live?2.5:MIN_T+((M.arena&&M.arena.lv|0)>=2?5:0))){const dd=Math.hypot(f.x,f.y),lim=R-8;if(dd>lim){const ux=f.x/dd,uy=f.y/dd,vo=f.vx*ux+f.vy*uy;f.x=ux*lim;f.y=uy*lim;if(vo>0){f.vx-=1.6*vo*ux;f.vy-=1.6*vo*uy}}}
     if(!M.live&&!M.tut){/* 1.1: savrulma sınırı — kenara yaklaştıkça dışarı doğru hız kademeli olarak kısılır (çukura tek darbeyle uçma yok) */const fd=Math.hypot(f.x,f.y);if(fd>R*.45){const ux=f.x/fd,uy=f.y/fd,vr=f.vx*ux+f.vy*uy,t=Math.min(1,(fd-R*.45)/(R*.5)),mx=OUT_V[0]+(OUT_V[1]-OUT_V[0])*t;if(vr>mx){f.vx-=(vr-mx)*ux;f.vy-=(vr-mx)*uy}}}
+    if(M.__nbg&&f===M.P&&Math.hypot(f.x,f.y)>R-6){const d0=Math.hypot(f.x,f.y),ux=f.x/d0,uy=f.y/d0;f.x=ux*(R-8);f.y=uy*(R-8);const vr=f.vx*ux+f.vy*uy;if(vr>0){f.vx-=1.7*vr*ux;f.vy-=1.7*vr*uy}}
     if(Math.hypot(f.x,f.y)>R+5){f.out=true;M.shake=9;M.hype=3.5;roar(.1);banner('ÇUKURA DÜŞTÜ!');snd(140,.15,'sawtooth',.06);setTimeout(()=>snd(70,.5,'triangle',.08),150);buzz(90)}
   }
   if(!P.out&&!B.out&&!(P.air>0)&&!(B.air>0)&&!B.tutFly){
@@ -8709,11 +8710,12 @@ function step(dt){
   if(!M.tut)M.timer-=dt;M.el=(M.el||0)+dt;
   for(const f of fs){const o=f===P?B:P;
     if(M.tut&&!f.out){f.hp=Math.max(f.hp,f.maxHp*(f===P?.5:.25));f.spin=Math.max(f.spin,40)}
+    if(M.__nbg&&f===P&&!f.out){f.hp=Math.max(f.hp,f.maxHp*.3);f.spin=Math.max(f.spin,25)}
     if(f.out&&f.outT>.9)return finish(o,'ring');
     if(!M.live&&!M.tut&&M.fT<MIN_T){const fl=Math.ceil(f.maxHp*.1);if(f.hp<fl)f.hp=fl;/* 1.2u: ilk 10 sn dönüş hızı başlangıcın %40'ının altına inmez; tek seferde en fazla %8 düşer */if(f._s0==null&&f.spin>0)f._s0=f.spin;const s0=f._s0||0;if(s0>0){if(f._ps!=null&&f._ps-f.spin>s0*.08)f.spin=f._ps-s0*.08;if(f.spin<s0*.4)f.spin=s0*.4}if(f.spin<3)f.spin=3;f._ps=f.spin}   /* 1.1.4: bot maçı ilk 8 sn'de bitmez; can barı %10'un altına inmez */
     if(f.hp<=0){f.hp=0;return finish(o,'hp')}
     if(f.spin<=0){f.spin=0;f.dead=true;return finish(o,'spin')}}
-  if(M.timer<=0){M.timer=0;const sp=P.hp/P.maxHp+P.spin/100,sb=B.hp/B.maxHp+B.spin/100;finish(sp>=sb?P:B,'time')}
+  if(M.timer<=0){M.timer=0;const sp=P.hp/P.maxHp+P.spin/100,sb=B.hp/B.maxHp+B.spin/100;finish((M.__nbg||sp>=sb)?P:B,'time')}
 }
 function finish(winner,reason){
   if(M.phase==='end')return;M.phase='end';M.result={win:winner===M.P,reason,winner};
@@ -17189,7 +17191,7 @@ function show(i){const st=STEPS[i];const el=st&&st.el();if(!el){return end()}
   tip.innerHTML=`<b>${st.t()}</b>${st.d()}<div class="tr"><span class="dots">${STEPS.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><button>${i<STEPS.length-1?L('İleri','Next'):L('Tamam','Got it')}</button></div>`;
   tip.querySelector('button').onclick=e=>{e.stopPropagation();i<STEPS.length-1?show(i+1):end()}}
 function end(){on=false;document.querySelectorAll('.t12').forEach(e=>e.remove());try{S.tour12=1;save()}catch(e){}}
-let w=0;setInterval(()=>{try{if(on||!S||S.tour12)return;if(!idle()){w=0;return}if(++w<3)return;if(typeof tab!=='undefined'&&tab!=='hero'){tab='hero';render()}on=true;setTimeout(()=>show(0),300)}catch(e){}},800);
+let w=0;setInterval(()=>{try{if(on||!S||S.tour12)return;if(!idle()||(window.SGNB&&SGNB.quiet())){w=0;return}if(++w<3)return;if(typeof tab!=='undefined'&&tab!=='hero'){tab='hero';render()}on=true;setTimeout(()=>show(0),300)}catch(e){}},800);
 window.SG12tour={show:()=>{on=true;show(0)},end};
 })();
 
@@ -18382,7 +18384,7 @@ async function friendPick(i){if(!LB||!LB.host)return;const m=MODES[LB.mode];{con
 window.SGBA_TEST_INV=m=>gotInvite(m);const BA={open:openMenu,openLobby,leave:leaveLobby,get lobby(){return LB}};window.SGBA=BA;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#goBig');if(b){e.preventDefault();e.stopPropagation();openMenu()}},true);
 /* Sıralama butonunda tek seferlik "Yeni: Büyük Arena" balonu */
-function tipTick(){try{if(S.baTip||S.baSeen||S.tut===1||window.SGBA_ON||(S.lvl|0)<5){const t0=document.getElementById('baTip');if(t0&&(S.lvl|0)<5)t0.remove();return}const nav=document.getElementById('goBtn');let el=nav;if(!el){const bs=[...document.querySelectorAll('.bnav button,.bnav a')];el=bs.find(b=>/S[ıi]ralama|Ranking/i.test(b.textContent||''))}
+function tipTick(){try{if(S.baTip||S.baSeen||S.tut===1||window.SGBA_ON||(S.lvl|0)<5){const t0=document.getElementById('baTip');if(t0&&(S.lvl|0)<5)t0.remove();return}if(S.tut!==9||(window.SGNB&&SGNB.quiet())){const t0=document.getElementById('baTip');if(t0)t0.remove();return}const nav=document.getElementById('goBtn');let el=nav;if(!el){const bs=[...document.querySelectorAll('.bnav button,.bnav a')];el=bs.find(b=>/S[ıi]ralama|Ranking/i.test(b.textContent||''))}
   let t=document.getElementById('baTip');if(!el||!el.offsetParent||document.getElementById('baMenu')&&!document.getElementById('baMenu').hidden||(document.getElementById('sgFight')&&!document.getElementById('sgFight').hidden)){if(t)t.remove();if(t&&document.getElementById('sgFight')&&!document.getElementById('sgFight').hidden){S.baTip=1;try{save()}catch(e){}}return}
   {const r0=el.getBoundingClientRect(),hit=(document.elementsFromPoint(r0.left+r0.width/2,r0.top+r0.height/2)||[]).find(x=>x.id!=='baTip'&&!(x.closest&&x.closest('#baTip')));const boot=document.getElementById('splash')||document.getElementById('sgBoot');const wn=document.getElementById('wnOv');
     if(!hit||!el.contains(hit)&&hit!==el||boot&&boot.offsetParent||wn&&!wn.hidden&&wn.offsetParent||document.getElementById('menu')&&document.getElementById('menu').hidden){if(t)t.remove();return}}
@@ -19317,7 +19319,7 @@ function st(){if(typeof S==='undefined'||!S)return null;
   if(S.nbV==null){S.nbV=1;const old=(S.tut===9)&&((S.wins|0)+(S.losses|0))>=6;if(old){S.nbN=5;S.nbOld=1}else S.nbN=S.nbN|0;try{save()}catch(e){}}
   return S}
 const on=()=>{const s=st();return !!s&&s.tut===9&&!s.nbOld&&(s.nbN|0)<5};
-const quiet=()=>{if(on()||window.__bpOpen)return true;if(Date.now()<(window.__nbHold||0))return true;try{const c=document.getElementById('chestOv');if(c&&!c.hidden&&c.getClientRects().length)return true}catch(e){}try{return typeof M!=='undefined'&&!!M&&!!M.__nb}catch(e){return false}};
+const quiet=()=>{if(on()||window.__bpOpen)return true;try{const s0=st();if(s0&&s0.nbF&&s0.nbQ&&s0.nbQ.length)return true}catch(e){}if(Date.now()<(window.__nbHold||0))return true;try{const c=document.getElementById('chestOv');if(c&&!c.hidden&&c.getClientRects().length)return true}catch(e){}try{return typeof M!=='undefined'&&!!M&&!!M.__nb}catch(e){return false}};
 const fresh=()=>{const s=st();return !!s&&!s.nbOld};
 /* ---- maç sayımı ---- */
 let seen=null,shown=null;
@@ -19402,9 +19404,9 @@ function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.c
   o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 /* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
-function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.47+Math.random()*.06)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.78+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
 halfWrap();setInterval(halfWrap,2000);
-(function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.6);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
+(function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.84);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
 /* eğitim sırasında yönlendirme yazısı arenayı kapatmasın: maç içindeyken hep aşağıda, kontrollerin hemen üstünde */
 (function(){const _c=window.coach;if(typeof _c!=='function'||_c.__nbd)return;const w=function(target,key){const r=_c.apply(this,arguments);try{
   if(!key||typeof M==='undefined'||!M)return r;const g=document.getElementById('game'),rs=document.getElementById('result');if(!g||g.hidden||(rs&&!rs.hidden))return r;
@@ -19423,6 +19425,9 @@ const css3=document.createElement('style');css3.textContent=`#nbStart{position:f
 #nbStart .nbi{height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}#nbStart .nbi>*{max-height:30px;max-width:40px}#nbStart .nbi svg{width:24px;height:24px}
 #nbStart .nbnx{text-align:center;font:600 13.5px var(--body,sans-serif);color:#f3e2c2}#nbStart .nbnx b{color:#7dff8a}
 #nbStart .btn.wide{width:100%;height:54px;font-size:21px}#nbStart .nbgo{animation:nbgo2 1.4s ease-in-out infinite}`;document.head.appendChild(css3);
+
+/* seri maçı işareti: oyuncu çukura düşmez, canı/dönüşü tabanın altına inmez, süre biterse kazanır */
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1}catch(e){}},150);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
