@@ -19351,7 +19351,7 @@ const menuFree=()=>{const m=document.getElementById('menu');if(!m||m.hidden)retu
   return true};
 let calm=0;
 setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0;return}if(++calm<3)return;
-  if(s.nbQ&&s.nbQ.length&&s.pendChest!=null){s.chq=(s.chq||[]).concat(s.nbQ);s.nbQ=[];try{save();render()}catch(e){}return}
+  /* başka bir sandık açılmayı bekliyorsa seri ödül sandığı da sırasını bekler; envantere atılmaz, ekranda açılır */
   if(s.pendChest!=null)return;
   if(s.nbQ&&s.nbQ.length){const t=s.nbQ.shift();try{save()}catch(e){}calm=0;giveC(t);return}
   if(s.nbD2&&!s.nbD2g&&fresh()){const d=dayN(day())-dayN(s.nbD2);if(d>=1&&d<=3){window.__nbHold=Date.now()+5000;s.nbD2g=1;try{save()}catch(e){}ev('nb_d2',{d});try{window.SGEn&&SGEn.addGift(3,'nb_d2')}catch(e){}
@@ -20425,6 +20425,11 @@ function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=doc
     <button class="btn btn-dark" data-tlv="1" style="font-size:13px">+1 kademe</button>
     <button class="btn btn-dark" data-tlv="5" style="font-size:13px">+5 kademe</button></div>
    <p class="dnote" id="tcBp" style="margin-top:6px"></p>
+   <div style="font:400 13px var(--display);color:#9fe0a0;text-align:center;margin:10px 0 6px">⚔️ Maç sayısı (çark + haftalık görev)</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <button class="btn btn-dark" data-tmc="play" style="font-size:12.5px">+5 maç</button>
+    <button class="btn btn-dark" data-tmc="win" style="font-size:12.5px">+5 galibiyet</button></div>
+   <p class="dnote" id="tcMc" style="margin-top:6px"></p>
    <div style="font:400 13px var(--display);color:#e2b8ff;text-align:center;margin:10px 0 6px">💎 Efsunlar</div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
     <button class="btn btn-dark" data-tef="all" style="font-size:12.5px">Tüm efsunları ver</button>
@@ -20440,6 +20445,9 @@ function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=doc
   b.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.id!=='tcX'&&t.id!=='tcExit')tmOn()},true);
   const ex=b.querySelector('#tcExit');if(ex)ex.onclick=tmExit;
   b.querySelectorAll('[data-tlv]').forEach(x=>x.onclick=()=>{try{const n=+x.dataset.tlv,t=Math.min(50,SGBP.tier()+n);SGBP.set(SGBP.XPAT(t));try{const e=b.querySelector('#tcBp');if(e)e.textContent='Sezon bileti: Kademe '+SGBP.tier()+' / 50'}catch(_){}toast('Sezon bileti: Kademe '+SGBP.tier())}catch(e){toast('Hata: '+e.message)}});
+  const mcTxt=()=>{try{const e=b.querySelector('#tcMc');if(!e)return;const m=(S.wq&&S.wq.m)|0;let w='';try{const W=SGWeek.state();w=W.q.map(q=>{const P=SGWeek.POOL[q.id];return P?`${P.i} ${q.p}/${P.n}`:''}).join(' · ')}catch(_){}e.textContent=`Bugünkü maç: ${m} (çark: 5/10/20/50/100) · ${w}`}catch(_){}};mcTxt();
+  b.querySelectorAll('[data-tmc]').forEach(x=>x.onclick=()=>{try{tmOn()}catch(_){}try{const k=x.dataset.tmc,dk=new Date((window.SGClock?SGClock.now():Date.now())+3*36e5).toISOString().slice(0,10);if(!S.wq||typeof S.wq!=='object'||S.wq.d!==dk)S.wq={d:dk,m:0,u:0};
+      S.wq.m=(S.wq.m|0)+5;try{SGWeek.ev('play',5)}catch(_){}if(k==='win'){try{for(let i=0;i<5;i++)SGWeek.ev('win',1,{ch:S.char})}catch(_){}S.wins=(S.wins|0)+5}else{}S.losses=S.losses|0;save();try{render()}catch(_){}mcTxt();toast(k==='win'?'+5 galibiyet (ve +5 maç)':'+5 maç')}catch(e){console.warn(e)}});
   b.querySelectorAll('[data-tef]').forEach(x=>x.onclick=()=>{try{const k=x.dataset.tef,E=window.SGEF;if(!E)return;if(k==='all'){E.test.all();toast('6 efsun verildi')}else if(k==='reset'){E.test.reset();toast('Efsunlar sıfırlandı')}else{E.st().gm=null;save();toast('Altınla alma hakkı yenilendi')}}catch(e){}});
   b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}
 try{showSettings=window.showSettings}catch(e){}
