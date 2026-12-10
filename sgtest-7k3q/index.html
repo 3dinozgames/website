@@ -19862,8 +19862,14 @@ function proChar(){if(!confirm('İleri seviye: Sv. 40, tüm ilerleme hazır bir 
 const _ss=window.showSettings;if(typeof _ss!=='function')return;
 window.showSettings=function(){_ss.apply(this,arguments);try{
   const card=document.querySelector('#chestOv .settings');if(!card||card.querySelector('.tcBox'))return;
-  const b=document.createElement('div');b.className='legalbox tcBox';b.style.cssText='border:2px dashed #ffb347;margin-top:8px';
-  b.innerHTML=`<div style="font:400 15px var(--display);color:#ffb347;text-align:center;margin-bottom:6px">🧪 TEST (geçici)</div>
+  const b=document.createElement('div');b.className='legalbox tcBox';b.style.cssText='border:2px dashed #ffb347;padding:6px;flex-shrink:0';
+  b.innerHTML=`<button id="tcTog" class="btn btn-dark" style="width:100%;font-size:14px;color:#ffb347">🧪 Test araçları</button>`;
+  const close=card.querySelector('#setClose');card.insertBefore(b,close||null);
+  b.querySelector('#tcTog').onclick=openTools}catch(e){}};
+function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=document.createElement('div');o.id='tcOv';
+  o.style.cssText='position:fixed;inset:0;z-index:99000;background:rgba(5,4,3,.82);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)';
+  const b=document.createElement('div');b.className='legalbox';b.style.cssText='width:100%;max-width:380px;max-height:100%;overflow-y:auto;border:2px dashed #ffb347;background:#2a1d12;border-radius:16px;padding:12px';o.appendChild(b);document.body.appendChild(o);
+  b.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><b style="font:400 17px var(--display);color:#ffb347">🧪 Test araçları</b><button class="btn btn-dark" id="tcX" style="padding:4px 12px;font-size:14px">Kapat</button></div><div id="tcIn">
    <div style="display:flex;gap:8px"><button class="btn btn-green" id="tcNew" style="flex:1;font-size:14px">Yeni oyuncu<br><small>sıfırdan başla</small></button>
    <button class="btn btn-dark" id="tcPro" style="flex:1;font-size:14px">İleri seviye<br><small>Sv. 40</small></button></div>
    <div style="font:400 13px var(--display);color:#ffd56b;text-align:center;margin:10px 0 6px">Sezon Bileti</div>
@@ -19874,12 +19880,12 @@ window.showSettings=function(){_ss.apply(this,arguments);try{
     <button class="btn btn-dark" data-tbp="all" style="font-size:12.5px">Tüm seviyeleri aç</button>
     <button class="btn btn-dark" data-tbp="reset" style="font-size:12.5px;grid-column:1/3;background:linear-gradient(#a33,#611)">Tüm seviyeleri sil</button></div>
    <p class="dnote" id="tcBp" style="margin-top:6px"></p>
-   <p class="dnote" style="margin-top:6px">Şu an: ${(S.name||'-')} · Sv. ${S.lvl||1}</p>`;
-  const close=card.querySelector('#setClose');card.insertBefore(b,close||null);
+   <p class="dnote" style="margin-top:6px">Şu an: ${(S.name||'-')} · Sv. ${S.lvl||1}</p></div>`;
+  b.querySelector('#tcX').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
   const info=()=>{try{const x=SGBP.st();b.querySelector('#tcBp').textContent=`Bilet: ${x.elite?'Pahalı paket':x.prem?'Ucuz paket':'Ücretsiz'} · Kademe ${SGBP.tier()} · Boss: ${Object.keys(x.boss||{}).join(', ')||'-'}`}catch(e){}};info();
   const MSG={free:'Bilet ücretsize döndü',cheap:'Ucuz paket alındı (test)',elite:'Pahalı paket alındı, +20 kademe (test)',all:'Tüm kademeler açıldı',reset:'Bilet ilerlemesi, ödüller ve kazanılan Olimpos görünümleri silindi'};
   b.querySelectorAll('[data-tbp]').forEach(x=>x.onclick=()=>{const k=x.dataset.tbp;if(k==='reset'&&!confirm('Tüm sezon bileti ilerlemesi silinsin mi?'))return;try{SGBP.test(k);toast(MSG[k])}catch(e){alert('Hata: '+e.message)}info()});
-  b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}catch(e){}};
+  b.querySelector('#tcNew').onclick=freshStart;b.querySelector('#tcPro').onclick=proChar}
 try{showSettings=window.showSettings}catch(e){}
 })();
 </script></body></html>
