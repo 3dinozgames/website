@@ -19862,9 +19862,9 @@ function proChar(){if(!confirm('İleri seviye: Sv. 40, tüm ilerleme hazır bir 
 const _ss=window.showSettings;if(typeof _ss!=='function')return;
 window.showSettings=function(){_ss.apply(this,arguments);try{
   const card=document.querySelector('#chestOv .settings');if(!card||card.querySelector('.tcBox'))return;
-  const b=document.createElement('div');b.className='legalbox tcBox';b.style.cssText='border:2px dashed #ffb347;padding:6px;flex-shrink:0';
+  const b=document.createElement('div');b.className='legalbox tcBox';b.style.cssText='border:2px dashed #ffb347;padding:5px;flex-shrink:0;margin:0 0 4px';
   b.innerHTML=`<button id="tcTog" class="btn btn-dark" style="width:100%;font-size:14px;color:#ffb347">🧪 Test araçları</button>`;
-  const close=card.querySelector('#setClose');card.insertBefore(b,close||null);
+  const h=card.querySelector('h2,h3,.title,.ttl')||card.firstElementChild;if(h&&h.nextSibling)card.insertBefore(b,h.nextSibling);else card.prepend(b);
   b.querySelector('#tcTog').onclick=openTools}catch(e){}};
 function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=document.createElement('div');o.id='tcOv';
   o.style.cssText='position:fixed;inset:0;z-index:99000;background:rgba(5,4,3,.82);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)';
