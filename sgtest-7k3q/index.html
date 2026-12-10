@@ -19794,14 +19794,14 @@ function bossCss(){if($$('bpBossCss'))return;const c=document.createElement('sty
 #bossTag{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:linear-gradient(#ff7a4a,#c42a14);border:2px solid #120a06;font:400 14px var(--display);color:#fff;letter-spacing:1px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}`;document.head.appendChild(c)}
 const BC={medusa:'#5fff8a',poseidon:'#4fb8ff',hercules:'#ffc24a',hades:'#7f8bff',zeus:'#ffe066'};
 function bossOv(k){bossCss();let o=$$('bpBoss');if(!o){o=document.createElement('div');o.id='bpBoss';document.body.appendChild(o)}o.style.setProperty('--bc',BC[k]||'#ffd56b');o.hidden=false;return o}
-function bossIntro(k,n,p){const o=bossOv(k);
+function bossIntro(k,n,p){if(!canC(n,p)){try{toast(L(`Boss savaşı ${n}. kademede açılır`,`Boss fight unlocks at tier ${n}`))}catch(e){}return}const o=bossOv(k);
   o.innerHTML=`<div class="bbg" style="background-image:url(mk/xbg_${k}.webp)"></div><div class="bvig"></div><div class="btop">⚔ ${L('BOSS SAVAŞI','BOSS FIGHT')} ⚔</div><img class="bimg" src="mk/xc_${k}.webp" alt="">
   <div class="bbot"><div class="bname">${bn(k).toUpperCase()}</div><div class="bsub">${L(`${bn(k)} görünümünü kazanmak için onu arenada yen.`,`Defeat ${bn(k)} in the arena to win this look.`)}</div>
   <div class="bchips"><span>${L('2× boyut','2× size')}</span><span>${L('Gücü sana yakın','Power close to yours')}</span><span>${L('Denemeler ücretsiz','Free retries')}</span></div>
   <div class="bbtns"><button class="bb no" id="bbNo">${L('GERİ','BACK')}</button><button class="bb go" id="bbGo">${L('SAVAŞ','FIGHT')}</button></div><div class="bfree">⚡ ${L('Enerji harcamaz','Uses no energy')}</div></div>`;
   try{const fid=k+'_v_fight';if(window.MX&&!MX.models[fid]&&window.mxLoadLazy)mxLoadLazy(fid,()=>{})}catch(e){}
   $$('bbNo').onclick=()=>{o.hidden=true};$$('bbGo').onclick=()=>{try{snd(330,.2,'sawtooth',.05)}catch(e){}BOSS={k,n,p,tries:0};startBoss()}}
-function startBoss(){if(!BOSS)return;const k=BOSS.k;BOSS.tries++;
+function startBoss(){if(!BOSS||!canC(BOSS.n,BOSS.p)){BOSS=null;return}const k=BOSS.k;BOSS.tries++;
   const o=$$('bpBoss');if(o)o.hidden=true;hide();
   let pch=null;try{pch=CH()}catch(e){}const pool=CHARS.filter(c=>!pch||c.id!==pch.id);const bch=pool[Math.floor(Math.random()*pool.length)]||pch;
   let g={};try{g=botGearUnlike(bch,(curArena()||{}).tier|0,0)||{}}catch(e){}
