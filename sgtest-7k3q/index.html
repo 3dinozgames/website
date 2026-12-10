@@ -19492,7 +19492,7 @@ function offer(src){an('ef_offer',{src:src||''});const o=ov(),f=full();
     <img class="ch" src="${IM.chest||''}" alt="">
     <p class="sub">${f?L('Tüm efsunlar sende! ✓','You have every enchant! ✓'):L(`Sahip olmadığın efsunlardan biri çıkar.<br>Aynı efsun tekrar çıkmaz · kalan <b>${left().length}/6</b>`,`Gives one enchant you don't have.<br>No duplicates · <b>${left().length}/6</b> left`)}</p>
     <div class="row">${rowHTML()}</div>
-    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="bb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`🪙 ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>
+    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="bb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`<svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg> ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>
       <button class="bb" data-efbuy="usd">${L('Satın Al','Buy')} · ${USD}</button>`}</div>
     ${f?'':`<p class="nt">${L('Altınla ayda 1 kez alınabilir · Şanslı Çark\'ta %1 şansla da çıkar','Gold: once a month · also 1% on the Lucky Wheel')}</p>`}</div>`;
   o.hidden=false}
@@ -19536,7 +19536,7 @@ setInterval(()=>{try{if(typeof filt!=='undefined'&&filt==='ef'){const c=document
 
 /* ---------- Market: Sandıklar sekmesinin en üstü ---------- */
 function shopCard(){const f=full();return `<div class="gp-start efshop" style="position:relative"><span class="efnew">${L('YENİ','NEW')}</span><img class="efci" src="${IM.chest||''}" alt=""><div style="flex:1;min-width:0"><b>${L('Efsun Sandığı','Enchant Chest')}</b><small>${f?L('Tüm efsunlar sende','You have every enchant'):L('Rastgele bir efsun · tekrar yok','Random enchant · no duplicates')}</small><div class="efrow">${K.map(k=>`<i class="${st().own[k]?'got':''}">${img(k)}</i>`).join('')}</div></div>
-  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>🪙${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button><button class="efb" data-efbuy="usd">${USD}</button>`}</div></div>`}
+  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}><svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg>${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button><button class="efb" data-efbuy="usd">${USD}</button>`}</div></div>`}
 const _s=window.shopHTML;
 if(typeof _s==='function'){const w=function(){let h=_s.apply(this,arguments);try{if(typeof shopTab!=='undefined'&&shopTab!=='gold'&&shopTab!=='sets'&&shopTab!=='cos'){
   if(h.indexOf('<div class="gpc">')>=0)h=h.replace('<div class="gpc">','<div class="gpc">'+shopCard());else h=h.replace('<section class="panel shoplist sgrid">','<section class="panel shoplist sgrid"><div class="gpc">'+shopCard()+'</div>')}}catch(e){}return h};window.shopHTML=w;try{shopHTML=w}catch(e){}}
@@ -19877,7 +19877,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 `;document.head.appendChild(css)}
 /* ---- efektler ---- */
 function bpToast(t){const d=document.createElement('div');d.className='bptoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
-function fly(el,r){if(!el)return;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='bpfly';d.textContent=r.g?'+'+nf(r.g)+' 🪙':r.e?'+'+r.e+' ⚡':'+1 🎁';d.style.left=(b.left+b.width/2-30)+'px';d.style.top=(b.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function fly(el,r){if(!el)return;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='bpfly';d.innerHTML=r.g?'+'+nf(r.g)+' <svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg>':r.e?'+'+r.e+' ⚡':'+1 🎁';d.style.left=(b.left+b.width/2-30)+'px';d.style.top=(b.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 /* ---- hücre ---- */
 function cell(n,r,p){const s=st(),t=tier(),got=has(n,p),lock=p&&!s.prem,can=canC(n,p);
   return`<div class="bpc ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${r.lk?'look':''}" data-n="${n}" data-p="${p?1:0}" data-al="${r.lk&&!bossBeat(r.lk)?L('⚔ BOSS','⚔ BOSS'):L('AL','CLAIM')}">${r.lk?`<span class="rib">${L('GÖRÜNÜM','LOOK')}</span>`:''}${icon(r)}<b>${r.lk?rname(r):amt(r)}</b></div>`}
@@ -20053,6 +20053,13 @@ let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('sty
 #bpChip .t b{font:400 14px/1 var(--display);color:#ffe39a;white-space:nowrap}
 #bpChip .bar{display:block;width:62px;height:5px;border-radius:3px;background:#050916;overflow:hidden}
 #bpChip .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd56b,#e8a02a)}
+#menu .page.hero #bpChip{padding-left:48px;border:2.5px solid #ffd56b;background:linear-gradient(135deg,#3560d8,#1a2c80 55%,#111c52);box-shadow:0 0 0 1.5px #6a3d08,0 0 16px rgba(255,205,90,.55);overflow:visible}
+#bpChip::before{content:"";position:absolute;left:-20px;top:50%;width:72px;height:72px;margin-top:-37px;border-radius:50%;background:radial-gradient(circle,#3a66e0 0,#16246a 50%,#ffd56b 51.5%,#c48a32 55%,rgba(255,200,80,.55) 57%,rgba(255,200,80,0) 71%);animation:bpChG 2s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+@keyframes bpChG{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
+#bpChip::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:bpSh 3.2s linear infinite;pointer-events:none}
+#bpChip img{z-index:1;left:-14px;width:60px;height:60px;margin-top:-32px;filter:drop-shadow(0 0 2px #fff6c8) drop-shadow(0 3px 3px rgba(0,0,0,.7))}
+#bpChip .t{position:relative;z-index:1}#bpChip .t small{color:#d6e6ff}#bpChip .t b{color:#fff1b8;text-shadow:0 2px 0 #3a2208}
+#bpChip .bar{background:#0a1030;box-shadow:inset 0 0 0 1px rgba(255,214,110,.4)}
 #bpChip .dot{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:9px;background:#e8392a;border:2px solid #fff;color:#fff;font:700 11px/14px Rubik,sans-serif;text-align:center;box-sizing:border-box}`;document.head.appendChild(ccss)}
 function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(!h)return;const wr=h.querySelector(':scope>.wrchip');if(!wr)return;chipCss();
   let c=h.querySelector(':scope>#bpChip');if(!c){c=document.createElement('span');c.id='bpChip';c.onclick=e=>{e.stopPropagation();try{snd(700,.05,'triangle')}catch(_){}openPass()};h.appendChild(c)}
