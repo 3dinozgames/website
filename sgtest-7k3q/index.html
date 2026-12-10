@@ -19426,8 +19426,9 @@ function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PR
 function claimable(){for(let n=1;n<=tier();n++){if(canC(n,0)||canC(n,1))return true}return false}
 function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0))k++;if(canC(n,1))k++}return k}
 function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e});save();typeof render==='function'&&render()}catch(e){}}
-function claim(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
-function claimAll(){const s=st();let k=0;for(let n=1;n<=tier();n++){if(canC(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}toast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
+function claim(n,p,el){if(!canC(n,p))return;const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);if(lr&&!bossBeat(lr.lk)){bossIntro(lr.lk,n,p);return}claim0(n,p,el)}
+function claim0(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
+function claimAll(){const s=st();let k=0;const bl=(n,p)=>{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return lr&&!bossBeat(lr.lk)};for(let n=1;n<=tier();n++){if(canC(n,0)&&!bl(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)&&!bl(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}toast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
 function totals(){const t={g:0,e:0,c:0,lk:0};for(let n=1;n<=TIERS;n++)[...PREM[n],FREE[n]].forEach(r=>{if(r.g)t.g+=r.g;if(r.e)t.e+=r.e;if(r.c!=null)t.c+=(r.n||1);if(r.k)t.c+=r.k;if(r.lk)t.lk++});return t}
 function lockedNow(){const s=st();if(s.prem)return null;let k=0;for(let n=1;n<=tier();n++)k+=PREM[n].length;return k}
 function now(){return Math.max(Date.now(),SEA.start+8*864e5)} /* TASLAK: sezon başlamadan önce de "akan sezon" gibi gösterilir */
@@ -19635,7 +19636,7 @@ function toast(t){const d=document.createElement('div');d.className='bptoast';d.
 function fly(el,r){if(!el)return;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='bpfly';d.textContent=r.g?'+'+nf(r.g)+' 🪙':r.e?'+'+r.e+' ⚡':'+1 🎁';d.style.left=(b.left+b.width/2-30)+'px';d.style.top=(b.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 /* ---- hücre ---- */
 function cell(n,r,p){const s=st(),t=tier(),got=has(n,p),lock=p&&!s.prem,can=canC(n,p);
-  return`<div class="bpc ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${r.lk?'look':''}" data-n="${n}" data-p="${p?1:0}" data-al="${L('AL','CLAIM')}">${r.lk?`<span class="rib">${L('GÖRÜNÜM','LOOK')}</span>`:''}${icon(r)}<b>${r.lk?rname(r):amt(r)}</b></div>`}
+  return`<div class="bpc ${got?'got':''} ${can?'can':''} ${lock?'lk':''} ${t<n?'fut':''} ${r.lk?'look':''}" data-n="${n}" data-p="${p?1:0}" data-al="${r.lk&&!bossBeat(r.lk)?L('⚔ BOSS','⚔ BOSS'):L('AL','CLAIM')}">${r.lk?`<span class="rib">${L('GÖRÜNÜM','LOOK')}</span>`:''}${icon(r)}<b>${r.lk?rname(r):amt(r)}</b></div>`}
 function row(n){const t=tier(),s=st(),fr=FREE[n],pr=PREM[n],mile=!!(fr.lk||pr[0].lk);let h='';
   if(t===n&&n<TIERS){const a=XPAT(n),b=XPAT(n+1);h=`style="--h:${Math.round((s.xp-a)/(b-a)*100)}%"`}
   return`<div class="bpr ${t>n||(t===n&&n===TIERS)?'done':''} ${t===n?'cur':''} ${mile?'mile':''}" data-row="${n}" ${h}>
@@ -19673,7 +19674,7 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
   const al=pg.querySelector('#bpAll');if(al)al.onclick=claimAll;
   pg.querySelector('#bpInfo').onclick=e=>{e.stopPropagation();info()};
   pg.querySelectorAll('.bpc').forEach(c=>c.onclick=e=>{e.stopPropagation();const n=+c.dataset.n,p=c.dataset.p==='1';
-    if(c.classList.contains('look')){const r=p?PREM[n][0]:FREE[n];return tryLook(r.lk)}
+    if(c.classList.contains('look')){const r=p?PREM[n][0]:FREE[n];if(c.classList.contains('can'))return claim(n,p,c);return tryLook(r.lk)}
     if(c.classList.contains('can'))return claim(n,p,c);
     if(p&&!st().prem)return buy();
     const r=p?PREM[n][[...c.parentNode.children].indexOf(c)]:FREE[n];toast(`${n}. ${L('kademe','tier')}: ${rname(r)}`)});
@@ -19772,6 +19773,71 @@ function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(
   if(c.__h!==html){c.__h=html;c.innerHTML=html}
   const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
 setInterval(chip,500);
-window.SGBP={icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
+
+/* ---- BOSS SAVAŞI: görünüm kademeleri o görünümü giyen 2x boyutlu bir boss'u yenince açılır ---- */
+const BN={medusa:['Medusa','Medusa'],poseidon:['Poseidon','Poseidon'],hercules:['Herkül','Hercules'],hades:['Hades','Hades'],zeus:['Zeus','Zeus']};
+const bn=k=>(BN[k]||[k,k])[L(0,1)];
+function bossBeat(k){const s=st();return !!(s.boss&&s.boss[k])}
+let BOSS=null;
+function bossCss(){if($$('bpBossCss'))return;const c=document.createElement('style');c.id='bpBossCss';c.textContent=`
+#bpBoss{position:fixed;inset:0;z-index:9400;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;font-family:var(--body);overflow:hidden;background:#05070f}
+#bpBoss[hidden]{display:none}
+#bpBoss .bbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55) saturate(1.1)}
+#bpBoss .bvig{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 42%,transparent 0,rgba(4,6,14,.55) 60%,rgba(4,6,14,.95) 100%),linear-gradient(transparent 55%,#05070f 92%)}
+#bpBoss .bimg{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);height:58%;max-width:96%;object-fit:contain;filter:drop-shadow(0 0 30px var(--bc)) drop-shadow(0 14px 24px rgba(0,0,0,.8));animation:bbIn .7s cubic-bezier(.2,.9,.2,1.2) both}
+#bpBoss .btop{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:0;right:0;text-align:center;font:400 15px var(--display);letter-spacing:3px;color:var(--bc);text-shadow:0 0 12px var(--bc)}
+#bpBoss .bbot{position:relative;width:100%;padding:0 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;align-items:center;gap:8px}
+#bpBoss .bname{font:900 46px 'SGCinzel',var(--display);letter-spacing:2px;line-height:1;color:#fff4d6;text-shadow:0 0 18px var(--bc),0 3px 0 #000}
+#bpBoss .bsub{font:600 14px var(--body);color:#e9dcc0;text-align:center;max-width:330px;line-height:1.35}
+#bpBoss .bchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#bpBoss .bchips span{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:600 11.5px var(--body);color:#fff}
+#bpBoss .bbtns{display:flex;gap:10px;width:100%;max-width:360px;margin-top:6px}
+#bpBoss .bb{flex:1;height:54px;border-radius:16px;border:3px solid #120a06;font:400 20px var(--display);letter-spacing:.5px;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+#bpBoss .bb.go{flex:1.6;background:linear-gradient(#ff7a4a,#d8341c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 18px rgba(255,80,40,.45);animation:bbP 1.4s ease-in-out infinite}
+#bpBoss .bb.win{flex:1.6;background:linear-gradient(#7fe07a,#2f9a3a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 18px rgba(80,220,90,.45)}
+#bpBoss .bb.no{background:linear-gradient(#4a3a2c,#2a1f16);color:#e8d6b6}
+#bpBoss .bres{font:400 40px var(--display);letter-spacing:1px;text-shadow:0 3px 0 #000,0 0 20px var(--bc)}
+#bpBoss .bres.l{color:#ff8a6a}#bpBoss .bres.w{color:#ffe27a}
+#bpBoss .bfree{font:600 12px var(--body);color:#9fe8a8}
+@keyframes bbIn{from{opacity:0;transform:translateX(-50%) scale(.82)}}@keyframes bbP{50%{transform:scale(1.04)}}
+#bossTag{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:linear-gradient(#ff7a4a,#c42a14);border:2px solid #120a06;font:400 14px var(--display);color:#fff;letter-spacing:1px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}`;document.head.appendChild(c)}
+const BC={medusa:'#5fff8a',poseidon:'#4fb8ff',hercules:'#ffc24a',hades:'#7f8bff',zeus:'#ffe066'};
+function bossOv(k){bossCss();let o=$$('bpBoss');if(!o){o=document.createElement('div');o.id='bpBoss';document.body.appendChild(o)}o.style.setProperty('--bc',BC[k]||'#ffd56b');o.hidden=false;return o}
+function bossIntro(k,n,p){const o=bossOv(k);
+  o.innerHTML=`<div class="bbg" style="background-image:url(mk/xbg_${k}.webp)"></div><div class="bvig"></div><div class="btop">⚔ ${L('BOSS SAVAŞI','BOSS FIGHT')} ⚔</div><img class="bimg" src="mk/xc_${k}.webp" alt="">
+  <div class="bbot"><div class="bname">${bn(k).toUpperCase()}</div><div class="bsub">${L(`${bn(k)} görünümünü kazanmak için onu arenada yen.`,`Defeat ${bn(k)} in the arena to win this look.`)}</div>
+  <div class="bchips"><span>${L('2× boyut','2× size')}</span><span>${L('Gücü sana yakın','Power close to yours')}</span><span>${L('Denemeler ücretsiz','Free retries')}</span></div>
+  <div class="bbtns"><button class="bb no" id="bbNo">${L('GERİ','BACK')}</button><button class="bb go" id="bbGo">${L('SAVAŞ','FIGHT')}</button></div><div class="bfree">⚡ ${L('Enerji harcamaz','Uses no energy')}</div></div>`;
+  try{const fid=k+'_v_fight';if(window.MX&&!MX.models[fid]&&window.mxLoadLazy)mxLoadLazy(fid,()=>{})}catch(e){}
+  $$('bbNo').onclick=()=>{o.hidden=true};$$('bbGo').onclick=()=>{try{snd(330,.2,'sawtooth',.05)}catch(e){}BOSS={k,n,p,tries:0};startBoss()}}
+function startBoss(){if(!BOSS)return;const k=BOSS.k;BOSS.tries++;
+  const o=$$('bpBoss');if(o)o.hidden=true;hide();
+  let pch=null;try{pch=CH()}catch(e){}const pool=CHARS.filter(c=>!pch||c.id!==pch.id);const bch=pool[Math.floor(Math.random()*pool.length)]||pch;
+  let g={};try{g=botGearUnlike(bch,(curArena()||{}).tier|0,0)||{}}catch(e){}
+  window.__nextBot={ch:bch,name:bn(k).toUpperCase(),gear:{...g,__cos:k}};
+  const g0=S.gold,en0=S.en?JSON.parse(JSON.stringify(S.en)):null;if(S.en&&(S.en.n|0)<1)S.en.n=1;
+  try{startMatch()}catch(e){console.error(e)}
+  if(en0)S.en=en0;S.gold=g0;S.mPend=null;try{save()}catch(e){}
+  if(typeof M==='undefined'||!M){window.__nextBot=null;return}
+  M.arena={...M.arena,practice:true};M.__boss=k;const P=M.P,B=M.B;
+  B.st={...P.st};B.maxHp=B.hp=Math.round(P.maxHp*1.6);B.r=17;B.mass=P.mass*1.35;B.reach*=1.45;
+  B.sk=(B.sk||[]).map((x,i)=>({...x,l:(P.sk[i]||P.sk[0]||{l:1}).l}));
+  try{$('hbName').textContent=bn(k).toUpperCase()}catch(e){}
+  const mm=M;const iv=setInterval(()=>{if(M!==mm){clearInterval(iv);return}if(M.f3&&M.f3[1]){const f=M.f3[1];f.root.scale.setScalar(2);if(f.ring)f.ring.scale.setScalar(1.45);clearInterval(iv)}},60);
+  let tg=$$('bossTag');if(!tg){tg=document.createElement('div');tg.id='bossTag';document.body.appendChild(tg)}tg.textContent='⚔ BOSS · '+bn(k).toUpperCase();tg.hidden=false}
+setInterval(()=>{try{const tg=$$('bossTag');if(tg&&!tg.hidden&&(typeof M==='undefined'||!M||!M.__boss||M.phase==='end'))tg.hidden=true;
+  if(!BOSS||typeof M==='undefined'||!M||!M.__boss||M.phase!=='end'||M.__bossShown)return;const r=$$('result');if(!r||r.hidden)return;
+  M.__bossShown=1;r.style.visibility='hidden';const win=!!(M.result&&M.result.win),k=BOSS.k,o=bossOv(k);
+  const back=()=>{r.style.visibility='';const c=$$('rCont');if(c)c.click();else{r.hidden=true}};
+  o.innerHTML=`<div class="bbg" style="background-image:url(mk/xbg_${k}.webp)"></div><div class="bvig"></div><img class="bimg" src="mk/xc_${k}.webp" alt="" style="${win?'':'filter:grayscale(.2) brightness(.8) drop-shadow(0 0 22px var(--bc))'}">
+  <div class="bbot"><div class="bres ${win?'w':'l'}">${win?L('ZAFER!','VICTORY!'):L('YENİLDİN','DEFEATED')}</div>
+  <div class="bsub">${win?L(`${bn(k)} görünümü artık senin!`,`The ${bn(k)} look is yours!`):L(`${bn(k)} bu sefer kazandı. Tekrar dene, enerji harcamaz.`,`${bn(k)} won this time. Try again, it uses no energy.`)}</div>
+  <div class="bbtns">${win?`<button class="bb win" id="bbOk">${L('GÖRÜNÜMÜ AL','CLAIM LOOK')}</button>`:`<button class="bb no" id="bbNo">${L('VAZGEÇ','LEAVE')}</button><button class="bb go" id="bbRe">${L('TEKRAR DENE','TRY AGAIN')}</button>`}</div>
+  ${win?'':`<div class="bfree">⚡ ${L('Enerji harcamaz','Uses no energy')} · ${L('Deneme','Try')} ${BOSS.tries}</div>`}</div>`;
+  try{snd(win?880:220,.25,win?'triangle':'sawtooth',.06)}catch(e){}
+  if(win){$$('bbOk').onclick=()=>{const b=BOSS;BOSS=null;const s=st();s.boss=s.boss||{};s.boss[b.k]=1;save();o.hidden=true;back();setTimeout(()=>{show();setTimeout(()=>{claim0(b.n,b.p,null);toast(L(`${bn(b.k)} görünümü kazanıldı!`,`${bn(b.k)} look unlocked!`))},250)},350)}}
+  else{$$('bbRe').onclick=()=>{o.hidden=true;back();setTimeout(startBoss,450)};$$('bbNo').onclick=()=>{BOSS=null;o.hidden=true;back();setTimeout(show,350)}}}catch(e){}},250);
+
+window.SGBP={bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
 </script></body></html>
