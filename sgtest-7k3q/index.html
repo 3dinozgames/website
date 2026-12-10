@@ -19548,6 +19548,9 @@ const css=document.createElement('style');css.textContent=`
 .gpc.g3 .efshop .efci{width:56px;height:56px;margin:0}
 .gpc.g3 .efshop>div[style*="flex:1"]{margin-bottom:4px}
 .gpc.g3 .efshop .efbb{width:100%;gap:4px;margin-top:auto}
+.gpc.g3 .efshop .efb.g{height:34px;min-height:34px;font-size:14px;margin-bottom:4px}
+.efshop .efiap{margin:0!important}
+#efOv .efiap2{width:100%;height:46px;font-size:20px}#efOv .efgb{display:flex;align-items:center;justify-content:center;gap:4px}#efOv .efgb:disabled{filter:grayscale(.8) brightness(.7)}
 .gpc.g3 .efshop .efb{width:100%;min-width:0;height:32px;min-height:32px;padding:0 2px;font-size:15px;box-sizing:border-box;white-space:nowrap}
 .efb{min-width:86px;height:34px;border-radius:10px;border:2px solid #120a06;font:400 15px var(--display);color:#fff;background:linear-gradient(#5ad06a,#2e8c3a);box-shadow:0 2px 0 #14401a}
 .efb.g{background:linear-gradient(#ffe08a,#e8a02a);color:#3a2208;box-shadow:0 2px 0 #6a4008;display:flex;align-items:center;justify-content:center;gap:3px;font-size:14px}
@@ -19584,8 +19587,8 @@ function offer(src){an('ef_offer',{src:src||''});const o=ov(),f=full();
     <img class="ch" src="${IM.chest||''}" alt="">
     <p class="sub">${f?L('Tüm efsunlar sende! ✓','You have every enchant! ✓'):L(`Sahip olmadığın efsunlardan biri çıkar.<br>Aynı efsun tekrar çıkmaz · kalan <b>${left().length}/6</b>`,`Gives one enchant you don't have.<br>No duplicates · <b>${left().length}/6</b> left`)}</p>
     <div class="row">${rowHTML()}</div>
-    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="bb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`<svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg> ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>
-      <button class="bb" ${usdAttr()}>${L('Satın Al','Buy')} · ${usdTxt()}</button>`}</div>
+    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="btn btn-gold efiap2 efgb" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`<svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg> ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>
+      <button class="btn btn-green efiap2" ${usdAttr()}>${usdTxt()}</button>`}</div>
     ${f?'':`<p class="nt">${L('Altınla ayda 1 kez alınabilir · Şanslı Çark\'ta %1 şansla da çıkar','Gold: once a month · also 1% on the Lucky Wheel')}</p>`}</div>`;
   o.hidden=false}
 /* sandık açılışı */
@@ -19631,7 +19634,7 @@ setInterval(()=>{try{if(typeof filt!=='undefined'&&filt==='ef'){const c=document
 
 /* ---------- Market: Sandıklar sekmesinin en üstü ---------- */
 function shopCard(){const f=full();return `<div class="gp-start efshop" style="position:relative"><span class="efnew">${L('YENİ','NEW')}</span><img class="efci" src="${IM.chest||''}" alt=""><div style="flex:1;min-width:0"><b>${L('Efsun Sandığı','Enchant Chest')}</b><small>${f?L('Tüm efsunlar sende','You have every enchant'):L('Rastgele bir efsun · tekrar yok','Random enchant · no duplicates')}</small><div class="efrow">${K.map(k=>`<i class="${st().own[k]?'got':''}">${img(k)}</i>`).join('')}</div></div>
-  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}><svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg>${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button><button class="efb" ${usdAttr()}>${usdTxt()}</button>`}</div></div>`}
+  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}><svg class="ico gci" style="width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:3px"><use href="#i-coin"></use></svg>${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button><button class="btn btn-green iapb efiap" ${usdAttr()}>${usdTxt()}</button>`}</div></div>`}
 const _s=window.shopHTML;
 if(typeof _s==='function'){const w=function(){let h=_s.apply(this,arguments);try{if(typeof shopTab!=='undefined'&&shopTab!=='gold'&&shopTab!=='sets'&&shopTab!=='cos'){
   if(h.indexOf('<div class="gpc">')>=0)h=h.replace('<div class="gpc">','<div class="gpc">'+shopCard());else h=h.replace('<section class="panel shoplist sgrid">','<section class="panel shoplist sgrid"><div class="gpc">'+shopCard()+'</div>')}}catch(e){}return h};window.shopHTML=w;try{shopHTML=w}catch(e){}}
