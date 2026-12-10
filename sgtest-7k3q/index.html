@@ -20102,6 +20102,16 @@ let ccss=null;function chipCss(){if(ccss)return;ccss=document.createElement('sty
 #bpChip .dot{top:-4px!important;right:4px!important}
 #menu .page.hero #bpChip.tap{animation:bpTap .3s ease-in-out!important}
 @keyframes bpTap{0%{transform:scale(1) rotate(0)}20%{transform:scale(.92) rotate(-6deg)}40%{transform:scale(1.06) rotate(5deg)}60%{transform:scale(.97) rotate(-4deg)}80%{transform:scale(1.02) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+/* küçültülmüş */
+#menu .page.hero #bpChip{width:92px;padding:54px 0 0!important}
+#bpChip::before{top:-1px!important;width:58px!important;height:58px!important;margin:0 0 0 -29px!important}
+#bpChip img{top:4px!important;width:47px!important;height:47px!important;margin:0 0 0 -23.5px!important}
+#bpChip .t{padding:4px 5px 5px;border-radius:10px;border-width:2px;gap:2px;margin-top:-3px}
+#bpChip .t small{font-size:8px!important}
+#bpChip .t b{font-size:13px!important}
+#bpChip .bar{width:68px!important;height:4px!important}
+#bpChip .dot{top:-4px!important;right:6px!important;min-width:17px;height:17px!important;font-size:10.5px!important;line-height:13px!important}
+
 
 
 @keyframes bpDt{to{transform:scale(1.15)}}
