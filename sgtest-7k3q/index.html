@@ -19563,7 +19563,7 @@ const XPN=n=>n<=10?500:1100;                      /* kademe başına gereken XP 
 const XPAT=n=>{let s=0;for(let i=1;i<n;i++)s+=XPN(i);return s};
 const SEA={n:1,tr:"Olimpos'a Yükseliş",en:'Rise to Olympus',start:Date.parse('2026-12-14T00:00:00+03:00'),end:Date.parse('2027-01-31T23:59:00+03:00'),
   acts:[{tr:"Herkül'ün Sınavı",en:'Trial of Hercules',ic:'🦁',from:'2026-12-14'},{tr:'Geri Sayım',en:'Countdown',ic:'🎆',from:'2026-12-25'},{tr:"Zeus'un Tahtı",en:"Zeus's Throne",ic:'⚡',from:'2027-01-02'}]};
-const PRICE={p:L('₺249,99','$4.99'),e:L('₺499,99','$9.99')},SKIP=20;
+const PRICE={p:L('₺249,99','$4.99'),e:L('₺499,99','$9.99'),u:L('₺249,99','$4.99')},SKIP=20;
 /* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · k Olimpos Sandığı · lk görünüm */
 const LK={medusa:{tr:'Medusa',en:'Medusa'},poseidon:{tr:'Poseidon',en:'Poseidon'},hercules:{tr:'Herkül',en:'Hercules'},hades:{tr:'Hades',en:'Hades'},zeus:{tr:'Zeus',en:'Zeus'}};
 const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{ef:'altin'},9:{c:0},10:{k:1},
@@ -19764,6 +19764,10 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpPg .bpft{padding-top:6px}
 #bpPg .bpbtn{height:50px}
 #bpPg .bpbtn.buy{font-size:17px}
+#bpPg .bpsee .own{font:800 10px/1 var(--body);font-style:normal;letter-spacing:.8px;color:#0e2a0a;background:#8ff08a;padding:3px 5px;border-radius:5px;margin-left:2px}
+#bpPg .bpown{display:flex;align-items:center;justify-content:center;gap:7px;font:900 14px/1 'SGCinzel',Georgia,serif;letter-spacing:.8px;color:#ffd56b;text-shadow:0 1px 2px #000}
+#bpPg .bpown i{font:800 10.5px/1 var(--body);font-style:normal;letter-spacing:1px;color:#2a1600;background:linear-gradient(#ffe39a,#e2a52c);padding:3px 6px;border-radius:6px}
+#bpPg .bpbtn.buy.up span{font-size:15px}
 #bpPg.bpcol .bph{height:52px!important}
 #bpPg .bph::before{content:"";position:absolute;inset:0;background:#070c1c;opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}#bpPg.bpcol .bph::before{opacity:.82}
 #bpPg.bpcol .bph>.bptitle,#bpPg.bpcol .bph>.bpsee,#bpPg.bpcol .bph>.bpacts{opacity:0;pointer-events:none}
@@ -19844,7 +19848,7 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
   <div class="bph">
     <div class="bptop"><button class="bpbk" id="bpBack" aria-label="${L('Geri','Back')}">‹</button><span class="bpchip s">${L('1. SEZON','SEASON 1')}</span><span class="sp"></span><span class="bpchip">⏳ ${left()}</span></div>
     <div class="bptitle"><small>${L('SEZON BİLETİ','SEASON PASS')}</small><h2>${L("OLİMPOS'A<br>YÜKSELİŞ",'RISE TO<br>OLYMPUS')}</h2></div>
-    ${s.prem?`<span class="bpsee" style="border-color:#7fe07a;color:#b8ffb0">👑 ${L('BİLET SENDE','PASS OWNED')}</span>`:`<button class="bpsee" id="bpSee">👁 ${L('Görünümleri Dene','Try the Looks')}</button>`}
+    ${s.prem?`<span class="bpsee" style="border-color:#7fe07a;color:#b8ffb0">👑 ${s.elite?L('YÜKSELİŞ PAKETİ','ASCENSION PACK'):L('OLİMPOS BİLETİ','OLYMPUS PASS')} <i class="own">${L('SENDE','OWNED')}</i></span>`:`<button class="bpsee" id="bpSee">👁 ${L('Görünümleri Dene','Try the Looks')}</button>`}
   </div>
   <div class="bplv"><div class="bpsh"><small>${L('KADEME','TIER')}</small>${t}</div>
     <div class="bpxp"><p><span>${full?L('Olimpos\'a ulaştın!','You reached Olympus!'):L(`${t+1}. kademeye`,`To tier ${t+1}`)}</span><b>${full?'MAX':`${nf(cur)} / ${nf(need)} XP`}</b></p><div class="bpbar"><i style="width:${full?100:cur/need*100}%"></i></div></div>
@@ -19856,11 +19860,11 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
     <div class="bpbon"><img src="mk/bp_oly_chest.webp" alt=""><div><b>${L('50. kademeden sonra','After tier 50')}</b>${L('Her 2.000 XP için bir Olimpos Sandığı kazanmaya devam et.','Keep earning an Olympus Chest every 2,000 XP.')}</div></div>
   </div></div>
   <div class="bpft">
-    <div class="bpbtns">${nC?`<button class="bpbtn all ${s.prem?'wide':''}" id="bpAll">${L('TOPLA','CLAIM')} <span class="n">${nC}</span></button>`:s.prem?`<button class="bpbtn all wide" disabled>${L('TÜMÜ ALINDI','ALL CLAIMED')}</button>`:''}
-    ${s.prem?'':`<button class="bpbtn buy" id="bpBuyB"><span>⚡ ${L('OLİMPOS BİLETİNİ AÇ','UNLOCK OLYMPUS PASS')}</span><small>${PRICE.p} · 🔒 ${L(`${lk} kilitli ödül anında açılır`,`${lk} locked rewards unlock instantly`)}</small></button>`}</div></div>`;
+    <div class="bpbtns">${nC?`<button class="bpbtn all ${s.prem&&!upOk()?'wide':''}" id="bpAll">${L('TOPLA','CLAIM')} <span class="n">${nC}</span></button>`:s.prem&&!upOk()?`<button class="bpbtn all wide" disabled>${L('TÜMÜ ALINDI','ALL CLAIMED')}</button>`:''}
+    ${s.prem?(upOk()?`<button class="bpbtn buy up" id="bpUpB"><span>🏛️ ${L("YÜKSELİŞ'E YÜKSELT",'UPGRADE')}</span><small>${PRICE.u} · +${SKIP} ${L('kademe hemen','tiers now')}</small></button>`:''):`<button class="bpbtn buy" id="bpBuyB"><span>⚡ ${L('OLİMPOS BİLETİNİ AÇ','UNLOCK OLYMPUS PASS')}</span><small>${PRICE.p} · 🔒 ${L(`${lk} kilitli ödül anında açılır`,`${lk} locked rewards unlock instantly`)}</small></button>`}</div></div>`;
   pg.querySelector('#bpBack').onclick=hide;
   const see=pg.querySelector('#bpSee');if(see)see.onclick=()=>tryLook('medusa',1);
-  const bb=pg.querySelector('#bpBuyB');if(bb)bb.onclick=buy;
+  const bb=pg.querySelector('#bpBuyB');if(bb)bb.onclick=buy;const ub=pg.querySelector('#bpUpB');if(ub)ub.onclick=()=>{OPT='e';buy()};
   const al=pg.querySelector('#bpAll');if(al)al.onclick=claimAll;
   pg.querySelector('#bpInfo').onclick=e=>{e.stopPropagation();info()};
   pg.querySelectorAll('.bpc').forEach(c=>c.onclick=e=>{e.stopPropagation();const n=+c.dataset.n,p=c.dataset.p==='1';
@@ -19877,8 +19881,9 @@ function info(){const pg=$$('bpPg');let d=pg.querySelector('.bptip');if(d){d.rem
   pg.appendChild(d);setTimeout(()=>document.addEventListener('click',function f(){d.remove();document.removeEventListener('click',f)}),0)}
 /* ---- satın alma ekranı ---- */
 let OPT='e';
+function upOk(){const s=st();return !!(s.prem&&!s.elite&&tier()<20)}
 function buy(){addCss();let b=$$('bpBuy');if(!b){b=document.createElement('div');b.id='bpBuy';document.body.appendChild(b)}b.hidden=false;col();drawBuy()}
-function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier();
+function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier(),UP=upOk();if(UP)OPT='e';
   const pcs=[['medusa',10],['poseidon',20],['hercules',25],['hades',35],['zeus',50]].map(([k,n])=>`<div class="bypc ${k==='hercules'?'fr':''}"><span class="fz">${L(`${n}. KADEME`,`TIER ${n}`)}</span><img src="mk/xc_${k}.webp" alt=""><b>${L(LK[k].tr,LK[k].en)}${k==='hercules'?`<small>${L('ÜCRETSİZ SIRA','FREE TRACK')}</small>`:''}</b></div>`).join('');
   b.innerHTML=`<div class="bpsnow"></div>
   <div class="bh"><button class="bpbk byx" id="byX" aria-label="${L('Kapat','Close')}">✕</button>
@@ -19886,16 +19891,16 @@ function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier();
   <div class="bypcs">${pcs}</div>
   <div class="byset">${L(`Bilet sahibi <b>ücretsiz ve Olimpos sırasının ikisini birden</b> toplar · mağazada tek görünüm ${PRICE.p}`,`Pass owners collect <b>both the free and the Olympus track</b> · a single look is ${PRICE.p} in the shop`)}</div>
   <div class="byopts">
-    <div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>⚡ ${L('Olimpos Bileti','Olympus Pass')}</h4><ul>
-      <li>${L('5 görünümün hepsi','All 5 looks')}</li><li>${L('İki sırada toplam','Both tracks:')} ${nf(T.g)} ${L('altın','gold')}</li><li>${T.c} ${L('sandık','chests')} · ${T.e} ${L('enerji','energy')}</li><li>${L(`Ulaştığın ${t} kademe anında açılır`,`Your ${t} earned tiers unlock now`)}</li></ul><div class="pp">${PRICE.p}</div></div>
+    ${UP?'':`<div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>⚡ ${L('Olimpos Bileti','Olympus Pass')}</h4><ul>
+      <li>${L('5 görünümün hepsi','All 5 looks')}</li><li>${L('İki sırada toplam','Both tracks:')} ${nf(T.g)} ${L('altın','gold')}</li><li>${T.c} ${L('sandık','chests')} · ${T.e} ${L('enerji','energy')}</li><li>${L(`Ulaştığın ${t} kademe anında açılır`,`Your ${t} earned tiers unlock now`)}</li></ul><div class="pp">${PRICE.p}</div></div>`}
     <div class="byo el ${OPT==='e'?'on':''}" data-o="e"><span class="tg">${L('EN İYİ DEĞER','BEST VALUE')}</span><span class="rd"></span><h4>🏛️ ${L('Yükseliş Paketi','Ascension Pack')}</h4><ul>
-      <li>${L('Olimpos Bileti\'ndeki her şey','Everything in the Olympus Pass')}</li><li class="x">${L(`+${SKIP} kademe hemen`,`+${SKIP} tiers instantly`)}</li><li class="x">${L('Medusa ve Poseidon hemen senin','Medusa and Poseidon right away')}</li><li class="x">${L(`${SKIP} kademenin tüm ödülleri`,`All rewards of ${SKIP} tiers`)}</li></ul><div class="pp">${PRICE.e}</div></div>
+      <li>${UP?L('Olimpos Bileti zaten sende','You already own the Olympus Pass'):L('Olimpos Bileti\'ndeki her şey','Everything in the Olympus Pass')}</li><li class="x">${L(`+${SKIP} kademe hemen`,`+${SKIP} tiers instantly`)}</li><li class="x">${L('Medusa ve Poseidon hemen senin','Medusa and Poseidon right away')}</li><li class="x">${L(`${SKIP} kademenin tüm ödülleri`,`All rewards of ${SKIP} tiers`)}</li></ul><div class="pp">${UP?PRICE.u:PRICE.e}</div></div>
   </div>
-  <div class="byft"><button class="go" id="byGo"><span>${OPT==='e'?L(`YÜKSELİŞ PAKETİ · ${PRICE.e}`,`ASCENSION PACK · ${PRICE.e}`):L(`OLİMPOS BİLETİ · ${PRICE.p}`,`OLYMPUS PASS · ${PRICE.p}`)}</span></button>
+  <div class="byft"><button class="go" id="byGo"><span>${UP?L(`YÜKSELT · ${PRICE.u}`,`UPGRADE · ${PRICE.u}`):OPT==='e'?L(`YÜKSELİŞ PAKETİ · ${PRICE.e}`,`ASCENSION PACK · ${PRICE.e}`):L(`OLİMPOS BİLETİ · ${PRICE.p}`,`OLYMPUS PASS · ${PRICE.p}`)}</span></button>
     <p>${L('Tek seferlik satın alma · abonelik değil · bu sezon için geçerli','One-time purchase · not a subscription · valid this season')}</p></div>`;
   b.querySelector('#byX').onclick=()=>{b.hidden=true};
   b.querySelectorAll('.byo').forEach(o=>o.onclick=()=>{OPT=o.dataset.o;try{snd(620,.04,'triangle')}catch(e){}drawBuy()});
-  b.querySelector('#byGo').onclick=()=>{/* TASLAK: mağaza bağlı değil */const s=st();s.prem=true;if(OPT==='e'){s.elite=true;const t=tier();s.xp=Math.max(s.xp,XPAT(Math.min(TIERS,t+SKIP))+1)}save();try{snd(990,.15,'triangle')}catch(e){}b.hidden=true;bpToast(L('Olimpos Bileti açıldı! ⚡','Olympus Pass unlocked! ⚡'));draw(true)}}
+  b.querySelector('#byGo').onclick=()=>{/* TASLAK: mağaza bağlı değil */const s=st();s.prem=true;if(OPT==='e'){s.elite=true;const t=tier();s.xp=Math.max(s.xp,XPAT(Math.min(TIERS,t+SKIP))+1)}save();try{snd(990,.15,'triangle')}catch(e){}b.hidden=true;bpToast(OPT==='e'?L('Yükseliş Paketi açıldı! 🏛️','Ascension Pack unlocked! 🏛️'):L('Olimpos Bileti açıldı! ⚡','Olympus Pass unlocked! ⚡'));draw(true)}}
 /* ---- görünüm deneme ---- */
 const ORD=[['medusa',10,1],['poseidon',20,1],['hercules',25,0],['hades',35,1],['zeus',50,1]];
 function navArrows(X,k){const st=X.querySelector('.xts');if(!st)return;const ks=ORD.map(x=>x[0]),i=ks.indexOf(k);if(i<0)return;
