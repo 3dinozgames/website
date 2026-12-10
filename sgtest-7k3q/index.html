@@ -19716,8 +19716,10 @@ function rname(r){if(r.g)return`${nf(r.g)} ${L('Altın','Gold')}`;if(r.e)return`
 /* ---- durum ---- */
 function has(n,p){const s=st();return p?!!s.p[n]:!!s.f[n]}
 function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PREM[n]:FREE[n])}
-function claimable(){for(let n=1;n<=tier();n++){if(canC(n,0)||canC(n,1))return true}return false}
-function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0))k++;if(canC(n,1))k++}return k}
+/* TOPLA ile toplanabilenler: boss'u yenilmemiş görünüm kademeleri sayılmaz (onlar BOSS etiketiyle ayrıca görünür) */
+function bossLk(n,p){try{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return !!(lr&&!bossBeat(lr.lk))}catch(e){return false}}
+function claimable(){for(let n=1;n<=tier();n++){if((canC(n,0)&&!bossLk(n,0))||(canC(n,1)&&!bossLk(n,1)))return true}return false}
+function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0)&&!bossLk(n,0))k++;if(canC(n,1)&&!bossLk(n,1))k++}return k}
 function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.efc){setTimeout(()=>{try{window.SGEF&&SGEF.grant('pass')}catch(e){}},500)}if(r.ef){try{const E=window.SGEF;if(E){const s=E.st();if(s.own[r.ef])S.gold=(S.gold|0)+1250;else{s.own[r.ef]=1;if(!E.eq())s.eq=r.ef;setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L('💎 Altın Efsunu kazandın! Ekipman › Efsun kutusunda','💎 Gold Enchant unlocked! See Gear › Enchant slot'))}catch(e){}},600)}}}catch(e){}}if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
 function claim(n,p,el){if(!canC(n,p))return;const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);if(lr&&!bossBeat(lr.lk)){bossIntro(lr.lk,n,p);return}claim0(n,p,el)}
 function claim0(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
