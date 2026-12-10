@@ -19490,8 +19490,8 @@ function offer(src){an('ef_offer',{src:src||''});const o=ov(),f=full();
     <img class="ch" src="${IM.chest||''}" alt="">
     <p class="sub">${f?L('Tüm efsunlar sende! ✓','You have every enchant! ✓'):L(`Sahip olmadığın efsunlardan biri çıkar.<br>Aynı efsun tekrar çıkmaz · kalan <b>${left().length}/6</b>`,`Gives one enchant you don't have.<br>No duplicates · <b>${left().length}/6</b> left`)}</p>
     <div class="row">${rowHTML()}</div>
-    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="bb" data-efbuy="usd">${L('Satın Al','Buy')} · ${USD}</button>
-      <button class="bb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`🪙 ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>`}</div>
+    <div class="bts">${f?`<button class="bb n" data-efx>${L('Tamam','OK')}</button>`:`<button class="bb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>${goldOk()?`🪙 ${nf(GOLD)}`:L('Altınla bu ay alındı','Bought with gold this month')}</button>
+      <button class="bb" data-efbuy="usd">${L('Satın Al','Buy')} · ${USD}</button>`}</div>
     ${f?'':`<p class="nt">${L('Altınla ayda 1 kez alınabilir · Şanslı Çark\'ta %1 şansla da çıkar','Gold: once a month · also 1% on the Lucky Wheel')}</p>`}</div>`;
   o.hidden=false}
 /* sandık açılışı */
@@ -19534,7 +19534,7 @@ setInterval(()=>{try{if(typeof filt!=='undefined'&&filt==='ef'){const c=document
 
 /* ---------- Market: Sandıklar sekmesinin en üstü ---------- */
 function shopCard(){const f=full();return `<div class="gp-start efshop" style="position:relative"><span class="efnew">${L('YENİ','NEW')}</span><img class="efci" src="${IM.chest||''}" alt=""><div style="flex:1;min-width:0"><b>${L('Efsun Sandığı','Enchant Chest')}</b><small>${f?L('Tüm efsunlar sende','You have every enchant'):L('Rastgele bir efsun · tekrar yok','Random enchant · no duplicates')}</small><div class="efrow">${K.map(k=>`<i class="${st().own[k]?'got':''}">${img(k)}</i>`).join('')}</div></div>
-  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb" data-efbuy="usd">${USD}</button><button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>🪙${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button>`}</div></div>`}
+  <div class="efbb">${f?`<span class="done">✓ ${L('Tamam','Done')}</span>`:`<button class="efb g" data-efbuy="gold" ${goldOk()?'':'disabled'}>🪙${goldOk()?Math.round(GOLD/1000)+'K':L(' bu ay',' used')}</button><button class="efb" data-efbuy="usd">${USD}</button>`}</div></div>`}
 const _s=window.shopHTML;
 if(typeof _s==='function'){const w=function(){let h=_s.apply(this,arguments);try{if(typeof shopTab!=='undefined'&&shopTab!=='gold'&&shopTab!=='sets'&&shopTab!=='cos'){
   if(h.indexOf('<div class="gpc">')>=0)h=h.replace('<div class="gpc">','<div class="gpc">'+shopCard());else h=h.replace('<section class="panel shoplist sgrid">','<section class="panel shoplist sgrid"><div class="gpc">'+shopCard()+'</div>')}}catch(e){}return h};window.shopHTML=w;try{shopHTML=w}catch(e){}}
