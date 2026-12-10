@@ -20225,7 +20225,8 @@ setInterval(chip,500);
 
 
 /* ---- bilet açılışı: şimşekler çakar, Zeus görünür, sonra bilet ekranı açılır ---- */
-let ZIM=null;function zPre(){if(!ZIM){ZIM=new Image();ZIM.src='mk/xc_zeus.webp'}}
+let ZIM=null,ZF=null;function zFont(){if(!ZF){try{addCss();ZF=Promise.all([document.fonts.load("900 32px SGCinzel","OLİMPOS'A YÜKSELİŞ"),document.fonts.load("900 32px SGCinzel","SEZON BİLETİ")]).catch(()=>{})}catch(e){ZF=Promise.resolve()}}return ZF}
+function zPre(){if(!ZIM){ZIM=new Image();ZIM.src='mk/xc_zeus.webp'}zFont()}
 function zBolt(x0,y1,w){let x=x0,y=-10,d=`M${x} ${y}`,br='';const n=9+Math.floor(Math.random()*4);
   for(let i=0;i<n;i++){x+=(Math.random()-.5)*w;y+=(y1+10)/n;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;
     if(i>1&&i<n-2&&Math.random()<.4){let bx=x,by=y,bd=`M${bx} ${by}`;const m=2+Math.floor(Math.random()*3),dir=Math.random()<.5?-1:1;for(let j=0;j<m;j++){bx+=dir*(6+Math.random()*w*.5);by+=y1/n*.8;bd+=` L${bx.toFixed(1)} ${by.toFixed(1)}`}br+=`<path d="${bd}" class="zb2"/>`}}
@@ -20258,6 +20259,7 @@ function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{
 #zOv .zt{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16%);text-align:center;font:900 clamp(24px,7vw,34px)/1.05 'SGCinzel',Georgia,serif;letter-spacing:2px;background:linear-gradient(#fff6d6 10%,#ffd36a 55%,#e0962a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 0 14px rgba(0,0,0,.9));opacity:0;transform:translateY(14px);animation:zT .4s .55s ease-out forwards}
 #zOv .zt small{display:block;font-size:.42em;letter-spacing:5px;margin-bottom:6px}
 @keyframes zT{to{opacity:1;transform:none}}
+#zOv .zt.fw{animation-play-state:paused}
 #zOv svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #zOv svg .zbg{fill:none;stroke:rgba(140,190,255,.55);stroke-width:12;stroke-linejoin:round;filter:blur(6px)}
 #zOv svg .zb1{fill:none;stroke:#fff;stroke-width:3.2;stroke-linejoin:round}
@@ -20274,7 +20276,7 @@ function zeusOpen(done){let fin=false;const end=()=>{if(fin)return;fin=true;try{
   const bolts=[[W*.18,H*.62,70],[W*.82,H*.55,70],[W*.5,H*.9,90],[W*.3,H*.75,60]];
   o.innerHTML=`<div class="zbk"></div><div class="zcl"></div><div class="zz"></div>${bolts.map(b=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zBolt(b[0],b[1],b[2])}</svg>`).join('')}<div class="zf"></div>
     <div class="zt"><small>${L('SEZON BİLETİ','SEASON PASS')}</small>${L("OLİMPOS'A YÜKSELİŞ",'RISE TO OLYMPUS')}</div>`;
-  document.body.appendChild(o);const sv=[...o.querySelectorAll('svg')],fl=o.querySelector('.zf');
+  document.body.appendChild(o);{const zt=o.querySelector('.zt');zt.classList.add('fw');let ok=false;const go=()=>{if(!ok){ok=true;zt.classList.remove('fw')}};zFont().then(go);setTimeout(go,1200)}const sv=[...o.querySelectorAll('svg')],fl=o.querySelector('.zf');
   const strike=(i,big)=>{if(fin)return;const s2=sv[i];if(s2){s2.classList.remove('on');void s2.getBoundingClientRect();s2.classList.add('on')}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
     if(big){o.classList.remove('sh');void o.offsetWidth;o.classList.add('sh')}
     try{buzz(big?40:20)}catch(e){}thunder(big)};
@@ -20326,7 +20328,7 @@ function startBoss(){if(!BOSS||!canC(BOSS.n,BOSS.p)){BOSS=null;return}const k=BO
   if(en0)S.en=en0;S.gold=g0;S.mPend=null;try{save()}catch(e){}
   if(typeof M==='undefined'||!M){window.__nextBot=null;return}
   M.arena={...M.arena,practice:true};M.__boss=k;const P=M.P,B=M.B;
-  B.st={...P.st};B.maxHp=B.hp=Math.round(P.maxHp*1.6);B.r=20;B.mass=P.mass*1.4;B.reach*=1.6;
+  /* boss oyuncudan güçlü olmaz: tüm statlar %90, canı oyuncunun %90'ı, vuruşu %80 */{const st={};for(const x in P.st)st[x]=typeof P.st[x]==='number'?Math.max(1,Math.round(P.st[x]*.9)):P.st[x];B.st=st}B.maxHp=B.hp=Math.round(P.maxHp*.9);B.dmgOut=(B.dmgOut||1)*.8;B.r=20;B.mass=P.mass*1.15;B.reach*=1.6;
   B.sk=(B.sk||[]).map((x,i)=>({...x,l:(P.sk[i]||P.sk[0]||{l:1}).l}));
   try{$('hbName').textContent=bn(k).toUpperCase()}catch(e){}
   const mm=M;const iv=setInterval(()=>{if(M!==mm){clearInterval(iv);return}if(M.f3&&M.f3[1]){const f=M.f3[1];f.root.scale.setScalar(2.6);if(f.ring)f.ring.scale.setScalar(1.8);clearInterval(iv)}},60);
