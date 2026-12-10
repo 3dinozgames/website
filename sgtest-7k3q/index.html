@@ -19406,7 +19406,13 @@ function showStart(){const s=st(),n=s.nbN|0,t=TS[LG()]||TS.en;const o=document.c
   o.querySelector('#nbSGo').onclick=()=>{o.remove();ev('nb_start_go',{n});try{window.__nextBot=null}catch(e){}let ok=false;try{goFightNow();ok=true}catch(e){}if(!ok){try{document.querySelector('.playbtn').click()}catch(_){}}};
   try{snd(988,.12,'triangle',.05)}catch(e){}}
 /* yeni oyuncunun ilk rakipleri (eğitim + ilk 5 maç) oyuncunun yarı gücünde: maçlar kısa sürer */
-function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)===0){{const p0=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p0[x]*(.84+Math.random()*.02)))})}try{Object.defineProperty(o,'__ac',{value:1,enumerable:false})}catch(e){}}
+function halfWrap(){try{['botStats','botStatsLv'].forEach(fn=>{const f=window[fn];if(typeof f!=='function'||f.__nbh)return;const w=function(){const o=f.apply(this,arguments);try{const s=st();if(s&&s.tut===9&&!on()&&o&&fn==='botStatsLv'&&(arguments[0]|0)<=2){/* 1.2.8: lig zorluğu — Acemi neredeyse kaybedilmez, Savaşçı ~5'te 1 yenilgi, Şampiyon yakın rakip (3 galibiyetten sonra biraz zorlaşır), Efsane değişmez */
+        const lv=arguments[0]|0,p0=stats(null,1),k=(s.bStk|0);let r;
+        if(lv===0)r=.70+Math.random()*.04;
+        else if(lv===1)r=.84+Math.random()*.04+(k>=3?.03:k<=-2?-.05:0);
+        else r=.92+Math.random()*.04+(k>=3?Math.min(.08,.04+.02*(k-3)):k<=-2?-.06:0);
+        ['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p0[x]*r))});
+        if(lv===0)try{Object.defineProperty(o,'__ac',{value:1,enumerable:false})}catch(e){}}
       if(s&&(s.tut!==9||on())&&o){const p=stats(null,1);['atk','spin','bal','hp'].forEach(x=>{if(typeof o[x]==='number')o[x]=Math.max(4,Math.round(p[x]*(.63+Math.random()*.04)))});try{Object.defineProperty(o,'__nbh',{value:1,enumerable:false})}catch(e){}}}catch(e){}return o};w.__nbh=1;for(const k in f)try{w[k]=f[k]}catch(e){}window[fn]=w;try{if(fn==='botStats')botStats=w;else botStatsLv=w}catch(e){}})}catch(e){}}
 halfWrap();setInterval(halfWrap,2000);
 (function mkW(){const f=window.mkFighter;if(typeof f!=='function'){setTimeout(mkW,1000);return}if(f.__nbh)return;const w=function(st0){const F=f.apply(this,arguments);try{if(st0&&st0.__nbh&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.5);F.hp=F.maxHp}else if(st0&&st0.__ac&&F&&F.maxHp){F.maxHp=Math.round(F.maxHp*.85);F.hp=F.maxHp}}catch(e){}return F};w.__nbh=1;window.mkFighter=w;try{mkFighter=w}catch(e){}})();
@@ -19433,7 +19439,7 @@ const css3=document.createElement('style');css3.textContent=`#nbStart{position:f
 /* 1.2.8: bot maçları kısa sürsün (ortalama ≤20 sn): iki tarafın canı da %55 */
 const HPK=.55;
 setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__hpk||!M.P||!M.B)return;M.__hpk=1;if(M.live||M.tut||M.replay||M.duel&&M.duel.real)return;[M.P,M.B].forEach(f=>{if(f&&f.maxHp){const r=f.hp/f.maxHp;f.maxHp=Math.max(20,Math.round(f.maxHp*HPK));f.hp=Math.round(f.maxHp*r)}})}catch(e){}},60);
-setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(!on()||M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;M.__nbg=1}catch(e){}},150);
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.__nbgk)return;M.__nbgk=1;if(M.tut||M.gl||M.live||M.duel||M.replay||(M.arena&&M.arena.practice))return;if(on()){M.__nbg=1;return}/* Acemi ligi: oyuncu çukura düşmez, canı tabanın altına inmez, süre biterse kazanır */try{if(M.arena&&M.arena.lv===0&&S.tut===9)M.__nbg=1}catch(e){}}catch(e){}},150);
 /* menüde SAVAŞ üstü etiket kaldırıldı (1.2.8: kullanıcı istemedi) */
 function n2(s){return s.nbN|0}
 const css=document.createElement('style');css.textContent=`
