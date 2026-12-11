@@ -19967,7 +19967,7 @@ body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}.bpst
 .byo .tg{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:8px;background:linear-gradient(#ff7a5a,#d8402a);color:#fff;font:400 11px var(--display);white-space:nowrap}
 .byo h4{margin:0;padding-right:22px;font:400 15.5px/1.05 var(--display);color:#fff3d0;display:flex;align-items:center;gap:5px}
 .byo ul{margin:0;padding:0;list-style:none;font:700 12px/1.3 var(--body);color:#cbd8ff;flex:1}
-.byo li{display:flex;gap:4px}.byo li::before{content:"✓";color:#7fe07a;font-weight:800}
+.byo li{display:flex;gap:4px}.byo li>span{flex:1;min-width:0;display:block}.byo li::before{content:"✓";color:#7fe07a;font-weight:800}
 .byo li.x{color:#ffe39a}.byo li.x::before{content:"★";color:#ffd56b}
 .byo .pp{font:400 19px var(--display);color:#ffd56b;text-align:center}
 .byo .rd{position:absolute;right:9px;top:11px;width:18px;height:18px;border-radius:50%;border:2px solid #6a7fb0}
@@ -20094,12 +20094,12 @@ function drawBuy(){const b=$$('bpBuy'),T=totals(),t=tier(),UP=upOk();if(UP)OPT='
   <div class="bypcs">${pcs}</div>
   <div class="byset">${L(`Bilet sahibi <b>ücretsiz ve Olimpos sırasının ikisini birden</b> toplar · mağazada tek görünüm ${PRICE.p}`,`Pass owners collect <b>both the free and the Olympus track</b> · a single look is ${PRICE.p} in the shop`)}</div>
   <div class="byopts">
-    ${UP?'':`<div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>⚡ ${L('Olimpos Bileti','Olympus Pass')}</h4><ul>
+    ${UP?'':`<div class="byo ${OPT==='p'?'on':''}" data-o="p"><span class="rd"></span><h4>⚡ <span class="oly">${L('Olimpos Bileti','Olympus Pass')}</span></h4><ul>
       <li>${L('5 görünümün hepsi','All 5 looks')}</li><li>${L('İki sırada toplam','Both tracks:')} ${nf(T.g)} ${L('altın','gold')}</li><li>${T.c} ${L('sandık','chests')} · ${T.e} ${L('enerji','energy')}</li><li>${L(`Ulaştığın ${t} kademe anında açılır`,`Your ${t} earned tiers unlock now`)}</li></ul><div class="pp">${PRICE.p}</div></div>`}
-    <div class="byo el ${OPT==='e'?'on':''}" data-o="e"><span class="tg">${L('EN İYİ DEĞER','BEST VALUE')}</span><span class="rd"></span><h4>🏛️ ${L('Yükseliş Paketi','Ascension Pack')}</h4><ul>
-      <li>${UP?L('Olimpos Bileti zaten sende','You already own the Olympus Pass'):L('Olimpos Bileti\'ndeki her şey','Everything in the Olympus Pass')}</li><li class="x">${L(`+${SKIP} kademe hemen`,`+${SKIP} tiers instantly`)}</li><li class="x">${L('Medusa ve Poseidon hemen senin','Medusa and Poseidon right away')}</li><li class="x">${L(`${SKIP} kademenin tüm ödülleri`,`All rewards of ${SKIP} tiers`)}</li></ul><div class="pp">${UP?PRICE.u:PRICE.e}</div></div>
+    <div class="byo el ${OPT==='e'?'on':''}" data-o="e"><span class="tg">${L('EN İYİ DEĞER','BEST VALUE')}</span><span class="rd"></span><h4>🏛️ <span class="oly">${L('Yükseliş Paketi','Ascension Pack')}</span></h4><ul>
+      <li><span>${UP?L('Olimpos Bileti zaten sende','You already own the Olympus Pass'):L('Olimpos Bileti\'ndeki her şey','Everything in the Olympus Pass')}</span></li><li class="x">${L(`+${SKIP} kademe hemen`,`+${SKIP} tiers instantly`)}</li><li class="x">${L('Medusa ve Poseidon hemen senin','Medusa and Poseidon right away')}</li><li class="x">${L(`${SKIP} kademenin tüm ödülleri`,`All rewards of ${SKIP} tiers`)}</li></ul><div class="pp">${UP?PRICE.u:PRICE.e}</div></div>
   </div>
-  <div class="byft"><button class="go" id="byGo"><span>${UP?L(`YÜKSELT · ${PRICE.u}`,`UPGRADE · ${PRICE.u}`):OPT==='e'?L(`YÜKSELİŞ PAKETİ · ${PRICE.e}`,`ASCENSION PACK · ${PRICE.e}`):L(`OLİMPOS BİLETİ · ${PRICE.p}`,`OLYMPUS PASS · ${PRICE.p}`)}</span></button>
+  <div class="byft"><button class="go" id="byGo"><span class="oly">${UP?L(`YÜKSELT · ${PRICE.u}`,`UPGRADE · ${PRICE.u}`):OPT==='e'?L(`YÜKSELİŞ PAKETİ · ${PRICE.e}`,`ASCENSION PACK · ${PRICE.e}`):L(`OLİMPOS BİLETİ · ${PRICE.p}`,`OLYMPUS PASS · ${PRICE.p}`)}</span></button>
     <p>${L('Tek seferlik satın alma · abonelik değil · bu sezon için geçerli','One-time purchase · not a subscription · valid this season')}</p></div>`;
   b.querySelector('#byX').onclick=()=>{b.hidden=true};
   b.querySelectorAll('.byo').forEach(o=>o.onclick=()=>{OPT=o.dataset.o;try{snd(620,.04,'triangle')}catch(e){}drawBuy()});
