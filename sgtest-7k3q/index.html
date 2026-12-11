@@ -20203,7 +20203,9 @@ function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|ap
   const AP=document.querySelector('#app'),MN=document.querySelector('#menu');new Set([...document.body.children,...(AP?AP.children:[]),...(MN?MN.children:[]),...document.querySelectorAll('[id$="Ov"],.overlay,.sgmkov,#sgOffer,#enPw,#giftOv')]).forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#bpIntro,#bpBoss,#zOv')||(e.closest('#menu')&&e.closest('#menu .hdr,#menu .bnav,#menu .playwrap')))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
     const cs=getComputedStyle(e);if((cs.position!=='fixed'&&cs.position!=='absolute')||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return;const r=e.getBoundingClientRect();if(r.width<W*.9||r.height<H*.7)return;
     e.classList.add('bpstash');STASH.push(e)})}catch(_){}}
-setInterval(()=>{try{const pg=$$('bpPg');if(pg&&!pg.hidden)stashOv()}catch(_){}},400);
+/* 1.2.8g: mağaza uyarısı (#sgAlert) #app içinde kaldığı için bilet sayfasının arkasında kalıyor, yalnızca karartması görünüyordu: bilet açıkken body'ye taşınır, kapanınca geri döner */
+function alertUp(on){try{const a=$$('sgAlert');if(!a)return;const AP=document.querySelector('#app');if(on&&a.parentElement!==document.body){a.__home=a.parentElement;document.body.appendChild(a)}else if(!on&&a.__home&&a.parentElement===document.body){a.__home.appendChild(a);a.__home=null}}catch(_){}}
+setInterval(()=>{try{const pg=$$('bpPg'),by=$$('bpBuy'),on=(pg&&!pg.hidden)||(by&&!by.hidden);if(pg&&!pg.hidden)stashOv();alertUp(on)}catch(_){}},150);
 function unstashOv(){const L2=STASH;STASH=[];L2.forEach(e=>{try{e.classList.remove('bpstash')}catch(_){}})}
 function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});document.body.classList.remove('bpemb');unstashOv()}
 /* Giriş ödülleri kaldırıldı: hediye paketi artık yalnızca Çark + Haftalık Görevler (RW listesi derlemede değişir).
