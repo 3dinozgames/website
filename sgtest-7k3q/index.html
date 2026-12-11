@@ -13219,7 +13219,7 @@ const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const STEPS=[5,10,20,50,100];/* 1.0.9: 50 ve 100. maç çevirmeleri eklendi */
 /* dilimler (eşit görünür, şans ağırlıkla) */
 const PRN=[
-  {k:'g',v:500,  w:18},/* 1.1.0: çark altın ödülleri yarıya indi */
+  {k:'e',v:3,  w:18},/* 1.2.8f: 500 altın yerine +3 enerji *//* 1.1.0: çark altın ödülleri yarıya indi */
   {k:'c',v:0,    w:20},
   {k:'e',v:1,    w:18},/* 1.2.6: savaş enerjisi (en fazla 3) */
   {k:'t',v:50,   w:8},
@@ -13924,7 +13924,7 @@ function wkGive(r){const items=wkItems(r);save();try{SGAn&&SGAn.ev('week_items',
   document.getElementById('wkEqA').onclick=()=>{try{items.forEach(it=>{if(S.inv.includes(it))equip(it)})}catch(e){}try{toast(one?`${items[0].name} ${L('kuşanıldı','equipped')}`:`${L(W.n[0],W.n[1])} ${L('kuşanıldı','equipped')}`)}catch(e){}try{buzz&&buzz(20)}catch(e){}close()};
   document.getElementById('wkKeepA').onclick=close}
 const WKI={kask:'🪖',zirh:'🛡️',aks:'🧣',silah:'⚔️'};
-function rwHTML(r){if(r.it)return `<span class="qits n${r.it.length}">${r.it.map(k=>`<span class="qic"><canvas width="96" height="96" data-wkpv="${k}"></canvas></span>`).join('')}</span><small class="qlv">${L('Sv.','Lv.')}${WK_LV} · ⏳${L('7g','7d')}</small>`;if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
+function rwHTML(r){if(r.it)return `<span class="qits n${r.it.length}">${r.it.map(k=>`<span class="qic"><canvas width="96" height="96" data-wkpv="${k}"></canvas></span>`).join('')}</span><small class="qlv">${L('Sv.','Lv.')}${WK_LV} · ⏳${L('7g','7d')}</small>`;if(r.e&&r.g)return `${ico('coin')}<small>${fmt(r.g)}</small><small class="qre">⚡ +${r.e}</small>`;return r.c!=null?`${miniChest(r.c)}<small>${r.c>=4?cname(r.c):''}</small>${r.e?`<small class="qre">⚡ +${r.e}</small>`:''}`:`${ico('coin')}<small>${fmt(r.g)}</small>`}
 function wleft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate());m.setDate(m.getDate()+7-((m.getDay()+6)%7));const s=Math.max(0,(m-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);return d>0?L(`${d}g ${h}s`,`${d}d ${h}h`):L(`${h}s ${Math.floor(s%3600/60)}dk`,`${h}h ${Math.floor(s%3600/60)}m`)}
 function showWeek(){ev('login');const w=wk(),ov=ovEl('wkOv'),all=w.q.every(q=>q.c);
   ov.innerHTML=`<div class="card gcard"><button class="gx" id="wkX">✕</button><h2 class="res-title" style="font-size:26px;margin:0">${L('Haftalık Görevler','Weekly Quests')}</h2>
