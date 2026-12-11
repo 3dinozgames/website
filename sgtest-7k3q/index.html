@@ -19900,7 +19900,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpTry{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;background:#05070f;font-family:var(--body);color:#fff;overflow:hidden}
 #bpTry[hidden]{display:none}
 #bpPg,#bpBuy{left:var(--bpl,0px);right:var(--bpr,0px)}
-body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}.bpstash{display:none!important}
+body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}.bpstash{display:none!important}#sgAlert{z-index:9800!important}
 #bpPg.emb{top:var(--bpt,0px);bottom:var(--bpb,0px);z-index:40}body.bpemb #menu .bnav,body.bpemb #menu .playwrap{position:relative;z-index:45}#bpPg.emb .bptop{padding-top:8px}#bpPg.emb .bpft{padding-bottom:calc(var(--bpfp,0px) + 10px)!important}
 #bpPg.emb.hole{-webkit-mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%)}
 #bpPg .bph{transition:height .3s cubic-bezier(.2,.8,.2,1)}
@@ -20199,7 +20199,7 @@ function intro(){let o=$$('bpIntro');if(o)o.remove();o=document.createElement('d
 function show(){addCss();stashOv();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg);const U=()=>{pg.__u=1};['touchstart','pointerdown','wheel'].forEach(ev=>pg.addEventListener(ev,U,{capture:true,passive:true}));pg.addEventListener('scroll',e=>{const l=e.target;if(!l.classList||!l.classList.contains('bplist'))return;if(l.scrollTop>36&&pg.__u)pg.classList.add('bpcol');else if(l.scrollTop<4)pg.classList.remove('bpcol')},{capture:true,passive:true})}pg.classList.remove('bpcol');pg.__u=0;pg.hidden=false;fit();draw(false);requestAnimationFrame(fit)}
 /* 1.2.8g: bilet sayfası açılırken arkada açık kalan tam ekran pencereler (ör. sandık ekranı) gizlenir, sayfa kapanınca geri gelir */
 let STASH=[];
-function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|app)$/;const W=innerWidth,H=innerHeight;
+function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|app|sgAlert)$/;const W=innerWidth,H=innerHeight;
   const AP=document.querySelector('#app');[...document.body.children,...(AP?AP.children:[])].forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#menu'))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
     const cs=getComputedStyle(e);if((cs.position!=='fixed'&&cs.position!=='absolute')||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return;const r=e.getBoundingClientRect();if(r.width<W*.9||r.height<H*.7)return;
     e.classList.add('bpstash');STASH.push(e)})}catch(_){}}
