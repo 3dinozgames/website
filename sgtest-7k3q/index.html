@@ -6220,8 +6220,6 @@ const FXH=['galea','murmillo','thraex','horn','wolf','visor','skull','bonehelm']
 function fxIdx(L){if(!L||L.__mech)return null;const a=L.arm,h=L.helm;let ai=0,hi=0;
   if(a){if(a.vis==='goldplate'&&a.rar>=5){if(a.rar===6){ai=a.fx?(a.fx in FXEL?10+FXEL[a.fx]:-1):9}else ai=a.fx?-1:8}else if(a.vis==='santa')ai=13;else if(a.vis==='icearmor')ai=14;else if(a.vis==='ginger')ai=15;else{if(a.fx)return null;const k=PAT_A.indexOf(a.vis);if(k<0)return null;ai=k+1}if(ai<0)return null}
   if(h){if(h.vis==='galea'&&h.rar>=5){if(h.rar===6){hi=h.fx?(h.fx in FXEL?11+FXEL[h.fx]:-1):10}else hi=h.fx?-1:9}else if(h.vis==='santa')hi=14;else if(h.vis==='icehelm')hi=15;else if(h.vis==='elf')hi=16;else{if(h.fx)return null;const k=FXH.indexOf(h.vis);if(k<0)return null;hi=k+1}if(hi<0)return null}
-  /* 1.2.8f: Lycus/Nyx/Freya hazır paftasında çoğu miğfer eksik (miğfer yerine siyah boşluk) → bu karakterlerde sağlam olmayan miğfer sütunlarında miğfersiz kare kullanılır */
-  {const GH={lycus:[0,1,2,3,6,8,14],nyx:[0],freya:[0]}[L.mxId];if(GH&&GH.indexOf(hi)<0)hi=0}
   return [ai,hi]}
 function patxImg(mx){let o=PATX[mx];if(!o){o=PATX[mx]={im:new Image(),ok:false,bad:false,wait:[]};o.im.onload=()=>{o.ok=true;const w=o.wait;o.wait=[];w.forEach(f=>{try{f()}catch(e){}});try{document.dispatchEvent(new CustomEvent('sg:portrait',{detail:'patx'}))}catch(e){}};o.im.onerror=()=>{o.bad=true;const w=o.wait;o.wait=[];w.forEach(f=>{try{f()}catch(e){}})};o.im.src='portraits/'+mx+'_fx.webp'}return o}
 function fxAtlas(c,L){const ix=fxIdx(L);if(!ix||!L.mxId)return false;const o=patxImg(L.mxId);if(o.bad)return false;
