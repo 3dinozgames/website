@@ -6249,7 +6249,7 @@ const HELP_EN=`<li><b>Aim (5 s):</b> the arrow swings left and right; tap when i
 <li><b>Steer:</b> tap anywhere during the match and your gladiator moves there (you can also hold and drag). Use <b>Whirl Strike</b> to dash at your rival (2 uses).</li>
 <li><b>Edge:</b> hitting a column keeps you in; <b>slipping between columns into the pit</b> loses the match.</li>
 <li><b>Weapon style:</b> one-handed swords can be used with a shield or alone; dual blades and dual axes use both hands.</li>`;
-const NAME_COST=10000;
+const NAME_COST=50000;
 function showSettings(){const ov=$('chestOv');ov.hidden=false;ov.innerHTML=`<div class="card settings"><button class="setX" id="setX" aria-label="${LANG!=='tr'?'Close':'Kapat'}">✕</button><h2 class="res-title" style="font-size:32px">Ayarlar</h2>
     <div class="srow"><b>Dil</b><button class="btn btn-dark langopen" id="langOpen">${window.SGLangName?SGLangName(LANG):LANG} ›</button></div>
     <div class="srow"><div><b>${S.name}</b><br><small>${CH()?CH().n:''}</small>${!S.nmFree?`<br><small class="muted nmcost">${LANG!=='tr'?'Name change:':'Ad değiştirme:'} ${ico('coin')} <b>${NAME_COST.toLocaleString(LANG!=='tr'?'en-US':'tr-TR')}</b>${(S.gold|0)<NAME_COST?(LANG!=='tr'?' · not enough gold':' · altının yetmiyor'):''}</small>`:`<br><small class="muted">${LANG!=='tr'?'1 free name change':'1 ücretsiz ad değiştirme hakkı'}</small>`}</div><button class="btn btn-dark" id="setName" ${!S.nmFree&&(S.gold|0)<NAME_COST?'disabled':''}>Adını değiştir</button></div>
@@ -19899,7 +19899,7 @@ let css=null;function addCss(){if(css)return;css=document.createElement('style')
 #bpTry{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;background:#05070f;font-family:var(--body);color:#fff;overflow:hidden}
 #bpTry[hidden]{display:none}
 #bpPg,#bpBuy{left:var(--bpl,0px);right:var(--bpr,0px)}
-body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}
+body.bpemb .t12,body.bpemb .sgTip,body.bpemb #baTip{display:none!important}.bpstash{display:none!important}
 #bpPg.emb{top:var(--bpt,0px);bottom:var(--bpb,0px);z-index:40}body.bpemb #menu .bnav,body.bpemb #menu .playwrap{position:relative;z-index:45}#bpPg.emb .bptop{padding-top:8px}#bpPg.emb .bpft{padding-bottom:calc(var(--bpfp,0px) + 10px)!important}
 #bpPg.emb.hole{-webkit-mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--hr,48px) at var(--hx,50%) var(--hy,100%),transparent 98%,#000 100%)}
 #bpPg .bph{transition:height .3s cubic-bezier(.2,.8,.2,1)}
@@ -20195,8 +20195,15 @@ function intro(){let o=$$('bpIntro');if(o)o.remove();o=document.createElement('d
    <div class="bt"><button class="p" data-bix="buy">👑 ${L('Olimpos Bileti','Olympus Pass')}</button><button class="f" data-bix>${L('Ücretsiz başla','Start free')}</button></div>`;
   document.body.appendChild(o);try{snd(220,.3,'sawtooth',.04);setTimeout(()=>snd(880,.18,'triangle',.06),300)}catch(e){}
   o.addEventListener('click',e=>{const b=e.target.closest('[data-bix]');if(!b)return;e.stopPropagation();const buyIt=b.dataset.bix==='buy';o.classList.add('out');setTimeout(()=>{o.remove();if(buyIt)try{buy()}catch(_){}},340)})}
-function show(){addCss();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg);const U=()=>{pg.__u=1};['touchstart','pointerdown','wheel'].forEach(ev=>pg.addEventListener(ev,U,{capture:true,passive:true}));pg.addEventListener('scroll',e=>{const l=e.target;if(!l.classList||!l.classList.contains('bplist'))return;if(l.scrollTop>36&&pg.__u)pg.classList.add('bpcol');else if(l.scrollTop<4)pg.classList.remove('bpcol')},{capture:true,passive:true})}pg.classList.remove('bpcol');pg.__u=0;pg.hidden=false;fit();draw(false);requestAnimationFrame(fit)}
-function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});document.body.classList.remove('bpemb')}
+function show(){addCss();stashOv();let pg=$$('bpPg');if(!pg){pg=document.createElement('div');pg.id='bpPg';document.body.appendChild(pg);const U=()=>{pg.__u=1};['touchstart','pointerdown','wheel'].forEach(ev=>pg.addEventListener(ev,U,{capture:true,passive:true}));pg.addEventListener('scroll',e=>{const l=e.target;if(!l.classList||!l.classList.contains('bplist'))return;if(l.scrollTop>36&&pg.__u)pg.classList.add('bpcol');else if(l.scrollTop<4)pg.classList.remove('bpcol')},{capture:true,passive:true})}pg.classList.remove('bpcol');pg.__u=0;pg.hidden=false;fit();draw(false);requestAnimationFrame(fit)}
+/* 1.2.8g: bilet sayfası açılırken arkada açık kalan tam ekran pencereler (ör. sandık ekranı) gizlenir, sayfa kapanınca geri gelir */
+let STASH=[];
+function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|app)$/;const W=innerWidth,H=innerHeight;
+  const AP=document.querySelector('#app');[...document.body.children,...(AP?AP.children:[])].forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#menu'))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
+    const cs=getComputedStyle(e);if((cs.position!=='fixed'&&cs.position!=='absolute')||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return;const r=e.getBoundingClientRect();if(r.width<W*.9||r.height<H*.7)return;
+    e.classList.add('bpstash');STASH.push(e)})}catch(_){}}
+function unstashOv(){const L2=STASH;STASH=[];L2.forEach(e=>{try{e.classList.remove('bpstash')}catch(_){}})}
+function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});document.body.classList.remove('bpemb');unstashOv()}
 /* Giriş ödülleri kaldırıldı: hediye paketi artık yalnızca Çark + Haftalık Görevler (RW listesi derlemede değişir).
    Eski SGDaily çağrıları sezon biletini açar; hediye paketine ünlem koymaz. */
 function hook(){if(!window.SGDaily)return false;if(SGDaily.__bp)return true;SGDaily.__bp=1;SGDaily.show=show;SGDaily.canClaim=()=>false;return true}
