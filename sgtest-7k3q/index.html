@@ -19712,7 +19712,7 @@ const IAPID={p:'sg_pass_s1',e:'sg_pass_s1_plus',u:'sg_pass_s1_up'};
 const NATIVE=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
 /* 1.2.8f: fiyat mağazadan (yüklenmediyse varsayılan) */
 const spx=(k,d)=>{try{if(NATIVE()&&window.SGIAP){const pk=SGIAP.byId(IAPID[k]),v=pk&&SGIAP.priceOf(pk);if(v&&!/^\$\d/.test(v))return v}}catch(e){}return d};
-const PRICE={get p(){return spx('p',L('₺249,99','$4.99'))},get e(){return spx('e',L('₺499,99','$9.99'))},get u(){return spx('u',L('₺249,99','$4.99'))}},SKIP=20;
+const PRICE={get p(){return spx('p',L('₺299,99','$4.99'))},get e(){return spx('e',L('₺599,99','$9.99'))},get u(){return spx('u',L('₺299,99','$4.99'))}},SKIP=20;
 /* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · u dakika sınırsız enerji · lk görünüm */
 const LK={medusa:{tr:'Medusa',en:'Medusa'},poseidon:{tr:'Poseidon',en:'Poseidon'},hercules:{tr:'Herkül',en:'Hercules'},hades:{tr:'Hades',en:'Hades'},zeus:{tr:'Zeus',en:'Zeus'}};
 const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{ef:'altin'},9:{c:0},10:{u:30},
