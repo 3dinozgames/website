@@ -16206,8 +16206,9 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   function xmDraw(o){try{o.querySelectorAll('canvas[data-xmic]').forEach(c=>{const [slot,vis]=c.dataset.xmic.split(':');try{drawItemIcon(c,{id:-77,slot,vis,rar:4,st:{atk:0,spin:0,bal:0,hp:0},p:0,name:''})}catch(e){}})}catch(e){}}
   let xmSince=0;setInterval(()=>{try{if(S.xmOff||S.stOffSess===SESS||!iapOn()||typeof tab==='undefined'||tab!=='shop'){xmSince=0;return}const mn=document.getElementById('menu');if(!mn||mn.hidden||document.hidden){xmSince=0;return}
       if([...document.querySelectorAll('#chestOv,#ccOv,.sgmkov,.invsheet,#sgAlert,#gpOv,#wnOv,.overlay')].some(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getClientRects().length)){xmSince=0;return}
-      const o=document.getElementById('sgOffer');if(o&&!o.hidden)return;if(!xmOn()||window.SG_FIRST){return}
+      const o=document.getElementById('sgOffer');if(o&&!o.hidden)return;/* 1.2.8: Başlangıç Paketini henüz görmemiş yeni oyuncu markete girince önce o çıkar; Yılbaşı Kutusu bu oturumda çıkmaz, bir sonraki açılışta çıkabilir */const stNew=!!(S.char&&(S.tut|0)>=9&&!S.iapStarter&&(S.spOffN|0)<1);if(!stNew&&(!xmOn()||window.SG_FIRST)){return}
       if(!xmSince){xmSince=Date.now();return}if(Date.now()-xmSince<600)return;xmSince=0;
+      if(stNew){if(open('starter',starterHTML())){S.spOffN=(S.spOffN|0)+1;S.spOffD=day();S.stOffSess=SESS;try{save()}catch(e){}}return}
       if(open('xmas',xmasHTML())){xmDraw(document.getElementById('sgOffer'));S.xmOff=1;try{save()}catch(e){}}}catch(e){}},350);
   /* 1.2.3 teşhis: teklifler neden açılmadı — açılışta ve markete girişte bir kez durum kaydı */
   const dbg=(n,p)=>{try{ev(n,p);window.SGAn&&SGAn.flush&&SGAn.flush()}catch(e){}};
@@ -20448,8 +20449,8 @@ function openTools(){let o=document.getElementById('tcOv');if(o)o.remove();o=doc
    <p class="dnote" id="tcBp" style="margin-top:6px"></p>
    <div style="font:400 13px var(--display);color:#9fe0a0;text-align:center;margin:10px 0 6px">⚔️ Maç sayısı (çark + haftalık görev)</div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-    <button class="btn btn-dark" data-tmc="play" style="font-size:12.5px">+5 maç</button>
-    <button class="btn btn-dark" data-tmc="win" style="font-size:12.5px">+5 galibiyet</button></div>
+    <button class="btn btn-dark" data-tmc="play" style="font-size:12px;line-height:1.1">+5 maç<br><small style="opacity:.75">(kazanma sayılmaz)</small></button>
+    <button class="btn btn-dark" data-tmc="win" style="font-size:12px;line-height:1.1">+5 galibiyet<br><small style="opacity:.75">(maç + kazanma)</small></button></div>
    <p class="dnote" id="tcMc" style="margin-top:6px"></p>
    <div style="font:400 13px var(--display);color:#e2b8ff;text-align:center;margin:10px 0 6px">💎 Efsunlar</div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
