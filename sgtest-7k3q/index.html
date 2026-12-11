@@ -16181,10 +16181,11 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   let ngT=0,downOk=false,downTab=null;document.addEventListener('pointerdown',e=>{try{const t=e.target;downOk=!(t&&t.closest&&t.closest('.bnav,#sgOffer,nav'));downTab=typeof tab!=='undefined'?tab:null}catch(_){downOk=false}},true);const swallow=()=>{const f=e=>{e.stopPropagation();e.preventDefault()};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),450)};
   document.addEventListener('pointerup',e=>{try{const W=r=>{window.__ngWhy=r};if(!iapOn())return W('iap');const o=document.getElementById('sgOffer');if(o&&!o.hidden)return W('open');const x=e.clientX,y=e.clientY;
       const top=document.elementFromPoint(x,y);if(!top||top.closest('.bnav,#sgOffer,.tabbtn,nav'))return W('top:'+(top&&top.className));if(!downOk||(typeof tab!=='undefined'&&downTab!==tab))return W('down:'+downOk+':'+downTab);
+      /* 1.2.8f: düğmedeki fiyat = en büyük sayı ("1 PARÇA" gibi etiketlerin rakamları fiyata eklenmesin) */const pn=b=>{let m=0;try{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(/PAR[ÇC]A|PIECE|PCS|SET/i.test(n.nodeValue))continue;((n.nodeValue||'').match(/\d[\d.,]*/g)||[]).forEach(t=>{const v=parseInt(t.replace(/[^\d]/g,''),10)||0;if(v>m)m=v})}}catch(e){}return m};
       const hit=b=>{if(!b.offsetParent)return false;const r=b.getBoundingClientRect();if(!(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6))return false;const pa=b.parentElement;return b.contains(top)||top.contains(b)||(pa&&pa.contains(top))};
       const b=[...document.querySelectorAll('button:disabled')].find(b=>b.querySelector('use[href="#i-coin"]')&&!b.closest('.sellb,.btn-sell,#bkSell,#sell')&&hit(b))
-        ||[...document.querySelectorAll('[data-sgbuy]')].find(b=>hit(b)&&(S.gold|0)<(parseInt((b.textContent||'').replace(/[^\d]/g,''),10)||0));
-      if(!b)return W('nob:'+(top.className||top.tagName));const n=parseInt((b.textContent||'').replace(/[^\d]/g,''),10)||0;if(n&&(S.gold|0)>=n)return;
+        ||[...document.querySelectorAll('[data-sgbuy]')].find(b=>hit(b)&&(S.gold|0)<pn(b));
+      if(!b)return W('nob:'+(top.className||top.tagName));const n=pn(b);if(n&&(S.gold|0)>=n)return;
       if(Date.now()-ngT<1200)return W('deb');W('ok');ngT=Date.now();swallow();
       if(open('nogold',noGoldHTML(n))){S.ngOffN=(S.ngOffN|0)+1;S.ngOffT=Date.now();try{save()}catch(_){}}}catch(_){}},true);
   /* (3) Yılbaşı Kutusu: markete İLK girişte, oyuncu başına bir kez (etkinlik 11 Ocak'a kadar, Noel Baba Seti tamamlanmamışsa) */
