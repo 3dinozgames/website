@@ -142,6 +142,11 @@ const DINOZ='data:image/webp;base64,UklGRmo1AABXRUJQVlA4WAoAAAAQAAAA7wAAjAAAQUxQ
 const KEYN={sg:'sgpanel.key',tz:'tzpanel.key',kc:'kcpanel.key',deg:'allp.deg.key'};
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const KEYS={};ORDER.forEach(id=>KEYS[id]=LS.get(KEYN[id]));
+/* Tüm oyunların panel şifresi aynı: kayıtlı olmayan oyuna diğerinin şifresi kullanılır.
+   DEG panelinden geçerken şifre adresin # kısmıyla gelir (sunucuya gönderilmez) ve hemen adresten silinir. */
+{let h='';try{const m=/[#&]pk=([^&]+)/.exec(location.hash);if(m){h=decodeURIComponent(m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+ const any=h||ORDER.map(id=>KEYS[id]).find(Boolean)||LS.get('degpanel.key');
+ if(any)ORDER.forEach(id=>{if(!KEYS[id]||h){KEYS[id]=any;LS.set(KEYN[id],any)}})}
 
 /* her oyunun kendi panelinden alınan olay metinleri ve paket adları */
 const GX={};
@@ -319,13 +324,14 @@ function renderFeed(){const el=$('#feed');if(!el)return;document.querySelectorAl
 /* ---------------- oyun değiştirici çekmecesi ----------------
    Oyunların panelleri aynı şifrelerle açılır (Spin, Tazzomania, SKC aynı adreste; DEG kendi şifresiyle). */
 const PURL={sg:'https://3dinozgames.github.io/spin-panel/',tz:'https://3dinozgames.github.io/tazzomania-legal/panel/',kc:'https://3dinozgames.github.io/surreal-knowledge-club/panel/',deg:'https://sziylan.github.io/deg-panel/?detay'};
+const purl=id=>PURL[id]+(id==='deg'&&KEYS.deg?'#pk='+encodeURIComponent(KEYS.deg):'');
 function gswClose(){document.querySelectorAll('.gmenu').forEach(m=>m.remove());const b=$('#gsw');if(b)b.classList.remove('open')}
 function gswLine(id){const s=ST[id];if(!KEYS[id])return '<span class="off"><i></i>şifre girilmedi</span>';if(!s.live)return '<span class="off"><i></i>'+(s.err?ESC(s.err):'yükleniyor…')+'</span>';
   return `<span><i></i>${fmt(s.live.online)} oyunda`+(s.rev?` · bugün ${usd(s.rev.today)}`:'')+'</span>'}
 function gswToggle(ev){ev.stopPropagation();const b=$('#gsw');if(ev.target.closest('.gmenu'))return;if(b.classList.contains('open'))return gswClose();b.classList.add('open');
   const m=document.createElement('div');m.className='gmenu';m.onclick=e=>e.stopPropagation();
   m.innerHTML=`<h4>Panel değiştir</h4><a class="gi all"><img src="${DINOZ}" alt=""><div class="t"><b>Hepsi</b><span><i></i>${fmt(sum('online'))} oyunda · bugün ${usd(sum('today','rev')||0)}</span></div><span class="ck">✓</span></a>`+
-    ['tz','sg','kc','deg'].map(id=>`<a class="gi oth ${id}" href="${PURL[id]}"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b>${gswLine(id)}</div><span class="go">Geç →</span></a>`).join('');
+    ['tz','sg','kc','deg'].map(id=>`<a class="gi oth ${id}" href="${purl(id)}"><img src="${GAMES[id].logo}" alt=""><div class="t"><b>${GAMES[id].name}</b>${gswLine(id)}</div><span class="go">Geç →</span></a>`).join('');
   b.appendChild(m)}
 document.addEventListener('click',gswClose);document.addEventListener('keydown',e=>{if(e.key==='Escape')gswClose()});
 
@@ -349,12 +355,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#feed'
 
 /* ---------------- şifre ekranı ---------------- */
 function gate(msg){
-  $('#app').innerHTML=`<div class="gate"><h2>Oyun panel şifreleri</h2><p>${msg?ESC(msg)+'<br>':''}Her oyunun kendi panel şifresi. Oyunların panellerine bu cihazda daha önce girdiysen şifreleri kendiliğinden dolu gelir. Boş bıraktığın oyun bu panelde görünmez.</p>
+  $('#app').innerHTML=`<div class="gate"><h2>Oyun panel şifreleri</h2><p>${msg?ESC(msg)+'<br>':''}Bütün oyunların panel şifresi aynı: birine yazman yeterli, boş kalanlara da aynısı kullanılır. Kaydedince oyunların kendi panelleri de bu şifreyle açılır.</p>
     ${ORDER.map(id=>`<div class="row"><img src="${GAMES[id].logo}" alt=""><label><b>${GAMES[id].name}</b><input type="password" id="k_${id}" value="${ESC(KEYS[id]||'')}" placeholder="Panel şifresi" autocomplete="off"></label><span id="r_${id}"></span></div>`).join('')}
     <div class="acts"><button class="btn pri" id="gok">Kaydet ve aç</button>${ORDER.some(id=>KEYS[id])?'<button class="btn" id="gx">Vazgeç</button>':''}</div></div>`;
   const x=$('#gx');if(x)x.onclick=()=>{build();loadAll()};
   $('#gok').onclick=async()=>{const b=$('#gok');b.disabled=true;b.textContent='Kontrol ediliyor…';let any=false;
-    await Promise.all(ORDER.map(async id=>{const v=$('#k_'+id).value.trim(),r=$('#r_'+id);if(!v){r.className='';r.textContent='';KEYS[id]='';LS.set(KEYN[id],'');return}
+    const first=ORDER.map(id=>$('#k_'+id).value.trim()).find(Boolean)||'';
+    await Promise.all(ORDER.map(async id=>{const v=$('#k_'+id).value.trim()||first,r=$('#r_'+id);if(!v){r.className='';r.textContent='';KEYS[id]='';LS.set(KEYN[id],'');return}
       try{await rpc(GAMES[id],'analytics_live',v);KEYS[id]=v;LS.set(KEYN[id],v);r.className='ok';r.textContent='✓';any=true}
       catch(e){r.className='bad';r.textContent=e.bad?'şifre yanlış':'bağlanılamadı';if(!e.bad){KEYS[id]=v;LS.set(KEYN[id],v);any=true}}}));
     b.disabled=false;b.textContent='Kaydet ve aç';
