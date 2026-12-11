@@ -19699,7 +19699,9 @@ window.SGEF={K,D,st,owned,left,full,eq:eqk,grant,offer,buy,equip,gB,xB,chestIm:(
 if(window.SGBP)return;
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;const $$=id=>document.getElementById(id);
 const TIERS=50;
-const XPN=n=>n<=10?500:1100;                      /* kademe başına gereken XP · toplam 49.000 */
+/* 1.2.8f: kademe arttıkça gereken XP artar: 500 → 1.340 (toplam ~45.000). Maç başına galibiyet 120 / yenilgi 70 XP → günde 15 maçla ~30 günde 50. kademe */
+const XPN=n=>Math.round((500+(Math.min(n,49)-1)*840/48)/10)*10;
+const XP_W=120,XP_L=70,OVX=2000,OVU=30;
 const XPAT=n=>{let s=0;for(let i=1;i<n;i++)s+=XPN(i);return s};
 const SEA={n:1,tr:"Olimpos'a Yükseliş",en:'Rise to Olympus',start:Date.parse('2026-12-14T00:00:00+03:00'),end:Date.parse('2027-01-31T23:59:00+03:00'),
   acts:[{tr:"Herkül'ün Sınavı",en:'Trial of Hercules',ic:'🦁',from:'2026-12-14'},{tr:'Geri Sayım',en:'Countdown',ic:'🎆',from:'2026-12-25'},{tr:"Zeus'un Tahtı",en:"Zeus's Throne",ic:'⚡',from:'2027-01-02'}]};
@@ -19708,18 +19710,18 @@ const NATIVE=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Ca
 /* 1.2.8f: fiyat mağazadan (yüklenmediyse varsayılan) */
 const spx=(k,d)=>{try{if(NATIVE()&&window.SGIAP){const pk=SGIAP.byId(IAPID[k]),v=pk&&SGIAP.priceOf(pk);if(v&&!/^\$\d/.test(v))return v}}catch(e){}return d};
 const PRICE={get p(){return spx('p',L('₺249,99','$4.99'))},get e(){return spx('e',L('₺499,99','$9.99'))},get u(){return spx('u',L('₺249,99','$4.99'))}},SKIP=20;
-/* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · k Olimpos Sandığı · lk görünüm */
+/* ödül türleri: g altın · e enerji · c sandık(miniChest türü) · u dakika sınırsız enerji · lk görünüm */
 const LK={medusa:{tr:'Medusa',en:'Medusa'},poseidon:{tr:'Poseidon',en:'Poseidon'},hercules:{tr:'Herkül',en:'Hercules'},hades:{tr:'Hades',en:'Hades'},zeus:{tr:'Zeus',en:'Zeus'}};
-const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{ef:'altin'},9:{c:0},10:{k:1},
- 11:{g:1500},12:{e:3},13:{g:1750},14:{c:1},15:{c:2},16:{g:2000},17:{e:4},18:{g:2250},19:{c:1},20:{k:1},
+const FREE={1:{g:500},2:{e:2},3:{g:750},4:{c:0},5:{c:1},6:{g:1000},7:{e:3},8:{ef:'altin'},9:{c:0},10:{u:30},
+ 11:{g:1500},12:{e:3},13:{g:1750},14:{c:1},15:{c:2},16:{g:2000},17:{e:4},18:{g:2250},19:{c:1},20:{u:30},
  21:{g:2500},22:{e:4},23:{g:2750},24:{c:2},25:{lk:'hercules'},26:{g:3000},27:{e:5},28:{g:3250},29:{c:2},30:{c:3},
- 31:{g:3500},32:{e:5},33:{g:3750},34:{c:2},35:{c:4},36:{g:4000},37:{e:6},38:{g:4250},39:{c:2},40:{k:2},
+ 31:{g:3500},32:{e:5},33:{g:3750},34:{c:2},35:{c:4},36:{g:4000},37:{e:6},38:{g:4250},39:{c:2},40:{u:60},
  41:{g:4500},42:{e:6},43:{g:4750},44:{c:3},45:{c:4},46:{g:5000},47:{e:8},48:{g:5500},49:{c:3},50:{c:5}};
-const PREM={1:[{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{k:1}],6:[{g:3000}],7:[{c:2}],8:[{e:8}],9:[{g:3500}],10:[{lk:'medusa'}],
- 11:[{g:4000}],12:[{c:3}],13:[{e:8}],14:[{g:4500}],15:[{k:1}],16:[{c:3}],17:[{e:10}],18:[{g:5000}],19:[{c:6}],20:[{lk:'poseidon'}],
- 21:[{g:5500}],22:[{e:10}],23:[{c:3}],24:[{g:6000}],25:[{k:2}],26:[{c:8}],27:[{e:12}],28:[{g:6500}],29:[{c:3}],30:[{c:5}],
+const PREM={1:[{e:5}],2:[{c:2}],3:[{g:2500}],4:[{e:6}],5:[{u:30}],6:[{g:3000}],7:[{c:2}],8:[{e:8}],9:[{g:3500}],10:[{lk:'medusa'}],
+ 11:[{g:4000}],12:[{c:3}],13:[{e:8}],14:[{g:4500}],15:[{u:30}],16:[{c:3}],17:[{e:10}],18:[{g:5000}],19:[{c:6}],20:[{lk:'poseidon'}],
+ 21:[{g:5500}],22:[{e:10}],23:[{c:3}],24:[{g:6000}],25:[{u:60}],26:[{c:8}],27:[{e:12}],28:[{g:6500}],29:[{c:3}],30:[{c:5}],
  31:[{g:7000}],32:[{e:12}],33:[{c:7}],34:[{g:7500}],35:[{lk:'hades'}],36:[{e:14}],37:[{g:8000}],38:[{c:3}],39:[{e:14}],40:[{efc:1}],
- 41:[{g:8500}],42:[{c:5}],43:[{e:15}],44:[{g:9000}],45:[{k:3}],46:[{e:15}],47:[{g:10000}],48:[{c:5}],49:[{g:12000}],50:[{lk:'zeus'}]};
+ 41:[{g:8500}],42:[{c:5}],43:[{e:15}],44:[{g:9000}],45:[{u:90}],46:[{e:15}],47:[{g:10000}],48:[{c:5}],49:[{g:12000}],50:[{lk:'zeus'}]};
 const NPR=Object.values(PREM).reduce((a,r)=>a+r.length,0);
 const MILE=new Set([10,20,25,35,50]);
 const CHN=()=>[L('Sıradan','Common'),L('Nadir','Rare'),L('Epik','Epic'),L('Efsane','Legendary'),L('Gümüş','Silver'),L('Altın','Gold'),L('Ateş','Flame'),L('Zehir','Poison'),L('Yıldırım','Lightning')];
@@ -19736,13 +19738,13 @@ function icon(r){
   if(r.g)return`<svg class="ico bi"><use href="#i-coin"></use></svg>`;
   if(r.e)return`<img class="bi" src="mk/en_icon.webp" alt="">`;
   if(r.c!=null)return`<span class="bch">${chestImg(r.c)}</span>`;
-  if(r.k)return`<img class="bi art" src="mk/bp_oly_chest.webp" alt="">`;
+  if(r.u)return`<img class="bi" src="mk/en_icon.webp" alt="">`;
   if(r.efc)return`<img class="bi art" src="${(window.EFIMG||{}).chest||''}" alt="">`;
   if(r.ef)return`<img class="bi" src="${(window.EFIMG||{})[r.ef]||''}" alt="">`;
   if(r.lk)return`<img class="bcard" src="mk/xc_${r.lk}.webp" alt="">`;return''}
-function amt(r){if(r.g)return fmt(r.g);if(r.e)return'+'+r.e;if(r.c!=null)return r.n>1?'x'+r.n:CHN()[r.c];if(r.k)return r.k>1?'x'+r.k:'';if(r.ef)return L('Efsun','Enchant');if(r.efc)return L('Efsun Sandığı','Ench. Chest');return''}
+function amt(r){if(r.g)return fmt(r.g);if(r.e)return'+'+r.e;if(r.c!=null)return r.n>1?'x'+r.n:CHN()[r.c];if(r.u)return r.u+L(' dk',' min');if(r.ef)return L('Efsun','Enchant');if(r.efc)return L('Efsun Sandığı','Ench. Chest');return''}
 function rname(r){if(r.g)return`${nf(r.g)} ${L('Altın','Gold')}`;if(r.e)return`+${r.e} ${L('Enerji','Energy')}`;if(r.c!=null)return`${r.n>1?r.n+' × ':''}${CHN()[r.c]} ${L('Sandık','Chest')}`;
-  if(r.k)return`${r.k>1?r.k+' × ':''}${L('Olimpos Sandığı','Olympus Chest')}`;if(r.lk)return L(LK[r.lk].tr,LK[r.lk].en);if(r.ef)return L('Altın Efsunu (+%10 altın)','Gold Enchant (+10% gold)');if(r.efc)return L('Efsun Sandığı','Enchant Chest');return''}
+  if(r.u)return`${r.u>=60?(r.u/60).toLocaleString(L('tr-TR','en-US'))+L(' saat',' h'):r.u+L(' dk',' min')} ${L('Sınırsız Enerji','Unlimited Energy')}`;if(r.lk)return L(LK[r.lk].tr,LK[r.lk].en);if(r.ef)return L('Altın Efsunu (+%10 altın)','Gold Enchant (+10% gold)');if(r.efc)return L('Efsun Sandığı','Enchant Chest');return''}
 /* ---- durum ---- */
 function has(n,p){const s=st();return p?!!s.p[n]:!!s.f[n]}
 function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PREM[n]:FREE[n])}
@@ -19750,11 +19752,11 @@ function canC(n,p){const s=st();return !has(n,p)&&tier()>=n&&(!p||s.prem)&&(p?PR
 function bossLk(n,p){try{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return !!(lr&&!bossBeat(lr.lk))}catch(e){return false}}
 function claimable(){for(let n=1;n<=tier();n++){if((canC(n,0)&&!bossLk(n,0))||(canC(n,1)&&!bossLk(n,1)))return true}return false}
 function cntClaim(){let k=0;for(let n=1;n<=tier();n++){if(canC(n,0)&&!bossLk(n,0))k++;if(canC(n,1)&&!bossLk(n,1))k++}return k}
-function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.efc){setTimeout(()=>{try{window.SGEF&&SGEF.grant('pass')}catch(e){}},500)}if(r.ef){try{const E=window.SGEF;if(E){const s=E.st();if(s.own[r.ef])S.gold=(S.gold|0)+1250;else{s.own[r.ef]=1;if(!E.eq())s.eq=r.ef;setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L('💎 Altın Efsunu kazandın! Ekipman › Efsun kutusunda','💎 Gold Enchant unlocked! See Gear › Enchant slot'))}catch(e){}},600)}}}catch(e){}}if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
+function give(rs){try{(Array.isArray(rs)?rs:[rs]).forEach(r=>{if(r.g)S.gold=(S.gold|0)+r.g;if(r.e&&S.en)S.en.n=(S.en.n|0)+r.e;if(r.u){try{window.SGEn&&SGEn.activate('bp',r.u*60000)}catch(e){}}if(r.efc){setTimeout(()=>{try{window.SGEF&&SGEF.grant('pass')}catch(e){}},500)}if(r.ef){try{const E=window.SGEF;if(E){const s=E.st();if(s.own[r.ef])S.gold=(S.gold|0)+1250;else{s.own[r.ef]=1;if(!E.eq())s.eq=r.ef;setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L('💎 Altın Efsunu kazandın! Ekipman › Efsun kutusunda','💎 Gold Enchant unlocked! See Gear › Enchant slot'))}catch(e){}},600)}}}catch(e){}}if(r.lk){S.cos=S.cos||{own:{},wear:{}};S.cos.own=S.cos.own||{};S.cos.own['set_'+r.lk]=1}});save();typeof render==='function'&&render()}catch(e){}}
 function claim(n,p,el){if(!canC(n,p))return;const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);if(lr&&!bossBeat(lr.lk)){bossIntro(lr.lk,n,p);return}claim0(n,p,el)}
 function claim0(n,p,el){if(!canC(n,p))return;const s=st();(p?s.p:s.f)[n]=1;give(p?PREM[n]:FREE[n]);try{snd(780,.08,'triangle')}catch(e){}fly(el,p?PREM[n][0]:FREE[n]);save();draw(true)}
 function claimAll(){const s=st();let k=0;const bl=(n,p)=>{const lr=[].concat(p?PREM[n]:FREE[n]).find(r=>r&&r.lk);return lr&&!bossBeat(lr.lk)};for(let n=1;n<=tier();n++){if(canC(n,0)&&!bl(n,0)){s.f[n]=1;give(FREE[n]);k++}if(canC(n,1)&&!bl(n,1)){s.p[n]=1;give(PREM[n]);k++}}if(k){try{snd(880,.12,'triangle')}catch(e){}bpToast(L(`${k} ödül toplandı!`,`${k} rewards claimed!`));save();draw(true)}}
-function totals(){const t={g:0,e:0,c:0,lk:0};for(let n=1;n<=TIERS;n++)[...PREM[n],FREE[n]].forEach(r=>{if(r.g)t.g+=r.g;if(r.e)t.e+=r.e;if(r.c!=null)t.c+=(r.n||1);if(r.k)t.c+=r.k;if(r.lk)t.lk++});return t}
+function totals(){const t={g:0,e:0,c:0,lk:0};for(let n=1;n<=TIERS;n++)[...PREM[n],FREE[n]].forEach(r=>{if(r.g)t.g+=r.g;if(r.e)t.e+=r.e;if(r.c!=null)t.c+=(r.n||1);if(r.lk)t.lk++});return t}
 function lockedNow(){const s=st();if(s.prem)return null;let k=0;for(let n=1;n<=tier();n++)k+=PREM[n].length;return k}
 function now(){return Math.max(Date.now(),SEA.start+8*864e5)} /* TASLAK: sezon başlamadan önce de "akan sezon" gibi gösterilir */
 function left(){const ms=SEA.end-now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return L(`${d}g ${h}s`,`${d}d ${h}h`)}
@@ -20055,7 +20057,7 @@ function draw(k){const pg=$$('bpPg');if(!pg||pg.hidden)return;const li=pg.queryS
   <div class="bplist"><div class="bpin">
     
     ${rows}
-    <div class="bpbon"><img src="mk/bp_oly_chest.webp" alt=""><div><b>${L('50. kademeden sonra','After tier 50')}</b>${L('Her 2.000 XP için bir Olimpos Sandığı kazanmaya devam et.','Keep earning an Olympus Chest every 2,000 XP.')}</div></div>
+    <div class="bpbon"><img src="mk/en_icon.webp" alt=""><div><b>${L('50. kademeden sonra','After tier 50')}</b>${L('Her 2.000 XP için 30 dakika sınırsız enerji kazanmaya devam et.','Keep earning 30 minutes of unlimited energy every 2,000 XP.')}</div></div>
   </div></div>
   <div class="bpft">
     <div class="bpbtns">${nC?`<button class="bpbtn all ${s.prem&&!upOk()?'wide':''}" id="bpAll">${L('TOPLA','CLAIM')} <span class="n">${nC}</span></button>`:s.prem&&!upOk()?`<button class="bpbtn all wide" disabled>${L('TÜMÜ ALINDI','ALL CLAIMED')}</button>`:''}
@@ -20406,6 +20408,19 @@ let __own=0;function bpToast(m){__own=1;try{toast(m)}catch(e){}__own=0}
   new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;IDS.forEach(i=>{const e=document.getElementById(i);if(e&&!e.hidden)wrap(e)})})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 
-window.SGBP={grantIap,owns:k=>{const s=st();return k==='p'?!!s.prem:!!s.elite},openPass,intro,test:k=>{T_[k]();save();try{draw(true);chip()}catch(e){}try{render()}catch(e){}},bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
+/* 1.2.8f: maç sonu sezon bileti XP'si (galibiyet 120 · yenilgi 70). Öğretici, pratik, boss ve tekrar maçları sayılmaz. 50. kademeden sonra her 2.000 XP = 30 dk sınırsız enerji */
+let xpSeen=null;
+function seasonOn(){const t=(window.SGClock&&SGClock.now)?SGClock.now():Date.now();return t>=SEA.start-864e5*7&&t<=SEA.end}
+function addXp(n){const s=st(),t0=tier();s.xp=(s.xp|0)+n;const t1=tier();
+  if(t1>=TIERS){const ov=Math.max(0,s.xp-XPAT(TIERS)),got=Math.floor(ov/OVX),had=s.ovg|0;if(got>had){s.ovg=got;try{window.SGEn&&SGEn.activate('bp_ov',(got-had)*OVU*60000)}catch(e){}setTimeout(()=>{try{(typeof bpToast==='function'?bpToast:toast)(L(`⚡ +${(got-had)*OVU} dk sınırsız enerji!`,`⚡ +${(got-had)*OVU} min unlimited energy!`))}catch(e){}},1800)}}
+  save();try{chip()}catch(e){}return t1>t0?t1:0}
+setInterval(()=>{try{if(typeof M==='undefined'||!M||M.replay||xpSeen===M||M.phase!=='end'||!M.result)return;xpSeen=M;
+  if(M.tut||M.__boss||M.gl||(M.arena&&M.arena.practice)||M.result.reason==='quit'||!seasonOn())return;
+  const w=!!M.result.win,n=w?XP_W:XP_L,up=addXp(n);M.__bpxp={n,up};
+  const tick=()=>{const el=document.getElementById('result');if(!el||el.hidden||el.querySelector('.bpxpres'))return;const c=el.querySelector('.card');if(!c)return;const d=document.createElement('div');d.className='bpxpres';
+    d.innerHTML=`⚡ ${L('Sezon Bileti','Season Pass')} <b>+${n} XP</b>${up?` · <em>${L(`${up}. kademe!`,`Tier ${up}!`)}</em>`:''}`;const rw=c.querySelector('.rewards');(rw||c.firstElementChild).insertAdjacentElement('afterend',d)};
+  let k=0;const iv=setInterval(()=>{tick();if(++k>20)clearInterval(iv)},250)}catch(e){}},400);
+(function(){const st0=document.createElement('style');st0.textContent=`.bpxpres{margin:4px auto 2px;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#16306e,#2b4fa8);border:1.5px solid #7fa6ff;color:#dbe6ff;font:700 13px/1.2 var(--body);text-align:center;width:max-content;max-width:100%}.bpxpres b{color:#ffd56b}.bpxpres em{font-style:normal;color:#7dff8a}`;document.head.appendChild(st0)})();
+window.SGBP={addXp,XPAT,grantIap,owns:k=>{const s=st();return k==='p'?!!s.prem:!!s.elite},openPass,intro,test:k=>{T_[k]();save();try{draw(true);chip()}catch(e){}try{render()}catch(e){}},bossIntro,startBoss,icon:u=>{ICON=u;chip()},show,hide,buy,tryLook,st,tier,claimable,totals,set:(xp,prem,elite)=>{const s=st();if(xp!=null)s.xp=xp;if(prem!=null)s.prem=prem;if(elite!=null)s.elite=elite;save();draw(true)},XPAT};
 })();
 </script></body></html>
