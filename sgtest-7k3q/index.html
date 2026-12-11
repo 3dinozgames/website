@@ -13991,7 +13991,21 @@ function wkPerm(it){const g=S.gold|0;
     body:`<p class="ugq">${L(`<b>${it.name}</b> artık silinmez; geliştirebilir ve satabilirsin.`,`<b>${it.name}</b> won't expire anymore; you can upgrade and sell it.`)}</p>`,
     onYes:()=>{if((S.gold|0)<WK_PERM||!it.exp)return;S.gold-=WK_PERM;delete it.exp;delete it.wset;save();try{snd(880,.12,'triangle')}catch(e){}try{toast(L(`${it.name} artık senin! ♾️`,`${it.name} is yours for good! ♾️`))}catch(e){}try{render()}catch(e){}}})}
 /* süre bitişi */
-function wkExpire(){try{if(!S||!S.inv)return;const now=Date.now(),ex=S.inv.filter(i=>i&&i.exp&&i.exp<=now);if(!ex.length)return;let eq=false;ex.forEach(i=>{if(wkRemove(i))eq=true});save();
+/* 1.2.8g: süre dolunca tek seferlik "son şans": bitmiş parçaları altınla kalıcı yap ya da bırak */
+let WK_LAST=false;
+function wkLast(ex){WK_LAST=true;const n=ex.length,tot=WK_PERM*n,ok=(S.gold|0)>=tot,fmtG=v=>v.toLocaleString(L('tr-TR','en-US'));
+  const names=ex.map(i=>`<b>${i.name}</b>`).join(', ');
+  const done=keep=>{WK_LAST=false;if(keep&&(S.gold|0)>=tot){S.gold-=tot;ex.forEach(i=>{delete i.exp;delete i.wset});save();try{snd(880,.12,'triangle')}catch(e){}try{toast(L(`${n>1?'Set parçaların':ex[0].name} artık senin! ♾️`,`${n>1?'Your set pieces are':ex[0].name+' is'} yours for good! ♾️`))}catch(e){}try{render()}catch(e){}try{SGAn&&SGAn.ev('week_perm_last',{n})}catch(e){}return}
+    ex.forEach(i=>{i.exp=1});wkRemoveAll(ex)};
+  askOK({title:L('⏳ Son şans!','⏳ Last chance!'),yes:ok?`${L('Kalıcı yap','Keep')} ${ico('coin')}${fmtG(tot)}`:L('Altın Al','Get Gold'),yesCls:'btn-gold',
+    body:`<p class="ugq">${L(`Haftalık setinin süresi doldu: ${names}. Şimdi <b>${fmtG(tot)}</b> altına kalıcı yapabilirsin; vazgeçersen silinir.`,`Your weekly set has expired: ${names}. Keep ${n>1?'them':'it'} for good now for <b>${fmtG(tot)}</b> gold, or ${n>1?'they':'it'} will be removed.`)}</p>${ok?'':`<p class="ugq" style="color:#ffb3a0">${L(`${fmtG(tot-(S.gold|0))} altın daha lazım.`,`You need ${fmtG(tot-(S.gold|0))} more gold.`)}</p>`}`,
+    onYes:()=>{if(ok)return done(true);ex.forEach(i=>{i.exp=Date.now()+30*60000});S.lastAfter=1;save();WK_LAST=false;tab='shop';shopTab='gold';try{render()}catch(e){}},
+    onNo:()=>done(false)})}
+function wkRemoveAll(ex){let eq=false;ex.forEach(i=>{if(wkRemove(i))eq=true});save();
+  setTimeout(()=>{try{toast(eq?L('⏳ Haftalık setin süresi doldu, eski eşyaların kuşanıldı','⏳ Your weekly set expired, your previous gear is back on'):L('⏳ Haftalık setin süresi doldu','⏳ Your weekly set expired'))}catch(e){}},800);try{render()}catch(e){}}
+function wkExpire(){try{if(!S||!S.inv||WK_LAST)return;const now=Date.now(),ex=S.inv.filter(i=>i&&i.exp&&i.exp<=now);if(!ex.length)return;
+  const fresh=ex.filter(i=>!i.lastAsk);if(fresh.length){if(typeof idle==='function'&&!idle())return;ex.forEach(i=>i.lastAsk=1);save();return wkLast(ex)}
+  let eq=false;ex.forEach(i=>{if(wkRemove(i))eq=true});save();
   setTimeout(()=>{try{toast(eq?L('⏳ Haftalık setin süresi doldu, eski eşyaların kuşanıldı','⏳ Your weekly set expired, your previous gear is back on'):L('⏳ Haftalık setin süresi doldu','⏳ Your weekly set expired'))}catch(e){}},800);try{render()}catch(e){}}catch(e){}}
 function wkWarn(){try{const it=['kask','zirh','aks','silah'].map(k=>S.eq[k]!=null&&item(S.eq[k])).find(i=>i&&i.exp&&i.exp-Date.now()<864e5&&i.exp>Date.now());if(!it)return;const k=it.wset+':'+Math.floor(it.exp/864e5);if(S.wkWarn===k)return;if(!idle())return;S.wkWarn=k;save();
   toast(L('⏳ Haftalık setin yarın bitiyor! Ekipman\'dan kalıcı yapabilirsin','⏳ Your weekly set expires tomorrow! Keep it for good from Equipment'))}catch(e){}}
@@ -14013,6 +14027,8 @@ function wkDecor(){try{document.querySelectorAll('canvas[data-wkpv]').forEach(c=
     document.querySelectorAll('.tmpnote').forEach(d=>{const t=`⏳ ${L('Haftalık set','Weekly set')} · ${wkLeft(sel)} ${L('kaldı','left')} · ${L('geliştirilemez ve satılamaz','can’t be upgraded or sold')}`;if(d.textContent!==t)d.textContent=t})}
   if(typeof lootItem!=='undefined'&&lootItem&&lootItem.exp){const ls=document.getElementById('lSell');if(ls)ls.remove()}
   /* altın alındıktan sonra kalıcı yapma hatırlatması */
+  /* son şanstan Market'e gidip altın alan oyuncuya: altın tüm parçalara yetince son şans penceresi tüm set için yeniden açılır */
+  if(S.lastAfter&&!WK_LAST&&idle()&&!(typeof tab!=='undefined'&&tab==='shop')){const ex=S.inv.filter(i=>i&&i.exp&&i.lastAsk&&i.exp>Date.now());if(!ex.length){S.lastAfter=0;save()}else if((S.gold|0)>=WK_PERM*ex.length){S.lastAfter=0;save();wkLast(ex)}}
   if(S.permAfter!=null&&(S.gold|0)>=WK_PERM&&idle()){const it=item(S.permAfter);S.permAfter=null;save();if(it&&it.exp)wkPerm(it)}}catch(e){}}
 setInterval(wkDecor,350);
 
