@@ -20200,7 +20200,7 @@ function show(){addCss();stashOv();let pg=$$('bpPg');if(!pg){pg=document.createE
 /* 1.2.8g: bilet sayfası açılırken arkada açık kalan tam ekran pencereler (ör. sandık ekranı) gizlenir, sayfa kapanınca geri gelir */
 let STASH=[];
 function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|app|sgAlert)$/;const W=innerWidth,H=innerHeight;
-  const AP=document.querySelector('#app');[...document.body.children,...(AP?AP.children:[])].forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#menu'))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
+  const AP=document.querySelector('#app'),MN=document.querySelector('#menu');new Set([...document.body.children,...(AP?AP.children:[]),...(MN?MN.children:[]),...document.querySelectorAll('[id$="Ov"],.overlay,.sgmkov,#sgOffer,#enPw,#giftOv')]).forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#bpIntro,#bpBoss,#zOv')||(e.closest('#menu')&&e.closest('#menu .hdr,#menu .bnav,#menu .playwrap')))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
     const cs=getComputedStyle(e);if((cs.position!=='fixed'&&cs.position!=='absolute')||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return;const r=e.getBoundingClientRect();if(r.width<W*.9||r.height<H*.7)return;
     e.classList.add('bpstash');STASH.push(e)})}catch(_){}}
 setInterval(()=>{try{const pg=$$('bpPg');if(pg&&!pg.hidden)stashOv()}catch(_){}},400);
