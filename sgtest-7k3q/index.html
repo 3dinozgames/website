@@ -5268,7 +5268,7 @@ const rarN=it=>it&&it.fx&&FXS[it.fx]?elTR(FXS[it.fx].n):RAR[(it&&it.rar)|0].n,ra
 const IMPK=['zirh','kask','aks','silah'];
 const impKey=it=>it.slot==='silah'?'silah':it.slot;
 const impNorm=a=>{const o=[];(a||[]).forEach(k=>{const n=['zirh','kask','aks'].includes(k)?k:'silah';if(!o.includes(n))o.push(n)});return o};
-function impC(){if(!S.impc||typeof S.impc!=='object')S.impc={g:[],s:[]};for(const k of ['g','s','f','p','l'])S.impc[k]=impNorm(S.impc[k]);try{const have={f:new Set(),p:new Set(),l:new Set()};(S.inv||[]).forEach(it=>{if(it&&it.set==='imp'&&it.fx&&FXS[it.fx]&&have[FXS[it.fx].k])have[FXS[it.fx].k].add(impKey(it))});for(const k of ['f','p','l'])S.impc[k]=S.impc[k].filter(x=>have[k].has(x))}catch(e){}return S.impc}
+function impC(){if(!S.impc||typeof S.impc!=='object')S.impc={g:[],s:[]};for(const k of ['g','s','f','p','l'])S.impc[k]=impNorm(S.impc[k]);try{const have={f:new Set(),p:new Set(),l:new Set()};(S.inv||[]).forEach(it=>{if(it&&it.set==='imp'&&it.fx&&FXS[it.fx]&&have[FXS[it.fx].k])have[FXS[it.fx].k].add(impKey(it))});for(const k of ['f','p','l']){const c0=S.impc[k].filter(x=>have[k].has(x));/* 1.2.8g: envanterde olan parça koleksiyonda yoksa eklenir (silinip yeniden kazanılan parça seti tamamlar) */have[k].forEach(x=>{if(!c0.includes(x))c0.push(x)});S.impc[k]=c0}}catch(e){}return S.impc}
 const impCk=it=>it.fx&&FXS[it.fx]?FXS[it.fx].k:it.rar===6?'g':'s';
 function impMark(it){if(!it||it.set!=='imp')return;const c=impC(),k=impCk(it),key=impKey(it);if(!c[k].includes(key)){c[k].push(key);try{window.SGImp&&SGImp.got(k,key)}catch(e){}}}
 /* 1.2.1 onarım: 1.2u'da rakiplerin element setleri yanlışlıkla oyuncunun koleksiyonuna yazıldı; Alev/Zehir/Yıldırım koleksiyonu oyuncunun gerçekten sahip olduğu parçalardan yeniden kurulur (bir kez) */function impFix(){try{if(!S||S.impFix121)return;const c=impC(),have={f:new Set(),p:new Set(),l:new Set()};(S.inv||[]).forEach(it=>{if(it&&it.set==='imp'&&it.fx&&FXS[it.fx]&&have[FXS[it.fx].k])have[FXS[it.fx].k].add(impKey(it))});['f','p','l'].forEach(k=>{c[k]=(c[k]||[]).filter(x=>have[k].has(x))});if(S.impNew&&['f','p','l'].includes(S.impNew)&&(c[S.impNew]||[]).length<IMPK.length)S.impNew=null;S.impFix121=1;save()}catch(e){}}function impSync(){impFix();try{(S.inv||[]).forEach(impMark)}catch(e){}}
@@ -19676,7 +19676,7 @@ if(typeof _s==='function'){const w=function(){let h=_s.apply(this,arguments);try
 
 /* ---------- tıklamalar ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-efslot],[data-efk],[data-efoffer],[data-efbuy],[data-efeq],[data-efx]');if(!t)return;e.stopPropagation();e.preventDefault();
-  if(t.hasAttribute('data-efslot')){if(!S.efSeen){S.efSeen=1;save()}if(eqk()||owned().length){filt='ef';try{ST.scroll=0}catch(_){}rr()}else offer('slot');return}
+  if(t.hasAttribute('data-efslot')){if(!S.efSeen){S.efSeen=1;save()}/* 1.2.8g: paywall kapanınca liste Efsunlar sekmesinde kalsın */filt='ef';try{ST.scroll=0}catch(_){}rr();if(!(eqk()||owned().length))offer('slot');return}
   if(t.dataset.efk){equip(t.dataset.efk);return}
   if(t.hasAttribute('data-efoffer')){offer('tab');return}
   if(t.dataset.efbuy){buy(t.dataset.efbuy);return}
