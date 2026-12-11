@@ -19734,7 +19734,8 @@ const fmt=n=>n>=1000?(n%1000?(n/1000).toFixed(1).replace('.',L(',','.')):n/1000)
 const nf=n=>n.toLocaleString(L('tr-TR','en-US'));
 /* ---- ikonlar ---- */
 /* sandık resimleri ilk seferde 3D çizildiği için sayfayı geciktiriyordu: oyun açıldıktan sonra boşta önceden hazırlanır, hazır değilse yer tutucu gösterilir */
-let WARM=0;function warm(){if(WARM)return;WARM=1;let t=0;const nx=()=>{try{miniChest(t)}catch(e){}t++;if(t<4)setTimeout(nx,120);else{WARM=2;try{const pg=$$('bpPg');if(pg&&!pg.hidden)draw(true)}catch(e){}}};setTimeout(nx,30)}
+/* 1.2.8g: bilette Gümüş/Altın/element sandıkları da var (4–8): hepsi hazırlanır; model henüz yüklenmediyse birkaç kez yeniden denenir */
+let WARM=0,WTRY=0;function warm(){if(WARM)return;WARM=1;let t=0;const nx=()=>{try{if(!(typeof CHEST_URL!=='undefined'&&CHEST_URL[t]))miniChest(t)}catch(e){}t++;if(t<9)setTimeout(nx,120);else{const miss=typeof CHEST_URL!=='undefined'&&[0,1,2,3,4,5,6,7,8].some(i=>!CHEST_URL[i]);WARM=miss&&WTRY++<12?0:2;if(!WARM)setTimeout(warm,2500);try{const pg=$$('bpPg');if(pg&&!pg.hidden)draw(true)}catch(e){}}};setTimeout(nx,30)}
 setTimeout(warm,3500);
 function chestImg(t){try{if(typeof CHEST_URL!=='undefined'&&CHEST_URL[t])return miniChest(t);warm();return '<span class="minichest bpph"></span>'}catch(e){return''}}
 function icon(r){
@@ -20202,6 +20203,7 @@ function stashOv(){try{const KEEP=/^(bpPg|bpBuy|bpTry|bpIntro|bpBoss|zOv|menu|ap
   const AP=document.querySelector('#app');[...document.body.children,...(AP?AP.children:[])].forEach(e=>{if(STASH.includes(e)||KEEP.test(e.id||'')||e.hidden||e.closest('#bpPg,#bpBuy,#bpTry,#menu'))return;if(e.contains($$('bpPg'))||(e.querySelector&&e.querySelector('#menu')))return;
     const cs=getComputedStyle(e);if((cs.position!=='fixed'&&cs.position!=='absolute')||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return;const r=e.getBoundingClientRect();if(r.width<W*.9||r.height<H*.7)return;
     e.classList.add('bpstash');STASH.push(e)})}catch(_){}}
+setInterval(()=>{try{const pg=$$('bpPg');if(pg&&!pg.hidden)stashOv()}catch(_){}},400);
 function unstashOv(){const L2=STASH;STASH=[];L2.forEach(e=>{try{e.classList.remove('bpstash')}catch(_){}})}
 function hide(){['bpPg','bpBuy','bpTry'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});document.body.classList.remove('bpemb');unstashOv()}
 /* Giriş ödülleri kaldırıldı: hediye paketi artık yalnızca Çark + Haftalık Görevler (RW listesi derlemede değişir).
