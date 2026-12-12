@@ -12843,7 +12843,7 @@ function lamScene(){try{const G=g3();if(!G||!G.S)return;lam(G.S,lo()&&!window.NO
    Sonuç kaydedilir; 5 günde bir ya da oyuncu ayarı değiştirince yeniden ölçülür. */
 function bench(sc,cm){const G=g3();if(!G||!G.r)return;sc=sc||G.S;cm=cm||G.cam;if(!sc||!cm)return;let B=null;try{B=S.gfxBench}catch(e){}
   const now=Date.now();if(B&&B.v===2&&now-B.at<5*864e5&&B.mode===(lo()?'lo':'hi'))return;
-  if(B&&B.user&&now-B.at<30*864e5)return;/* oyuncu kendisi seçtiyse dokunma */
+  if(B&&B.user&&now-B.at<30*864e5)return;if(S.gfxMode==='manual')return;/* 1.2.8: oyuncu Ayarlar'dan elle seçtiyse test kaliteyi değiştirmez *//* oyuncu kendisi seçtiyse dokunma */
   const r=G.r,gl=r.getContext(),px=new Uint8Array(4),sync=()=>{try{gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)}catch(e){}};
   const tb=performance.now();for(let i=0;i<2;i++){r.render(sc,cm);sync();if(performance.now()-tb>900)break}/* gölgelendirici derleme + ısınma */
   const T=[],tm=performance.now();for(let i=0;i<7;i++){const t=performance.now();r.render(sc,cm);sync();T.push(performance.now()-t);if(performance.now()-tm>700)break}
@@ -12888,7 +12888,7 @@ setInterval(()=>{try{try{if(S&&S.fxLite&&!window.SG_FXLITE)window.SG_FXLITE=true
   if(typeof showScreen!=='undefined'){const gs=document.getElementById('game');if(gs&&gs.hidden){slowA=slowB=0;return}}
   const fps=1/G.ft,resMin=G.pr<=Math.max(1.35,(G.prBase||2)*.7)+.01;
   if(!window.SG_FXLITE){if(fps<48&&resMin){if(++slowA>=4){window.SG_FXLITE=true;try{S.fxLite=1;save()}catch(e){}try{window.SGAn&&SGAn.ev('gfx_fxlite',{fps:Math.round(fps)})}catch(e){}}}else slowA=0;return}
-  if(fps<40){if(++slowB>=6){set('lo',true);toast();slowB=0}}else slowB=0}catch(e){}},1000);
+  if(fps<40&&S.gfxMode!=='manual'){if(++slowB>=6){set('lo',true);toast();slowB=0}}else slowB=0}catch(e){}},1000);
 try{if(S&&S.fxLite)window.SG_FXLITE=true}catch(e){}
 /* 1.0.9 ölçüm: maç başına ortalama/en kötü fps + cihaz bilgisi (eşikleri gerçek veriye göre ayarlamak için) */
 let PF=[],DEV=null;try{const D=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Device;if(D&&D.getInfo)D.getInfo().then(i=>{DEV=i&&i.model||null}).catch(()=>{})}catch(e){}
@@ -16526,16 +16526,43 @@ setInterval(tick,300)})();
       const fps=1/G.ft;if(fps<45){if(++slow>=8){slow=0;SGUlo.set(true,true);toast()}}else slow=Math.max(0,slow-1)}catch(e){}},1000);
   function toast(msg){try{const t=document.createElement('div');t.className='gfxToast';t.textContent=msg||L('Oyun daha akıcı olsun diye grafikler Çok Düşük\'e alındı. Ayarlar\'dan değiştirebilirsin.','Graphics were set to Very Low for smoother play. You can change it in Settings.');(document.getElementById('app')||document.body).appendChild(t);setTimeout(()=>t.classList.add('out'),4200);setTimeout(()=>t.remove(),4800)}catch(e){}}
 
-  /* Ayarlar: Yüksek → Düşük → Çok Düşük */
-  const lab=()=>ulo()?L('Çok Düşük','Very Low'):lo()?L('Düşük','Low'):L('Yüksek','High');
-  function wire(){const b=document.getElementById('stGfx');if(!b||b.__ulo)return;b.__ulo=1;b.textContent=lab();b.className='btn '+(lo()?'btn-dark':'btn-green');
-    b.onclick=()=>{try{if(!lo()){SGGfx.set('lo');S.gfxU=0}else if(!ulo()&&!killed()){S.gfxU=1;S.gfxUUser=1}else{S.gfxU=0;S.gfxUOff=1;SGGfx.set('hi')}
-        S.gfxBench={v:2,at:Date.now(),user:1,mode:lo()?'lo':'hi'};save()}catch(e){}
-      b.textContent=lab();b.className='btn '+(lo()?'btn-dark':'btn-green');
-      try{if(window.SGLOD)SGLOD.reset()}catch(e){}
-      if(lo()&&!window.__uloT){window.__uloT=1;toast(L('Hafif modeller oyun yeniden açılınca devreye girer.','Lighter models apply after restarting the game.'))}}
-  }
-  setInterval(wire,400);
+  /* Ayarlar → Grafik: ekranın ortasında seçim penceresi (Otomatik / Yüksek / Düşük / Çok Düşük).
+     Seçimden sonra "Emin misin? Oyun yeniden başlatılacak." onayı; onaylanınca ayar kaydedilir ve oyun yeniden açılır.
+     Otomatik: telefona göre oyun karar verir (zayıf ekran kartı → Düşük, maç öncesi hız testi, maçta sürekli yavaşsa Çok Düşük). */
+  const auto=()=>{try{return S.gfxMode!=='manual'}catch(e){return true}};
+  const cur=()=>auto()?'auto':ulo()?'ulo':lo()?'lo':'hi';
+  const NM={auto:L('Otomatik','Automatic'),hi:L('Yüksek','High'),lo:L('Düşük','Low'),ulo:L('Çok Düşük','Very Low')};
+  const DS={auto:L('Telefonuna göre oyun karar verir','The game decides for your phone'),hi:L('En iyi görüntü: gölgeler, yansımalar','Best visuals: shadows, reflections'),lo:L('Daha akıcı: gölgesiz, hafif modeller','Smoother: no shadows, lighter models'),ulo:L('Eski telefonlar için en akıcı','Smoothest, for older phones')};
+  const lab=()=>auto()?NM.auto:NM[cur()];
+  function apply(m){try{const now=Date.now();
+      if(m==='auto'){S.gfxMode='auto';S.gfx=null;S.gfxU=0;S.gfxUOff=0;S.gfxUUser=0;S.gfxAuto=0;S.gfxWeakChk=0;S.gfxBench=null;S.fxLite=0}
+      else{S.gfxMode='manual';S.gfx=m==='hi'?'hi':'lo';S.gfxU=m==='ulo'?1:0;S.gfxUOff=1;S.gfxBench={v:2,at:now,user:1,mode:S.gfx};if(m==='hi')S.fxLite=0}
+      save()}catch(e){}
+    try{window.SGAn&&SGAn.ev('gfx_pick',{m})}catch(e){}
+    setTimeout(()=>{try{location.reload()}catch(e){}},350)}
+  function modal(){if(document.getElementById('gfxPick'))return;const ov=document.createElement('div');ov.id='gfxPick';
+    const opts=()=>['auto','hi','lo','ulo'].map(k=>`<button class="gpO${k===cur()?' on':''}" data-k="${k}"><b>${NM[k]}${k==='auto'?' <i>'+L('Önerilen','Recommended')+'</i>':''}</b><span>${DS[k]}</span>${k===cur()?'<em>✓</em>':''}</button>`).join('');
+    const main=()=>{ov.innerHTML=`<div class="gpP"><button class="gpX" aria-label="close">✕</button><h3>${L('Grafik Kalitesi','Graphics Quality')}</h3><div class="gpL">${opts()}</div></div>`;
+      ov.querySelector('.gpX').onclick=close;ov.querySelectorAll('.gpO').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===cur())return close();ask(k)})};
+    const ask=k=>{ov.innerHTML=`<div class="gpP"><h3>${L('Emin misin?','Are you sure?')}</h3><p>${L('Grafik','Graphics')}: <b>${NM[k]}</b><br>${L('Oyun yeniden başlatılacak.','The game will restart.')}</p><div class="gpB"><button class="btn btn-dark gpN">${L('Vazgeç','Cancel')}</button><button class="btn btn-green gpY">${L('Yeniden Başlat','Restart')}</button></div></div>`;
+      ov.querySelector('.gpN').onclick=main;ov.querySelector('.gpY').onclick=()=>{ov.querySelectorAll('button').forEach(x=>x.disabled=true);apply(k)}};
+    const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};main();document.body.appendChild(ov)}
+  {const st=document.createElement('style');st.textContent=`
+#gfxPick{position:fixed;inset:0;z-index:9900;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#gfxPick .gpP{position:relative;width:min(92vw,380px);max-height:100%;overflow:auto;background:linear-gradient(#3a2716,#24170c);border:2px solid #c9a46a;border-radius:18px;padding:18px 14px 14px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:#fbecd0;text-align:center}
+#gfxPick h3{margin:0 0 12px;font:400 24px var(--display,serif);color:#ffd56b;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#gfxPick .gpX{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid #c9a46a;background:#3d2a18;color:#fbecd0;font-size:16px}
+#gfxPick .gpL{display:flex;flex-direction:column;gap:8px}
+#gfxPick .gpO{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:11px 40px 11px 14px;border-radius:12px;border:1px solid rgba(201,164,106,.45);background:rgba(0,0,0,.3);color:#fbecd0;text-align:left}
+#gfxPick .gpO b{font:700 17px var(--body,sans-serif)}#gfxPick .gpO i{font-style:normal;font-size:11.5px;margin-left:6px;padding:2px 7px;border-radius:8px;background:#c9a46a;color:#2a1a0c;vertical-align:2px}
+#gfxPick .gpO span{font:600 12.5px var(--body,sans-serif);color:#c9b48d}
+#gfxPick .gpO.on{border-color:#66d168;background:rgba(47,150,56,.22)}#gfxPick .gpO em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#66d168}
+#gfxPick p{font:600 16px/1.45 var(--body,sans-serif);margin:4px 0 16px}#gfxPick p b{color:#ffd56b}
+#gfxPick .gpB{display:flex;gap:10px}#gfxPick .gpB .btn{flex:1;height:48px;font-size:17px}`;document.head.appendChild(st)}
+  function wire(){const b=document.getElementById('stGfx');if(!b)return;const t=lab();if(b.textContent!==t)b.textContent=t;const c='btn '+(auto()||!lo()?'btn-green':'btn-dark');if(b.className!==c)b.className=c;
+    if(b.__ulo)return;b.__ulo=1;b.onclick=e=>{try{e&&e.stopImmediatePropagation&&e.stopImmediatePropagation()}catch(x){}modal()}}
+  setInterval(wire,300);
+  setTimeout(()=>{try{const f=window.showSettings;if(typeof f==='function'&&!f.__gp){const w=function(...a){const r=f.apply(this,a);try{wire()}catch(e){}return r};w.__gp=1;window.showSettings=w;try{showSettings=w}catch(e){}}}catch(e){}},0);
 })();
 /* uzaktan bayraklar: get_perf_flags → localStorage sg.flags (bir sonraki açılışta da geçerli) */
 (function(){function pull(){try{if(!window.SGCloud||!SGCloud.rpcPublic)return setTimeout(pull,3000);SGCloud.rpcPublic('get_perf_flags').then(f=>{try{if(f&&typeof f==='object'&&!Array.isArray(f))localStorage.setItem('sg.flags',JSON.stringify(f))}catch(e){}}).catch(()=>{})}catch(e){}}setTimeout(pull,4000)})();
