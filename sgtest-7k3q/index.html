@@ -11398,53 +11398,101 @@ zh:{daily:[['🎁 每日獎勵等著你','登入領取今天的禮物。第30天
  miss:[['🛡️ 你的鬥士在等你','競技場已經安靜好幾天了。回來打一場吧，冠軍！'],['⚔️ 別讓你的劍生鏽','對手正在訓練。回到競技場吧！'],['🏆 排行榜正在變動','對手正在收集獎盃。奪回你的位置！'],['🏛️ 競技場想念你，鬥士','對手正在爬升排名。回來奪回你的位置！'],['🎁 有獎勵等你領取','每日獎勵、轉盤和任務都在累積。快來領取！']],
  ny:['🎆 新年快樂，鬥士！','祝你{Y}年勝利連連、好運不斷、幸福美滿。為競技場上的新勝利乾杯！🥂']}};
   const nLang=()=>{const l=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);return NM[l]?l:'en'};
-  const SLOTS=[1,2,3,5,7,10,14,21,30],IDS=Array.from({length:30},(_,i)=>9101+i),NY_ID=9199,EVH=19,EVM=30,NOH=12,NOM=30;
+  /* 1.2.8: battle pass ödülü ve 7. gün "seni özledik" bildirimleri */
+  const NX={tr:{bp:['🏛️ Olimpos Bileti ödülün hazır','Bilette toplanmayı bekleyen ödüllerin var. Gir ve al!'],miss7:['🏛️ Seni özledik, gladyatör!','Bir haftadır arenada yoksun. Gladyatörün ve rakiplerin seni bekliyor!']},
+   en:{bp:['🏛️ Your Olympus Pass reward is ready','You have pass rewards waiting to be claimed. Come get them!'],miss7:['🏛️ We miss you, gladiator!','You\'ve been away from the arena for a week. Your gladiator and your rivals are waiting!']},
+   de:{bp:['🏛️ Deine Olympus-Pass-Belohnung ist bereit','Auf dich warten Pass-Belohnungen. Hol sie dir!'],miss7:['🏛️ Wir vermissen dich, Gladiator!','Du warst eine Woche nicht in der Arena. Dein Gladiator und deine Rivalen warten!']},
+   fr:{bp:['🏛️ Ta récompense du Pass Olympe est prête','Des récompenses du pass t\'attendent. Viens les récupérer !'],miss7:['🏛️ Tu nous manques, gladiateur !','Ça fait une semaine que tu n\'es pas venu dans l\'arène. Ton gladiateur et tes rivaux t\'attendent !']},
+   es:{bp:['🏛️ Tu recompensa del Pase Olimpo está lista','Tienes recompensas del pase esperándote. ¡Ven a por ellas!'],miss7:['🏛️ ¡Te echamos de menos, gladiador!','Llevas una semana sin pisar la arena. ¡Tu gladiador y tus rivales te esperan!']},
+   it:{bp:['🏛️ La ricompensa del Pass Olimpo è pronta','Hai ricompense del pass da ritirare. Vieni a prenderle!'],miss7:['🏛️ Ci manchi, gladiatore!','È una settimana che non entri nell\'arena. Il tuo gladiatore e i tuoi rivali ti aspettano!']},
+   ja:{bp:['🏛️ オリンポスパスの報酬が届いています','受け取っていないパス報酬があります。受け取りに来よう！'],miss7:['🏛️ 会いたかったよ、剣闘士！','1週間アリーナに来ていないね。君の剣闘士とライバルが待っている！']},
+   zh:{bp:['🏛️ 奧林匹斯通行證獎勵已就緒','你有尚未領取的通行證獎勵，快來領取！'],miss7:['🏛️ 我們想你了，鬥士！','你已經一週沒來競技場了。你的鬥士和對手都在等你！']}};
+  Object.keys(NM).forEach(l=>{const x=NX[l]||NX.en;NM[l].bp=x.bp;NM[l].miss7=x.miss7});
+  /* 1.2.8: akşam bildirimi 20:00; 1-2-3. gün çağrı, 7. gün "seni özledik", 14 ve 30. gün geri dönüş (önceden 1,2,3,5,7,10,14,21,30) */
+  const SLOTS=[1,2,3,7,14,30],IDS=Array.from({length:30},(_,i)=>9101+i),NY_ID=9199,EVH=20,EVM=0,NOH=20,NOM=0;
   async function ask(force){const P=LN();if(!P)return false;try{let s=await P.checkPermissions();if(s.display!=='granted'&&s.display!=='denied'){s=await P.requestPermissions()}return s.display==='granted'}catch(e){return false}}
   let liveCache=null;
   async function refreshLive(){try{const C=window.SGCloud;if(!(C&&C.on&&C.session&&C.session.user))return;const st=await Promise.race([C.rpc('live_status'),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),2500))]);if(st&&st.left!=null)liveCache=st.left|0}catch(e){}}
   function liveLeft(){const v=window.SGLive&&SGLive.liveLeft;return v!=null?v:(liveCache!=null?liveCache:5)}
   let busy=false;
-  async function schedule(){const P=LN();if(!P||busy)return;busy=true;
+  /* 1.2.8 BİLDİRİMLER — yeni takvim ve güvenilir kurulum
+   Takvim (telefonun yerel saati, günde en fazla 1 bildirim, gece 22:00–09:00 yok):
+     1. gün 20:00  enerjin doldu, gel (enerji sınırsızsa günlük ödül)   · enerji gün içinde dolarsa o gün dolduğu saatte ayrıca 1 bildirim
+     2. gün 20:00  günlük ödül (takvimin büyük ödül günü ise büyük ödül)
+     3. gün 20:00  Olimpos Bileti'nde alınmamış ödül varsa o; yoksa sezon sonu / hafta sonu sıralama / görev / çark
+     7. gün 20:00  "Seni özledik"      14. ve 30. gün 20:00  geri dön
+   Oyuncu oyuna her girdiğinde sayaç baştan başlar. Bugün henüz günlük ödülünü almadıysa 1. gün bugündür.
+   Kurulum: oyun AÇIKKEN kurulur ve 10 dakikada bir yenilenir (önümüzdeki 35 dakikadakiler o sırada kurulmaz: oynarken ekrana düşmez).
+   Oyundan çıkarken tek bir çağrıyla hepsi kurulur. iPhone oyunu hemen dondursa bile bildirimler zaten kurulmuş olur
+   (eskiden yalnızca çıkarken kuruluyordu; iPhone kodu dondurunca hiç kurulamayabiliyordu).
+   Ölçüm: açılışta notif_state (izin, bekleyen bildirim sayısı, son kurulumdan beri geçen saat), bildirime basınca notif_open (tür, gün).
+   Uzaktan kapatma: app_config flags {"notif":false} → tüm yerel bildirimler iptal. */
+  const EMS={tr:[['⚡ Enerjin doldu!','Gladyatörün dinlendi, 5 savaş hakkın hazır. Arena seni bekliyor!'],['⚡ Enerjin tamamen doldu!','Rakiplerin seni bekliyor, gladyatör. Hadi arenaya!'],['🔋 5 savaş enerjin hazır!','Gladyatörün yerinde duramıyor, kılıcı kınından çıkmak istiyor!'],['⚡ Enerji depon dolu!','Şimdi sıralamada yükselme zamanı. Kupalar seni bekliyor!'],['🛡️ Dinlenme bitti!','Gladyatörün tam güçte. 5 maçlık enerjin hazır, boşa gitmesin!'],['⚡ Enerji full, arena açık!','Bir maç at, bir sandık kap. Enerjin seni bekliyor!']],en:[['⚡ Energy full!','Your gladiator is rested — 5 battles ready. The arena awaits!'],['⚡ Energy fully charged!','Your rivals are waiting, gladiator. To the arena!'],['🔋 5 battle energy ready!','Your gladiator is restless and the blade wants out!'],['⚡ Energy tank full!','Time to climb the leaderboard. Trophies are waiting!'],['🛡️ Rest is over!','Your gladiator is at full strength. Make those 5 fights count!'],['⚡ Energy full, arena open!','Play a match, grab a chest. Your energy is waiting!']],de:[['⚡ Deine Energie ist voll!','Dein Gladiator hat sich erholt, 5 Kämpfe sind bereit. Die Arena wartet!'],['⚡ Energie komplett aufgeladen!','Deine Rivalen warten, Gladiator. Ab in die Arena!'],['🔋 5 Kampfenergie bereit!','Dein Gladiator kann es kaum erwarten, das Schwert will aus der Scheide!'],['⚡ Dein Energiespeicher ist voll!','Zeit, in der Rangliste aufzusteigen. Trophäen warten!'],['🛡️ Die Pause ist vorbei!','Dein Gladiator ist bei voller Kraft. Nutze deine 5 Kämpfe!'],['⚡ Energie voll, Arena offen!','Ein Kampf, eine Truhe. Deine Energie wartet!']],fr:[['⚡ Ton énergie est pleine !','Ton gladiateur s’est reposé, 5 combats sont prêts. L’arène t’attend !'],['⚡ Énergie entièrement rechargée !','Tes rivaux t’attendent, gladiateur. En avant vers l’arène !'],['🔋 5 énergies de combat prêtes !','Ton gladiateur ne tient plus en place, son épée veut sortir du fourreau !'],['⚡ Ta réserve d’énergie est pleine !','C’est le moment de grimper au classement. Les trophées t’attendent !'],['🛡️ Le repos est terminé !','Ton gladiateur est au maximum. Profite de tes 5 combats !'],['⚡ Énergie pleine, arène ouverte !','Un combat, un coffre. Ton énergie t’attend !']],es:[['⚡ ¡Tu energía está llena!','Tu gladiador ha descansado, 5 combates listos. ¡La arena te espera!'],['⚡ ¡Energía totalmente cargada!','Tus rivales te esperan, gladiador. ¡A la arena!'],['🔋 ¡5 de energía de combate listas!','Tu gladiador no puede quedarse quieto, ¡la espada quiere salir de la vaina!'],['⚡ ¡Tu depósito de energía está lleno!','Es hora de subir en la clasificación. ¡Los trofeos te esperan!'],['🛡️ ¡Se acabó el descanso!','Tu gladiador está a plena potencia. ¡Aprovecha tus 5 combates!'],['⚡ ¡Energía llena, arena abierta!','Un combate, un cofre. ¡Tu energía te espera!']],it:[['⚡ La tua energia è piena!','Il tuo gladiatore si è riposato, 5 combattimenti pronti. L’arena ti aspetta!'],['⚡ Energia completamente carica!','I tuoi rivali ti aspettano, gladiatore. Verso l’arena!'],['🔋 5 energie da combattimento pronte!','Il tuo gladiatore non sta più fermo, la spada vuole uscire dal fodero!'],['⚡ La tua riserva di energia è piena!','È ora di scalare la classifica. I trofei ti aspettano!'],['🛡️ Il riposo è finito!','Il tuo gladiatore è al massimo. Sfrutta i tuoi 5 combattimenti!'],['⚡ Energia piena, arena aperta!','Un combattimento, un forziere. La tua energia ti aspetta!']],ja:[['⚡ エネルギーが満タン！','グラディエーターは休息完了、5回バトルできます。アリーナが待っています！'],['⚡ エネルギーフルチャージ！','ライバルが待っています、グラディエーター。アリーナへ！'],['🔋 バトルエネルギー5つ準備完了！','グラディエーターはじっとしていられない、剣が抜かれたがっています！'],['⚡ エネルギータンク満タン！','ランキングを駆け上がるチャンス。トロフィーが待っています！'],['🛡️ 休息は終わり！','グラディエーターは絶好調。5回のバトルを無駄にしないで！'],['⚡ エネルギー満タン、アリーナ開放！','1バトルで1宝箱。エネルギーが待っています！']],zh:[['⚡ 你的能量已滿！','你的角鬥士已休息完畢，5場戰鬥準備就緒。競技場在等你！'],['⚡ 能量完全充滿！','對手正在等你，角鬥士。前往競技場！'],['🔋 5點戰鬥能量就緒！','你的角鬥士躍躍欲試，劍已迫不及待要出鞘！'],['⚡ 能量槽已滿！','是時候衝上排行榜了。獎盃在等你！'],['🛡️ 休息結束！','你的角鬥士狀態滿滿。別浪費這5場戰鬥！'],['⚡ 能量全滿，競技場開放！','打一場，拿一箱。你的能量在等你！']]};
+  const LSN='sg.nSched';let PERM=null;
+  const flags=()=>{try{return JSON.parse(localStorage.getItem('sg.flags')||'{}')}catch(e){return {}}};
+  const EQ=[];const evA=(n,p)=>{try{if(window.SGAn&&SGAn.ev){SGAn.ev(n,p);return}}catch(e){}EQ.push([n,p])};
+  setInterval(()=>{if(EQ.length&&window.SGAn&&SGAn.ev){const q=EQ.splice(0);q.forEach(x=>{try{SGAn.ev(x[0],x[1])}catch(e){}})}},3000);
+  const day=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,EVH,EVM,0);
+  function quiet(at){const h=at.getHours();if(h>=22||h<9){const d=new Date(at);if(h>=22)d.setDate(d.getDate()+1);d.setHours(9,Math.floor(Math.random()*20),0,0);return d}return at}
+  function build(){
+    const M=NM[nLang()]||NM.en,now=new Date(),list=[],seed=Math.floor(Date.now()/864e5),pk=(a,k)=>a[(seed+k)%a.length];
+    const signedIn=!!(window.SGCloud&&SGCloud.session&&SGCloud.session.user);const DL=window.SGDaily;let canToday=false;try{canToday=!!(DL&&DL.canClaim())}catch(e){}
+    let unl=false,enAt=null;try{unl=!!(window.SGEn&&SGEn.unl&&SGEn.unl());const f=window.SGEn&&SGEn.fullIn?SGEn.fullIn():0;if(!unl&&f>5*60e3)enAt=quiet(new Date(Date.now()+f))}catch(e){}
+    const EM=EMS[nLang()]||EMS.en,emsg=k=>EM[(seed+k)%EM.length];
+    /* 1. gün: bugün 20:00 (günlük ödül alınmadıysa ve en az 40 dk varsa), değilse yarın */
+    let d1=day(now,0);if(d1-now<40*60e3||!canToday)d1=day(now,1);
+    let enUsed=false;
+    /* enerji 1. günden önceki bir günde doluyorsa: o gün dolduğu saatte tek bildirim */
+    if(enAt&&enAt-now>30*60e3&&enAt.toDateString()!==d1.toDateString()&&enAt<d1){const m=emsg(9);list.push({id:IDS[10],title:m[0],body:m[1],schedule:{at:enAt,allowWhileIdle:true},extra:{k:'en',n:0}});enUsed=true}
+    const dailyMsg=(at,k)=>{let big=false;try{const nx=((DL&&DL.state().n)|0)+1,R=(DL&&DL.REW)||[];big=!!(R[(nx-1)%(R.length||1)]||{}).big}catch(e){}return big?[M.big[0],'big']:[pk(M.daily,k),'daily']};
+    SLOTS.forEach((n,k)=>{let at=day(d1,n-1);if(at-now<5*60e3)return;let m,kd;
+      if(n===1){if(enAt&&!enUsed){m=emsg(k);kd='en';if(enAt.toDateString()===at.toDateString()&&enAt<at&&enAt-now>30*60e3)at=enAt}else{[m,kd]=dailyMsg(at,k)}}
+      else if(n===2){[m,kd]=dailyMsg(at,k)}
+      else if(n===3){const dw=at.getDay(),dim=new Date(at.getFullYear(),at.getMonth()+1,0).getDate(),mEnd=at.getDate()>dim-3;let bp=false;try{bp=!!(window.SGBP&&SGBP.claimable&&SGBP.claimable())}catch(e){}
+        if(bp){m=M.bp;kd='bp'}else if(signedIn&&mEnd){m=M.season[0];kd='season'}else if(signedIn&&(dw===5||dw===6||dw===0)){m=pk(M.week,k);kd='week'}else if(k%2){m=pk(M.quest,k);kd='quest'}else{m=pk(M.wheel,k);kd='wheel'}}
+      else if(n===7){m=M.miss7;kd='miss7'}
+      else{m=pk(M.miss,k);kd='miss'}
+      list.push({id:IDS[k],title:m[0],body:m[1],schedule:{at,allowWhileIdle:true},extra:{k:kd,n}})});
+    /* yeni oyuncu 2. gün mesajı (varsa) bugünden sonraki ilk bildirime */
+    try{const d2=window.SGNB&&SGNB.d2n&&SGNB.d2n(nLang());if(d2){const td=new Date();td.setHours(23,59,59,999);const t=list.filter(x=>x.schedule.at>td).sort((a,b)=>a.schedule.at-b.schedule.at)[0];if(t){t.title=d2[0];t.body=d2[1];t.extra.k='nb'}}}catch(e){}
+    /* yılbaşı gecesi 00:00 */
+    const nyA=new Date(now.getFullYear()+(now.getMonth()===0&&now.getDate()===1&&now.getHours()<1?0:1),0,1,0,0,0);if(nyA-now>60e3){const Y=String(nyA.getFullYear());list.push({id:NY_ID,title:M.ny[0].replace('{Y}',Y),body:M.ny[1].replace('{Y}',Y),schedule:{at:nyA,allowWhileIdle:true},extra:{k:'ny',n:0}})}
+    return list}
+  async function schedule(mode){mode=mode==='bg'?'bg':'fg';const P=LN();if(!P)return;if(busy&&mode==='fg')return;busy=true;
     try{
-      const ALL=IDS.concat([NY_ID,7711]).map(id=>({id}));
-      if(typeof S==='undefined'||!S||!S.char||S.notif===false){await P.cancel({notifications:ALL}).catch(()=>{});return}
-      const perm=await P.checkPermissions().catch(()=>({display:'denied'}));if(perm.display!=='granted')return;
-      const M=NM[nLang()],now=new Date(),list=[],seed=Math.floor(Date.now()/864e5),pk=(a,k)=>a[(seed+k)%a.length];
-      const signedIn=!!(window.SGCloud&&SGCloud.session&&SGCloud.session.user);const DL=window.SGDaily;let canToday=false;try{canToday=!!(DL&&DL.canClaim())}catch(e){}
-      /* 1. akşam: bugün 19:30 yalnızca günlük ödül toplanmadıysa ve en az 10 dk varsa (bugün oynadıysa diğer konular için bildirim yok); değilse yarın */
-      let first=new Date(now.getFullYear(),now.getMonth(),now.getDate(),EVH,EVM,0);if(first-now<10*60e3||!canToday)first.setDate(first.getDate()+1);
-      SLOTS.forEach((n,k)=>{const ev=n<=3,at=new Date(first.getFullYear(),first.getMonth(),first.getDate()+(n-1),ev?EVH:EVM,ev?EVM:0,0);if(!ev){at.setHours(NOH,NOM,0,0)}if(at-now<5*60e3)return;
-        let m;if(!ev)m=pk(M.miss,k);else{const dw=at.getDay(),dim=new Date(at.getFullYear(),at.getMonth()+1,0).getDate(),mEnd=at.getDate()>dim-3;
-          if(k===0){let big=false;try{const nx=((DL&&DL.state().n)|0)+1+(at.toDateString()===now.toDateString()?0:0),R=(DL&&DL.REW)||[];big=!!(R[(nx-1)%(R.length||1)]||{}).big}catch(e){}m=big?M.big[0]:pk(M.daily,k)}
-          else if(k===1)m=signedIn&&mEnd?M.season[0]:signedIn&&(dw===5||dw===6||dw===0)?pk(M.week,k):pk(M.quest,k);
-          else m=signedIn&&mEnd?M.season[1]:pk(M.wheel,k)}
-        list.push({id:IDS[k],title:m[0],body:m[1],schedule:{at,allowWhileIdle:true}})});
-      /* yılbaşı: 31 Aralık 23:59 (telefonun yerel saati), herkese */
-      /* 1.2.2: Mutlu Yıllar bildirimi yılbaşı gecesi tam 00:00'da (önceden 23:59'da, bir dakika erken geliyordu) */const nyA=new Date(now.getFullYear()+(now.getMonth()===0&&now.getDate()===1&&now.getHours()<1?0:1),0,1,0,0,0);if(nyA-now>60e3){const Y=String(nyA.getFullYear());list.push({id:NY_ID,title:M.ny[0].replace('{Y}',Y),body:M.ny[1].replace('{Y}',Y),schedule:{at:nyA,allowWhileIdle:true}})}
-      try{const f=window.SGEn&&SGEn.fullIn?SGEn.fullIn():0;if(f>5*60e3&&!(SGEn.unl&&SGEn.unl())){const tr=nLang()==='tr';const EMS={tr:[['⚡ Enerjin doldu!','Gladyatörün dinlendi, 5 savaş hakkın hazır. Arena seni bekliyor!'],['⚡ Enerjin tamamen doldu!','Rakiplerin seni bekliyor, gladyatör. Hadi arenaya!'],['🔋 5 savaş enerjin hazır!','Gladyatörün yerinde duramıyor, kılıcı kınından çıkmak istiyor!'],['⚡ Enerji depon dolu!','Şimdi sıralamada yükselme zamanı. Kupalar seni bekliyor!'],['🛡️ Dinlenme bitti!','Gladyatörün tam güçte. 5 maçlık enerjin hazır, boşa gitmesin!'],['⚡ Enerji full, arena açık!','Bir maç at, bir sandık kap. Enerjin seni bekliyor!']],en:[['⚡ Energy full!','Your gladiator is rested — 5 battles ready. The arena awaits!'],['⚡ Energy fully charged!','Your rivals are waiting, gladiator. To the arena!'],['🔋 5 battle energy ready!','Your gladiator is restless and the blade wants out!'],['⚡ Energy tank full!','Time to climb the leaderboard. Trophies are waiting!'],['🛡️ Rest is over!','Your gladiator is at full strength. Make those 5 fights count!'],['⚡ Energy full, arena open!','Play a match, grab a chest. Your energy is waiting!']],de:[['⚡ Deine Energie ist voll!','Dein Gladiator hat sich erholt, 5 Kämpfe sind bereit. Die Arena wartet!'],['⚡ Energie komplett aufgeladen!','Deine Rivalen warten, Gladiator. Ab in die Arena!'],['🔋 5 Kampfenergie bereit!','Dein Gladiator kann es kaum erwarten, das Schwert will aus der Scheide!'],['⚡ Dein Energiespeicher ist voll!','Zeit, in der Rangliste aufzusteigen. Trophäen warten!'],['🛡️ Die Pause ist vorbei!','Dein Gladiator ist bei voller Kraft. Nutze deine 5 Kämpfe!'],['⚡ Energie voll, Arena offen!','Ein Kampf, eine Truhe. Deine Energie wartet!']],fr:[['⚡ Ton énergie est pleine !','Ton gladiateur s’est reposé, 5 combats sont prêts. L’arène t’attend !'],['⚡ Énergie entièrement rechargée !','Tes rivaux t’attendent, gladiateur. En avant vers l’arène !'],['🔋 5 énergies de combat prêtes !','Ton gladiateur ne tient plus en place, son épée veut sortir du fourreau !'],['⚡ Ta réserve d’énergie est pleine !','C’est le moment de grimper au classement. Les trophées t’attendent !'],['🛡️ Le repos est terminé !','Ton gladiateur est au maximum. Profite de tes 5 combats !'],['⚡ Énergie pleine, arène ouverte !','Un combat, un coffre. Ton énergie t’attend !']],es:[['⚡ ¡Tu energía está llena!','Tu gladiador ha descansado, 5 combates listos. ¡La arena te espera!'],['⚡ ¡Energía totalmente cargada!','Tus rivales te esperan, gladiador. ¡A la arena!'],['🔋 ¡5 de energía de combate listas!','Tu gladiador no puede quedarse quieto, ¡la espada quiere salir de la vaina!'],['⚡ ¡Tu depósito de energía está lleno!','Es hora de subir en la clasificación. ¡Los trofeos te esperan!'],['🛡️ ¡Se acabó el descanso!','Tu gladiador está a plena potencia. ¡Aprovecha tus 5 combates!'],['⚡ ¡Energía llena, arena abierta!','Un combate, un cofre. ¡Tu energía te espera!']],it:[['⚡ La tua energia è piena!','Il tuo gladiatore si è riposato, 5 combattimenti pronti. L’arena ti aspetta!'],['⚡ Energia completamente carica!','I tuoi rivali ti aspettano, gladiatore. Verso l’arena!'],['🔋 5 energie da combattimento pronte!','Il tuo gladiatore non sta più fermo, la spada vuole uscire dal fodero!'],['⚡ La tua riserva di energia è piena!','È ora di scalare la classifica. I trofei ti aspettano!'],['🛡️ Il riposo è finito!','Il tuo gladiatore è al massimo. Sfrutta i tuoi 5 combattimenti!'],['⚡ Energia piena, arena aperta!','Un combattimento, un forziere. La tua energia ti aspetta!']],ja:[['⚡ エネルギーが満タン！','グラディエーターは休息完了、5回バトルできます。アリーナが待っています！'],['⚡ エネルギーフルチャージ！','ライバルが待っています、グラディエーター。アリーナへ！'],['🔋 バトルエネルギー5つ準備完了！','グラディエーターはじっとしていられない、剣が抜かれたがっています！'],['⚡ エネルギータンク満タン！','ランキングを駆け上がるチャンス。トロフィーが待っています！'],['🛡️ 休息は終わり！','グラディエーターは絶好調。5回のバトルを無駄にしないで！'],['⚡ エネルギー満タン、アリーナ開放！','1バトルで1宝箱。エネルギーが待っています！']],zh:[['⚡ 你的能量已滿！','你的角鬥士已休息完畢，5場戰鬥準備就緒。競技場在等你！'],['⚡ 能量完全充滿！','對手正在等你，角鬥士。前往競技場！'],['🔋 5點戰鬥能量就緒！','你的角鬥士躍躍欲試，劍已迫不及待要出鞘！'],['⚡ 能量槽已滿！','是時候衝上排行榜了。獎盃在等你！'],['🛡️ 休息結束！','你的角鬥士狀態滿滿。別浪費這5場戰鬥！'],['⚡ 能量全滿，競技場開放！','打一場，拿一箱。你的能量在等你！']]};const EM=EMS[nLang()]||EMS.en;const em=EM[(Math.floor(Date.now()/36e5))%EM.length];list.push({id:7711,title:em[0],body:em[1],schedule:{at:new Date(Date.now()+f),allowWhileIdle:true}})}}catch(e){}
-      try{const d2=window.SGNB&&SGNB.d2n&&SGNB.d2n(nLang());if(d2){const td=new Date();td.setHours(23,59,59,999);const t=list.filter(x=>x.id>=9101&&x.id<=9130&&x.schedule.at>td).sort((a,b)=>a.schedule.at-b.schedule.at)[0];if(t){t.title=d2[0];t.body=d2[1]}}}catch(e){}
-      if(!window.__sgAway)return;/* 1.2.4: oyun açıkken bildirim kurulmaz (oynarken ekrana düşmesin) */
-      await P.cancel({notifications:ALL}).catch(()=>{});
-      if(list.length)await P.schedule({notifications:list});if(!window.__sgAway)await P.cancel({notifications:IDS.concat([7711]).map(id=>({id}))}).catch(()=>{});window.__NOTIF=list.map(x=>[x.id,x.schedule.at.toString(),x.title]);
+      const ALL=IDS.concat([NY_ID,7711,9201]).map(id=>({id}));
+      if(typeof S==='undefined'||!S||!S.char||S.notif===false||flags().notif===false){await P.cancel({notifications:ALL}).catch(()=>{});return}
+      if(mode==='fg'||PERM==null){const p=await P.checkPermissions().catch(()=>({display:'denied'}));PERM=p.display}
+      if(PERM!=='granted')return;
+      let list=build();if(mode==='fg'){const lim=Date.now()+35*60e3;list=list.filter(x=>+x.schedule.at>lim)}
+      const keep=new Set(list.map(x=>x.id)),drop=ALL.filter(o=>!keep.has(o.id));
+      if(mode==='bg'){if(list.length)await P.schedule({notifications:list});P.cancel({notifications:drop}).catch(()=>{})}
+      else{await P.cancel({notifications:drop}).catch(()=>{});if(list.length)await P.schedule({notifications:list})}
+      try{localStorage.setItem(LSN,JSON.stringify({at:Date.now(),n:list.length,m:mode}))}catch(e){}
+      window.__NOTIF=list.map(x=>[x.id,x.schedule.at.toString(),x.extra.k,x.title]);
     }catch(e){console.warn('[notif]',e)}finally{busy=false}}
-  window.SGNotif={native:()=>!!LN(),ask,schedule};
+  window.SGNotif={native:()=>!!LN(),ask,schedule,build};
   if(!LN())return;
-  // izin: eğitim bittikten sonra, menüde bir kez sorulur
-  /* 1.0.5: izin sorma kaydı CİHAZA özel (bulut kaydından gelen eski bayrak yeni telefonda/yeniden kurulumda soruyu engelliyordu).
-     Eğitimi bitirmiş ya da en az 1 maç oynamış oyuncuya, iOS izni henüz hiç sorulmadıysa menüde bir kez sorulur. */
+  /* bildirime basılınca: hangi tür, kaçıncı gün (soğuk açılışta da olay saklanır, dinleyici bağlanınca gelir) */
+  try{LN().addListener('localNotificationActionPerformed',a=>{try{const n=a&&a.notification||{},x=n.extra||{};evA('notif_open',{id:n.id|0,k:x.k||'',d:x.n|0})}catch(e){}})}catch(e){}
+  // izin: eğitim bittikten sonra, menüde bir kez sorulur (cihaza özel kayıt)
   const LSK='sg.notifAsked';const askedHere=()=>{try{return localStorage.getItem(LSK)==='1'}catch(e){return false}};
   const tryAsk=async()=>{if(typeof S==='undefined'||!S||!S.char||askedHere()||document.getElementById('splash')||$('menu').hidden)return;
     if(window.SGtutBusy&&SGtutBusy())return;if(!(S.tut===9||(S.wins|0)+(S.losses|0)>=1))return;if((window.SGlaunchN|0)<2&&(S.wins|0)+(S.losses|0)<5)return;
     try{localStorage.setItem(LSK,'1')}catch(e){}
     const P=LN();let st=null;try{st=await P.checkPermissions()}catch(e){}
-    if(st&&st.display==='granted'){schedule();return}
-    setTimeout(async()=>{await ask(false);schedule()},1200)};
+    if(st&&st.display==='granted'){schedule('fg');return}
+    setTimeout(async()=>{const ok=await ask(false);evA('notif_perm',{ok:ok?1:0});schedule('fg')},1200)};
   setInterval(tryAsk,4000);
-  const cancelOn=async()=>{const P=LN();if(!P)return;try{await P.cancel({notifications:IDS.concat([7711]).map(id=>({id}))})}catch(e){}};/* 1.2.4: oyun açıkken bekleyen bildirimler iptal; yalnızca oyundan çıkınca kurulur (Mutlu Yıllar hariç) */window.__sgAway=!!document.hidden;
-  setTimeout(async()=>{await refreshLive();if(window.__sgAway)schedule();else cancelOn()},6000);
-  setInterval(()=>{if(document.visibilityState==='visible')refreshLive()},10*60e3);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){window.__sgAway=true;schedule()}else{window.__sgAway=false;cancelOn()}});
-  try{const A=window.Capacitor.Plugins.App;A&&A.addListener&&A.addListener('appStateChange',s=>{if(!s.isActive){window.__sgAway=true;schedule()}else{window.__sgAway=false;cancelOn()}})}catch(e){}
+  window.__sgAway=!!document.hidden;
+  /* açılış: önce durum ölçümü (önceki oturumdan bekleyen bildirim var mı?), sonra kurulum */
+  setTimeout(async()=>{const P=LN();try{const p=await P.checkPermissions().catch(()=>({}));PERM=p.display||null;const g=await P.getPending().catch(()=>null);const arr=(g&&g.notifications)||[];
+      let last=null;try{last=JSON.parse(localStorage.getItem(LSN)||'null')}catch(e){}
+      evA('notif_state',{perm:PERM||'?',on:(typeof S!=='undefined'&&S&&S.notif===false)?0:1,pend:arr.length,hrs:last?Math.round((Date.now()-last.at)/36e5):-1,lm:last?last.m:'',ln:last?last.n:-1})}catch(e){}
+    try{await refreshLive()}catch(e){}schedule(window.__sgAway?'bg':'fg')},6000);
+  setInterval(()=>{if(document.visibilityState==='visible'){try{refreshLive()}catch(e){}schedule('fg')}},10*60e3);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){window.__sgAway=true;schedule('bg')}else{window.__sgAway=false;schedule('fg')}});
+  try{const A=window.Capacitor.Plugins.App;A&&A.addListener&&A.addListener('appStateChange',s=>{if(!s.isActive){window.__sgAway=true;schedule('bg')}else{window.__sgAway=false;schedule('fg')}})}catch(e){}
 })();
 
 
@@ -18804,7 +18852,9 @@ zh:[['⚡ 能量全滿，鬥士！','5 場戰鬥已全部恢復。競技場在�
 const nLang=()=>{const l=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().slice(0,2);return NMSG[l]?l:'en'};
 const LNP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications};
 async function nCancel(){const P=LNP();if(!P)return;try{if(typeof S!=='undefined'&&S&&S.nfAt>now()){S.nfAt=0}await P.cancel({notifications:[{id:NID}]})}catch(e){}}
-async function nSchedule(){const P=LNP();if(!P)return;try{await nCancel();if(typeof S==='undefined'||!S||S.notif===false||!S.char)return;const e=st();if(!e||e.n>=MAX||e.u>now())return;
+/* 1.2.8: enerji bildirimi artık genel bildirim takviminde (günde en fazla 1, gece yok); buradaki ayrı bildirim kapatıldı, eskiden kurulmuş olan iptal edilir */
+async function nSchedule(){return nCancel()}
+async function nScheduleOld(){const P=LNP();if(!P)return;try{await nCancel();if(typeof S==='undefined'||!S||S.notif===false||!S.char)return;const e=st();if(!e||e.n>=MAX||e.u>now())return;
   let at=new Date(e.t+(MAX-e.n)*RG());if(at-now()<2*60e3)return;
   /* 1.2.5e: gece 22:00–09:00 arası bildirim yok → sabah 09:00'a kaydır; günde en fazla 1 */
   {const h=at.getHours();if(h>=22||h<9){const d=new Date(at);if(h>=22)d.setDate(d.getDate()+1);d.setHours(9,Math.floor(Math.random()*20),0,0);at=d}}
