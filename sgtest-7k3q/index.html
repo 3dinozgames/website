@@ -16495,8 +16495,8 @@ function tick(){if(!document.body.classList.contains('rwpg'))return;
     const tmr=now?cs[cs.indexOf(now)+1]:cs.find(c=>c.classList.contains('next'));if(tmr&&tmr.classList.contains('next')){const t=document.createElement('span');t.className='dtag tm';t.textContent=L('YARIN','TOMORROW');tmr.appendChild(t);tmr.classList.add('tg')}}catch(e){}}
 setInterval(tick,300)})();
 /* 1.2.9: ÇOK DÜŞÜK grafik kademesi (S.gfx='lo' + S.gfxU=1). Düşük modun üstüne:
-   (1) çözünürlük en fazla 1×  (2) yılbaşı süslerinin tamamı gizlenir  (3) pelerin her 3 karede bir güncellenir
-   (4) menü ekranları saniyede 30 kare  (5) Düşük'teyken maçta FPS sürekli 45'in altındaysa kendiliğinden Çok Düşük'e geçer.
+   (1) maçta çözünürlük en fazla 1.2× (karakter ekranı etkilenmez)  (2) yılbaşı süslerinin tamamı gizlenir  (3) pelerin her 3 karede bir güncellenir
+   (5) Düşük'teyken maçta FPS sürekli 45'in altındaysa kendiliğinden Çok Düşük'e geçer.
    Ayarlar: Grafik düğmesi Yüksek → Düşük → Çok Düşük. Uzaktan kapatma: app_config flags {"ulo":false}. */
 (function(){
   const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
@@ -16508,21 +16508,17 @@ setInterval(tick,300)})();
   window.SGUlo={on:ulo,set(v,auto){try{if(v){S.gfx='lo';S.gfxU=1}else S.gfxU=0;if(auto)S.gfxUAuto=1;save()}catch(e){}try{window.SGGfx&&SGGfx.set&&SGGfx.set('lo',!!auto)}catch(e){}try{window.SGAn&&SGAn.ev('gfx_ulo',{on:v?1:0,auto:auto?1:0})}catch(e){}}};
 
   /* (1)+(2) her saniye: çözünürlük tavanı ve süsler */
-  setInterval(()=>{if(!ulo())return;try{const G=G3f();if(G&&G.r){if(G.prBase>1)G.prBase=1;if(G.pr>1)G.pr=1;if(G.r.getPixelRatio()>1.001)G.r.setPixelRatio(1)}}catch(e){}
+  const PRU=+(window.VULOPR||1.2);setInterval(()=>{if(!ulo())return;try{const G=G3f();if(G&&G.r&&inMatch()){if(G.prBase>PRU)G.prBase=PRU;if(G.pr>PRU)G.pr=PRU;if(G.r.getPixelRatio()>PRU+.01)G.r.setPixelRatio(PRU)}}catch(e){}
     try{const sc=[];const G=G3f();if(G){if(G.S)sc.push(G.S);if(G.scenes)for(const k in G.scenes)if(G.scenes[k])sc.push(G.scenes[k])}if(window.__VT&&__VT.S)sc.push(__VT.S);
       sc.forEach(s=>{const X=s.getObjectByName&&s.getObjectByName('xmas');if(X&&X.visible)X.visible=false})}catch(e){}},1000);
-  /* vitrin çizicisinin çözünürlüğü de 1× */
-  setInterval(()=>{if(!ulo())return;try{const V=window.__VT;if(V&&V.r&&V.r.getPixelRatio()>1.001)V.r.setPixelRatio(1)}catch(e){}},1500);
+  /* karakter ekranı (vitrin) çözünürlüğüne dokunulmaz: tek model çiziliyor, keskin kalsın */
 
   /* (6) seyirci yoğunluğu: Düşük'te %60, Çok Düşük'te %35 seyirci çizilir (tribünler eşit seyrelir). Uzaktan kapatma: {"crowd":false} */
   window.SGCrowdKeep=()=>{try{if(!lo())return 1;if(JSON.parse(localStorage.getItem('sg.flags')||'{}').crowd===false)return 1}catch(e){}return ulo()?.35:.6};
   /* (3) pelerin: her 3 karede bir */
-  try{const f=window.updateCape;if(typeof f==='function'){const w=function(m,spin,t){if(ulo()){const u=m&&m.userData;if(u&&u.__cdone){u.__cn=(u.__cn|0)+1;if(u.__cn%3)return}if(u)u.__cdone=1}return f.apply(this,arguments)};window.updateCape=w;try{updateCape=w}catch(e){}}}catch(e){}
+  try{const f=window.updateCape;if(typeof f==='function'){const w=function(m,spin,t){if(ulo()&&inMatch()){const u=m&&m.userData;if(u&&u.__cdone){u.__cn=(u.__cn|0)+1;if(u.__cn%3)return}if(u)u.__cdone=1}return f.apply(this,arguments)};window.updateCape=w;try{updateCape=w}catch(e){}}}catch(e){}
 
-  /* (4) menüde 30 kare/sn: maç dışındayken animasyon karelerinin yarısı atlanır */
-  {const RAF=window.requestAnimationFrame.bind(window);let odd=false;
-    window.requestAnimationFrame=function(cb){if(!ulo()||inMatch())return RAF(cb);return RAF(function step(t){odd=!odd;if(odd)return RAF(step);cb(t)})}}
-
+  /* (4) menü kare sınırı: mevcut 30 fps sınırlayıcı (lowperf) kullanılır; ayrıca kare atlanmaz */
   /* (5) otomatik geçiş: Düşük'te maç sırasında 8 sn boyunca FPS < 45 → Çok Düşük */
   let slow=0;
   setInterval(()=>{try{if(killed()||!lo()||ulo()||document.hidden)return;if(S.gfxUOff)return;
