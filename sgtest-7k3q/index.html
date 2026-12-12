@@ -11288,7 +11288,7 @@ window.showSettings=showSettings=function(){
   const box=document.createElement('div');box.className='legalbox';
   box.innerHTML=`<div class="srow"><b>${L('Ses efektleri','Sound effects')}</b><button class="btn ${S.sfx===false?'btn-dark':'btn-green'}" id="stSfx">${S.sfx===false?L('Kapalı','Off'):L('Açık','On')}</button></div>${window.SGNotif&&SGNotif.native()?`<div class="srow"><b>${L('Bildirimler','Notifications')}</b><button class="btn ${S.notif===false?'btn-dark':'btn-green'}" id="stNotif">${S.notif===false?L('Kapalı','Off'):L('Açık','On')}</button></div>`:''}${signed()?`<button class="btn btn-dark wide" id="stBlocks">${L('Engellenen oyuncular','Blocked players')}</button>`:''}
     <div class="legallinks"><button class="plink" id="stPriv">${L('Gizlilik Politikası','Privacy Policy')}</button><span>·</span><button class="plink" id="stTerms">${L('Kullanım Koşulları','Terms of Use')}</button></div>
-    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
+    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7','1.2.8':'1.1.9'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
   const close=card.querySelector('#setClose');card.insertBefore(box,close||null);
   const bb=$('stBlocks');if(bb)bb.onclick=showBlocks;
   {const sb=$('stSfx');if(sb)sb.onclick=()=>{const v=S.sfx===false;if(window.SGSfx)SGSfx.setOn(v);else{S.sfx=v;save()}sb.textContent=v?L('Açık','On'):L('Kapalı','Off');sb.className='btn '+(v?'btn-green':'btn-dark')}}
@@ -12954,8 +12954,13 @@ window.SGGfx={set,lo,check,bench,lamScene};
 (function(){
 /* 1.1.2 (Android) / 1.1.1 tekrar gönderim (iOS): ödül artışı + hediye notu. iOS'ta 1.1.1 notlarının başına eklenir. */
 const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'}catch(e){return false}})();
-const VER='1.2.7';
+const VER='1.2.8';
 const NOTES={
+  '1.2.8':[
+    ["⚙️","<b>Grafik Kalitesi:</b> Ayarlar › Grafik'te artık Otomatik, Yüksek, Düşük ve yeni <b>Çok Düşük</b> seçenekleri var. Otomatik'te oyun telefonuna en uygun ayarı kendisi seçer.","<b>Graphics Quality:</b> Settings › Graphics now offers Automatic, High, Low and the new <b>Very Low</b>. On Automatic the game picks the best setting for your phone."],
+    ["📱","<b>Eski telefonlarda daha akıcı:</b> Düşük ve Çok Düşük'te daha hafif modeller ve dokular, daha az bellek kullanımı. Takılmalar ve oyundan atmalar azaldı.","<b>Smoother on older phones:</b> lighter models and textures on Low and Very Low, using less memory. Fewer stutters and crashes."],
+    ["🔔","<b>Bildirimler düzeltildi:</b> enerjin dolduğunda ve günlük ödülün hazır olduğunda hatırlatmalar artık düzenli geliyor.","<b>Notifications fixed:</b> reminders for full energy and your daily reward now arrive reliably."],
+    ["🛡️","<b>Canlı düelloda başlangıç koruması:</b> maçın ilk 8 saniyesinde kimse çukura düşmez; tek çarpışmayla biten maç yok.","<b>Start protection in live duels:</b> no one can fall out in the first 8 seconds; no more matches ending on the first hit."] ],
   '1.2.7':[
     ["⚡","<b>Sezon Bileti: Olimpos'a Yükseliş!</b> 50 kademelik ilk sezon başladı. Maç yaptıkça kademe atla, altın, enerji ve sandık topla. Medusa, Poseidon, Herkül, Hades ve Zeus görünümlerini kazanmak için önce o kademenin boss'unu yen; boss denemeleri enerji harcamaz. Olimpos Bileti ile her kademede ikinci ödül de senin. Karakter ekranındaki bilet simgesinden aç.","<b>Season Pass: Rise to Olympus!</b> The first 50-tier season has begun. Level up as you play and collect gold, energy and chests. To win the Medusa, Poseidon, Hercules, Hades and Zeus looks, first beat that tier's boss; boss tries use no energy. With the Olympus Pass you also get a second reward at every tier. Open it from the pass icon on the character screen."],
     ["💎","<b>Efsun Taşları:</b> Ekipman ekranında yeni Efsun kutusu! Can, Altın, Tecrübe, Kritik, Hasar ve Dönüş taşlarından birini tak, +%10 güç kazan; istediğin zaman ücretsiz değiştir. Taşlar Efsun Sandığı'ndan çıkar ve aynı taş tekrar çıkmaz. Sezon Bileti'nde de, Şanslı Çark'ta da Efsun Sandığı seni bekliyor.","<b>Enchant Stones:</b> a new Enchant slot on the Gear screen! Equip a Health, Gold, XP, Crit, Damage or Spin stone for +10% power and swap it any time for free. Stones come from the Enchant Chest, with no duplicates. Look for Enchant Chests in the Season Pass and on the Lucky Wheel too."],
@@ -13079,7 +13084,7 @@ const NOTES={
     ['🎒','Envanter artık her ekranda kesilmeden görünüyor.','The inventory now fits every screen, no more cut-off items.']
   ]
 };
-/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];
+/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const css=document.createElement('style');css.textContent=`
 #wnOv{z-index:9000}
@@ -13102,7 +13107,7 @@ function show(ver,gate){
   let ov=document.getElementById('wnOv');if(!ov){ov=document.createElement('div');ov.id='wnOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   ov.classList.toggle('gate',!!gate);
   ov.innerHTML=`<div class="card wncard">${gate?'':`<button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>`}
-    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver}</span>
+    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver==='1.2.8'&&!SG_AND?'1.1.9':ver}</span>
     <ul id="wnList">${n.map(x=>`<li><i>${x[0]}</i><span>${L(x[1],x[2])}</span></li>`).join('')}</ul>
     <div class="wnhint" id="wnHint">${L('▼ Devamı için kaydır','▼ Scroll for more')}</div><button class="btn btn-gold wide" id="wnOk">${gate?L('OYUNA GİR','PLAY'):L('HARİKA!','AWESOME!')}</button></div>`;
   ov.hidden=false;try{snd(660,.1,'triangle',.05);setTimeout(()=>snd(990,.14,'triangle',.05),110)}catch(e){}
