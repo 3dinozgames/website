@@ -13087,7 +13087,7 @@ const NOTES={
     ['🎒','Envanter artık her ekranda kesilmeden görünüyor.','The inventory now fits every screen, no more cut-off items.']
   ]
 };
-/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);
+/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);{const N=NOTES['1.2.9'],i=N.findIndex(x=>/Sezon Bileti/.test(x[1]));if(i>0)N.unshift(N.splice(i,1)[0])}/* Sezon Bileti en üstte */
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const css=document.createElement('style');css.textContent=`
 #wnOv{z-index:9000}
