@@ -14692,7 +14692,7 @@ function grant(p,tx,price,cur){
   if((p.kind==='xbox'||p.kind==='xset')&&window.SG12cos){try{SG12cos.grant(p)}catch(e){console.warn('[iap] cos',e)}}
   if(p.wp){S.iapWarrior=1;try{if(window.SGEn)SGEn.grantIap('sg_energy_week');else S.enPend=(S.enPend||[]).concat('sg_energy_week')}catch(e){console.warn('[iap] wp energy',e)}}
   if(p.kind==='set'&&p.fx){try{for(const sl of ['zirh','kask','aks','silah']){const it=mkSetItem(S,6,sl,p.fx);S.inv.push(it)}}catch(e){console.warn('[iap] set',e)}}
-  S.iapN=(S.iapN|0)+1;save();
+  S.iapN=(S.iapN|0)+1;if(price){S.iapRec=(S.iapRec||[]).concat([{p:p.id,t:Date.now()}]).slice(-40)}save();
   try{window.SGAn&&SGAn.ev('iap',{p:p.id,usd:p.usd,pr:price||null,cur:cur||null})}catch(e){}
   try{const N=Cap&&NAT();N&&N.afPurchase({product:p.id,revenue:Number(price||p.usd),currency:cur||'USD'})}catch(e){}
   try{window.SGCloud&&SGCloud.upload&&SGCloud.upload()}catch(e){}
@@ -14702,6 +14702,7 @@ async function recover(){if(!st.ready)return;try{const r=await P.getCustomerInfo
   for(const t of tx){const p=byId(t.productIdentifier),id=t.transactionIdentifier||t.revenueCatIdentifier;if(!p||!id)continue;
     if(p.kind==='starter'){S.iapStarter=1}
     const when=Date.parse(t.purchaseDate||'')||0;if(S.iapT0&&when&&when<S.iapT0-60000)continue;
+    {const R=(S.iapRec||[]).find(x=>!x.c&&x.p===p.id&&when&&Math.abs(x.t-when)<6e5);if(R){R.c=1;S.iapTx=(S.iapTx||[]).concat([id]).slice(-200);save();continue}}/* 1.3.0: bu satın alma zaten ödüllendi */
     if(grant(p,id))n++}
   if(n){save();try{toast(L('Satın alman tamamlandı, ödülün eklendi!','Your purchase is complete, reward added!'))}catch(e){}try{render()}catch(e){}}
   else rr()}catch(e){}}
