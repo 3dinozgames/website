@@ -11288,7 +11288,7 @@ window.showSettings=showSettings=function(){
   const box=document.createElement('div');box.className='legalbox';
   box.innerHTML=`<div class="srow"><b>${L('Ses efektleri','Sound effects')}</b><button class="btn ${S.sfx===false?'btn-dark':'btn-green'}" id="stSfx">${S.sfx===false?L('Kapalı','Off'):L('Açık','On')}</button></div>${window.SGNotif&&SGNotif.native()?`<div class="srow"><b>${L('Bildirimler','Notifications')}</b><button class="btn ${S.notif===false?'btn-dark':'btn-green'}" id="stNotif">${S.notif===false?L('Kapalı','Off'):L('Açık','On')}</button></div>`:''}${signed()?`<button class="btn btn-dark wide" id="stBlocks">${L('Engellenen oyuncular','Blocked players')}</button>`:''}
     <div class="legallinks"><button class="plink" id="stPriv">${L('Gizlilik Politikası','Privacy Policy')}</button><span>·</span><button class="plink" id="stTerms">${L('Kullanım Koşulları','Terms of Use')}</button></div>
-    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7','1.2.8':'1.1.9','1.2.9':'1.1.9'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
+    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7','1.2.8':'1.1.9','1.2.9':'1.1.9','1.3.0':'1.2.0'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
   const close=card.querySelector('#setClose');card.insertBefore(box,close||null);
   const bb=$('stBlocks');if(bb)bb.onclick=showBlocks;
   {const sb=$('stSfx');if(sb)sb.onclick=()=>{const v=S.sfx===false;if(window.SGSfx)SGSfx.setOn(v);else{S.sfx=v;save()}sb.textContent=v?L('Açık','On'):L('Kapalı','Off');sb.className='btn '+(v?'btn-green':'btn-dark')}}
@@ -12954,7 +12954,7 @@ window.SGGfx={set,lo,check,bench,lamScene};
 (function(){
 /* 1.1.2 (Android) / 1.1.1 tekrar gönderim (iOS): ödül artışı + hediye notu. iOS'ta 1.1.1 notlarının başına eklenir. */
 const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'}catch(e){return false}})();
-const VER='1.2.9';
+const VER='1.3.0';
 const NOTES={
   '1.2.9':[
     ["⚡","<b>Daha fazla savaş enerjisi:</b> enerji tavanı 5'ten <b>10</b>'a çıktı. Hoş geldin hediyesi 15 enerji, sabah ve günün ilk galibiyeti bonusu +3. Yeni oyuncular ilk 3 gün kaybettikleri maçın enerjisini geri alır.","<b>More battle energy:</b> the energy cap is now <b>10</b> (was 5). The welcome gift is 15 energy, and the morning and first-win bonuses are +3. New players get their energy back for lost matches during their first 3 days."],
@@ -13087,7 +13087,7 @@ const NOTES={
     ['🎒','Envanter artık her ekranda kesilmeden görünüyor.','The inventory now fits every screen, no more cut-off items.']
   ]
 };
-/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);{const N=NOTES['1.2.9'],i=N.findIndex(x=>/Sezon Bileti/.test(x[1]));if(i>0)N.unshift(N.splice(i,1)[0]);N.push(["🛠️","<b>Hata düzeltmeleri</b> ve iyileştirmeler.","<b>Bug fixes</b> and improvements."])}/* Sezon Bileti en üstte; en altta hata düzeltmeleri */
+/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);{const N=NOTES['1.2.9'],i=N.findIndex(x=>/Sezon Bileti/.test(x[1]));if(i>0)N.unshift(N.splice(i,1)[0]);N.push(["🛠️","<b>Hata düzeltmeleri</b> ve iyileştirmeler.","<b>Bug fixes</b> and improvements."])}{const A=NOTES['1.2.9'].map(x=>/Daha dengeli rakipler/.test(x[1])?["⚔️","<b>Daha dengeli rakipler.</b>","<b>Fairer opponents.</b>"]:x);A.splice(1,0,["⚡","<b>YENİ – Sınırsız Enerji Saati:</b> her akşam 20:00–21:00 arası maçlar enerji harcamaz! Enerji artık herkes için 30 dakikada bir doluyor.","<b>NEW – Unlimited Energy Hour:</b> every evening from 8 to 9 PM, matches use no energy! Energy now refills every 30 minutes for everyone."]);NOTES['1.3.0']=A}/* 1.3.0 *//* Sezon Bileti en üstte; en altta hata düzeltmeleri */
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const css=document.createElement('style');css.textContent=`
 #wnOv{z-index:9000}
@@ -13110,7 +13110,7 @@ function show(ver,gate){
   let ov=document.getElementById('wnOv');if(!ov){ov=document.createElement('div');ov.id='wnOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   ov.classList.toggle('gate',!!gate);
   ov.innerHTML=`<div class="card wncard">${gate?'':`<button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>`}
-    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver==='1.2.8'&&!SG_AND?'1.1.9':ver==='1.2.9'&&!SG_AND?'1.1.9':ver}</span>
+    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver==='1.2.8'&&!SG_AND?'1.1.9':ver==='1.2.9'&&!SG_AND?'1.1.9':ver==='1.3.0'&&!SG_AND?'1.2.0':ver}</span>
     <ul id="wnList">${n.map(x=>`<li><i>${x[0]}</i><span>${L(x[1],x[2])}</span></li>`).join('')}</ul>
     <div class="wnhint" id="wnHint">${L('▼ Devamı için kaydır','▼ Scroll for more')}</div><button class="btn btn-gold wide" id="wnOk">${gate?L('OYUNA GİR','PLAY'):L('HARİKA!','AWESOME!')}</button></div>`;
   ov.hidden=false;try{snd(660,.1,'triangle',.05);setTimeout(()=>snd(990,.14,'triangle',.05),110)}catch(e){}
