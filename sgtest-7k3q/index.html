@@ -16306,7 +16306,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
       const b=[...document.querySelectorAll('button:disabled')].find(b=>b.querySelector('use[href="#i-coin"]')&&!b.closest('.sellb,.btn-sell,#bkSell,#sell')&&hit(b))
         ||[...document.querySelectorAll('[data-sgbuy]')].find(b=>hit(b)&&(S.gold|0)<pn(b));
       if(!b)return W('nob:'+(top.className||top.tagName));const n=pn(b);if(n&&(S.gold|0)>=n)return;
-      if(Date.now()-ngT<1200)return W('deb');W('ok');ngT=Date.now();swallow();
+      if(Date.now()-ngT<1200)return W('deb');if(window.SGPwBlock&&SGPwBlock())return W('calm');/* 1.3.0: 2 yenilgi sonrası teklif yok */W('ok');ngT=Date.now();swallow();
       if(open('nogold',noGoldHTML(n))){S.ngOffN=(S.ngOffN|0)+1;S.ngOffT=Date.now();try{save()}catch(_){}}}catch(_){}},true);
   /* (3) Yılbaşı Kutusu: markete İLK girişte, oyuncu başına bir kez (etkinlik 11 Ocak'a kadar, Noel Baba Seti tamamlanmamışsa) */
   const xmEnd=()=>{const n=new Date(),y=n.getMonth()===0?n.getFullYear():n.getFullYear()+1;return new Date(y,0,11,0,0,0)};
@@ -16422,9 +16422,19 @@ window.SGModalOpen=function(ex){try{const q='.overlay,#chestOv,#ccOv,#wnOv,#gpOv
   const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o)}catch(e){}};
   /* teklif, bekleyen bir ödülün (geri dönüş, günlük takvim) önüne geçmez */
   const rewardWaiting=()=>{try{return !!S.cbPend||!!(window.SGDaily&&SGDaily.canClaim()&&!window.__dlyShown)}catch(e){return false}};
-  function take(k){if(inM())return false;if(k==='starter'){try{if(window.SGBPG&&SGBPG.on())return false;if(document.querySelector('.t12')||document.getElementById('fdOv'))return false;const c0=document.getElementById('coach');if(c0&&!c0.hidden&&c0.offsetParent!==null)return false;if(window.SGNB&&SGNB.quiet2&&SGNB.quiet2())return false}catch(e){}if(n>=cap)return false;n++;return true}if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;if(window.SGModalOpen&&SGModalOpen())return false;/* 1.3.0: Sezon Bileti tanıtımı bekliyorken otomatik pencere yok */try{if(window.SGBPG&&SGBPG.pending())return false}catch(e){}/* 1.2.8: yeni oyuncu ilk 5 maç yolundayken otomatik pencere yok; 1.3.0: Başlangıç Paketi bu yola takılmaz (2. maçtan sonra çıkar) */try{if(window.SGNB&&SGNB.quiet()&&!(k==='starter'&&SGNB.quiet2&&!SGNB.quiet2())){if(!skip['nb'+k]){skip['nb'+k]=1;ev('pop_wait',{k,nb:1})}return false}}catch(e){}if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
+  function take(k){if(inM())return false;if(k==='starter'){try{if(window.SGLossCalm&&SGLossCalm())return false;if(window.SGBPG&&SGBPG.on())return false;if(document.querySelector('.t12')||document.getElementById('fdOv'))return false;const c0=document.getElementById('coach');if(c0&&!c0.hidden&&c0.offsetParent!==null)return false;if(window.SGNB&&SGNB.quiet2&&SGNB.quiet2())return false}catch(e){}if(n>=cap)return false;n++;return true}if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;if(window.SGModalOpen&&SGModalOpen())return false;/* 1.3.0: Sezon Bileti tanıtımı bekliyorken otomatik pencere yok */try{if(window.SGBPG&&SGBPG.pending())return false}catch(e){}/* 1.2.8: yeni oyuncu ilk 5 maç yolundayken otomatik pencere yok; 1.3.0: Başlangıç Paketi bu yola takılmaz (2. maçtan sonra çıkar) */try{if(window.SGNB&&SGNB.quiet()&&!(k==='starter'&&SGNB.quiet2&&!SGNB.quiet2())){if(!skip['nb'+k]){skip['nb'+k]=1;ev('pop_wait',{k,nb:1})}return false}}catch(e){}if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
   function mark(k){n++}
   window.SGPop={take,mark,state:()=>({n,cap})}})();
+
+/* 1.3.0: art arda 2 yenilgiden hemen sonra satın alma penceresi (paywall) yok: menüye dönüşten itibaren bir sonraki maça ya da en fazla 5 dakikaya kadar.
+   Yenilgi/galibiyet, maç başı ve sonu arasında S.losses / S.wins değişiminden anlaşılır (bot, canlı ve lig maçları hepsi). */
+(function(){let was=false,w0=0,l0=0,until=0;
+  setInterval(()=>{try{const m=typeof M!=='undefined'&&!!M;if(m&&!was){was=true;w0=S.wins|0;l0=S.losses|0;until=0}
+    else if(!m&&was){was=false;const dw=(S.wins|0)-w0,dl=(S.losses|0)-l0;if(dw>0)S.lsStk=0;else if(dl>0)S.lsStk=(S.lsStk|0)+1;
+      if((S.lsStk|0)>=2){until=Date.now()+5*60e3;try{window.SGAn&&SGAn.ev('pw_calm',{k:S.lsStk})}catch(e){}}}}catch(e){}},400);
+  window.SGLossCalm=()=>Date.now()<until;
+  /* dokunuşla açılan satın alma pencereleri de eğitim, ilk 3 maç serisi, menü turu ve ilk gün kartları sırasında açılmaz */
+  window.SGPwBlock=()=>{try{if(Date.now()<until)return true;if(typeof S==='undefined'||!S||S.tut!==9)return true;if(window.SGNB&&SGNB.on&&SGNB.on())return true;if(document.querySelector('.t12')||document.getElementById('fdOv'))return true;const c=document.getElementById('coach');if(c&&!c.hidden&&c.offsetParent!==null&&!c.classList.contains('bpg'))return true}catch(e){}return false}})();
 /* 1.2.4: DÜŞÜK grafik modunda ek hafifletmeler (iPhone 12 gibi ısınıp yavaşlayan telefonlar). Yüksek modda hiçbir şey değişmez.
    (1) yılbaşı süslerinin ağır kısımları gizlenir: yağan kar, yanıp sönen ışıklar, parıltı, seyirci şapkaları, ek kış ışıkları (kar yığınları, girlandlar ve renk tonu kalır)
    (2) ısınınca çözünürlük 1,35 yerine 1,1'e kadar inebilir
@@ -17641,7 +17651,7 @@ function open(src){try{if(!window.SG12cos||!SG12cos.pw)return;close('re');const 
 function refresh(){const o=document.getElementById('cpwOv');if(!o)return;if(lwAt>=0&&LWN()>lwAt){lwAt=-1;close('bought');return}try{o.innerHTML=SG12cos.pw()}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-imode="cos"]');
   if(t){let first=false;try{first=!S.cosTabSeen;if(first){S.cosTabSeen=1;save()}}catch(_){}
-    /* 1.3.0: Görünüm sekmesine her dokunuşta Efsane Savaşçılar penceresi (hepsi alınmışsa çıkmaz) */if(iapOn()&&LW()){lwAt=LWN();setTimeout(()=>open('tab'),60)}return}
+    /* 1.3.0: Görünüm sekmesine her dokunuşta Efsane Savaşçılar penceresi (hepsi alınmışsa çıkmaz) */if(iapOn()&&LW()&&!(window.SGPwBlock&&SGPwBlock())){lwAt=LWN();setTimeout(()=>open('tab'),60)}return}
   const o=document.getElementById('cpwOv');if(!o)return;
   if(e.target.closest('[data-cpwx]')||e.target===o){close('x');return}
   if(e.target.closest('[data-xtry]')){setTimeout(()=>{const x=document.getElementById('cpwOv');if(x)x.remove()},0);return}
@@ -19933,7 +19943,7 @@ if(typeof _s==='function'){const w=function(){let h=_s.apply(this,arguments);try
 
 /* ---------- tıklamalar ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-efslot],[data-efk],[data-efoffer],[data-efbuy],[data-efeq],[data-efx]');if(!t)return;e.stopPropagation();e.preventDefault();
-  if(t.hasAttribute('data-efslot')){if(!S.efSeen){S.efSeen=1;save()}/* 1.2.8g: paywall kapanınca liste Efsunlar sekmesinde kalsın */filt='ef';try{ST.scroll=0}catch(_){}rr();/* 1.3.0: efsun yuvasına her dokunuşta Efsun Sandığı penceresi (hepsi alınmışsa çıkmaz) */if(!full())offer('slot');return}
+  if(t.hasAttribute('data-efslot')){if(!S.efSeen){S.efSeen=1;save()}/* 1.2.8g: paywall kapanınca liste Efsunlar sekmesinde kalsın */filt='ef';try{ST.scroll=0}catch(_){}rr();/* 1.3.0: efsun yuvasına her dokunuşta Efsun Sandığı penceresi (hepsi alınmışsa çıkmaz) */if(!full()&&!(window.SGPwBlock&&SGPwBlock()))offer('slot');return}
   if(t.dataset.efk){equip(t.dataset.efk);return}
   if(t.hasAttribute('data-efoffer')){offer('tab');return}
   if(t.dataset.efbuy){buy(t.dataset.efbuy);return}
@@ -20535,7 +20545,7 @@ function chip(){try{const h=document.querySelector('#menu .page.hero .htop');if(
   const top=wr.offsetTop+wr.offsetHeight+8;if(c.style.top!==top+'px')c.style.top=top+'px'}catch(e){}}
 setInterval(chip,500);
 /* 1.3.0: Karakter ekranındaki bilet ikonuna dokununca bilet sayfası ve üstünde satın alma penceresi. İlk açılış tanıtımı çıkarsa pencere tanıtım kapanınca açılır. */
-function chipPw(){try{const s=st();if(s.elite||(s.prem&&!upOk()))return;try{window.SGAn&&SGAn.ev('bp_pw',{src:'chip',p:s.prem?1:0})}catch(_){}
+function chipPw(){try{const s=st();if(s.elite||(s.prem&&!upOk()))return;if(window.SGPwBlock&&SGPwBlock())return;/* 2 yenilgi sonrası yalnızca bilet sayfası */try{window.SGAn&&SGAn.ev('bp_pw',{src:'chip',p:s.prem?1:0})}catch(_){}
   let n=0;const go=()=>{const it=$$('bpIntro'),by=$$('bpBuy'),pg=$$('bpPg');if(it&&it.isConnected){if(++n<200)setTimeout(go,150);return}if(by&&!by.hidden)return;if(!pg||pg.hidden)return;buy()};setTimeout(go,120)}catch(e){}}
 
 
