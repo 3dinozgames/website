@@ -16290,7 +16290,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   /* 1.3.0: yeni oyuncuya eğitimden sonraki 2. gerçek maçtan sonra (nbN: öğretici ve pratik hariç maç sayısı) */
   function canStarter(){try{return matchDone&&iapOn()&&typeof S!=='undefined'&&S&&S.char&&((S.tut|0)>=9||(S.tut==null&&(S.wins|0)>0))&&(S.nbOld||S.tut==null||(S.nbN|0)>=2)&&(window.SGStarter?SGStarter.open():!S.iapStarter)&&(S.spOffN|0)<1}catch(e){return false}}
   function idle(){try{if(document.hidden)return false;if(typeof M!=='undefined'&&M)return false;const mn=document.getElementById('menu');if(!mn||mn.hidden)return false;if(document.getElementById('splash')||document.getElementById('sgBoot'))return false;
-      if([...document.querySelectorAll('.overlay,#chestOv,#ccOv,#wnOv,.sgmkov,.invsheet,#sgAlert')].some(x=>x.offsetParent&&!x.hidden&&x.id!=='sgOffer'))return false;const o=document.getElementById('sgOffer');return !(o&&!o.hidden)}catch(e){return false}}
+      if([...document.querySelectorAll('.overlay,#chestOv,#ccOv,#wnOv,.sgmkov,.invsheet,#sgAlert')].some(x=>x.offsetParent&&!x.hidden&&x.id!=='sgOffer'))return false;/* 1.3.0: sabit konumlu pencereler (offsetParent boş) de sayılır */if(window.SGModalOpen&&SGModalOpen('#sgOffer'))return false;const o=document.getElementById('sgOffer');return !(o&&!o.hidden)}catch(e){return false}}
   /* 1.3.0: yeni oyuncu serisinde "Sıradaki maç" penceresi, sırası gelen Başlangıç Paketi'ni (en fazla 8 sn) bekler */
   let dueAt=0;window.SGStarterDue=()=>{if(!canStarter()){dueAt=0;return false}if(!dueAt)dueAt=Date.now();return Date.now()-dueAt<8000};
   let since=0;setInterval(()=>{if(!canStarter()||!idle()){since=0;return}if(!since){since=Date.now();return}if(Date.now()-since<1500)return;since=0;
@@ -16410,6 +16410,9 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
       if(dt<15000)setTimeout(chk,500)};
     setTimeout(chk,500)},true);
 })();
+/* 1.3.0: ortak kontrol — ekranda açık bir pencere var mı (otomatik pencereler üst üste binmesin) */
+window.SGModalOpen=function(ex){try{const q='.overlay,#chestOv,#ccOv,#wnOv,#gpOv,#sgAlert,#sgOffer,#enGift,.engift,#enPw,#fdOv,.t12,#nbStart,#nbNext,#bpPg,#bpBuy,#bpIntro,#bpBoss,#bpTry,#cpwOv,#efOv,#d4Ov,#awOv,#tcOv,#gfxPick,#giftOv,#xtryOv,.sgmkov,#coach,#sgFight,#dlyOv,#cbOv';
+  return [...document.querySelectorAll(q)].some(e=>{if(ex&&e.matches(ex))return false;if(e.hidden)return false;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;return e.getClientRects().length>0})}catch(e){return false}};
 /* 1.2.4: oyun açılınca pencereler üst üste yığılmasın. Oyunun açılışında en fazla 2, her maçtan menüye dönüşte en fazla 1 otomatik pencere;
    sırası gelmeyenler (geri dönüş ödülü, günlük takvim, yeni sezon, koleksiyon, Başlangıç Paketi) bir sonraki menü dönüşüne kalır. Yenilikler her zaman gösterilir ama sayılır. */
 (function(){let n=0,cap=2,was=false,hidAt=0;const skip={};try{window.SG_FIRST=(S.tut|0)<9}catch(e){}
@@ -16419,7 +16422,7 @@ button:disabled:has(use[href="#i-coin"]){pointer-events:none}
   const ev=(k,o)=>{try{window.SGAn&&SGAn.ev(k,o)}catch(e){}};
   /* teklif, bekleyen bir ödülün (geri dönüş, günlük takvim) önüne geçmez */
   const rewardWaiting=()=>{try{return !!S.cbPend||!!(window.SGDaily&&SGDaily.canClaim()&&!window.__dlyShown)}catch(e){return false}};
-  function take(k){if(inM())return false;if(k==='starter'){try{if(window.SGBPG&&SGBPG.on())return false;if(document.querySelector('.t12')||document.getElementById('fdOv'))return false;const c0=document.getElementById('coach');if(c0&&!c0.hidden&&c0.offsetParent!==null)return false;if(window.SGNB&&SGNB.quiet2&&SGNB.quiet2())return false}catch(e){}if(n>=cap)return false;n++;return true}if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;/* 1.3.0: Sezon Bileti tanıtımı bekliyorken otomatik pencere yok */try{if(window.SGBPG&&SGBPG.pending())return false}catch(e){}/* 1.2.8: yeni oyuncu ilk 5 maç yolundayken otomatik pencere yok; 1.3.0: Başlangıç Paketi bu yola takılmaz (2. maçtan sonra çıkar) */try{if(window.SGNB&&SGNB.quiet()&&!(k==='starter'&&SGNB.quiet2&&!SGNB.quiet2())){if(!skip['nb'+k]){skip['nb'+k]=1;ev('pop_wait',{k,nb:1})}return false}}catch(e){}if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
+  function take(k){if(inM())return false;if(k==='starter'){try{if(window.SGBPG&&SGBPG.on())return false;if(document.querySelector('.t12')||document.getElementById('fdOv'))return false;const c0=document.getElementById('coach');if(c0&&!c0.hidden&&c0.offsetParent!==null)return false;if(window.SGNB&&SGNB.quiet2&&SGNB.quiet2())return false}catch(e){}if(n>=cap)return false;n++;return true}if(window.SGtutBusy&&SGtutBusy())return false;if(window.SG_FIRST&&k!=='signin')return false;if(window.SGModalOpen&&SGModalOpen())return false;/* 1.3.0: Sezon Bileti tanıtımı bekliyorken otomatik pencere yok */try{if(window.SGBPG&&SGBPG.pending())return false}catch(e){}/* 1.2.8: yeni oyuncu ilk 5 maç yolundayken otomatik pencere yok; 1.3.0: Başlangıç Paketi bu yola takılmaz (2. maçtan sonra çıkar) */try{if(window.SGNB&&SGNB.quiet()&&!(k==='starter'&&SGNB.quiet2&&!SGNB.quiet2())){if(!skip['nb'+k]){skip['nb'+k]=1;ev('pop_wait',{k,nb:1})}return false}}catch(e){}if(n>=cap){if(!skip[k]){skip[k]=1;ev('pop_wait',{k,n})}return false}n++;return true}
   function mark(k){n++}
   window.SGPop={take,mark,state:()=>({n,cap})}})();
 /* 1.2.4: DÜŞÜK grafik modunda ek hafifletmeler (iPhone 12 gibi ısınıp yavaşlayan telefonlar). Yüksek modda hiçbir şey değişmez.
@@ -16582,6 +16585,9 @@ function done(w){on=false;hideC();try{if(!S.bpG){S.bpG=1;save();ev('bp_guide',{w
 function busy(){try{if(document.hidden||document.getElementById('splash')||document.getElementById('sgBoot'))return true;
   if(typeof M!=='undefined'&&M)return true;const mn=document.getElementById('menu');if(!mn||mn.hidden)return true;
   if(vis(document.getElementById('result')))return true;
+  if(window.SGModalOpen&&SGModalOpen('#coach'))return true;
+  /* hoş geldin hediyesi sırada ise önce o gösterilir (en fazla 20 sn beklenir) */
+  if((S.enGift==='new'||S.enGift==='due')){if(!busy.w)busy.w=Date.now();if(Date.now()-busy.w<20000)return true}
   return [...document.querySelectorAll('#chestOv,#sgOffer,#fdOv,.t12,#nbStart,#nbNext,#bpPg,#bpBuy,#bpIntro,#cpwOv,#wnOv,#gpOv,#enPw,#sgAlert,.overlay,.sgmkov,.invsheet,#xtryOv,#efOv')].some(vis)}catch(e){return true}}
 setInterval(()=>{try{
   if(!pending()){if(on)done('x');return}
@@ -18879,7 +18885,7 @@ function giftTick(){try{if(typeof S==='undefined'||!S)return;
   const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;if(window.SGtutBusy&&SGtutBusy())return;
   if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.SGInMatch&&SGInMatch())||document.getElementById('menu')?.hidden)return;
   /* açılış ekranındaki Start'a basıldıktan sonra (ekran kalktıktan 2 sn sonra) gösterilir */if(document.getElementById('splash')||document.getElementById('sgBoot')){giftTick.sp=0;return}if(!giftTick.sp){giftTick.sp=now();return}if(now()-giftTick.sp<2000)return;
-  if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;
+  if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;if(window.SGModalOpen&&SGModalOpen('#enGift,.engift'))return;
   const o=ov('enGift');o.className='engift';o.hidden=false;requestAnimationFrame(()=>{try{fitOv()}catch(e){}});
   if(NEW){o.innerHTML=`<div class="engc"><span class="engt">${L('HOŞ GELDİN!','WELCOME!')}</span><div class="engi"><img class="engimg" src="mk/en_icon.webp" alt=""></div>
     <h2>${L(ECF.welcome+' Savaş Enerjisi Bizden',ECF.welcome+' Battle Energy On Us')}</h2>
@@ -19241,7 +19247,7 @@ function show(){const c=CARDS(),x=c[k];let o=document.getElementById('fdOv');if(
     ${c.length>1?`<div class="fdd">${c.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
     <button class="btn btn-gold fdb">${k<c.length-1?L('İleri','Next'):LX({tr:'Arenaya!',en:'To the arena!',de:'Ab in die Arena!',fr:'À l’arène !',es:'¡A la arena!',it:'All’arena!',ja:'アリーナへ！',zh:'前往競技場！'})}</button></div>`;
   o.querySelector('.fdb').onclick=()=>{try{snd(660,.06,'triangle',.05)}catch(e){}if(k<c.length-1){k++;show()}else{o.remove();try{if(S.enGift==='new'){S.enGift='gotN';save();window.SGEn&&SGEn.chipHTML&&document.querySelectorAll('[data-enchip]').forEach(x=>x.innerHTML=SGEn.chipHTML())}}catch(e){}try{window.SGAn&&SGAn.ev('fd_cards_done',{})}catch(e){}}}}
-function busy(){return [...document.querySelectorAll('.overlay,#chestOv,#gpOv,#wnOv,#sgOffer,#enPw,#sgFight,#ccOv,.sgmkov,#coach:not([hidden])')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}
+function busy(){if(window.SGModalOpen&&SGModalOpen('#fdOv'))return true;return [...document.querySelectorAll('.overlay,#chestOv,#gpOv,#wnOv,#sgOffer,#enPw,#sgFight,#ccOv,.sgmkov,#coach:not([hidden])')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length)}
 let ready=0;setInterval(()=>{try{if(S.fdc||S.tut!==9||!S.name||!S.tour12||document.querySelector('.t12')||(window.SGNB&&SGNB.quiet()))return;const m=document.getElementById('menu');if(!m||m.hidden||busy()){ready=0;return}if(++ready<4)return;S.fdc=1;save();k=0;show();try{window.SGAn&&SGAn.ev('fd_cards',{})}catch(e){}}catch(e){}},700);
 /* eski oyuncular görmesin: eğitimi çoktan bitirip en az 5 maç oynamış olanlar */
 try{setTimeout(()=>{try{if(!S.fdc&&S.tut===9&&((S.wins|0)+(S.losses|0))>=5){S.fdc=1;save()}}catch(e){}},500)}catch(e){}
@@ -19621,6 +19627,7 @@ setInterval(()=>{try{const el=document.getElementById('result');if(!el||el.hidde
 /* ---- menüye dönüşte bekleyen sandıklar + ertesi gün hediyesi ---- */
 const menuFree=()=>{const m=document.getElementById('menu');if(!m||m.hidden)return false;try{if(typeof M!=='undefined'&&M)return false}catch(e){}
   if([...document.querySelectorAll('.overlay,#sgOffer,#enPw,#fdOv,#gpOv,#chestOv')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length))return false;
+  if(window.SGModalOpen&&SGModalOpen())return false;
   return true};
 let calm=0;
 setInterval(()=>{try{const s=st();if(!s||s.tut!==9)return;if(!menuFree()){calm=0;return}if(++calm<3)return;
