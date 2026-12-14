@@ -235,7 +235,7 @@ const ESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NKE=s=>ESC(String(s).slice(0,14));
 const ago=s=>{const d=Math.max(0,(Date.now()-new Date(s))/1000);return d<60?'az önce':d<3600?Math.floor(d/60)+' dk önce':d<86400?Math.floor(d/3600)+' sa önce':Math.floor(d/86400)+' gün önce'};
 
-async function rpc(g,fn,key){const r=await fetch(g.sb+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:g.pk,Authorization:'Bearer '+g.pk,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
+async function rpc(g,fn,key){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);let r;try{r=await fetch(g.sb+'/rest/v1/rpc/'+fn,{signal:ac.signal,method:'POST',headers:{apikey:g.pk,Authorization:'Bearer '+g.pk,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})})}finally{clearTimeout(to)}
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok){const e=new Error((j&&j.message)||('HTTP '+r.status));e.bad=/bad_key/.test(JSON.stringify(j||''));throw e}return j}
 
@@ -319,7 +319,7 @@ function renderFeed(){const el=$('#feed');if(!el)return;document.querySelectorAl
   {const fo=$('#fopen');if(fo){fo.disabled=ONLYBUY;fo.parentElement.style.opacity=ONLYBUY?.4:1}}
   const bsum=ONLYBUY?L.reduce((t,f)=>t+(f._b&&!f._b.refund?Number(f._b.usd)||0:0),0):0;
   $('#fn').textContent=L.length?`son ${L.length} ${ONLYBUY?'satış · toplam '+usd(bsum,1):'olay'} · ${ng} oyun · ${nc} ülke${SEL.size<ORDER.length?' · gösterilen: '+ORDER.filter(id=>SEL.has(id)).map(id=>GAMES[id].name).join(', '):''}`:'';
-  FIRST=false}
+}
 
 /* ---------------- oyun değiştirici çekmecesi ----------------
    Oyunların panelleri aynı şifrelerle açılır (Spin, Tazzomania, SKC aynı adreste; DEG kendi şifresiyle). */
@@ -340,10 +340,10 @@ let BUSY=false,LAST_OK=0,REV_T=0;
 async function loadAll(){if(BUSY)return;BUSY=true;const doRev=Date.now()-REV_T>25000;if(doRev)REV_T=Date.now();
   await Promise.all(ORDER.filter(id=>KEYS[id]).map(async id=>{const g=GAMES[id],s=ST[id];
     try{s.live=await rpc(g,'analytics_live',KEYS[id]);s.err='';s.t=Date.now()}
-    catch(e){s.err=e.bad?'şifre yanlış':'bağlanılamadı';if(e.bad)s.live=null}
+    catch(e){s.err=e.bad?'şifre yanlış':(e.name==='AbortError'?'yanıt gecikti':'bağlanılamadı');if(e.bad)s.live=null}
     if(doRev||!s.rev){try{s.rev=await rpc(g,'analytics_revenue',KEYS[id])}catch(e){}}
-    addEvents(id)}));
-  trimHist();if(ORDER.some(id=>ST[id].live))LAST_OK=Date.now();BUSY=false;renderTop();renderFeed();stamp()}
+    addEvents(id);if(s.live)LAST_OK=Date.now();renderTop();renderFeed();stamp()}));/* her oyun gelince hemen gösterilir; yavaş bir oyun diğerlerini bekletmez */
+  trimHist();if(ORDER.some(id=>ST[id].live))LAST_OK=Date.now();BUSY=false;FIRST=false;renderTop();renderFeed();stamp()}
 function stamp(){const d=$('#dot'),t=$('#stt');if(!d)return;const old=!LAST_OK||Date.now()-LAST_OK>45000;d.classList.toggle('off',old);
   t.textContent=LAST_OK?`CANLI · 10 sn'de bir güncellenir · son: ${new Date(LAST_OK).toLocaleTimeString('tr-TR')}`:'bağlanıyor…'}
 function tick(){const c=$('#clk');if(c)c.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
