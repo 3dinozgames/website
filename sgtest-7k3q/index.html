@@ -18685,7 +18685,7 @@ bindInput();
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 let MAX=10/* 1.2.9: 5 → 10 (sunucudan 'max' ile 5–20 arası ayarlanabilir) */;const HOUR=3600e3,DAY=24*HOUR,PD='sg_energy_day',PW='sg_energy_week';let PRICE=10000,WPRICE=60000;
 /* 1.2.5e: uzaktan enerji ayarları (Supabase energy_config, panelden değiştirilir) */
-const ECF={hh_h:20,hh_d:30,rg1:30,rg2:30,rg3:30,nd1:3,nd2:7,welcome:10,morning:2,firstwin:2,unl_min:30,gold_day:10000,gold_week:60000,max:10,lrd:3};
+const ECF={hh_h:20,hh_d:60,rg1:30,rg2:30,rg3:30,nd1:3,nd2:7,welcome:10,morning:2,firstwin:2,unl_min:30,gold_day:10000,gold_week:60000,max:10,lrd:3};
 const ECR={hh_h:[0,23],hh_d:[0,120],rg1:[10,120],rg2:[15,180],rg3:[20,240],nd1:[1,14],nd2:[2,30],welcome:[0,30],morning:[0,10],firstwin:[0,10],unl_min:[10,120],gold_day:[1000,200000],gold_week:[5000,1000000],max:[5,20],lrd:[0,14]};
 function ecfApply(c){if(!c||typeof c!=='object')return;for(const k in ECF){const v=Number(c[k]),r=ECR[k];if(c[k]!=null&&isFinite(v)&&v>=r[0]&&v<=r[1])ECF[k]=Math.round(v)}if(ECF.nd2<=ECF.nd1)ECF.nd2=ECF.nd1+1;PRICE=ECF.gold_day;WPRICE=ECF.gold_week;MAX=ECF.max}
 try{ecfApply(JSON.parse(localStorage.getItem('sg.ecfg')||'null'))}catch(e){}
@@ -18731,7 +18731,7 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
   try{toast(t)}catch(_){}ev('en_chip_tap',{b,u:u?1:0})},true);
 function paintChips(){document.querySelectorAll('[data-enchip]').forEach(el=>{const h=chipHTML(el.dataset.enchip==='ng');if(el.__h!==h){el.__h=h;el.innerHTML=h}})}
 setInterval(paintChips,1000);
-/* 1.3.0: Sınırsız Enerji Saati — her gün yerel saatle 20:00–20:30 (uzaktan: hh_h saat, hh_d dakika; hh_d=0 kapalı).
+/* 1.3.0: Sınırsız Enerji Saati — her gün yerel saatle 20:00–21:00 (uzaktan: hh_h saat, hh_d dakika; hh_d=0 kapalı).
    O aralıkta oyun açıksa (ya da açılırsa) sınırsız süre aralığın sonuna kadar uzatılır; günde bir kez duyurulur. */
 function hhWin(){const d=ECF.hh_d|0;if(d<=0)return null;const a=new Date();a.setHours(ECF.hh_h|0,0,0,0);const s=a.getTime(),e=s+d*6e4;const t=now();return t>=s&&t<e?{s,e}:null}
 function hhTick(){try{if(typeof S==='undefined'||!S||!S.char||(S.tut|0)<9)return;const w=hhWin();if(!w)return;const e=st();if(!e)return;
