@@ -6397,7 +6397,7 @@ function tutTick(){
     if(res)return coach(null);
     if(gameOn&&M.tut){
       if(M.phase==='aim'){if(M.ps==='aim')return coach('#dwrap','aim','1 / 6',.35);if(M.ps==='power')return coach('#pwrap','pow','2 / 6',.35);return coach(null)}
-      if(M.phase==='fight'){/* önce parmakla yönlendirmeyi öğret */if(M.tutSteer!=null&&M.tutSteer<2&&!M.P.out)return coach('#steerTgt',M.tutSteer?'steer2':'steer','3 / 6',.12);const k=M.tutK;if(k>=3||M.P.rushT>0||M.ftime<M.tutRdy)return coach(null);const i=M.tutOrder[k],sk=M.P.sk[i];
+      if(M.phase==='fight'){/* önce parmakla yönlendirmeyi öğret */if(M.tutSteer!=null&&M.tutSteer<2&&!M.P.out)return coach(M.tutSteer&&document.getElementById('joy')&&!document.getElementById('joy').hidden&&!(window.__joyN>8)?'#joy':'#steerTgt',M.tutSteer?'steer2':'steer','3 / 6',.12);const k=M.tutK;if(k>=3||M.P.rushT>0||M.ftime<M.tutRdy)return coach(null);const i=M.tutOrder[k],sk=M.P.sk[i];
         return coach('#sk'+i,k===2?'skill':tutSk(sk,k),(4+k)+' / 6',.3)}
       return coach(null)}
     if(menu&&!ch)return coach('#goBtn','go','');
@@ -8540,11 +8540,11 @@ const PING=t=>{const u=(t/1.5)%2;return u<1?u*2-1:3-u*2}, AIM_A=t=>-Math.PI/2+PI
 function solveT(f,target,tMin,tMax,step=1/120){let best=null,bd=1e9;for(let t=tMin;t<tMax;t+=step){const d=Math.abs(f(t)-target);if(d<bd){bd=d;best=t}if(d<.006)return t}return best}
 function planBotAim(){
   const sk=M.arena.skill,want=Math.atan2(M.P.y-M.B.y,M.P.x-M.B.x)+rnd(-1,1)*(1-sk)*.9,tgt=clamp(want,Math.PI/2-1.05,Math.PI/2+1.05);
-  const t0=rnd(.9,3.6),t=solveT(u=>BAIM_A(M.bat+u),tgt,t0,4.7);M.bT=t==null?rnd(1,4.5):t;
+  const t0=rnd(.9,3.6),t=solveT(u=>BAIM_A(M.bat+u),tgt,t0,4.7);M.bT=t==null?rnd(1,4.5):t;if(M.tut)M.bT=.15;
 }
 function planBotPow(){
   M.bqTarget=clamp(M.arena.skill+rnd(-.22,.18),.1,1);const n=.5+(Math.random()<.5?-1:1)*(1-M.bqTarget)/2;
-  const t0=rnd(.8,3.4),t=solveT(u=>NEEDLE(M.bnt0+u),n,t0,4.7);M.bT=t==null?rnd(1,4.5):t;
+  const t0=rnd(.8,3.4),t=solveT(u=>NEEDLE(M.bnt0+u),n,t0,4.7);M.bT=t==null?rnd(1,4.5):t;if(M.tut)M.bT=.15;
 }
 function lockAim(){M.pL=true;M.ps='power';M.pt=0;M.nt=Math.random()*1.85;/* 1.1.0: güç iğnesi rastgele yerden başlar */M.lastTick=0;snd(520,.07,'triangle',.05);buzz(15);
   $('dneedle').classList.add('lk');setTimeout(()=>{if(!M||M.ps!=='power')return;$('dwrap').hidden=true;$('pwrap').hidden=false;$('pwrap').style.visibility='visible'},220);
@@ -8664,7 +8664,7 @@ function botEdge(){const l=M&&M.arena&&M.arena.lv;return BOT_EDGE[l==null?1:l]||
 function step(dt){
   const {fs,P,B}=M;if(M.tut){M.ftime+=dt;if(M.ptr&&M.ptr.down)M.steerT=(M.steerT||0)+dt;
     /* eğitim: önce iki farklı noktaya parmakla gitmeyi öğret */if(M.tutSteer==null&&M.tutK===0)M.tutSteer=0;
-    if(M.tutSteer!=null&&M.tutSteer<2){const T=TUT_STEER[M.tutSteer];if(Math.hypot(P.x-T.x,P.y-T.y)<15){M.tutSteer++;M.tutRdy=M.ftime+.9;snd(784,.1,'triangle',.06);setTimeout(()=>snd(1047,.14,'triangle',.05),90);buzz(20);M.floats.push({x:T.x,y:T.y-14,t:'✓',c:'#8dff9a',life:.9});for(let j=0;j<16;j++){const a=j/16*TAU;M.parts.push({x:T.x,y:T.y,vx:Math.cos(a)*70,vy:Math.sin(a)*70,life:.45,max:.45,col:'#ffe08a',spark:true,glow:true,h:6,rise:4})}}}}M.fT=(M.fT||0)+dt;/* ilk çarpışmada tek vuruşla çukura düşme olmasın: dövüşün ilk 2.5 sn'si kenar korumalı */
+    if(M.tutSteer!=null&&M.tutSteer<2){const T=TUT_STEER[M.tutSteer];if(Math.hypot(P.x-T.x,P.y-T.y)<15&&(M.tutSteer!==1||(window.__joyN|0)>20||!(typeof S!=='undefined'&&S.joy!==0))){M.tutSteer++;M.tutRdy=M.ftime+.9;snd(784,.1,'triangle',.06);setTimeout(()=>snd(1047,.14,'triangle',.05),90);buzz(20);M.floats.push({x:T.x,y:T.y-14,t:'✓',c:'#8dff9a',life:.9});for(let j=0;j<16;j++){const a=j/16*TAU;M.parts.push({x:T.x,y:T.y,vx:Math.cos(a)*70,vy:Math.sin(a)*70,life:.45,max:.45,col:'#ffe08a',spark:true,glow:true,h:6,rise:4})}}}}M.fT=(M.fT||0)+dt;/* ilk çarpışmada tek vuruşla çukura düşme olmasın: dövüşün ilk 2.5 sn'si kenar korumalı */
   for(const f of fs){
     if(f.tutFly&&!f.out){f.x+=f.vx*dt;f.y+=f.vy*dt;f.ang+=.35;if(Math.random()<dt*50)M.parts.push({x:f.x+rnd(-5,5),y:f.y+rnd(-5,5),vx:-f.vx*.2,vy:-f.vy*.2,life:.4,max:.4,col:Math.random()<.5?'#ffd38a':'#ff9a3a',spark:true,glow:true,h:8,rise:3});
       if(Math.hypot(f.x,f.y)>R+5){f.out=true;f.vx*=.6;f.vy*=.6;M.shake=9;M.hype=3.5;roar(.1);banner('ÇUKURA DÜŞTÜ!');snd(140,.15,'sawtooth',.06);setTimeout(()=>snd(70,.5,'triangle',.08),150);buzz(90)}continue}
@@ -14199,7 +14199,7 @@ function frame(){requestAnimationFrame(frame);try{
   const show=on()&&typeof M!=='undefined'&&M&&M.phase==='fight'&&!(M.tut&&!(M.tutSteer>=1))&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
   const j=show?ensure():el;if(j&&j.hidden===show)j.hidden=!show;
   if(show&&j&&!j.hidden&&(frame.n=(frame.n||0)+1)%15===1)place(j);
-  if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){const D=18+46*k,ux=vx/k,uy=vy/k;M.ptr={down:true,x:M.P.x+ux*D,y:M.P.y+uy*D};M.tgtP={x:M.ptr.x,y:M.ptr.y}}else if(M.ptr)M.ptr.down=false}
+  if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){if(M.tut)window.__joyN=(window.__joyN|0)+1;const D=18+46*k,ux=vx/k,uy=vy/k;M.ptr={down:true,x:M.P.x+ux*D,y:M.P.y+uy*D};M.tgtP={x:M.ptr.x,y:M.ptr.y}}else if(M.ptr)M.ptr.down=false}
   if(!show&&act!=null){act=null;vx=vy=0;if(knob)knob.style.transform='';if(el)el.classList.remove('act')}if(!show&&el&&el.classList.contains('fl')){try{SGFJ.reset(el)}catch(_){}}
 }catch(e){}}
 requestAnimationFrame(frame);
@@ -16638,7 +16638,7 @@ window.SGBPG={pending,on:()=>on};
     reset(el){if(!el)return;el.classList.remove('fl');el.style.left='';el.style.top='';el.style.bottom='';el.__b=null}
   };
   /* 1.3.1: eğitim atlanamaz — herkes eğitimi bitirir ("Eğitimi geç" düğmesi gizli) */
-  {const st=document.createElement('style');st.textContent='body.tuthold #coach{display:none!important}#coach .skip{display:none!important}#joy:not(.act),#baJoy:not(.act){opacity:.4!important}#joy.fl,#baJoy.fl{transition:opacity .15s}';document.head.appendChild(st)}
+  {const st=document.createElement('style');st.textContent='#joy.tutp{opacity:1!important;animation:joyTP 1s ease-in-out infinite}@keyframes joyTP{0%,100%{box-shadow:0 0 0 0 rgba(255,214,106,.9),0 4px 14px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 14px rgba(255,214,106,0),0 4px 14px rgba(0,0,0,.45)}}body.tuthold #coach{display:none!important}#coach .skip{display:none!important}#joy:not(.act),#baJoy:not(.act){opacity:.4!important}#joy.fl,#baJoy.fl{transition:opacity .15s}';document.head.appendChild(st)}
 
   /* metinler: eğitim yönlendirme adımı, maç başı ipucu, joystick sorusu, Nasıl oynanır */
   const T={
@@ -16663,6 +16663,8 @@ window.SGBPG={pending,on:()=>on};
     ov.innerHTML=`<div class="card gcard joyask" style="max-width:340px"><h2 class="res-title" style="font-size:26px;margin:0">${tq('t')}</h2><div class="jprev"><i></i></div><p class="gsub">${tq('d')}</p><div class="jopts"><button class="btn btn-green" id="joyTY">${tq('y')}</button><button class="btn btn-dark" id="joyTN">${tq('n')}</button></div></div>`;ov.hidden=false;
     const close=v=>{try{S.joyAsk=1;S.joy=v?1:0;save()}catch(e){}try{window.SGAn&&SGAn.ev('joy_ask',{ok:v?1:0,tut:1})}catch(e){}ov.hidden=true;window.__tutHold=false;document.body.classList.remove('tuthold');try{if(M&&M.tut)M.tutRdy=(M.ftime||0)+.6}catch(e){}};
     document.getElementById('joyTY').onclick=()=>close(1);document.getElementById('joyTN').onclick=()=>close(0)}catch(e){}},150);
+  /* eğitimde 2. halka: joystick parlasın (kullanılana kadar) */
+  setInterval(()=>{try{const j=document.getElementById('joy');if(!j)return;const on=typeof M!=='undefined'&&M&&M.tut&&M.tutSteer===1&&!j.classList.contains('act')&&!((window.__joyN|0)>8);if(j.classList.contains('tutp')!==on)j.classList.toggle('tutp',on);if(typeof M!=='undefined'&&M&&M.tut&&M.tutSteer==null)window.__joyN=0}catch(e){}},150);
   /* maç başındaki 4 sn'lik ipucu: joystick açıksa yeni metin */
   setInterval(()=>{try{if(killed())return;const h=document.getElementById('steerHint');if(!h||h.hidden)return;const on=(()=>{try{return S.joy!==0}catch(e){return true}})();if(!on)return;const t=tx('hint');if(h.textContent!==t)h.textContent=t}catch(e){}},250);
   /* joystick sorusu + Nasıl oynanır çevirileri (yeni İngilizce metinlerin karşılıkları) */
