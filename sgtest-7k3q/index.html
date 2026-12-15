@@ -8375,7 +8375,7 @@ function draw3D(){
   G3.r.render(S,cam);if(window.SGGlFix&&SGGlFix.probe)SGGlFix.probe(G3.r);
   // 2D overlay: steering marker + damage numbers
   const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
-  if(M.phase==='fight'&&(M.ptr.down||M.tgtP)){const q=M.ptr.down?M.ptr:M.tgtP,s=project3D(q.x,.5,q.y);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;circ(g,s.x,s.y,9);g.stroke()}
+  if(M.phase==='fight'&&(M.ptr.down||M.tgtP)){const q0=M.ptr.down?M.ptr:M.tgtP,qd=Math.hypot(q0.x,q0.y),ql=R-10,q=qd>ql?{x:q0.x*ql/qd,y:q0.y*ql/qd}:q0,s=project3D(q.x,.5,q.y);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;circ(g,s.x,s.y,9);g.stroke()}
   g.font='bold 16px "Lilita One",Impact,sans-serif';g.textAlign='center';
   for(const f of M.floats){if(f.w){const age=f.max-f.life,pop=age<.1?1.45-age/.1*.45:1,s=project3D(f.x,40+age*10,f.y+16);g.save();g.font=Math.round(f.w*pop)+'px "Lilita One",Impact,sans-serif';g.globalAlpha=clamp(f.life/.3,0,1);g.lineJoin='round';g.lineWidth=f.w*.22;g.strokeStyle='#1a0f08';g.strokeText(f.t,s.x,s.y);g.fillStyle=f.c;g.fillText(f.t,s.x,s.y);g.restore();continue}
     const s=project3D(f.x,30+(0.8-f.life)*14,f.y+16);g.globalAlpha=clamp(f.life/.8,0,1);const ft=LANG!=='tr'?tr(f.t):f.t;g.fillStyle='#1a0f08';g.fillText(ft,s.x+1.2,s.y+1.2);g.fillStyle=f.c;g.fillText(ft,s.x,s.y)}
@@ -16643,7 +16643,7 @@ window.SGBPG={pending,on:()=>on};
   /* metinler: eğitim yönlendirme adımı, maç başı ipucu, joystick sorusu, Nasıl oynanır */
   const T={
     steer:{tr:'Halkaya dokun. Gladyatörün oraya gider.',en:'Tap the circle. Your gladiator goes there.',de:'Tippe auf den Kreis. Dein Gladiator läuft dorthin.',fr:'Touche le cercle. Ton gladiateur y va.',es:'Toca el círculo. Tu gladiador irá allí.',it:'Tocca il cerchio. Il tuo gladiatore ci va.',ja:'円をタップ。剣闘士がそこへ向かうよ。',zh:'點擊圓圈。你的角鬥士會走過去。'},
-    steer2:{tr:'Şimdi joystick ile: bas, kaydır, halkaya git.',en:'Now the joystick: press, slide, reach the circle.',de:'Jetzt mit dem Joystick: drücken, ziehen, zum Kreis.',fr:'Avec le joystick : appuie, glisse, va au cercle.',es:'Ahora el joystick: pulsa, desliza, ve al círculo.',it:'Ora il joystick: premi, scorri, vai al cerchio.',ja:'ジョイスティックで:押して、スライドして円へ。',zh:'用搖桿:按住、滑動、到圓圈。'},
+    steer2:{tr:'İstersen joystick ile de yönetebilirsin.',en:'You can also steer with the joystick.',de:'Du kannst auch mit dem Joystick steuern.',fr:'Tu peux aussi diriger avec le joystick.',es:'También puedes moverte con el joystick.',it:'Puoi anche muoverti con il joystick.',ja:'ジョイスティックでも操作できるよ。',zh:'也可以用搖桿操控。'},
     hint:{tr:'Ekranın altında bas ve kaydır: joystick parmağının altında çıkar. Çukura düşme!',en:"Press and slide on the lower screen: the joystick appears under your finger. Don't fall into the pit!",de:'Unten auf dem Bildschirm drücken und ziehen: Der Joystick erscheint unter deinem Finger. Fall nicht in die Grube!',fr:"Appuie et glisse en bas de l'écran : le joystick apparaît sous ton doigt. Ne tombe pas dans la fosse !",es:'Pulsa y desliza en la parte baja de la pantalla: el joystick aparece bajo tu dedo. ¡No caigas al foso!',it:'Premi e scorri nella parte bassa dello schermo: il joystick appare sotto il dito. Non cadere nella fossa!',ja:'画面の下半分を押してスライド:指の下にジョイスティックが出ます。穴に落ちないように!',zh:'在螢幕下方按住並滑動:搖桿會出現在你的手指下。別掉進深坑!'}
   };
   const lg=()=>{try{return typeof LANG!=='undefined'?LANG:'tr'}catch(e){return 'tr'}};
