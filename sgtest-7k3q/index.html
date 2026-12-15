@@ -8375,7 +8375,7 @@ function draw3D(){
   G3.r.render(S,cam);if(window.SGGlFix&&SGGlFix.probe)SGGlFix.probe(G3.r);
   // 2D overlay: steering marker + damage numbers
   const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
-  if(M.phase==='fight'&&(M.ptr.down||M.tgtP)){const q0=M.ptr.down?M.ptr:M.tgtP,qd=Math.hypot(q0.x,q0.y),ql=R-5,q=qd>ql?{x:q0.x*ql/qd,y:q0.y*ql/qd}:q0,s=project3D(q.x,.5,q.y);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;circ(g,s.x,s.y,9);g.stroke()}
+  if(M.phase==='fight'&&(M.ptr.down||M.tgtP)){const q0=M.ptr.down?M.ptr:M.tgtP,qd=Math.hypot(q0.x,q0.y),ql=R-10,q=qd>ql?{x:q0.x*ql/qd,y:q0.y*ql/qd}:q0,s=project3D(q.x,.5,q.y);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;circ(g,s.x,s.y,9);g.stroke()}
   g.font='bold 16px "Lilita One",Impact,sans-serif';g.textAlign='center';
   for(const f of M.floats){if(f.w){const age=f.max-f.life,pop=age<.1?1.45-age/.1*.45:1,s=project3D(f.x,40+age*10,f.y+16);g.save();g.font=Math.round(f.w*pop)+'px "Lilita One",Impact,sans-serif';g.globalAlpha=clamp(f.life/.3,0,1);g.lineJoin='round';g.lineWidth=f.w*.22;g.strokeStyle='#1a0f08';g.strokeText(f.t,s.x,s.y);g.fillStyle=f.c;g.fillText(f.t,s.x,s.y);g.restore();continue}
     const s=project3D(f.x,30+(0.8-f.life)*14,f.y+16);g.globalAlpha=clamp(f.life/.8,0,1);const ft=LANG!=='tr'?tr(f.t):f.t;g.fillStyle='#1a0f08';g.fillText(ft,s.x+1.2,s.y+1.2);g.fillStyle=f.c;g.fillText(ft,s.x,s.y)}
@@ -14189,7 +14189,7 @@ function ensure(){const g=document.getElementById('game');if(!g)return null;if(e
   const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>R){try{window.SGFJ&&SGFJ.follow(el,dx,dy,d,R)}catch(_){}dx*=R/d;dy*=R/d}vx=dx/R;vy=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`};
   el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!M||M.phase!=='fight')return;act=e.pointerId;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('act');used=true;upd(e)});
   el.addEventListener('pointermove',e=>{e.stopPropagation();if(act!==e.pointerId)return;upd(e)});
-  const end=e=>{e.stopPropagation();if(act!==e.pointerId)return;act=null;vx=vy=0;knob.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}try{if(M&&M.ptr){M.ptr.down=false}}catch(_){}};
+  const end=e=>{e.stopPropagation();if(act!==e.pointerId)return;act=null;vx=vy=0;knob.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}try{if(M&&M.ptr){M.ptr.down=false;M.tgtP=null}}catch(_){}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.__upd=upd;
   if(!g.__fj){g.__fj=1;g.addEventListener('pointerdown',e=>{try{const j=el;if(!j||j.hidden||act!=null||!on()||typeof M==='undefined'||!M||M.phase!=='fight'||!window.SGFJ||!SGFJ.ok(e,g))return;e.stopImmediatePropagation();e.preventDefault();SGFJ.place(j,e);act=e.pointerId;try{j.setPointerCapture(e.pointerId)}catch(_){}j.classList.add('act');used=true;j.__upd(e)}catch(_){}},true)}
   return el}
@@ -14199,7 +14199,7 @@ function frame(){requestAnimationFrame(frame);try{
   const show=on()&&typeof M!=='undefined'&&M&&M.phase==='fight'&&!(M.tut&&!(M.tutSteer>=1))&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
   const j=show?ensure():el;if(j&&j.hidden===show)j.hidden=!show;
   if(show&&j&&!j.hidden&&(frame.n=(frame.n||0)+1)%15===1)place(j);
-  if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){if(M.tut)window.__joyN=(window.__joyN|0)+1;const _n=performance.now();let C=window.__jc;if(!C||C.m!==M||C.a!==act){const q=M.tgtP||M.P;C=window.__jc={m:M,a:act,x:q.x,y:q.y,t:_n}}const _dt=Math.min(.05,Math.max(0,(_n-C.t)/1000));C.t=_n;const _sp=225*Math.pow(k,1.4)/k;C.x+=vx*_sp*_dt;C.y+=vy*_sp*_dt;{const d=Math.hypot(C.x,C.y),lim=95;if(d>lim){C.x*=lim/d;C.y*=lim/d}}M.ptr={down:true,x:C.x,y:C.y};M.tgtP={x:C.x,y:C.y}}else if(M.ptr)M.ptr.down=false}
+  if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){if(M.tut)window.__joyN=(window.__joyN|0)+1;const D=18+46*k,ux=vx/k,uy=vy/k;M.ptr={down:true,x:M.P.x+ux*D,y:M.P.y+uy*D};M.tgtP={x:M.ptr.x,y:M.ptr.y}}else if(M.ptr)M.ptr.down=false}
   if(!show&&act!=null){act=null;vx=vy=0;if(knob)knob.style.transform='';if(el)el.classList.remove('act')}if(!show&&el&&el.classList.contains('fl')){try{SGFJ.reset(el)}catch(_){}}
 }catch(e){}}
 requestAnimationFrame(frame);
@@ -18350,11 +18350,11 @@ let JY=null;function joyTick(h,me){const on=(()=>{try{return S.joy!==0}catch(e){
     const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>42){try{window.SGFJ&&SGFJ.follow(el,dx,dy,d,42)}catch(_){}dx*=42/d;dy*=42/d}JY.vx=dx/42;JY.vy=dy/42;JY.k.style.transform=`translate(${dx}px,${dy}px)`};
     el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!G||G.phase!=='fight')return;JY.act=e.pointerId;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('act');upd(e)});
     el.addEventListener('pointermove',e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;upd(e)});
-    const end=e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;JY.act=null;JY.vx=JY.vy=0;JY.k.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}const m=G&&G.fs.find(f=>f.isMe);if(m&&m.ctl){m.ctl.d=false;if(G.net&&!G.net.host)G.net.input(m.ctl)}};
+    const end=e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;JY.act=null;JY.vx=JY.vy=0;JY.k.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}const m=G&&G.fs.find(f=>f.isMe);if(m&&m.ctl){m.ctl.d=false;m.ctl.t=null;if(G.net&&!G.net.host)G.net.input(m.ctl)}};
     el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);JY.upd=upd}
   {const ov=document.getElementById('baGame');if(ov&&!ov.__fj){ov.__fj=1;ov.addEventListener('pointerdown',e=>{try{const J=JY;if(!J||J.el.hidden||J.act!=null||!G||G.phase!=='fight'||!window.SGFJ||!SGFJ.ok(e,ov))return;e.stopImmediatePropagation();e.preventDefault();SGFJ.place(J.el,e);J.act=e.pointerId;try{J.el.setPointerCapture(e.pointerId)}catch(_){}J.el.classList.add('act');J.upd(e)}catch(_){}},true)}}
   JY.el.hidden=!on;if(!on){if(JY.act==null&&JY.el.classList.contains('fl'))try{SGFJ.reset(JY.el)}catch(_){}return}
-  if(JY.act!=null&&me.ctl){const k=Math.min(1,Math.hypot(JY.vx,JY.vy));if(k>.12){const _n=performance.now();let C=JY.c;if(!C||C.g!==G||C.a!==JY.act){const q=me.ctl.t||me;C=JY.c={g:G,a:JY.act,x:q.x,y:q.y,t:_n}}const _dt=Math.min(.05,Math.max(0,(_n-C.t)/1000));C.t=_n;const _sp=225*Math.pow(k,1.4)/k;C.x=Math.max(-HX+6,Math.min(HX-6,C.x+JY.vx*_sp*_dt));C.y=Math.max(-HY+6,Math.min(HY-6,C.y+JY.vy*_sp*_dt));me.ctl.d=true;me.ctl.x=C.x;me.ctl.y=C.y;me.ctl.t={x:me.ctl.x,y:me.ctl.y};if(G.net&&!G.net.host)G.net.input(me.ctl)}else{me.ctl.d=false;if(JY.c)JY.c.t=performance.now()}}}
+  if(JY.act!=null&&me.ctl){const k=Math.min(1,Math.hypot(JY.vx,JY.vy));if(k>.12){const D=18+46*k,ux=JY.vx/k,uy=JY.vy/k;me.ctl.d=true;me.ctl.x=me.x+ux*D;me.ctl.y=me.y+uy*D;me.ctl.t={x:me.ctl.x,y:me.ctl.y};if(G.net&&!G.net.host)G.net.input(me.ctl)}else me.ctl.d=false}}
 function hudUpdate(){const ov=document.getElementById('baGame'),h=ov.querySelector('.bahud');if(!h||!G)return;
   const t=Math.max(0,Math.ceil(G.timer)),tm=h.querySelector('.batime');if(tm){tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;tm.classList.toggle('low',t<=10&&G.phase==='fight')}
   G.fs.forEach(f=>{const c=h.querySelector(`.bachip[data-i="${f.idx}"]`);if(!c)return;c.classList.toggle('out',!!f.gone);const b=c.querySelector('.bahb b');b.style.width=clamp(f.hp/f.maxHp*100,0,100)+'%';
