@@ -9236,7 +9236,7 @@ function loop(now){
   if(window.SGSP&&SGSP.on){try{SGSP.draw()}catch(e){}}
   if(M&&!$('game').hidden){
     if(M.phase==='aim'||M.phase==='power'||M.phase==='go'){if(!M.__intro)launchStep(dt)}
-    if(M.phase==='fight'||M.phase==='end'){acc+=dt;while(acc>=1/120){if(M.phase==='fight')step(1/120);else{stepFx(1/120);for(const f of M.fs)if(f.out){f.outT+=1/120;f.x+=f.vx/120;f.y+=f.vy/120;f.vx*=.99;f.vy*=.99}for(const p of M.parts){p.x+=p.vx/120;p.y+=p.vy/120;p.life-=1/120}}acc-=1/120}}
+    if(M.phase==='fight'||M.phase==='end'){if(window.__tutHold)acc=0;else acc+=dt;while(acc>=1/120){if(M.phase==='fight')step(1/120);else{stepFx(1/120);for(const f of M.fs)if(f.out){f.outT+=1/120;f.x+=f.vx/120;f.y+=f.vy/120;f.vx*=.99;f.vy*=.99}for(const p of M.parts){p.x+=p.vx/120;p.y+=p.vy/120;p.life-=1/120}}acc-=1/120}}
     M.shake*=Math.pow(M.qT>0?.35:.02,dt);M.qT=Math.max(0,(M.qT||0)-dt);M.hype=Math.max(0,(M.hype||0)-dt);if(M.shake<.2)M.shake=0;
     draw();if(M.phase==='fight')updHUD();
     if(resLook)spinPreview($('resCv'),resLook,.4);
@@ -14196,7 +14196,7 @@ function ensure(){const g=document.getElementById('game');if(!g)return null;if(e
 
 /* her karede: joystick yönü → gladyatörün gideceği nokta (dokunarak yönlendirmeyle aynı yol, Live Arena'ya da böyle gider) */
 function frame(){requestAnimationFrame(frame);try{
-  const show=on()&&typeof M!=='undefined'&&M&&M.phase==='fight'&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
+  const show=on()&&typeof M!=='undefined'&&M&&M.phase==='fight'&&!(M.tut&&!(M.tutSteer>=1))&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
   const j=show?ensure():el;if(j&&j.hidden===show)j.hidden=!show;
   if(show&&j&&!j.hidden&&(frame.n=(frame.n||0)+1)%15===1)place(j);
   if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){const D=18+46*k,ux=vx/k,uy=vy/k;M.ptr={down:true,x:M.P.x+ux*D,y:M.P.y+uy*D};M.tgtP={x:M.ptr.x,y:M.ptr.y}}else if(M.ptr)M.ptr.down=false}
@@ -16626,7 +16626,7 @@ window.SGBPG={pending,on:()=>on};
   window.SGFJ={
     on(){return !killed()},
     /* dokunuş joystick açabilir mi: alt üçte iki + düğme değil */
-    ok(e,box){try{if(killed())return false;if(e.target&&e.target.closest&&e.target.closest(SKIP))return false;const r=box.getBoundingClientRect();return e.clientY>r.top+r.height/3}catch(_){return false}},
+    ok(e,box){try{if(killed())return false;if(typeof M!=='undefined'&&M&&M.tut&&M.tutSteer!=null&&M.tutSteer<1)return false;/* eğitim 1. halka: dokunarak git */if(e.target&&e.target.closest&&e.target.closest(SKIP))return false;const r=box.getBoundingClientRect();return e.clientY>r.top+r.height/3}catch(_){return false}},
     /* joystick'i parmağın altına taşı (ebeveynin yerel pikselleri; ölçekli kapsayıcılar da doğru) */
     place(el,e){const p=el.offsetParent||el.parentNode;if(!p)return;const pr=p.getBoundingClientRect(),z=pr.width/(p.offsetWidth||pr.width)||1,h=(el.offsetWidth||118)/2;
       let x=(e.clientX-pr.left)/z,y=(e.clientY-pr.top)/z;x=Math.max(h,Math.min((p.offsetWidth||pr.width)-h,x));y=Math.max(h,Math.min((p.offsetHeight||pr.height)-h,y));
@@ -16638,17 +16638,31 @@ window.SGBPG={pending,on:()=>on};
     reset(el){if(!el)return;el.classList.remove('fl');el.style.left='';el.style.top='';el.style.bottom='';el.__b=null}
   };
   /* 1.3.1: eğitim atlanamaz — herkes eğitimi bitirir ("Eğitimi geç" düğmesi gizli) */
-  {const st=document.createElement('style');st.textContent='#coach .skip{display:none!important}#joy:not(.act),#baJoy:not(.act){opacity:.4!important}#joy.fl,#baJoy.fl{transition:opacity .15s}';document.head.appendChild(st)}
+  {const st=document.createElement('style');st.textContent='body.tuthold #coach{display:none!important}#coach .skip{display:none!important}#joy:not(.act),#baJoy:not(.act){opacity:.4!important}#joy.fl,#baJoy.fl{transition:opacity .15s}';document.head.appendChild(st)}
 
   /* metinler: eğitim yönlendirme adımı, maç başı ipucu, joystick sorusu, Nasıl oynanır */
   const T={
-    steer:{tr:'Ekrana bas ve parmağını halkaya doğru kaydır.',en:'Press the screen and slide toward the circle.',de:'Drück auf den Bildschirm und zieh in Richtung Kreis.',fr:"Appuie sur l'écran et glisse vers le cercle.",es:'Pulsa la pantalla y desliza hacia el círculo.',it:'Premi lo schermo e scorri verso il cerchio.',ja:'画面を押して円の方へスライドしよう。',zh:'按住螢幕並朝圓圈滑動。'},
-    steer2:{tr:'Harika! Şimdi diğer halkaya.',en:'Great! Now the other circle.',de:'Super! Jetzt zum anderen Kreis.',fr:"Super ! Maintenant l'autre cercle.",es:'¡Genial! Ahora el otro círculo.',it:"Ottimo! Ora l'altro cerchio.",ja:'いいね!次はもう一つの円へ。',zh:'太好了!現在去另一個圓圈。'},
+    steer:{tr:'Halkaya dokun. Gladyatörün oraya gider.',en:'Tap the circle. Your gladiator goes there.',de:'Tippe auf den Kreis. Dein Gladiator läuft dorthin.',fr:'Touche le cercle. Ton gladiateur y va.',es:'Toca el círculo. Tu gladiador irá allí.',it:'Tocca il cerchio. Il tuo gladiatore ci va.',ja:'円をタップ。剣闘士がそこへ向かうよ。',zh:'點擊圓圈。你的角鬥士會走過去。'},
+    steer2:{tr:'İstersen joystick ile de yönetebilirsin: ekranın altına bas, parmağını kaydırıp diğer halkaya git.',en:'You can also use the joystick: press the lower screen and slide to the other circle.',de:'Du kannst auch den Joystick nutzen: Drück unten auf den Bildschirm und zieh zum anderen Kreis.',fr:"Tu peux aussi utiliser le joystick : appuie en bas de l'écran et glisse vers l'autre cercle.",es:'También puedes usar el joystick: pulsa la parte baja de la pantalla y desliza hasta el otro círculo.',it:"Puoi usare anche il joystick: premi la parte bassa dello schermo e scorri verso l'altro cerchio.",ja:'ジョイスティックも使えるよ:画面の下を押して、もう一つの円へスライド。',zh:'也可以用搖桿:按住螢幕下方,滑向另一個圓圈。'},
     hint:{tr:'Ekranın altında bas ve kaydır: joystick parmağının altında çıkar. Çukura düşme!',en:"Press and slide on the lower screen: the joystick appears under your finger. Don't fall into the pit!",de:'Unten auf dem Bildschirm drücken und ziehen: Der Joystick erscheint unter deinem Finger. Fall nicht in die Grube!',fr:"Appuie et glisse en bas de l'écran : le joystick apparaît sous ton doigt. Ne tombe pas dans la fosse !",es:'Pulsa y desliza en la parte baja de la pantalla: el joystick aparece bajo tu dedo. ¡No caigas al foso!',it:'Premi e scorri nella parte bassa dello schermo: il joystick appare sotto il dito. Non cadere nella fossa!',ja:'画面の下半分を押してスライド:指の下にジョイスティックが出ます。穴に落ちないように!',zh:'在螢幕下方按住並滑動:搖桿會出現在你的手指下。別掉進深坑!'}
   };
   const lg=()=>{try{return typeof LANG!=='undefined'?LANG:'tr'}catch(e){return 'tr'}};
   const tx=k=>T[k][lg()]||T[k].en;
   try{if(typeof TUTX!=='undefined')['steer','steer2'].forEach(k=>Object.defineProperty(TUTX,k,{configurable:true,get:()=>[T[k].tr,tx(k)]}))}catch(e){}
+
+  /* 1.3.1: eğitimde 2. halkadan sonra "Joystick'i beğendin mi?" — beğenmezse kapanır (Ayarlar'dan açılabilir), bir daha sorulmaz */
+  const Q={t:{tr:"Joystick'i beğendin mi?",en:'Do you like the joystick?',de:'Gefällt dir der Joystick?',fr:'Le joystick te plaît ?',es:'¿Te gusta el joystick?',it:'Ti piace il joystick?',ja:'ジョイスティックは気に入った?',zh:'喜歡搖桿嗎?'},
+    d:{tr:"Beğenmezsen kapatırız; ekrana dokunduğun yere gitmeye devam edersin. Ayarlar'dan istediğin zaman değiştirebilirsin.",en:'If not, we turn it off and you keep moving by tapping. You can change it anytime in Settings.',de:'Wenn nicht, schalten wir ihn aus und du bewegst dich weiter per Tippen. Jederzeit in den Einstellungen änderbar.',fr:"Sinon, on le désactive et tu te déplaces en touchant l'écran. Modifiable à tout moment dans les Réglages.",es:'Si no, lo desactivamos y sigues moviéndote tocando la pantalla. Puedes cambiarlo en Ajustes cuando quieras.',it:'Altrimenti lo disattiviamo e ti muovi toccando lo schermo. Puoi cambiarlo quando vuoi nelle Impostazioni.',ja:'気に入らなければオフにして、タップ移動を続けられるよ。設定からいつでも変更できます。',zh:'不喜歡的話就關閉,改用點擊移動。隨時可在設定中更改。'},
+    y:{tr:'Beğendim 👍',en:'I like it 👍',de:'Gefällt mir 👍',fr:"J'aime 👍",es:'Me gusta 👍',it:'Mi piace 👍',ja:'いいね 👍',zh:'喜歡 👍'},
+    n:{tr:'Kullanmayacağım',en:"I won't use it",de:'Brauche ich nicht',fr:'Je ne l’utiliserai pas',es:'No lo usaré',it:'Non lo userò',ja:'使わない',zh:'不使用'}};
+  const tq=k=>Q[k][lg()]||Q[k].en;
+  let tAsked=false;
+  setInterval(()=>{try{if(tAsked||killed()||typeof M==='undefined'||!M||!M.tut||M.tutSteer!==2||M.phase!=='fight'||S.joyAsk)return;tAsked=true;
+    window.__tutHold=true;document.body.classList.add('tuthold');
+    let ov=document.getElementById('joyTutOv');if(!ov){ov=document.createElement('div');ov.id='joyTutOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
+    ov.innerHTML=`<div class="card gcard joyask" style="max-width:340px"><h2 class="res-title" style="font-size:26px;margin:0">${tq('t')}</h2><div class="jprev"><i></i></div><p class="gsub">${tq('d')}</p><div class="jopts"><button class="btn btn-green" id="joyTY">${tq('y')}</button><button class="btn btn-dark" id="joyTN">${tq('n')}</button></div></div>`;ov.hidden=false;
+    const close=v=>{try{S.joyAsk=1;S.joy=v?1:0;save()}catch(e){}try{window.SGAn&&SGAn.ev('joy_ask',{ok:v?1:0,tut:1})}catch(e){}ov.hidden=true;window.__tutHold=false;document.body.classList.remove('tuthold');try{if(M&&M.tut)M.tutRdy=(M.ftime||0)+.6}catch(e){}};
+    document.getElementById('joyTY').onclick=()=>close(1);document.getElementById('joyTN').onclick=()=>close(0)}catch(e){}},150);
   /* maç başındaki 4 sn'lik ipucu: joystick açıksa yeni metin */
   setInterval(()=>{try{if(killed())return;const h=document.getElementById('steerHint');if(!h||h.hidden)return;const on=(()=>{try{return S.joy!==0}catch(e){return true}})();if(!on)return;const t=tx('hint');if(h.textContent!==t)h.textContent=t}catch(e){}},250);
   /* joystick sorusu + Nasıl oynanır çevirileri (yeni İngilizce metinlerin karşılıkları) */
