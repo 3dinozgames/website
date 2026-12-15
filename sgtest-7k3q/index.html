@@ -6287,7 +6287,7 @@ function drawLbIcons(){const q=[];document.querySelectorAll('canvas[data-lb]').f
   const step=()=>{const it=q[n++];if(!it)return;one(it);drawLbIcons.t=setTimeout(step,20)};if(q.length)drawLbIcons.t=setTimeout(step,30)}
 const HELP_EN=`<li><b>Aim (5 s):</b> the arrow swings left and right; tap when it points where you want. Your rival aims at the same time.</li>
 <li><b>Power (5 s):</b> tap while the power needle is <b>in the green</b>. When time runs out the current value locks. When both are ready you launch together.</li>
-<li><b>Steer:</b> tap anywhere during the match and your gladiator moves there (you can also hold and drag). Use <b>Whirl Strike</b> to dash at your rival (2 uses).</li>
+<li><b>Steer:</b> press anywhere on the lower part of the screen and slide; the joystick appears under your finger and your gladiator moves that way. Use <b>Whirl Strike</b> to dash at your rival (2 uses).</li>
 <li><b>Edge:</b> hitting a column keeps you in; <b>slipping between columns into the pit</b> loses the match.</li>
 <li><b>Weapon style:</b> one-handed swords can be used with a shield or alone; dual blades and dual axes use both hands.</li>`;
 const NAME_COST=50000;
@@ -6312,7 +6312,7 @@ function showSettings(){const ov=$('chestOv');ov.hidden=false;ov.innerHTML=`<div
 function showHelp(){const ov=$('chestOv');ov.hidden=false;ov.innerHTML=`<div class="card help"><h2 class="res-title" style="font-size:30px">Nasıl oynanır</h2><ol class="howl">
     <li><b>Yön seç (5 sn):</b> ok sağa sola salınır; istediğin yöndeyken dokun. Rakip de aynı anda seçer.</li>
     <li><b>Güç (5 sn):</b> güç çubuğu <b>yeşildeyken</b> dokun. Süre biterse o anki değer kilitlenir. İkiniz de hazır olunca aynı anda fırlatılırsınız. Ortaya ne kadar yakınsa o kadar hızlı ve uzun döner.</li>
-    <li><b>Yönlendir:</b> maçta ekranda bir yere dokun, gladyatörün oraya gider (basılı tutarak da sürükleyebilirsin). <b>Girdap Darbesi</b> ile rakibe atıl (2 hak).</li>
+    <li><b>Yönlendir:</b> ekranın alt kısmında herhangi bir yere bas ve kaydır; joystick parmağının altında çıkar, gladyatörün o yöne gider. <b>Girdap Darbesi</b> ile rakibe atıl (2 hak).</li>
     <li><b>Kenar:</b> kolona çarpınca sahada kalırsın; <b>kolon arasından çukura düşersen</b> kaybedersin.</li>
     <li><b>Silah tarzı:</b> kılıçlar kalkanıyla birlikte gelir; çift bıçak ve çift balta iki elde tutulur.</li></ol>
     <div class="row"><button class="btn btn-green" id="helpOk">TAMAM</button></div></div>`;if(LANG!=='tr')ov.querySelector('.howl').innerHTML=HELP_EN;
@@ -11288,7 +11288,7 @@ window.showSettings=showSettings=function(){
   const box=document.createElement('div');box.className='legalbox';
   box.innerHTML=`<div class="srow"><b>${L('Ses efektleri','Sound effects')}</b><button class="btn ${S.sfx===false?'btn-dark':'btn-green'}" id="stSfx">${S.sfx===false?L('Kapalı','Off'):L('Açık','On')}</button></div>${window.SGNotif&&SGNotif.native()?`<div class="srow"><b>${L('Bildirimler','Notifications')}</b><button class="btn ${S.notif===false?'btn-dark':'btn-green'}" id="stNotif">${S.notif===false?L('Kapalı','Off'):L('Açık','On')}</button></div>`:''}${signed()?`<button class="btn btn-dark wide" id="stBlocks">${L('Engellenen oyuncular','Blocked players')}</button>`:''}
     <div class="legallinks"><button class="plink" id="stPriv">${L('Gizlilik Politikası','Privacy Policy')}</button><span>·</span><button class="plink" id="stTerms">${L('Kullanım Koşulları','Terms of Use')}</button></div>
-    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7','1.2.8':'1.1.9','1.2.9':'1.1.9','1.3.0':'1.2.0'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
+    <p class="dnote">3Dinoz Games · 3dinozgames@gmail.com<br><span class="buildtag">${L('Sürüm','Version')} ${(()=>{const v=(window.SGWhatsNew&&SGWhatsNew.VER)||'1.0.8';try{const ios=!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');return ios?({'1.2.0':'1.1.3','1.2.1':'1.1.4','1.2.3':'1.1.5','1.2.4':'1.1.6','1.2.5':'1.1.7','1.2.8':'1.1.9','1.2.9':'1.1.9','1.3.0':'1.2.0','1.3.1':'1.2.0'}[v]||v):v}catch(e){return v}})()}</span><br><span class="buildtag">${L('Ses efektleri','Sound effects')}: elevenlabs.io</span></p>`;
   const close=card.querySelector('#setClose');card.insertBefore(box,close||null);
   const bb=$('stBlocks');if(bb)bb.onclick=showBlocks;
   {const sb=$('stSfx');if(sb)sb.onclick=()=>{const v=S.sfx===false;if(window.SGSfx)SGSfx.setOn(v);else{S.sfx=v;save()}sb.textContent=v?L('Açık','On'):L('Kapalı','Off');sb.className='btn '+(v?'btn-green':'btn-dark')}}
@@ -12954,7 +12954,7 @@ window.SGGfx={set,lo,check,bench,lamScene};
 (function(){
 /* 1.1.2 (Android) / 1.1.1 tekrar gönderim (iOS): ödül artışı + hediye notu. iOS'ta 1.1.1 notlarının başına eklenir. */
 const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'}catch(e){return false}})();
-const VER='1.3.0';
+const VER='1.3.1';
 const NOTES={
   '1.2.9':[
     ["⚡","<b>Daha fazla savaş enerjisi:</b> enerji tavanı 5'ten <b>10</b>'a çıktı. Hoş geldin hediyesi 15 enerji, sabah ve günün ilk galibiyeti bonusu +3. Yeni oyuncular ilk 3 gün kaybettikleri maçın enerjisini geri alır.","<b>More battle energy:</b> the energy cap is now <b>10</b> (was 5). The welcome gift is 15 energy, and the morning and first-win bonuses are +3. New players get their energy back for lost matches during their first 3 days."],
@@ -13087,7 +13087,7 @@ const NOTES={
     ['🎒','Envanter artık her ekranda kesilmeden görünüyor.','The inventory now fits every screen, no more cut-off items.']
   ]
 };
-/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);{const N=NOTES['1.2.9'],i=N.findIndex(x=>/Sezon Bileti/.test(x[1]));if(i>0)N.unshift(N.splice(i,1)[0]);N.push(["🛠️","<b>Hata düzeltmeleri</b> ve iyileştirmeler.","<b>Bug fixes</b> and improvements."])}{const A=NOTES['1.2.9'].map(x=>/Daha dengeli rakipler/.test(x[1])?["⚔️","<b>Daha dengeli rakipler.</b>","<b>Fairer opponents.</b>"]:x);A.splice(1,0,["⚡","<b>YENİ – Sınırsız Enerji Saati:</b> her akşam 20:00–21:00 arası maçlar enerji harcamaz! Enerji artık herkes için 30 dakikada bir doluyor.","<b>NEW – Unlimited Energy Hour:</b> every evening from 8 to 9 PM, matches use no energy! Energy now refills every 30 minutes for everyone."]);NOTES['1.3.0']=A}/* 1.3.0 *//* Sezon Bileti en üstte; en altta hata düzeltmeleri */
+/* iOS 1.1.2 = Android 1.1.4 (aynı içerik) */if(!SG_AND)NOTES['1.1.2']=NOTES['1.1.4'];/* 1.2.8: iOS 1.1.9 = Android 1.2.7 + 1.2.8 (iOS'ta 1.2.7 ayrı yayınlanmadı) */if(!SG_AND&&NOTES['1.2.7'])NOTES['1.2.8']=NOTES['1.2.8'].concat(NOTES['1.2.7']);/* 1.2.9: iki platformda da Sezon Bileti'nden bu yana tüm yenilikler (1.2.9 + 1.2.8 + 1.2.7) */NOTES['1.2.9']=NOTES['1.2.9'].concat(SG_AND?NOTES['1.2.8'].concat(NOTES['1.2.7']||[]):NOTES['1.2.8']);{const N=NOTES['1.2.9'],i=N.findIndex(x=>/Sezon Bileti/.test(x[1]));if(i>0)N.unshift(N.splice(i,1)[0]);N.push(["🛠️","<b>Hata düzeltmeleri</b> ve iyileştirmeler.","<b>Bug fixes</b> and improvements."])}{const A=NOTES['1.2.9'].map(x=>/Daha dengeli rakipler/.test(x[1])?["⚔️","<b>Daha dengeli rakipler.</b>","<b>Fairer opponents.</b>"]:x);A.splice(1,0,["⚡","<b>YENİ – Sınırsız Enerji Saati:</b> her akşam 20:00–21:00 arası maçlar enerji harcamaz! Enerji artık herkes için 30 dakikada bir doluyor.","<b>NEW – Unlimited Energy Hour:</b> every evening from 8 to 9 PM, matches use no energy! Energy now refills every 30 minutes for everyone."]);NOTES['1.3.0']=A}/* 1.3.0 */{const JS=["🕹️","<b>YENİ – Yüzen joystick:</b> ekranın altında nereye basarsan joystick parmağının altında çıkar.","<b>NEW – Floating joystick:</b> press anywhere on the lower screen and the joystick appears under your finger."];const B=NOTES['1.3.0'];const A2=B.slice();A2.splice(2,0,JS);NOTES['1.3.1']=A2}/* 1.3.1 *//* Sezon Bileti en üstte; en altta hata düzeltmeleri */
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 const css=document.createElement('style');css.textContent=`
 #wnOv{z-index:9000}
@@ -13110,7 +13110,7 @@ function show(ver,gate){
   let ov=document.getElementById('wnOv');if(!ov){ov=document.createElement('div');ov.id='wnOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   ov.classList.toggle('gate',!!gate);
   ov.innerHTML=`<div class="card wncard">${gate?'':`<button class="sgx" aria-label="${L('Kapat','Close')}">✕</button>`}
-    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver==='1.2.8'&&!SG_AND?'1.1.9':ver==='1.2.9'&&!SG_AND?'1.1.9':ver==='1.3.0'&&!SG_AND?'1.2.0':ver}</span>
+    <h2 class="res-title wnh" style="font-size:28px">${L('Yenilikler','What\'s New')}</h2><span class="wnv">${L('Sürüm','Version')} ${ver==='1.2.0'&&!SG_AND?'1.1.3':ver==='1.2.1'&&!SG_AND?'1.1.4':ver==='1.2.3'&&!SG_AND?'1.1.5':ver==='1.2.4'&&!SG_AND?'1.1.6':ver==='1.2.5'&&!SG_AND?'1.1.7':ver==='1.2.8'&&!SG_AND?'1.1.9':ver==='1.2.9'&&!SG_AND?'1.1.9':ver==='1.3.0'&&!SG_AND?'1.2.0':ver==='1.3.1'&&!SG_AND?'1.2.0':ver}</span>
     <ul id="wnList">${n.map(x=>`<li><i>${x[0]}</i><span>${L(x[1],x[2])}</span></li>`).join('')}</ul>
     <div class="wnhint" id="wnHint">${L('▼ Devamı için kaydır','▼ Scroll for more')}</div><button class="btn btn-gold wide" id="wnOk">${gate?L('OYUNA GİR','PLAY'):L('HARİKA!','AWESOME!')}</button></div>`;
   ov.hidden=false;try{snd(660,.1,'triangle',.05);setTimeout(()=>snd(990,.14,'triangle',.05),110)}catch(e){}
@@ -14186,25 +14186,26 @@ document.head.appendChild(css)}
 
 function ensure(){const g=document.getElementById('game');if(!g)return null;if(el&&el.parentNode===g)return el;
   el=document.createElement('div');el.id='joy';el.hidden=true;el.innerHTML='<div class="ja"></div><div class="jk"></div>';knob=el.querySelector('.jk');g.appendChild(el);
-  const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}vx=dx/R;vy=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`};
+  const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>R){try{window.SGFJ&&SGFJ.follow(el,dx,dy,d,R)}catch(_){}dx*=R/d;dy*=R/d}vx=dx/R;vy=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`};
   el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!M||M.phase!=='fight')return;act=e.pointerId;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('act');used=true;upd(e)});
   el.addEventListener('pointermove',e=>{e.stopPropagation();if(act!==e.pointerId)return;upd(e)});
-  const end=e=>{e.stopPropagation();if(act!==e.pointerId)return;act=null;vx=vy=0;knob.style.transform='';el.classList.remove('act');try{if(M&&M.ptr){M.ptr.down=false;M.tgtP=null}}catch(_){}};
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  const end=e=>{e.stopPropagation();if(act!==e.pointerId)return;act=null;vx=vy=0;knob.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}try{if(M&&M.ptr){M.ptr.down=false;M.tgtP=null}}catch(_){}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.__upd=upd;
+  if(!g.__fj){g.__fj=1;g.addEventListener('pointerdown',e=>{try{const j=el;if(!j||j.hidden||act!=null||!on()||typeof M==='undefined'||!M||M.phase!=='fight'||!window.SGFJ||!SGFJ.ok(e,g))return;e.stopImmediatePropagation();e.preventDefault();SGFJ.place(j,e);act=e.pointerId;try{j.setPointerCapture(e.pointerId)}catch(_){}j.classList.add('act');used=true;j.__upd(e)}catch(_){}},true)}
   return el}
 
 /* her karede: joystick yönü → gladyatörün gideceği nokta (dokunarak yönlendirmeyle aynı yol, Live Arena'ya da böyle gider) */
 function frame(){requestAnimationFrame(frame);try{
-  const show=on()&&typeof M!=='undefined'&&M&&!M.tut&&M.phase==='fight'&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
+  const show=on()&&typeof M!=='undefined'&&M&&M.phase==='fight'&&!document.getElementById('game').hidden&&(()=>{const sk=document.getElementById('skbar');return !!sk&&!sk.hidden})();/* 1.1.0: joystick yetenek butonlarıyla aynı anda çıkar */
   const j=show?ensure():el;if(j&&j.hidden===show)j.hidden=!show;
   if(show&&j&&!j.hidden&&(frame.n=(frame.n||0)+1)%15===1)place(j);
   if(act!=null&&M&&M.phase==='fight'&&M.P){const k=Math.min(1,Math.hypot(vx,vy));if(k>.12){const D=18+46*k,ux=vx/k,uy=vy/k;M.ptr={down:true,x:M.P.x+ux*D,y:M.P.y+uy*D};M.tgtP={x:M.ptr.x,y:M.ptr.y}}else if(M.ptr)M.ptr.down=false}
-  if(!show&&act!=null){act=null;vx=vy=0;if(knob)knob.style.transform='';if(el)el.classList.remove('act')}
+  if(!show&&act!=null){act=null;vx=vy=0;if(knob)knob.style.transform='';if(el)el.classList.remove('act')}if(!show&&el&&el.classList.contains('fl')){try{SGFJ.reset(el)}catch(_){}}
 }catch(e){}}
 requestAnimationFrame(frame);
 /* yerleşim: joystick yetenek butonlarına asla değmez. Yan yana sığıyorsa en altta durur,
    sığmıyorsa butonların hemen üstüne (8 px boşlukla) çıkar. */
-function place(j){try{const g=document.getElementById('game'),sk=document.getElementById('skbar');if(!g)return;const gr=g.getBoundingClientRect(),z=gr.width/(g.offsetWidth||gr.width)||1;
+function place(j){try{if(j.classList.contains('fl'))return;const g=document.getElementById('game'),sk=document.getElementById('skbar');if(!g)return;const gr=g.getBoundingClientRect(),z=gr.width/(g.offsetWidth||gr.width)||1;
   const base=26,gap=10;let b=base;
   if(sk&&!sk.hidden){const btns=[...sk.querySelectorAll('button,.sk,.skb')].filter(e=>e.getBoundingClientRect().width>8);const rs=(btns.length?btns:[sk]).map(e=>e.getBoundingClientRect());
     const left=Math.min(...rs.map(r=>r.left)),top=Math.min(...rs.map(r=>r.top));const jr=j.getBoundingClientRect();const jl=jr.left,jw=jr.width;
@@ -14216,7 +14217,7 @@ function ask(){if(S.joyAsk||!on()||(window.SGNB&&SGNB.quiet()))return;S.joyAsk=1
   let ov=document.getElementById('joyOv');if(!ov){ov=document.createElement('div');ov.id='joyOv';ov.className='overlay';(document.getElementById('app')||document.body).appendChild(ov)}
   ov.innerHTML=`<div class="card gcard joyask" style="max-width:340px"><h2 class="res-title" style="font-size:26px;margin:0">${L('Joystick nasıldı?','How was the joystick?')}</h2>
     <div class="jprev"><i></i></div>
-    <p class="gsub">${L('Maçta sol alttaki joystick ile gladyatörünü yönetebilirsin. Ekrana dokunarak yönlendirme de her zaman çalışır.','You can steer your gladiator with the joystick at the bottom left. Tapping the screen to steer always works too.')}</p>
+    <p class="gsub">${L('Joystick ile yönetirsin: ekranın alt kısmında nereye basarsan joystick parmağının altında çıkar.','You can steer with the joystick: press anywhere on the lower part of the screen and it appears under your finger.')}</p>
     <div class="jopts"><button class="btn btn-green" id="joyY">${L('Memnunum 👍','I like it 👍')}</button><button class="btn btn-dark" id="joyN">${L('Kapat','Turn off')}</button></div>
     <div class="gfoot">${L('İstediğin zaman Ayarlar\'dan açıp kapatabilirsin.','You can turn it on or off anytime in Settings.')}</div></div>`;
   ov.hidden=false;
@@ -16614,6 +16615,52 @@ setInterval(()=>{try{
 document.addEventListener('pointerdown',e=>{try{if(on&&e.target.closest&&e.target.closest('#bpChip'))setTimeout(()=>done('tap'),0)}catch(_){}},true);
 window.SGBPG={pending,on:()=>on};
 })();
+/* 1.3.1: YÜZEN JOYSTICK (floating joystick). Bütün maçlarda (1v1, eğitim, düello, canlı 1v1, Büyük Arena, boss):
+   ekranın alt üçte ikisinde nereye dokunulursa joystick orada belirir, parmak kaydıkça gladyatör o yöne gider,
+   parmak sınırın dışına çıkarsa joystick parmağı takip eder, bırakınca sol alttaki soluk yerine döner.
+   Yetenek butonları, Pes et vb. düğmeler her zaman önceliklidir. Ayarlar > Joystick kapalıysa eski "dokun, oraya git" çalışır.
+   Uzaktan kapatma: app_config flags {"fjoy":false} → sabit joystick (eski davranış). */
+(function(){
+  const killed=()=>{try{return JSON.parse(localStorage.getItem('sg.flags')||'{}').fjoy===false}catch(e){return false}};
+  const SKIP='button,#skbar,.skb,.bask,#quit,.baquit,.baq,.bares2,.overlay,#joy,#baJoy,[data-nojoy]';
+  window.SGFJ={
+    on(){return !killed()},
+    /* dokunuş joystick açabilir mi: alt üçte iki + düğme değil */
+    ok(e,box){try{if(killed())return false;if(e.target&&e.target.closest&&e.target.closest(SKIP))return false;const r=box.getBoundingClientRect();return e.clientY>r.top+r.height/3}catch(_){return false}},
+    /* joystick'i parmağın altına taşı (ebeveynin yerel pikselleri; ölçekli kapsayıcılar da doğru) */
+    place(el,e){const p=el.offsetParent||el.parentNode;if(!p)return;const pr=p.getBoundingClientRect(),z=pr.width/(p.offsetWidth||pr.width)||1,h=(el.offsetWidth||118)/2;
+      let x=(e.clientX-pr.left)/z,y=(e.clientY-pr.top)/z;x=Math.max(h,Math.min((p.offsetWidth||pr.width)-h,x));y=Math.max(h,Math.min((p.offsetHeight||pr.height)-h,y));
+      el.style.left=(x-h)+'px';el.style.top=(y-h)+'px';el.style.bottom='auto';el.classList.add('fl')},
+    /* parmak halkanın dışına çıktıysa tabanı parmağa doğru kaydır */
+    follow(el,dx,dy,d,R){if(!el.classList.contains('fl')||d<=R)return;const k=(d-R)/d,p=el.offsetParent||el.parentNode,h=(el.offsetWidth||118)/2;
+      let l=parseFloat(el.style.left)+dx*k,t=parseFloat(el.style.top)+dy*k;if(p){l=Math.max(0,Math.min((p.offsetWidth||1e4)-2*h,l));t=Math.max(0,Math.min((p.offsetHeight||1e4)-2*h,t))}
+      el.style.left=l+'px';el.style.top=t+'px'},
+    reset(el){if(!el)return;el.classList.remove('fl');el.style.left='';el.style.top='';el.style.bottom='';el.__b=null}
+  };
+  {const st=document.createElement('style');st.textContent='#joy:not(.act),#baJoy:not(.act){opacity:.4!important}#joy.fl,#baJoy.fl{transition:opacity .15s}';document.head.appendChild(st)}
+
+  /* metinler: eğitim yönlendirme adımı, maç başı ipucu, joystick sorusu, Nasıl oynanır */
+  const T={
+    steer:{tr:'Ekrana bas ve parmağını halkaya doğru kaydır.',en:'Press the screen and slide toward the circle.',de:'Drück auf den Bildschirm und zieh in Richtung Kreis.',fr:"Appuie sur l'écran et glisse vers le cercle.",es:'Pulsa la pantalla y desliza hacia el círculo.',it:'Premi lo schermo e scorri verso il cerchio.',ja:'画面を押して円の方へスライドしよう。',zh:'按住螢幕並朝圓圈滑動。'},
+    steer2:{tr:'Harika! Şimdi diğer halkaya.',en:'Great! Now the other circle.',de:'Super! Jetzt zum anderen Kreis.',fr:"Super ! Maintenant l'autre cercle.",es:'¡Genial! Ahora el otro círculo.',it:"Ottimo! Ora l'altro cerchio.",ja:'いいね!次はもう一つの円へ。',zh:'太好了!現在去另一個圓圈。'},
+    hint:{tr:'Ekranın altında bas ve kaydır: joystick parmağının altında çıkar. Çukura düşme!',en:"Press and slide on the lower screen: the joystick appears under your finger. Don't fall into the pit!",de:'Unten auf dem Bildschirm drücken und ziehen: Der Joystick erscheint unter deinem Finger. Fall nicht in die Grube!',fr:"Appuie et glisse en bas de l'écran : le joystick apparaît sous ton doigt. Ne tombe pas dans la fosse !",es:'Pulsa y desliza en la parte baja de la pantalla: el joystick aparece bajo tu dedo. ¡No caigas al foso!',it:'Premi e scorri nella parte bassa dello schermo: il joystick appare sotto il dito. Non cadere nella fossa!',ja:'画面の下半分を押してスライド:指の下にジョイスティックが出ます。穴に落ちないように!',zh:'在螢幕下方按住並滑動:搖桿會出現在你的手指下。別掉進深坑!'}
+  };
+  const lg=()=>{try{return typeof LANG!=='undefined'?LANG:'tr'}catch(e){return 'tr'}};
+  const tx=k=>T[k][lg()]||T[k].en;
+  try{if(typeof TUTX!=='undefined')['steer','steer2'].forEach(k=>Object.defineProperty(TUTX,k,{configurable:true,get:()=>[T[k].tr,tx(k)]}))}catch(e){}
+  /* maç başındaki 4 sn'lik ipucu: joystick açıksa yeni metin */
+  setInterval(()=>{try{if(killed())return;const h=document.getElementById('steerHint');if(!h||h.hidden)return;const on=(()=>{try{return S.joy!==0}catch(e){return true}})();if(!on)return;const t=tx('hint');if(h.textContent!==t)h.textContent=t}catch(e){}},250);
+  /* joystick sorusu + Nasıl oynanır çevirileri (yeni İngilizce metinlerin karşılıkları) */
+  try{const AQ='You can steer with the joystick: press anywhere on the lower part of the screen and it appears under your finger.';
+    const HP='press anywhere on the lower part of the screen and slide; the joystick appears under your finger and your gladiator moves that way. Use';
+    const D={de:{[AQ]:'Du steuerst mit dem Joystick: Drück irgendwo im unteren Bildschirmbereich, dann erscheint er unter deinem Finger.',[HP]:'drück irgendwo im unteren Bildschirmbereich und zieh; der Joystick erscheint unter deinem Finger und dein Gladiator bewegt sich in diese Richtung. Nutze'},
+      fr:{[AQ]:"Tu te diriges avec le joystick : appuie n'importe où en bas de l'écran et il apparaît sous ton doigt.",[HP]:"appuie n'importe où en bas de l'écran et glisse ; le joystick apparaît sous ton doigt et ton gladiateur va dans cette direction. Utilise"},
+      es:{[AQ]:'Te mueves con el joystick: pulsa en cualquier parte de la zona baja de la pantalla y aparece bajo tu dedo.',[HP]:'pulsa en cualquier parte de la zona baja de la pantalla y desliza; el joystick aparece bajo tu dedo y tu gladiador va en esa dirección. Usa'},
+      it:{[AQ]:"Ti muovi con il joystick: premi in un punto qualsiasi della parte bassa dello schermo e appare sotto il dito.",[HP]:"premi in un punto qualsiasi della parte bassa dello schermo e scorri; il joystick appare sotto il dito e il gladiatore va in quella direzione. Usa"},
+      ja:{[AQ]:'ジョイスティックで操作:画面の下の方ならどこを押しても、指の下に出てきます。',[HP]:'画面の下の方ならどこでも押してスライド。指の下にジョイスティックが出て、剣闘士がその方向へ動きます。'},
+      zh:{[AQ]:'用搖桿操控:在螢幕下方任何位置按下,搖桿就會出現在手指下。',[HP]:'在螢幕下方任何位置按住並滑動;搖桿會出現在手指下,角鬥士朝那個方向移動。使用'}};
+    for(const l in D){if(typeof I18N_X!=='undefined'&&I18N_X[l])Object.assign(I18N_X[l],D[l])}}catch(e){}
+})();
 /* 1.2.9: ÇOK DÜŞÜK grafik kademesi (S.gfx='lo' + S.gfxU=1). Düşük modun üstüne:
    (1) maçta çözünürlük en fazla 1.2× (karakter ekranı etkilenmez)  (2) yılbaşı süslerinin tamamı gizlenir  (3) pelerin her 3 karede bir güncellenir
    (5) Düşük'teyken maçta FPS sürekli 45'in altındaysa kendiliğinden Çok Düşük'e geçer.
@@ -18280,12 +18327,13 @@ function hudBuild(){const ov=document.getElementById('baGame');const h=ov.queryS
 let flPool=[];
 let JY=null;function joyTick(h,me){const on=(()=>{try{return S.joy!==0}catch(e){return true}})()&&me&&!me.gone&&G.phase==='fight';
   if(!JY){const el=document.createElement('div');el.id='baJoy';el.innerHTML='<div class="jk"></div>';h.appendChild(el);JY={el,k:el.querySelector('.jk'),act:null,vx:0,vy:0};
-    const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>42){dx*=42/d;dy*=42/d}JY.vx=dx/42;JY.vy=dy/42;JY.k.style.transform=`translate(${dx}px,${dy}px)`};
+    const upd=e=>{const r=el.getBoundingClientRect(),z=r.width/118;let dx=(e.clientX-(r.left+r.width/2))/z,dy=(e.clientY-(r.top+r.height/2))/z;const d=Math.hypot(dx,dy);if(d>42){try{window.SGFJ&&SGFJ.follow(el,dx,dy,d,42)}catch(_){}dx*=42/d;dy*=42/d}JY.vx=dx/42;JY.vy=dy/42;JY.k.style.transform=`translate(${dx}px,${dy}px)`};
     el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!G||G.phase!=='fight')return;JY.act=e.pointerId;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('act');upd(e)});
     el.addEventListener('pointermove',e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;upd(e)});
-    const end=e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;JY.act=null;JY.vx=JY.vy=0;JY.k.style.transform='';el.classList.remove('act');const m=G&&G.fs.find(f=>f.isMe);if(m&&m.ctl){m.ctl.d=false;m.ctl.t=null;if(G.net&&!G.net.host)G.net.input(m.ctl)}};
-    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
-  JY.el.hidden=!on;if(!on)return;
+    const end=e=>{e.stopPropagation();if(JY.act!==e.pointerId)return;JY.act=null;JY.vx=JY.vy=0;JY.k.style.transform='';el.classList.remove('act');try{window.SGFJ&&SGFJ.reset(el)}catch(_){}const m=G&&G.fs.find(f=>f.isMe);if(m&&m.ctl){m.ctl.d=false;m.ctl.t=null;if(G.net&&!G.net.host)G.net.input(m.ctl)}};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);JY.upd=upd}
+  {const ov=document.getElementById('baGame');if(ov&&!ov.__fj){ov.__fj=1;ov.addEventListener('pointerdown',e=>{try{const J=JY;if(!J||J.el.hidden||J.act!=null||!G||G.phase!=='fight'||!window.SGFJ||!SGFJ.ok(e,ov))return;e.stopImmediatePropagation();e.preventDefault();SGFJ.place(J.el,e);J.act=e.pointerId;try{J.el.setPointerCapture(e.pointerId)}catch(_){}J.el.classList.add('act');J.upd(e)}catch(_){}},true)}}
+  JY.el.hidden=!on;if(!on){if(JY.act==null&&JY.el.classList.contains('fl'))try{SGFJ.reset(JY.el)}catch(_){}return}
   if(JY.act!=null&&me.ctl){const k=Math.min(1,Math.hypot(JY.vx,JY.vy));if(k>.12){const D=18+46*k,ux=JY.vx/k,uy=JY.vy/k;me.ctl.d=true;me.ctl.x=me.x+ux*D;me.ctl.y=me.y+uy*D;me.ctl.t={x:me.ctl.x,y:me.ctl.y};if(G.net&&!G.net.host)G.net.input(me.ctl)}else me.ctl.d=false}}
 function hudUpdate(){const ov=document.getElementById('baGame'),h=ov.querySelector('.bahud');if(!h||!G)return;
   const t=Math.max(0,Math.ceil(G.timer)),tm=h.querySelector('.batime');if(tm){tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;tm.classList.toggle('low',t<=10&&G.phase==='fight')}
