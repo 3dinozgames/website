@@ -12957,7 +12957,7 @@ const SG_AND=(()=>{try{return window.Capacitor&&Capacitor.getPlatform&&Capacitor
 const VER='1.3.1';
 const NOTES={
   '1.2.9':[
-    ["⚡","<b>Daha fazla savaş enerjisi:</b> enerji tavanı 5'ten <b>10</b>'a çıktı. Hoş geldin hediyesi 15 enerji, sabah ve günün ilk galibiyeti bonusu +3. Yeni oyuncular ilk 3 gün kaybettikleri maçın enerjisini geri alır.","<b>More battle energy:</b> the energy cap is now <b>10</b> (was 5). The welcome gift is 15 energy, and the morning and first-win bonuses are +3. New players get their energy back for lost matches during their first 3 days."],
+    ["⚡","<b>Daha fazla savaş enerjisi:</b> enerji tavanı 5'ten <b>10</b>'a çıktı. Hoş geldin hediyesi 10 enerji, sabah ve günün ilk galibiyeti bonusu +3. Ödüllerden gelen ekstra enerji en fazla 10 birikir. Yeni oyuncular ilk 3 gün kaybettikleri maçın enerjisini geri alır.","<b>More battle energy:</b> the energy cap is now <b>10</b> (was 5). The welcome gift is 10 energy, and the morning and first-win bonuses are +3. Extra energy from rewards stacks up to 10. New players get their energy back for lost matches during their first 3 days."],
     ["⚔️","<b>Daha dengeli rakipler:</b> lig rakipleri biraz hafifledi; bir maç kaybedince sıradaki rakibin daha kolay olur.","<b>Fairer opponents:</b> league opponents are a little easier, and after a loss your next opponent is easier."] ],
   '1.2.8':[
     ["⚙️","<b>Grafik Kalitesi:</b> Ayarlar › Grafik'te artık Otomatik, Yüksek, Düşük ve yeni <b>Çok Düşük</b> seçenekleri var. Otomatik'te oyun telefonuna en uygun ayarı kendisi seçer.","<b>Graphics Quality:</b> Settings › Graphics now offers Automatic, High, Low and the new <b>Very Low</b>. On Automatic the game picks the best setting for your phone."],
@@ -18733,8 +18733,8 @@ bindInput();
 const L=(t,e)=>(typeof LANG!=='undefined'&&LANG!=='tr')?e:t;
 let MAX=10/* 1.2.9: 5 → 10 (sunucudan 'max' ile 5–20 arası ayarlanabilir) */;const HOUR=3600e3,DAY=24*HOUR,PD='sg_energy_day',PW='sg_energy_week';let PRICE=10000,WPRICE=60000;
 /* 1.2.5e: uzaktan enerji ayarları (Supabase energy_config, panelden değiştirilir) */
-const ECF={hh_h:20,hh_d:60,rg1:30,rg2:30,rg3:30,nd1:3,nd2:7,welcome:10,morning:2,firstwin:2,unl_min:30,gold_day:10000,gold_week:60000,max:10,lrd:3};
-const ECR={hh_h:[0,23],hh_d:[0,120],rg1:[10,120],rg2:[15,180],rg3:[20,240],nd1:[1,14],nd2:[2,30],welcome:[0,30],morning:[0,10],firstwin:[0,10],unl_min:[10,120],gold_day:[1000,200000],gold_week:[5000,1000000],max:[5,20],lrd:[0,14]};
+const ECF={hh_h:20,hh_d:60,rg1:30,rg2:30,rg3:30,nd1:3,nd2:7,welcome:10,morning:2,firstwin:2,unl_min:30,gold_day:10000,gold_week:60000,max:10,lrd:3,bmax:0};
+const ECR={hh_h:[0,23],hh_d:[0,120],rg1:[10,120],rg2:[15,180],rg3:[20,240],nd1:[1,14],nd2:[2,30],welcome:[0,30],morning:[0,10],firstwin:[0,10],unl_min:[10,120],gold_day:[1000,200000],gold_week:[5000,1000000],max:[5,20],lrd:[0,14],bmax:[0,50]};
 function ecfApply(c){if(!c||typeof c!=='object')return;for(const k in ECF){const v=Number(c[k]),r=ECR[k];if(c[k]!=null&&isFinite(v)&&v>=r[0]&&v<=r[1])ECF[k]=Math.round(v)}if(ECF.nd2<=ECF.nd1)ECF.nd2=ECF.nd1+1;PRICE=ECF.gold_day;WPRICE=ECF.gold_week;MAX=ECF.max}
 try{ecfApply(JSON.parse(localStorage.getItem('sg.ecfg')||'null'))}catch(e){}
 async function ecfLoad(){try{const C=window.SGCloud;if(!C||!C.rpcPublic)return false;const c=await C.rpcPublic('get_energy_config');const o=Array.isArray(c)?c[0]:c;if(o&&typeof o==='object'){ecfApply(o);try{localStorage.setItem('sg.ecfg',JSON.stringify(o))}catch(e){}}return true}catch(e){return false}}
@@ -18891,7 +18891,9 @@ function done(w){try{snd(523,.1,'triangle',.06);setTimeout(()=>snd(784,.12,'tria
 /* TL: mağazadaki enerji ürünleri (sg_energy_day / sg_energy_week); ödül iap grant() içinde SGEn.grantIap ile verilir */
 function grantStarter(){activate('starter',12*HOUR)}
 /* 1.2.6: ödül enerjisi (takvim, çark, görev, sıralama) hediye havuzuna gider: 5 sınırını aşar, yenilenmeyi durdurmaz */
-function addGift(n,src){n=n|0;if(n<=0)return;const e=st();if(!e)return;e.b=Math.min(999,(e.b|0)+n);try{save()}catch(x){}ev('en_gift',{s:src||'',n});paintChips();/* 1.2.7: sınırsız süre açıkken kazanılan enerji saklanır, süre bitince kullanılır */if(unl()){try{setTimeout(()=>toast(L(`⚡ +${n} enerji saklandı · sınırsız süren bitince kullanılır`,`⚡ +${n} energy saved · used after your unlimited time ends`)),1200)}catch(x){}}}
+/* 1.3.1: ekstra (hediye) enerji en fazla depo kadar birikir (10/10 doluyken +10 ekstra). Fazlası birikmez; zaten fazlası olanınki silinmez. Uzaktan: energy_config bmax (0 = depo büyüklüğü) */
+const BMAX=()=>{const v=+ECF.bmax;return v>0?v:MAX};
+function addGift(n,src){n=n|0;if(n<=0)return 0;const e=st();if(!e)return 0;const b0=e.b|0,cap=BMAX(),nb=b0>=cap?b0:Math.min(cap,b0+n),got=nb-b0;e.b=nb;try{save()}catch(x){}ev('en_gift',{s:src||'',n,got});paintChips();if(got<n){try{setTimeout(()=>toast(got>0?LX({tr:`⚡ Ekstra enerji deposu doldu: +${got} eklendi (en fazla ${cap})`,en:`⚡ Extra energy is full: +${got} added (max ${cap})`,de:`⚡ Extra-Energie voll: +${got} hinzugefügt (max. ${cap})`,fr:`⚡ Énergie bonus pleine : +${got} ajoutée (max ${cap})`,es:`⚡ Energía extra llena: +${got} añadida (máx. ${cap})`,it:`⚡ Energia extra piena: +${got} aggiunta (max ${cap})`,ja:`⚡ 追加エネルギーが満タン:+${got}(最大${cap})`,zh:`⚡ 額外能量已滿:+${got}(上限 ${cap})`}):LX({tr:`⚡ Ekstra enerji deposu dolu (en fazla ${cap}). Önce biraz savaş!`,en:`⚡ Extra energy is full (max ${cap}). Fight a bit first!`,de:`⚡ Extra-Energie ist voll (max. ${cap}). Kämpf erst ein bisschen!`,fr:`⚡ Énergie bonus pleine (max ${cap}). Combats un peu d'abord !`,es:`⚡ Energía extra llena (máx. ${cap}). ¡Lucha un poco primero!`,it:`⚡ Energia extra piena (max ${cap}). Combatti un po' prima!`,ja:`⚡ 追加エネルギーが満タン(最大${cap})。まずは戦おう!`,zh:`⚡ 額外能量已滿(上限 ${cap})。先去戰鬥吧!`})),1900)}catch(x){}}/* 1.2.7: sınırsız süre açıkken kazanılan enerji saklanır, süre bitince kullanılır */if(unl()){try{setTimeout(()=>toast(L(`⚡ +${n} enerji saklandı · sınırsız süren bitince kullanılır`,`⚡ +${n} energy saved · used after your unlimited time ends`)),1200)}catch(x){}}}
 function grantIap(id){if(id==='starter12')return grantStarter();const w=id===PW;activate(w?'iap_w':'iap_d',w?7*DAY:DAY);const o=document.getElementById('enPw');if(o)o.hidden=true;setTimeout(()=>done(w),400)}
 /* ---------- market: Live Arena Yenile yerine ---------- */
 function shopHTML(){const u=unl(),cg=(S.gold|0)>=PRICE,cw=(S.gold|0)>=WPRICE;
@@ -18948,16 +18950,16 @@ setTimeout(enMode,3000);setInterval(enMode,60000);
 
 /* ---------- güncelleme hediyesi ---------- */
 function giftTick(){try{if(typeof S==='undefined'||!S)return;
-  if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old)S.enNew=now();if(!old){const e=st();if(e){e.b=ECF.welcome;e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
+  if(S.enGift==null){const old=(S.lvl|0)>=2||(S.wins|0)+(S.losses|0)>0;S.enGift=old?'due':'new';if(!old)S.enNew=now();if(!old){const e=st();if(e){e.b=Math.min(ECF.welcome,BMAX());e.n=MAX;e.t=now()}ev('en_welcome_grant')}try{save()}catch(e){}}
   const NEW=S.enGift==='new';if(NEW&&!(S.char&&(S.tut|0)>=9))return;if(window.SGtutBusy&&SGtutBusy())return;
   if((S.enGift!=='due'&&!NEW)||S.tut===1||window.SGBA_ON||(window.SGInMatch&&SGInMatch())||document.getElementById('menu')?.hidden)return;
   /* açılış ekranındaki Start'a basıldıktan sonra (ekran kalktıktan 2 sn sonra) gösterilir */if(document.getElementById('splash')||document.getElementById('sgBoot')){giftTick.sp=0;return}if(!giftTick.sp){giftTick.sp=now();return}if(now()-giftTick.sp<2000)return;
   if(document.querySelector('.overlay:not([hidden]),#chestOv:not([hidden]),#wnOv:not([hidden]),#sgOffer:not([hidden]),#giftOv:not([hidden])'))return;if(window.SGModalOpen&&SGModalOpen('#enGift,.engift'))return;
   const o=ov('enGift');o.className='engift';o.hidden=false;requestAnimationFrame(()=>{try{fitOv()}catch(e){}});
   if(NEW){o.innerHTML=`<div class="engc"><span class="engt">${L('HOŞ GELDİN!','WELCOME!')}</span><div class="engi"><img class="engimg" src="mk/en_icon.webp" alt=""></div>
-    <h2>${L(ECF.welcome+' Savaş Enerjisi Bizden',ECF.welcome+' Battle Energy On Us')}</h2>
-    <p>${L('Arenaya hoş geldin! <b>'+ECF.welcome+' savaş enerjisi</b> hediyemiz. Önce hediye enerjin harcanır, kendi '+MAX+' enerjin dolu kalır.','Welcome to the arena! <b>'+ECF.welcome+' battle energy</b> as a gift. Your gift energy is used first, so your own 5 stay full.')}</p>
-    <div class="engs">🎁 <b>+${ECF.welcome}</b> ${L('enerji','energy')}</div>
+    <h2>${L(Math.min(ECF.welcome,BMAX())+' Savaş Enerjisi Bizden',Math.min(ECF.welcome,BMAX())+' Battle Energy On Us')}</h2>
+    <p>${L('Arenaya hoş geldin! <b>'+Math.min(ECF.welcome,BMAX())+' savaş enerjisi</b> hediyemiz. Önce hediye enerjin harcanır, kendi '+MAX+' enerjin dolu kalır.','Welcome to the arena! <b>'+Math.min(ECF.welcome,BMAX())+' battle energy</b> as a gift. Your gift energy is used first, so your own '+MAX+' stay full.')}</p>
+    <div class="engs">🎁 <b>+${Math.min(ECF.welcome,BMAX())}</b> ${L('enerji','energy')}</div>
     <p class="engn">${L('Ödüllü maçlar savaş enerjisi harcar. İlk '+ECF.nd1+' gün her '+ECF.rg1+' dakikada 1 enerji dolar. Pratik ligler ücretsiz.','Rewarded matches use battle energy. For your first '+ECF.nd1+' days 1 refills every '+ECF.rg1+' minutes. Practice leagues are free.')}</p>
     <button class="btn btn-gold" data-gok>${L('Harika!','Awesome!')}</button></div>`;
     o.querySelector('[data-gok]').onclick=()=>{S.enGift='gotN';try{save()}catch(e){}o.hidden=true};ev('en_welcome_show');return}
