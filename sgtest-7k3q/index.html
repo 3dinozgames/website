@@ -6403,7 +6403,7 @@ function tutTick(){
     if(menu&&!ch)return coach('#goBtn','go','');
     return coach(null)}
   if(S.tut===2){
-    if(res)return coach('#rChest','chest','');
+    if(res){const re=$('result');if(!re.__tv){re.__tv=performance.now();re.__tk=0;re.addEventListener('pointerdown',()=>{re.__tk=1},{once:true})}if(!re.__tk&&performance.now()-re.__tv<3000)return coach(null);return coach('#rChest','chest','')}else{const re=$('result');if(re)re.__tv=0}
     if(ch){if($('cw'))return coach(null,CH_A&&CH_A.state!=='idle'?null:'tap','',.15);if($('lEq'))return coach('#lEq','eq','');return coach(null)}
     if(menu&&S.pendChest==null){S.tut=3;save();tab='hero';render()}
     return coach(null)}
