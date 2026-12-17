@@ -8759,7 +8759,7 @@ function step(dt){
   if(M.timer<=0){M.timer=0;const sp=P.hp/P.maxHp+P.spin/100,sb=B.hp/B.maxHp+B.spin/100;finish((M.__nbs||sp>=sb)?P:B,'time')}
 }
 function finish(winner,reason){
-  if(M.phase==='end')return;M.phase='end';M.result={win:winner===M.P,reason,winner};
+  if(M.phase==='end')return;M.phase='end';M.result={win:winner===M.P,reason,winner};try{if(S.mPend&&winner===M.P&&!M.tut){const a=M.arena||{};S.mPend.w={g:a.win|0,t:a.tro||5};save()}}catch(e){}
   $('skbar').hidden=true;
   if(reason!=='ring')banner(winner===M.P?'ZAFER!':'YENİLGİ');
   setTimeout(showResult,1300);
@@ -11789,7 +11789,7 @@ setTimeout(sync,0);
 const iv=setInterval(()=>{try{if(++n>600){clearInterval(iv);return}
   if(typeof S==='undefined'||!S||document.getElementById('splash'))return;
   const g=document.getElementById('game');if((typeof M!=='undefined'&&M)||(g&&!g.hidden)){clearInterval(iv);return}
-  clearInterval(iv);if(!S.mPend)return;
+  clearInterval(iv);if(!S.mPend)return;if(S.mPend.w){const w=S.mPend.w;S.gold=(S.gold|0)+(w.g|0);S.trophies=(S.trophies|0)+(w.t|0);S.wins=(S.wins|0)+1;S.mPend=null;save();try{toast(tr('Yarıda kalan galibiyetin işlendi','Your interrupted win was counted')+' (+'+(w.g|0)+' 🪙, +'+(w.t|0)+' 🏆)')}catch(e){}return}
   const l=Math.min(S.mPend.l|0,S.trophies|0);S.trophies=Math.max(0,(S.trophies|0)-l);S.losses=(S.losses|0)+1;S.mPend=null;save();
   try{toast(tr('Yarım bırakılan maç yenilgi sayıldı','Unfinished match counted as a loss')+(l?' (−'+l+' 🏆)':''))}catch(e){}
 }catch(e){clearInterval(iv)}},1000)})();
@@ -18384,7 +18384,7 @@ function loop(now){raf=requestAnimationFrame(loop);if(!G)return;const dt=Math.ma
   else{if(G.phase==='fight'||G.phase==='end'){acc+=dt;while(acc>=1/120){stepSim(1/120);acc-=1/120}}if(G.net&&G.net.host)G.net.hostFrame(dt)}
   try{drawView(dt)}catch(e){console.warn('ba draw',e)}
   hudUpdate();
-  if(G.phase==='end'&&!G.finT){G.finT=1;try{finale()}catch(e){}}
+  if(G.phase==='end'&&!G.finT){G.finT=1;/* 1.3.2: ödül maç biter bitmez yazılır; final animasyonunda uygulama kapanırsa kazanç kaybolmaz */try{applyReward(myReward())}catch(e){}try{finale()}catch(e){}}
   if(G.phase==='end'&&!G.shown&&nowS()-G.endAt>3){G.shown=true;const fe=document.querySelector('#baGame .bafin');if(fe)fe.remove();showResults(false)}}
 /* 1.2.6: anlaşılır final — maç bitince sonuç ve son elenenin nasıl elendiği 3 sn ortada görünür */
 function finale(){const ov=document.getElementById('baGame');if(!ov||G.lost)return;const me=G.fs.find(f=>f.isMe);
